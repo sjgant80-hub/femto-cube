@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>femto-cube — a whole small build, done by three kilobyte models, in this tab</title>
+<meta name="description" content="A swarm of tiny kilobyte models plus a deterministic router and a verify-gate, one cube, one HTML page, no server. It completes a defined build and says honestly how it scored against a frontier model.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--mut:#6b675f;--line:#dcd8cf;--card:#fff;--acc:#1f5f8b;--ok:#17703a;--okbg:#e6f4ea;--bad:#a4281d;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4de;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc)}a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+header,main,footer{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding-top:28px}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-size:1.45rem;margin:2.2em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .3em}
+p{margin:.6em 0}small,.mut{color:var(--mut)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:.92rem}
+.lede{font-size:1.15rem;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.verdict{border-radius:10px;padding:14px 18px;margin:16px 0;border:1px solid}
+.verdict.pass{background:var(--okbg);border-color:#9ccfae}.verdict.fail{background:var(--badbg);border-color:#e3a39d}.verdict.mixed{background:var(--warnbg);border-color:#e6c27a}
+.big{font-size:2rem;font-weight:700;line-height:1.1}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{font-weight:600;background:#f4f1ea}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border-radius:5px;padding:1px 7px;font-size:.8rem;font-weight:700;font-family:var(--mono)}
+.tag.pass,.tag.ACCEPT{background:var(--okbg);color:var(--ok)}.tag.fail,.tag.REJECT{background:var(--badbg);color:var(--bad)}.tag.def{background:var(--warnbg);color:var(--warn)}
+.mono{font-family:var(--mono);font-size:.88rem}
+button{font:inherit;font-weight:600;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.sec{background:#fff;color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+select,textarea,input[type=text]{font:inherit;border:1px solid #b9b4a8;border-radius:8px;padding:7px 9px;width:100%;background:#fff;color:var(--fg)}
+textarea{font-family:var(--mono);font-size:.85rem;min-height:120px}
+label{display:block;font-weight:600;margin:.7em 0 .2em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+svg text{font-family:system-ui,sans-serif}
+.cube-v{fill:#fff;stroke:#7d786d;stroke-width:1.5}.cube-v.on{fill:#d7ebf7;stroke:var(--acc);stroke-width:2.5}
+.cube-e{stroke:#c7c2b6;stroke-width:2}.cube-e.on{stroke:var(--acc);stroke-width:4}
+.cube-g{fill:#fff3d6;stroke:#b8860b;stroke-width:2}.cube-g.on{fill:#ffd978}
+pre{background:#f4f1ea;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;font-size:.85rem}
+code{font-family:var(--mono);font-size:.9em;background:#f4f1ea;padding:1px 4px;border-radius:4px}
+.step{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;border-bottom:1px solid var(--line);padding:8px 0}
+.step .in{color:var(--mut);font-size:.88rem;word-break:break-word}
+details summary{cursor:pointer;font-weight:600}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:2px 4px 2px 0;font-size:.85rem;background:#fff}
+ol.steps{padding-left:1.2em}ol.steps li{margin:.5em 0}
+.honest{border-left:5px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mut mono">femto-cube · v0 · a sealed experiment</div>
+  <h1>A whole small build, done by <span style="color:var(--acc)">three kilobyte models</span> — in this tab.</h1>
+  <p class="lede">No server. No GPU. No account. Three tiny expert models (a few kilobytes each) read a project brief, a package file and three change messages; a plain-rules router moves their answers around a cube; a gate at the centre checks every answer before anything uses it. The result is the scaffold, the version bump, the changelog and a manifest verdict. Below: the live demo, and — measured honestly against a frontier model — how well it really did.</p>
+  <nav class="toc" aria-label="Sections"><a href="#verdict">Result</a><a href="#demo">Try it</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#adopt">Adoption</a><a href="#limits">Limits</a><a href="#verify">Verify it yourself</a></nav>
+</header>
+<main>
+
+<section id="verdict" aria-labelledby="verdict-h">
+  <h2 id="verdict-h">The sealed result</h2>
+  <div id="verdict-box"></div>
+  <p class="mut">The bars below were committed <b>before</b> any model was trained or any frontier answer was read (the seal is in the repository). A bar that was missed stays red. Nothing on this page was tuned to look better after the run.</p>
+  <div id="claims"></div>
+  <h3>Lane by lane (held-out test sets)</h3>
+  <div id="lanes"></div>
+</section>
+
+<section id="demo" aria-labelledby="demo-h">
+  <h2 id="demo-h">Try it — run the build in your browser</h2>
+  <p>Pick one of the 80 sealed builds, or type your own. Everything below runs on <b>this page</b>: the same kernels that were mutation-gated, the same three femto files. Switch off your wifi — it still works.</p>
+  <div class="card">
+    <div class="row"><label for="pick" style="margin:0">Sealed build</label>
+      <select id="pick" style="max-width:260px"></select>
+      <button id="run1">Run this build</button>
+      <button id="runall" class="sec">Run all 80 and score them</button>
+      <span id="runstat" class="mut" role="status" aria-live="polite"></span></div>
+    <div class="grid g2">
+      <div><label for="brief">1 · Project brief</label><textarea id="brief" style="min-height:90px"></textarea></div>
+      <div><label for="changes">3 · Change messages (one per line)</label><textarea id="changes" style="min-height:90px"></textarea></div>
+    </div>
+    <label for="config">2 · Package file (JSON)</label><textarea id="config"></textarea>
+    <div class="row"><button id="runc" class="sec">Run my edited version</button><small class="mut">Edit any box, then run. Break the JSON on purpose and watch the gate.</small></div>
+  </div>
+  <div id="out" aria-live="polite"></div>
+  <div id="allout"></div>
+</section>
+
+<section id="cube" aria-labelledby="cube-h">
+  <h2 id="cube-h">The cube</h2>
+  <p>Eight parts at the corners, twelve wires along the edges, one gate at the centre. Parts and wires light up as the build runs.</p>
+  <div class="card"><svg id="cubesvg" viewBox="0 0 640 400" role="img" aria-label="A cube: eight vertices, twelve edges, a gate at the centre" style="width:100%;height:auto"></svg><div id="cubeinfo" class="mut"></div></div>
+</section>
+
+<section id="start" aria-labelledby="start-h">
+  <h2 id="start-h">Start here</h2>
+  <ol class="steps">
+    <li><b>Press “Run this build”.</b> Build 1 is loaded. You will see five decisions: the type of each of three changes, the project scaffold, and whether the package file is valid.</li>
+    <li><b>Read the trace.</b> Each row is one tiny model's answer with its confidence, then the <b>gate's verdict</b>: <span class="tag ACCEPT">ACCEPT</span> means the answer passed the checks and may be used; <span class="tag REJECT">REJECT</span> means it is <i>deferred</i> — nothing downstream touches it.</li>
+    <li><b>See what it built.</b> The file list, the version bump (<code>minor</code>, <code>patch</code>, <code>none</code>, or <code>hold</code> when the package file is broken), the changelog and the manifest verdict.</li>
+    <li><b>Break it.</b> Delete a quote in the package file, or write a brief that mixes python and npm. Watch the gate refuse.</li>
+    <li><b>Press “Run all 80”.</b> The page scores the whole sealed sheet against the real answers <i>and</i> against the frontier model's recorded answers, live, and checks that it reproduces the sealed numbers.</li>
+  </ol>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <h3>The idea in one paragraph</h3>
+  <p>Most of what a software shop does all day is <b>small, decidable questions</b>: what kind of change is this, which project template does this brief need, is this config valid. You do not need a 70-billion-parameter model for those — you need a few kilobytes that have seen enough examples, <i>and a checker that does not trust them</i>. The big model is kept for the open-ended remainder. This page is the first, bounded proof that the split works.</p>
+  <h3>One build, step by step</h3>
+  <ol class="steps">
+    <li><b>Vertex 0 · featurize.</b> Turns text into a set of hashed word/shape features. No model.</li>
+    <li><b>Vertices 1, 2, 4 · three femtos.</b> Commit-type expert, scaffold expert, config-shape expert. Each is an int8 table of weights, 4–16 KB, one multiply-add per active feature.</li>
+    <li><b>The 12 edges · a deterministic router.</b> A fixed table of typed wires. A payload may only travel an edge that carries its kind. No LLM decides where anything goes.</li>
+    <li><b>The centre · the gate.</b> Every femto answer is judged before use: a closed label set, a confidence floor, and — for two lanes — an <i>independent</i> check the femto does not share (the exact config validator; a python-vs-javascript contradiction scan). Any finding refuses.</li>
+    <li><b>Vertices 3, 5, 6, 7 · plain rules.</b> Template (scaffold → files + changelog), semver (types → bump), manifest, assemble.</li>
+  </ol>
+  <h3>Where the kilobytes came from</h3>
+  <p>A GPU was rented <b>once</b>, for minutes, to fine-tune one open-weight <i>teacher</i> per lane on public or synthetic data. The teachers' answers were then <b>distilled</b> into the femtos on an ordinary laptop CPU, and the GPU was switched off. At run time there is no GPU, no server, and no per-use cost. <span id="gpucost"></span></p>
+  <h3>The 90 / 10 split</h3>
+  <p>The femtos handle the structured, decidable part — for free, verified, on your own machine. Anything the gate refuses is <i>deferred</i>: in a full dev-shop it goes to one larger generator for the open-ended 10%. <b>This v0 does not load that generator</b>; deferred decisions simply score zero, which is the honest, conservative way to count them.</p>
+</section>
+
+<section id="blueprint" aria-labelledby="bp-h">
+  <h2 id="bp-h">Blueprint — organ by organ</h2>
+  <div id="bp"></div>
+  <h3>The cube law, applied</h3>
+  <p>Every cube is 8 parts + 12 wirings + 1 gate at the centre, born <b>provisional</b> and retained only when a verifier that is not its maker passes it. Here the verifier is the mutation gate: <span id="gatecount"></span> mutants of the kernels, all killed, nothing excused. The cube's own address is its 12-byte content hash, folded into one integer and carried in LIGHT: <span id="addr" class="mono"></span> <button id="addrbtn" class="sec" style="padding:2px 10px">verify live</button> <span id="addrout" class="mut"></span></p>
+</section>
+
+<section id="adopt" aria-labelledby="adopt-h">
+  <h2 id="adopt-h">Adoption — what this means for a shop</h2>
+  <div class="grid g3">
+    <div class="card"><h3>What it removes</h3><p>Per-call cost and data egress for the routine, decidable questions: triage, templating, config checks. They run on a laptop, a CI runner or a phone.</p></div>
+    <div class="card"><h3>What it keeps honest</h3><p>Nothing a femto says is used until the gate accepts it; refusals are counted, not hidden; the claim was sealed before the run.</p></div>
+    <div class="card"><h3>How to roll it out</h3><ol style="padding-left:1.1em;margin:.3em 0"><li>Pick one narrow lane you already decide by hand.</li><li>Collect examples; mint a femto from them.</li><li>Put an independent check at the gate.</li><li>Run beside the human for a month; count deferrals.</li><li>Only then let it act.</li></ol></div>
+  </div>
+  <p class="mut">To mint your own femto from your own examples, see <a href="https://sjgant80-hub.github.io/fallforgemint/">fallforgemint</a> (the minter this builds on).</p>
+</section>
+
+<section id="gap" aria-labelledby="gap-h">
+  <h2 id="gap-h">Where the gap came from (after the fact — not part of the sealed claim)</h2>
+  <p>These re-runs were done <b>after</b> seeing the sealed result, changing one thing at a time on the very same 400 decisions. They explain the miss; they do <b>not</b> change it. A fix chosen after looking at the test items cannot count — it would need a fresh sealed round on fresh items.</p>
+  <div id="diag"></div>
+  <div class="honest" id="gapnote"></div>
+</section>
+
+<section id="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">What this is not (v0, said plainly)</h2>
+  <div class="honest" id="limitbox"></div>
+</section>
+
+<section id="verify" aria-labelledby="verify-h">
+  <h2 id="verify-h">Verify it yourself</h2>
+  <pre>git clone https://github.com/sjgant80-hub/femto-cube
+cd femto-cube
+node --test test/*.test.mjs        # all kernel tests
+node scripts/run.mjs               # re-computes every number on this page from the shipped files
+cat SEAL.json                      # the hashes frozen before any model was trained</pre>
+  <p>The mutation gate (witness) re-runs with <code>node witness.mjs mutate src/&lt;file&gt;.mjs --cap 100000 --timeout 60000 --test node --test test/&lt;file&gt;.test.mjs</code>.</p>
+</section>
+</main>
+<footer>
+  <p><b>Credit.</b> The cube (8 parts, 12 wires, one resolving centre) and LIGHT are <b>Thomas Frumkin</b>'s Konomi architecture. The centre gate — a part is born provisional, retained only by a verifier that is not its maker, any finding refuses, deferral is a verdict — is <b>Gary W. Floyd</b>'s DSI / NEXUS work (ThunderStruck Service, LLC). Built by Kar for Simon Gant. Training data: public commit subjects from open-source repositories, public npm package manifests, synthetic and hand-written briefs.</p>
+</footer>
+<script>/*__DATA__*/</script>
+<script>/*__KERNELS__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

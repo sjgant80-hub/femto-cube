@@ -1,0 +1,31 @@
+{
+ "note": "post-hoc diagnostics on the sealed sheet; frontier = 310 of 400 decisions, 20 whole builds",
+ "shipped": {
+  "correct": 221,
+  "total": 400,
+  "strict": 2,
+  "ratio": 0.7129,
+  "strictRatio": 0.1
+ },
+ "no confidence floor (gate keeps the exact-validator and language checks)": {
+  "correct": 257,
+  "total": 400,
+  "strict": 5,
+  "ratio": 0.829,
+  "strictRatio": 0.25
+ },
+ "scaffold femto trained on hard labels only (what val-selection did not pick)": {
+  "correct": 229,
+  "total": 400,
+  "strict": 4,
+  "ratio": 0.7387,
+  "strictRatio": 0.2
+ },
+ "both": {
+  "correct": 265,
+  "total": 400,
+  "strict": 7,
+  "ratio": 0.8548,
+  "strictRatio": 0.35
+ }
+}

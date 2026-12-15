@@ -1,0 +1,120 @@
+// app.js — the page's behaviour. Everything runs locally; the only inputs are the data object and the gated kernels bundled beside it.
+(function () {
+  'use strict';
+  const D = window.FC_DATA, M = window.FC_M;
+  const { unpack } = M.femto, { runBuild, score, expectedArtifacts } = M.build, { EDGES, VERTICES } = M.router;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const models = {};
+  for (const l of ['commit', 'scaffold', 'config']) models[l] = unpack(b64(D.femtos[l]));
+  const taus = D.taus, R = D.result;
+  const pct = (x) => (Number.isFinite(x) ? (100 * x).toFixed(1) + '%' : '–');
+  const sheet = D.sheet;
+
+  // ---------- the sealed result ----------
+  const v = R.verdicts, byId = Object.fromEntries(v.map((x) => [x.id, x]));
+  const passN = v.filter((x) => x.pass).length;
+  const sw = R.metrics.swarm, fr = R.metrics.frontier;
+  const swAcc = sw.correct / sw.total, frAcc = fr.correct / fr.total;
+  const klass = passN === v.length ? 'pass' : byId.C1.pass ? 'mixed' : 'fail';
+  $('verdict-box').innerHTML = `<div class="verdict ${klass}"><div class="big">${pct(byId.C1.value)} <span style="font-size:1rem;font-weight:600">of a frontier model's correctness — ${byId.C1.pass ? 'bar of 85% met' : 'bar of 85% MISSED'}</span></div>
+    <p style="margin:.4em 0 0">On the 400 decisions of the defined build the swarm got <b>${sw.correct}</b> right (${pct(swAcc)}); the frontier model got <b>${fr.correct}</b> (${pct(frAcc)}). Whole builds finished exactly right: swarm <b>${sw.strict}</b> of ${sw.builds}, frontier <b>${fr.strict}</b> of ${fr.builds} (${pct(byId.C2.value)} — bar 70%: ${byId.C2.pass ? 'met' : 'MISSED'}). ${passN} of ${v.length} sealed claims pass.</p></div>`;
+  $('claims').innerHTML = '<table><thead><tr><th>#</th><th>Sealed claim</th><th class="num">Measured</th><th class="num">Bar</th><th>Result</th></tr></thead><tbody>' + v.map((x) => {
+    const val = x.id === 'C1' || x.id === 'C2' ? pct(x.value) : x.id === 'C4' ? x.value + ' B' : x.id === 'C3' || x.id === 'C6' ? (x.value >= 0 ? '+' : '') + (100 * x.value).toFixed(1) + ' pts' : x.id === 'C5' || x.id === 'C7' ? (x.value ? 'yes' : 'no') : x.value;
+    const bar = x.id === 'C1' || x.id === 'C2' ? pct(x.bar) : x.id === 'C4' ? '≤ ' + x.bar + ' B' : x.id === 'C3' || x.id === 'C6' ? '≥ 0' : 'yes';
+    return `<tr><td>${x.id}</td><td>${esc(x.claim)}</td><td class="num">${val}</td><td class="num">${bar}</td><td><span class="tag ${x.pass ? 'pass' : 'fail'}">${x.pass ? 'PASS' : 'FAIL'}</span></td></tr>`;
+  }).join('') + '</tbody></table>';
+  const L = R.laneStats, T = R.teacher;
+  $('lanes').innerHTML = '<table><thead><tr><th>Lane</th><th class="num">Test items</th><th class="num">Femto (raw)</th><th class="num">Gate accepts</th><th class="num">Right when accepted</th><th class="num">Frontier</th><th class="num">GPU teacher</th><th class="num">Femto size</th></tr></thead><tbody>' +
+    ['commit', 'scaffold', 'config'].map((l, i) => `<tr><td>${l}</td><td class="num">${L[l].n}</td><td class="num">${pct(L[l].femtoRaw)}</td><td class="num">${pct(L[l].gateAccepted)}</td><td class="num">${pct(L[l].acceptedAcc)}</td><td class="num">${pct(L[l].frontier)}</td><td class="num">${T[l] ? pct(T[l].test_acc) : '–'}</td><td class="num">${R.metrics.sizes[i]} B</td></tr>`).join('') +
+    '</tbody></table><p class="mut">Commit lane: real maintainer-chosen types from three held-out public repos — many are genuinely ambiguous, so even a frontier model is far from 100%. Scaffold lane: briefs hand-written independently of the training generator. Config lane: real npm package files, defects added by mutation, truth from an exact validator.</p>';
+  $('gpucost').textContent = D.gpu ? `The one-time GPU rental here: ${D.gpu.summary}.` : '';
+  $('gatecount').textContent = R.gate ? `${R.gate.killed} of ${R.gate.total}` : 'n/a';
+  $('addr').textContent = R.metrics.cube.address ? R.metrics.cube.address.slice(0, 22) + '…' : 'n/a';
+  $('diag').innerHTML = '<table><thead><tr><th>Variant</th><th class="num">Decisions right (of 400)</th><th class="num">vs frontier</th><th class="num">Whole builds exact (of 80)</th></tr></thead><tbody>' + Object.entries(D.diag).filter(([k]) => k !== 'note').map(([k, x]) => `<tr><td>${esc(k)}</td><td class="num">${x.correct}</td><td class="num">${pct(x.ratio)}</td><td class="num">${x.strict}</td></tr>`).join('') + '</tbody></table><p class="mut">' + esc(D.diag.note) + '</p>';
+  $('gapnote').innerHTML = D.gapnote.map((x) => `<p style="margin:.3em 0">${esc(x)}</p>`).join('');
+  $('limitbox').innerHTML = '<ul style="margin:0;padding-left:1.1em">' + D.limits.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  $('bp').innerHTML = '<table><thead><tr><th>Vertex</th><th>Part</th><th>What it is</th><th class="num">Bytes</th></tr></thead><tbody>' + D.blueprint.map((r) => `<tr><td class="mono">${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="num">${r[3]}</td></tr>`).join('') + '</tbody></table>';
+
+  // ---------- the cube drawing ----------
+  const P = [[110, 300], [310, 300], [110, 140], [310, 140], [210, 360], [410, 360], [210, 200], [410, 200]]; // vertices 0..7 as a drawn cube
+  const xy = (i) => { const k = i; const px = 90 + (k & 1) * 200 + ((k >> 2) & 1) * 110, py = 300 - ((k >> 1) & 1) * 170 - ((k >> 2) & 1) * 70; return [px + 60, py]; };
+  const names = VERTICES.map((n, i) => `${i} ${n}`);
+  function drawCube(onV, onE) {
+    let s = '';
+    EDGES.forEach(([a, b], e) => { const [x1, y1] = xy(a), [x2, y2] = xy(b); s += `<line class="cube-e${onE.has(e) ? ' on' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><title>edge ${e}: ${names[a]} → ${names[b]} (${EDGES[e][2]})</title></line>`; });
+    VERTICES.forEach((n, i) => { const [x, y] = xy(i); s += `<g><circle class="cube-v${onV.has(i) ? ' on' : ''}" cx="${x}" cy="${y}" r="24"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="13" font-weight="700">${i}</text><text x="${x}" y="${y + 42}" text-anchor="middle" font-size="12">${esc(n)}</text></g>`; });
+    const cx = 330, cy = 235;
+    s += `<g><rect class="cube-g${onV.size ? ' on' : ''}" x="${cx - 38}" y="${cy - 16}" width="76" height="32" rx="8"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="700">GATE</text></g>`;
+    s += '<text x="470" y="60" font-size="13" fill="#6b675f">8 vertices · 12 edges · 1 gate</text><text x="470" y="80" font-size="12" fill="#6b675f">every wire is a one-bit edge</text>';
+    $('cubesvg').innerHTML = s;
+  }
+  drawCube(new Set(), new Set());
+  $('cubeinfo').textContent = `Cube address (12 bytes → one integer, folded in LIGHT): ${R.metrics.cube.address || 'n/a'} · state: ${R.metrics.cube.state}`;
+  $('addrbtn').onclick = () => {
+    const f = M.fold12, id = R.metrics.cube.id;
+    const code = Uint8Array.from(id.slice(0, 24).match(/../g).map((h) => parseInt(h, 16)));
+    const n = f.foldCode(code), back = f.unfoldCode(n);
+    const ok = back && back.length === 12 && back.every((x, i) => x === code[i]) && f.shield(n) === R.metrics.cube.shield && String(n) === R.metrics.cube.address;
+    $('addrout').textContent = ok ? ' ✓ unfolds to the same 12 bytes; shield ' + f.shield(n) : ' ✗ mismatch';
+  };
+
+  // ---------- running one build ----------
+  const verdictTag = (x) => `<span class="tag ${x}">${x}</span>`;
+  function renderRun(task, truth, ids) {
+    const r = runBuild(task, models, taus);
+    const onV = new Set([0]), onE = new Set();
+    r.wires.forEach((w) => { if (w.ok) { onE.add(w.edge); onV.add(EDGES[w.edge][0]); onV.add(EDGES[w.edge][1]); } });
+    drawCube(onV, onE);
+    const ans = (lane, i) => (lane === 'commit' ? truth && truth.types[i] : lane === 'scaffold' ? truth && truth.scaffold : truth && truth.defect);
+    const fAns = (lane, i) => (!ids ? null : lane === 'commit' ? D.frontier.commit[ids.commit[i]] : lane === 'scaffold' ? D.frontier.scaffold[ids.scaffold] : D.frontier.config[ids.config]);
+    let html = '<div class="card"><h3 style="margin-top:0">Trace — what each tiny model said, and what the gate did</h3>';
+    r.steps.forEach((s, i) => {
+      const li = s.step.startsWith('commit') ? +s.step.split('#')[1] : 0;
+      const t = truth ? ans(s.lane, li) : null, fa = fAns(s.lane, li);
+      const mark = t == null ? '' : s.out && s.out.label === t ? ' <span class="tag pass">matches truth</span>' : ' <span class="tag fail">differs from truth: ' + esc(t) + '</span>';
+      html += `<div class="step"><div><b>${esc(s.step)}</b><br><span class="mut">${s.lane}</span></div><div><div class="in">${esc(String(s.input).replace(/\s+/g, ' ').slice(0, 150))}</div>
+        <div>femto says <b>${esc(s.out ? s.out.label : '—')}</b> <span class="mut">(p ${s.out ? s.out.p.toFixed(2) : '–'}, margin ${s.out ? s.out.margin.toFixed(2) : '–'}${taus[s.lane] ? ', floor ' + taus[s.lane] : ''})</span> → gate ${verdictTag(s.verdict)} ${s.findings.map((f) => `<span class="pill">${esc(f)}</span>`).join('')}${mark}${fa ? ` <span class="mut">frontier said ${esc(fa)}</span>` : ''}</div></div></div>`;
+    });
+    html += '</div><div class="card"><h3 style="margin-top:0">What the cube built</h3>';
+    if (r.artifacts) {
+      const a = r.artifacts;
+      html += `<p><b>Files:</b> ${a.files.map((f) => `<span class="pill mono">${esc(f)}</span>`).join('')}</p><p><b>Release:</b> <span class="tag def">${esc(a.release.bump)}</span></p><p><b>Changelog</b></p><pre>${esc(a.release.changelog || '(no accepted types)')}</pre><p><b>Manifest:</b> ${esc(a.manifest.file)} → <b>${esc(a.manifest.status)}</b>${a.manifest.defect ? ' (' + esc(a.manifest.defect) + ')' : ''}</p>`;
+      if (truth) { const exact = JSON.stringify(a) === JSON.stringify(expectedArtifacts(truth)); html += `<p>Compared with a perfect build: <span class="tag ${exact ? 'pass' : 'fail'}">${exact ? 'IDENTICAL' : 'DIFFERENT'}</span></p>`; }
+    } else {
+      html += '<p><span class="tag def">DEFERRED</span> the gate refused at least one answer, so the build is not complete. In a full shop the open-ended generator slot would take it from here; v0 does not load one.</p>';
+      const bits = []; if (r.answers.scaffold === null) bits.push('scaffold'); if (r.answers.defect === null) bits.push('config verdict'); r.answers.types.forEach((t, i) => { if (t === null) bits.push('change ' + (i + 1)); });
+      html += `<p>Deferred: ${bits.map((b) => `<span class="pill">${b}</span>`).join('')}</p>`;
+    }
+    html += `<p class="mut">Wires that carried a payload: ${r.wires.filter((w) => w.ok).length} of 12.</p></div>`;
+    $('out').innerHTML = html;
+  }
+  function loadBuild(i) { const b = sheet[i]; $('brief').value = b.task.brief; $('config').value = b.task.config; $('changes').value = b.task.changes.join('\n'); }
+  $('pick').innerHTML = sheet.map((b, i) => `<option value="${i}">${b.id}</option>`).join('');
+  $('pick').onchange = () => loadBuild(+$('pick').value);
+  $('run1').onclick = () => { const i = +$('pick').value; loadBuild(i); renderRun(sheet[i].task, sheet[i].truth, sheet[i].ids); $('runstat').textContent = 'ran ' + sheet[i].id; };
+  $('runc').onclick = () => { renderRun({ brief: $('brief').value, config: $('config').value, changes: $('changes').value.split('\n').map((x) => x.trim()).filter(Boolean) }, null, null); $('runstat').textContent = 'ran your version'; };
+  loadBuild(0);
+
+  // ---------- run all 80, score live ----------
+  $('runall').onclick = () => {
+    let sc = 0, st = 0, fc = 0, ft = 0, sStrict = 0, fStrict = 0, silent = 0, deferred = 0;
+    for (const b of sheet) {
+      const r = runBuild(b.task, models, taus), s = score(r.answers, b.truth);
+      sc += s.correct; st += s.total;
+      if (r.complete && JSON.stringify(r.artifacts) === JSON.stringify(expectedArtifacts(b.truth))) sStrict++;
+      const fa = { types: b.ids.commit.map((id) => D.frontier.commit[id]), scaffold: D.frontier.scaffold[b.ids.scaffold], defect: D.frontier.config[b.ids.config] }, fs = score(fa, b.truth);
+      fc += fs.correct; ft += fs.total; if (fs.strict) fStrict++;
+      silent += r.answers.types.filter((t, i) => t !== null && t !== b.truth.types[i]).length + (r.answers.scaffold !== null && r.answers.scaffold !== b.truth.scaffold) + (r.answers.defect !== null && r.answers.defect !== b.truth.defect);
+      deferred += r.answers.types.filter((t) => t === null).length + (r.answers.scaffold === null) + (r.answers.defect === null);
+    }
+    const same = sc === sw.correct && sStrict === sw.strict && fc === fr.correct && fStrict === fr.strict;
+    $('allout').innerHTML = `<div class="card"><h3 style="margin-top:0">Live score, computed just now in this tab</h3><table><thead><tr><th></th><th class="num">Decisions right (of ${st})</th><th class="num">Whole builds exact (of ${sheet.length})</th></tr></thead><tbody>
+      <tr><td><b>Femto swarm + gate</b></td><td class="num">${sc} (${pct(sc / st)})</td><td class="num">${sStrict}</td></tr>
+      <tr><td><b>Frontier model</b> (recorded answers)</td><td class="num">${fc} (${pct(fc / ft)})</td><td class="num">${fStrict}</td></tr></tbody></table>
+      <p>Ratio swarm / frontier: <b>${pct(sc / fc)}</b>. Wrong answers the gate let through: ${silent}. Decisions the gate deferred: ${deferred}.</p>
+      <p>Matches the sealed numbers: <span class="tag ${same ? 'pass' : 'fail'}">${same ? 'YES — reproduced' : 'NO — mismatch'}</span></p></div>`;
+    $('runstat').textContent = 'scored all ' + sheet.length;
+  };
+})();

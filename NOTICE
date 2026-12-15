@@ -1,0 +1,8 @@
+femto-cube — credits (hard rule)
+
+* The cube (8 vertices + 12 edges + a resolving centre, cubes in cubes) and LIGHT are Thomas Frumkin's Konomi architecture.
+* The centre gate — a part is born provisional, retained only by a verifier that is not its maker, any finding refuses, deferral/PENDING
+  is a verdict — is Gary W. Floyd's DSI / NEXUS work, ThunderStruck Service, LLC.
+* vendor/cube-law.mjs, vendor/fold12.mjs, vendor/carry.mjs, vendor/light/ are byte copies from the estate (see their own headers / NOTICE).
+* Data: commit subjects from public open-source repositories; public npm registry package manifests; synthetic and hand-written briefs.
+* Open weights: the one-time teachers were fine-tuned from roberta-base (MIT). No private data touched the rented GPU.
