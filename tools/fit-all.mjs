@@ -48,12 +48,14 @@ function evalModel(model, lane, rows, labels) {
   return { acc: ok / rows.length, margins };
 }
 
-// the gate's confidence floor: the largest tau (0..0.5, step 0.02) whose REJECTED set is mostly wrong (at most 35% right) on VAL
+// the gate's confidence floor (ROUND 2 rule): a deferral scores zero in v0 (vertex 7 is not loaded), so refusing a guess can only ever lower the
+// number of right decisions. A floor is therefore set only where the guess is almost surely wrong: the largest tau (0..0.5, step 0.02) whose
+// REJECTED set on VAL is at most 10% right. Round 1 used 35% and measurably threw away right answers on the commit lane.
 function calibrateTau(margins) {
   let best = 0;
   for (let t = 0.02; t <= 0.5001; t += 0.02) {
     const rej = margins.filter((m) => m.margin < t);
-    if (rej.length >= 10 && rej.filter((m) => m.hit).length / rej.length <= 0.35) best = Math.round(t * 100) / 100;
+    if (rej.length >= 10 && rej.filter((m) => m.hit).length / rej.length <= 0.10) best = Math.round(t * 100) / 100;
   }
   return best;
 }

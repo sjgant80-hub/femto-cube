@@ -51,3 +51,31 @@ Not a claim, only reported: the teachers' own accuracy; per-lane accuracy; cover
 
 Cube shape and LIGHT: **Thomas Frumkin** (Konomi). The centre gate — born provisional, retained only by a verifier that is not the
 maker, any finding refuses, deferral is a verdict (DSI / NEXUS): **Gary W. Floyd, ThunderStruck Service, LLC**.
+
+---
+
+## ROUND 2 (cycle 2) — the same claim, the same bars, a fresh test
+
+Round 1 (sealed `dec3bc4`, kept in `rounds/r1/`) **failed C1 at 71.3 %**. Round 2 tries again **without moving a word of the claim or a single bar**:
+the claim sentence, the seven claims, the bars and the scorer (`src/claims.mjs`, `scripts/run.mjs`, `scripts/sheet.mjs`) and every kernel (`src/*.mjs`) are
+**byte-identical** to round 1 — `SEAL.json` checks that, and refuses to be written otherwise.
+
+What changes (training side only, plus one gate-calibration rule), each chosen from round 1's failure analysis:
+
+1. **Better teachers.** Commit and scaffold teachers are `roberta-large` (355 M open weights, trained once on a rented GPU, public + synthetic data only); config stays `roberta-base` (its femto already matches the exact validator).
+2. **Scaffold training data that is not templates.** Round 1's scaffold training set was template-generated; its validation set was the same generator, so it scored 99.8 % while the frontier-written test scored 74 %. Round 2's train / pool / val briefs are written by an open-weight instruct model on the rented GPU, with the label known by construction. **VAL uses styles and subject areas TRAIN never sees**, so it can still tell a model that generalises from one that memorised.
+3. **The gate's confidence floor** (`tools/fit-all.mjs`, `calibrateTau`): a deferral scores zero in v0 (vertex 7 is not loaded), so a floor can never raise the number of right decisions. Round 1 set it where the rejected set was ≤ 35 % right on VAL; round 2 sets it only where the rejected set is ≤ 10 % right. Chosen on VAL only. The gate kernel is unchanged.
+
+**Fresh test — nothing from round 1's test is reused:**
+
+| lane | round-2 test |
+|---|---|
+| commit | 240 subjects (30 per class) from 5 public repos that appear nowhere in round 1: vitest-dev/vitest, sveltejs/svelte, TanStack/query, facebook/docusaurus, remix-run/remix |
+| scaffold | 96 new briefs (12 per class) written by the frontier model in a fresh session, independent of any training generator |
+| config | 126 manifests from 665 public npm packages that appear nowhere in round 1 |
+
+The **frontier baseline is re-run blind on the fresh 400 decisions** (new answers; round 1's are not reused).
+
+**Disclosure.** Round 2 is designed knowing why round 1 failed (its post-hoc diagnostics). The fresh test items are what stop that knowledge from being tuned to the answers; the *design* is informed, the *score* is not. If C1 clears, it clears on items nobody had seen when the recipe was fixed. If it does not, it stays red and round 1 stays red in the record. Both rounds are published.
+
+The rules of the run are unchanged: model choice on VAL only, test read once by `scripts/run.mjs`, only open weights and public / synthetic / hand-written data on the rented GPU, kernels mutation-gated with nothing excused.

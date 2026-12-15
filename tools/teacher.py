@@ -7,7 +7,9 @@ import numpy as np
 import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification, get_linear_schedule_with_warmup
 
-BASE = os.environ.get('TEACHER_BASE', 'roberta-base')
+# ROUND 2: commit + scaffold teachers are roberta-large (355M); config stays roberta-base (its femto already matches the exact validator)
+BASES = {'commit': 'roberta-large', 'scaffold': 'roberta-large', 'config': 'roberta-base'}
+LRS = {'roberta-large': 1.5e-5, 'roberta-base': 3e-5}
 D = '/workspace/data'
 OUT = '/workspace/out'
 os.makedirs(OUT, exist_ok=True)
@@ -18,7 +20,7 @@ LABELS = {
 }
 CFG = {  # maxlen, epochs, batch, lr
     'commit': (40, 2, 64, 3e-5),
-    'scaffold': (48, 3, 64, 3e-5),
+    'scaffold': (48, 4, 32, 3e-5),
     'config': (160, 3, 32, 3e-5),
 }
 only = sys.argv[1:] or list(LABELS)
@@ -55,6 +57,8 @@ for lane in only:
     t0 = time.time()
     labels = LABELS[lane]
     maxlen, epochs, bs, lr = CFG[lane]
+    BASE = os.environ.get('TEACHER_BASE') or BASES[lane]
+    lr = LRS.get(BASE, lr)
     tr, va, te = load(f'{lane}-train'), load(f'{lane}-val'), load(f'{lane}-test' if lane != 'scaffold' else 'scaffold-test-flat')
     pool = load(f'{lane}-pool')
     X = [norm(lane, r['text']) for r in tr]
@@ -86,7 +90,7 @@ for lane in only:
     res['pool_logits'] = np.round(logits(model, tok, [norm(lane, t) for t in pool], maxlen), 3).tolist()
     res['seconds'] = round(time.time() - t0)
     json.dump(res, open(f'{OUT}/teacher-{lane}.json', 'w'))
-    print(lane, 'DONE val', res['val_acc'], 'test', res['test_acc'], 'seconds', res['seconds'], flush=True)
+    print(lane, 'DONE', BASE, 'val', res['val_acc'], 'seconds', res['seconds'], flush=True)  # test accuracy is stored in the json but deliberately not printed before the seal is run
     del model, opt
     torch.cuda.empty_cache()
 print('ALL DONE')

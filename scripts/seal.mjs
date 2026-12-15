@@ -4,10 +4,14 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 const FILES = ['CLAIMS.md', 'src/claims.mjs', 'src/featurize.mjs', 'src/femto.mjs', 'src/gate.mjs', 'src/router.mjs', 'src/emit.mjs', 'src/build.mjs', 'src/validate.mjs',
   'scripts/run.mjs', 'scripts/sheet.mjs', 'scripts/frontier-items.mjs', 'tools/fit-all.mjs', 'tools/teacher.py', 'tools/build-data.mjs', 'tools/gen-scaffold.mjs',
+  'tools/gen_briefs.py', 'tools/build-data-r2.mjs', 'tools/fetch-npm-r2.mjs', 'tools/mine-commits.mjs', 'data/raw/scaffold-test-r2.json',
   'data/TEST-HASHES.json', 'data/commit-test.json', 'data/config-test.json', 'data/scaffold-test-flat.json', 'data/scaffold-test.json',
   'data/commit-train.json', 'data/commit-val.json', 'data/commit-pool.json', 'data/config-train.json', 'data/config-val.json', 'data/config-pool.json',
   'data/scaffold-train.json', 'data/scaffold-val.json', 'data/scaffold-pool.json'];
-const files = {};
+const prior = JSON.parse(fs.readFileSync('rounds/r1/SEAL.json', 'utf8')).files; // round 1's seal: the claim, bars, scoring and kernels must be byte-identical
+const files = {}, unchanged = {};
 for (const f of FILES) files[f] = createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-fs.writeFileSync('SEAL.json', JSON.stringify({ at: new Date().toISOString(), what: 'claims, bars, scoring, kernels and every data split, frozen BEFORE any femto was trained, the GPU rented, or a frontier answer read', files }, null, 1));
+for (const f of ['src/claims.mjs', 'src/featurize.mjs', 'src/femto.mjs', 'src/gate.mjs', 'src/router.mjs', 'src/emit.mjs', 'src/build.mjs', 'src/validate.mjs', 'scripts/run.mjs', 'scripts/sheet.mjs', 'scripts/frontier-items.mjs']) unchanged[f] = files[f] === prior[f];
+if (Object.values(unchanged).some((v) => !v)) throw new Error('a round-1 kernel / bar / scorer changed: ' + JSON.stringify(unchanged));
+fs.writeFileSync('SEAL.json', JSON.stringify({ at: new Date().toISOString(), round: 2, what: 'ROUND 2: the same claim, bars, scoring and kernels as round 1 (byte-identical, checked above) plus every round-2 data split and tool, frozen BEFORE any round-2 teacher was trained, any round-2 femto fitted, or any frontier answer on the fresh test read', unchangedFromRound1: unchanged, round1Seal: createHash('sha256').update(fs.readFileSync('rounds/r1/SEAL.json')).digest('hex'), files }, null, 1));
 console.log('sealed', FILES.length, 'files');

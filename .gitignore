@@ -4,3 +4,4 @@ data/*-pool.json
 out/teacher/
 node_modules/
 *.log
+out/teacher-r1/
