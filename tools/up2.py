@@ -14,5 +14,5 @@ if cmd == 'up':
         try: print('created', gpu, json.dumps(run_graphql_query(m))); break
         except Exception as e: print('no', gpu, str(e)[:100])
 elif cmd == 'down':
-    print(runpod.terminate_pod(sys.argv[2])); time.sleep(3); print('balance after', balance())
+    print(run_graphql_query('mutation { podTerminate(input:{podId:"%s"}) }' % sys.argv[2])); time.sleep(3); print("balance after", balance())
 elif cmd == 'bal': print(balance())

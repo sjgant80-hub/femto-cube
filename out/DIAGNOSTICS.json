@@ -1,31 +1,58 @@
 {
- "note": "post-hoc diagnostics on the sealed sheet; frontier = 310 of 400 decisions, 20 whole builds",
+ "note": "post-hoc, round 2: the same 400 sealed decisions; each variant swaps lane(s) of the shipped swarm for the lane's GPU teacher (ungated). frontier = 336 of 400.",
  "shipped": {
-  "correct": 221,
-  "total": 400,
-  "strict": 2,
-  "ratio": 0.7129,
-  "strictRatio": 0.1
+  "correct": 250,
+  "ratio": 0.744,
+  "perLane": {
+   "commit": 113,
+   "scaffold": 59,
+   "config": 78
+  }
  },
- "no confidence floor (gate keeps the exact-validator and language checks)": {
-  "correct": 257,
-  "total": 400,
-  "strict": 5,
-  "ratio": 0.829,
-  "strictRatio": 0.25
+ "commit femto -> its teacher": {
+  "correct": 277,
+  "ratio": 0.8244
  },
- "scaffold femto trained on hard labels only (what val-selection did not pick)": {
-  "correct": 229,
-  "total": 400,
-  "strict": 4,
-  "ratio": 0.7387,
-  "strictRatio": 0.2
+ "scaffold femto -> its teacher": {
+  "correct": 271,
+  "ratio": 0.8065
  },
- "both": {
-  "correct": 265,
-  "total": 400,
-  "strict": 7,
-  "ratio": 0.8548,
-  "strictRatio": 0.35
+ "config femto -> its teacher": {
+  "correct": 243,
+  "ratio": 0.7232
+ },
+ "all three femtos -> their teachers (what the GPU models would score with no size limit)": {
+  "correct": 291,
+  "ratio": 0.8661,
+  "perLane": {
+   "commit": 140,
+   "scaffold": 80,
+   "config": 71
+  }
+ },
+ "frontier": {
+  "correct": 336,
+  "perLane": {
+   "commit": 176,
+   "scaffold": 80,
+   "config": 80
+  }
+ },
+ "scaffoldMisses": {
+  "node-cli -> null": 3,
+  "node-api -> null": 1,
+  "python-cli -> node-cli": 1,
+  "python-cli -> python-lib": 2,
+  "python-lib -> python-cli": 1,
+  "node-lib -> null": 2,
+  "node-lib -> node-cli": 1,
+  "node-api -> node-cli": 1,
+  "python-lib -> python-api": 1,
+  "python-api -> python-lib": 3,
+  "static-site -> react-spa": 1,
+  "node-cli -> node-api": 1,
+  "node-cli -> python-cli": 1,
+  "node-cli -> node-lib": 1,
+  "static-site -> python-api": 1
  }
 }

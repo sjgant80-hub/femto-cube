@@ -29,23 +29,32 @@ export function build() {
   const gpu = fs.existsSync(R('out/gpu.json')) ? JSON.parse(read('out/gpu.json')) : null;
   const gate = result.gate || { killed: 0, total: 0 };
   const sheetData = buildSheet();
+  const r1 = JSON.parse(read('rounds/r1/out/RESULT.json')), r2 = result, DG = JSON.parse(read('out/DIAGNOSTICS.json'));
+  const pctS = (x) => (100 * x).toFixed(1) + '%';
   const data = {
     femtos: Object.fromEntries(['commit', 'scaffold', 'config'].map((l) => [l, b64(`out/femtos/${l}.fmt`)])),
     taus: result.taus, sheet: sheetData, frontier, result: { ...result, builds: undefined },
     gpu,
     diag: JSON.parse(read('out/DIAGNOSTICS.json')),
+    rounds: [r1, r2].map((x, i) => ({
+      name: i === 0 ? 'Round 1 (kept)' : 'Round 2 (this page)', swarm: x.metrics.swarm.correct, frontier: x.metrics.frontier.correct,
+      c1: x.verdicts.find((v) => v.id === 'C1').value, c1pass: x.verdicts.find((v) => v.id === 'C1').pass,
+      c2: x.verdicts.find((v) => v.id === 'C2').value, c2pass: x.verdicts.find((v) => v.id === 'C2').pass,
+      what: i === 0 ? 'roberta-base teachers; template-written scaffold briefs; confidence floor at 35%; test from 3 repos / 126 manifests / 96 hand-written briefs' : 'roberta-large teachers (config: base); scaffold briefs written by an open-weight model on the GPU; floor only where a guess is almost surely wrong; every test item fresh; frontier baseline re-run blind',
+    })),
     gapnote: [
-      'Two things cost the swarm most, and both are visible in the table. (1) The commit lane\'s confidence floor deferred about half of the commit answers; a deferred answer scores zero, and the real-maintainer labels are so noisy that many of the deferred ones were in fact right. (2) The scaffold femto that was shipped was the one that scored best on the validation split — but that split comes from the same synthetic generator as the training data and was saturated near 100%, so it could not tell the recipes apart. On the hand-written test briefs the distilled scaffold femto was clearly worse than the plain one.',
-      'Even with both changes (which would reach about 85% — right on the line, and not countable) whole builds exactly right stay at a small fraction of the frontier\'s. Five decisions in a row all have to be right, and the commit lane, at about 48% raw (the GPU teacher itself reached 58%; the frontier model 62%), is the bottleneck. The honest reading: the split works for the decidable lanes (config 100%), the scaffold lane needs real, varied training briefs, and the commit-type lane is not truly decidable — it needs the larger generator, which is exactly what the deferral slot is for.',
-      'The sealed miss stands: 71.3% against a bar of 85%.',
+      `Round 2 missed again: ${pctS(r2.verdicts.find((v) => v.id === 'C1').value)} of the frontier model's decisions against a bar of 85%. The bar was not moved and round 1 was not erased.`,
+      `The swap table above is the finding. If the three GPU teachers themselves answered (no size limit, no gate) they would score ${DG['all three femtos -> their teachers (what the GPU models would score with no size limit)'].correct} of 400 — ${pctS(DG['all three femtos -> their teachers (what the GPU models would score with no size limit)'].ratio)} — barely over the bar. So the bar is near the ceiling of these models even before shrinking them to kilobytes, and the shrinking costs another ${((DG['all three femtos -> their teachers (what the GPU models would score with no size limit)'].correct - r2.metrics.swarm.correct))} decisions.`,
+      'Two separate gaps. Commit lane: labels chosen by human maintainers are noisy; the frontier model gets about 73% of them, the large teacher about 58%, the 16 KB femto about 47%. Scaffold lane: the large teacher gets nearly every fresh brief right, the femto about three in four — it learned the training briefs\' wording, not the idea; more teacher quality does not fix that, more varied text for the femto to learn from might.',
+      'What a round 3 would have to change (not done here): feed the scaffold femto a much wider, natural pool of text for the teacher to label (real package descriptions, not model-written briefs), and either give the commit lane a bigger expert or send its low-confidence cases to the open-ended generator slot (vertex 7), which this build does not load. Both need a fresh sealed claim on fresh items.',
     ],
     limits: [
       'Three lanes only (commit type, scaffold, config shape) and one small defined build. This is a proof of the split, not a dev-shop.',
       'The open-ended generator slot (vertex 7, the 10%) is not loaded. Anything the gate refuses is deferred and scored as a miss — conservative, not hidden.',
-      'The commit lane is the weakest: real maintainer labels are noisy (the same message could honestly carry several types), and it is the only lane where the independent check is just a confidence floor.',
-      'The scaffold training pool is synthetic; its test briefs were hand-written separately, but a real customer\'s briefs will be stranger. Expect a drop.',
+      'The commit lane is the weakest: real maintainer labels are noisy (the same message could honestly carry several types), and it is the only lane where the independent check is just a confidence floor — which, in round 2, is set so low that it refuses nothing there. That lane therefore accepts many wrong answers (see the gate line).',
+      'Scaffold training text is written by an open-weight model, not by real customers; the test briefs are written by the frontier model. Real briefs will be stranger. Expect a drop.',
       'The config lane is decidable by an exact validator; the femto only has to agree with it, and the gate re-runs the validator, so it can only refuse, never mis-pass. That is the design — but it also means this lane shows the gate\'s value more than the femto\'s.',
-      'The frontier baseline is one model family, answering blind, once. It was not given the femtos\' training data. A different or better-prompted baseline would move the ratio.',
+      'The frontier baseline is one model family, answering blind, once per round. It was not given the femtos\' training data. A different or better-prompted baseline would move the ratio. Round 2\'s baseline scored higher than round 1\'s because the fresh commit items were easier for it — the ratio, not the count, is the claim.',
       `The mutation gate covers the kernels (${gate.killed} of ${gate.total} mutants killed). The page layout and the training scripts are tested by use, not by mutation.`,
     ],
     blueprint: [
