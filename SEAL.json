@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T14:29:10.444Z",
+ "at": "2026-12-15T14:31:31.733Z",
  "round": 3,
  "what": "ROUND 3: the same claim, bars, scoring and kernels as round 1 and 2 (byte-identical, checked above) plus every round-3 data split (including the natural description pool) and tool, frozen BEFORE any round-3 teacher was trained, any round-3 femto fitted, or any frontier answer on the fresh test read",
  "unchangedFromRound1": {
@@ -31,7 +31,7 @@
   "scripts/sheet.mjs": "7924f5234f4cddfd1c194594bac880c59dc553d226e23929fa6013fcd2068f3c",
   "scripts/frontier-items.mjs": "b9f95feebb6804d3d670752e3b2f6fdef072d99d8f510dc559426f7c11cc9298",
   "tools/fit-all.mjs": "9a224558c03f358983266496dbe639772c9476817afae791c69b407aadaf1c4c",
-  "tools/teacher.py": "b00e84363805330c9733fd1b28b4733a872fafa5007481fc03f4ed21108d0aa4",
+  "tools/teacher.py": "86ae88d4ea857ce9b6b7785a2c6d21b03aa843a4611ba6c32cf364d5895b0627",
   "tools/build-data.mjs": "0680165d0380edcd8f5db0efa6b3cb916900027b4766daa75217de84c3be59c6",
   "tools/gen-scaffold.mjs": "3edf4cfde510dbe2a990a418d1b5d0ca05c21a5f0fdf1699e54b7b5eebbd6579",
   "tools/gen_briefs.py": "9735062eba37e1c5542632f748abe5a8b8a79064688109397716de9792e9efc8",
