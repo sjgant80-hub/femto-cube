@@ -5,71 +5,71 @@
     "mode": "hard",
     "D": 512,
     "bytes": 4115,
-    "val": 0.4581,
-    "test": 0.3667
+    "val": 0.4419,
+    "test": 0.3458
    },
    {
     "mode": "hard",
     "D": 1024,
     "bytes": 8211,
-    "val": 0.4869,
+    "val": 0.4794,
     "test": 0.3958
    },
    {
     "mode": "hard",
     "D": 2048,
     "bytes": 16403,
-    "val": 0.5138,
-    "test": 0.4625
+    "val": 0.5019,
+    "test": 0.4292
    },
    {
     "mode": "distill",
     "D": 512,
     "bytes": 4115,
-    "val": 0.4556,
-    "test": 0.3792
+    "val": 0.4306,
+    "test": 0.3292
    },
    {
     "mode": "distill",
     "D": 1024,
     "bytes": 8211,
-    "val": 0.49,
+    "val": 0.4656,
     "test": 0.3917
    },
    {
     "mode": "distill",
     "D": 2048,
     "bytes": 16403,
-    "val": 0.5369,
-    "test": 0.4708
+    "val": 0.515,
+    "test": 0.4208
    }
   ],
   "teacher": {
    "base": "roberta-large",
-   "val_acc": 0.639375,
-   "test_acc": 0.5833333333333334,
-   "seconds": 187
+   "val_acc": 0.635,
+   "test_acc": 0.5333333333333333,
+   "seconds": 282
   },
   "bestHard": {
    "mode": "hard",
    "D": 2048,
    "bytes": 16403,
-   "val": 0.5138,
-   "test": 0.4625
+   "val": 0.5019,
+   "test": 0.4292
   },
   "bestDistill": {
    "mode": "distill",
    "D": 2048,
    "bytes": 16403,
-   "val": 0.5369,
-   "test": 0.4708
+   "val": 0.515,
+   "test": 0.4208
   },
   "shipped": {
    "mode": "distill",
    "D": 2048,
    "bytes": 16403,
-   "val": 0.5369,
-   "test": 0.4708
+   "val": 0.515,
+   "test": 0.4208
   }
  },
  "scaffold": {
@@ -78,71 +78,71 @@
     "mode": "hard",
     "D": 512,
     "bytes": 4115,
-    "val": 0.8415,
-    "test": 0.7604
+    "val": 0.5831,
+    "test": 0.6979
    },
    {
     "mode": "hard",
     "D": 1024,
     "bytes": 8211,
-    "val": 0.9019,
+    "val": 0.651,
     "test": 0.7188
    },
    {
     "mode": "hard",
     "D": 2048,
     "bytes": 16403,
-    "val": 0.9333,
-    "test": 0.7604
+    "val": 0.6466,
+    "test": 0.8125
    },
    {
     "mode": "distill",
     "D": 512,
     "bytes": 4115,
-    "val": 0.873,
-    "test": 0.7917
+    "val": 0.6764,
+    "test": 0.7708
    },
    {
     "mode": "distill",
     "D": 1024,
     "bytes": 8211,
-    "val": 0.8981,
-    "test": 0.7917
+    "val": 0.6885,
+    "test": 0.8021
    },
    {
     "mode": "distill",
     "D": 2048,
     "bytes": 16403,
-    "val": 0.9145,
-    "test": 0.7708
+    "val": 0.6878,
+    "test": 0.7813
    }
   ],
   "teacher": {
    "base": "roberta-large",
-   "val_acc": 0.9534591194968554,
-   "test_acc": 0.9895833333333334,
-   "seconds": 132
+   "val_acc": 0.7170050761421319,
+   "test_acc": 0.9791666666666666,
+   "seconds": 86
   },
   "bestHard": {
    "mode": "hard",
-   "D": 2048,
-   "bytes": 16403,
-   "val": 0.9333,
-   "test": 0.7604
+   "D": 1024,
+   "bytes": 8211,
+   "val": 0.651,
+   "test": 0.7188
   },
   "bestDistill": {
    "mode": "distill",
-   "D": 2048,
-   "bytes": 16403,
-   "val": 0.9145,
-   "test": 0.7708
+   "D": 1024,
+   "bytes": 8211,
+   "val": 0.6885,
+   "test": 0.8021
   },
   "shipped": {
-   "mode": "hard",
-   "D": 2048,
-   "bytes": 16403,
-   "val": 0.9333,
-   "test": 0.7604
+   "mode": "distill",
+   "D": 1024,
+   "bytes": 8211,
+   "val": 0.6885,
+   "test": 0.8021
   }
  },
  "config": {
@@ -152,70 +152,70 @@
     "D": 256,
     "bytes": 2324,
     "val": 0.9624,
-    "test": 0.9206
+    "test": 0.9365
    },
    {
     "mode": "hard",
     "D": 512,
     "bytes": 4628,
     "val": 0.9902,
-    "test": 0.9762
+    "test": 0.9444
    },
    {
     "mode": "hard",
     "D": 1024,
     "bytes": 9236,
     "val": 0.9935,
-    "test": 0.9762
+    "test": 0.9683
    },
    {
     "mode": "distill",
     "D": 256,
     "bytes": 2324,
-    "val": 0.9575,
-    "test": 0.9206
+    "val": 0.9542,
+    "test": 0.9444
    },
    {
     "mode": "distill",
     "D": 512,
     "bytes": 4628,
-    "val": 0.9853,
-    "test": 0.9683
+    "val": 0.9837,
+    "test": 0.9206
    },
    {
     "mode": "distill",
     "D": 1024,
     "bytes": 9236,
     "val": 0.9902,
-    "test": 0.9683
+    "test": 0.9603
    }
   ],
   "teacher": {
    "base": "roberta-base",
    "val_acc": 0.934640522875817,
-   "test_acc": 0.8809523809523809,
-   "seconds": 193
+   "test_acc": 0.873015873015873,
+   "seconds": 127
   },
   "bestHard": {
    "mode": "hard",
    "D": 1024,
    "bytes": 9236,
    "val": 0.9935,
-   "test": 0.9762
+   "test": 0.9683
   },
   "bestDistill": {
    "mode": "distill",
    "D": 1024,
    "bytes": 9236,
    "val": 0.9902,
-   "test": 0.9683
+   "test": 0.9603
   },
   "shipped": {
    "mode": "hard",
    "D": 1024,
    "bytes": 9236,
    "val": 0.9935,
-   "test": 0.9762
+   "test": 0.9683
   }
  }
 }
