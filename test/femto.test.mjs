@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { quantize, pack, unpack, predict, HEADER, MAGIC } from '../src/femto.mjs';
+import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2 } from '../src/femto.mjs';
 
 // consistent model of any shape, so a test can break exactly one thing at a time
 const mdl = (K, D, over = {}) => ({ K, D, scale: 1, bias: new Int8Array(K), w: new Int8Array(K * D), ...over });
@@ -116,4 +116,140 @@ test('predict: softmax, argmax, margin, ignores out-of-range', () => {
   assert.equal(last.top, 2);
   const firstSecond = predict({ K: 3, D: 1, scale: 1, bias: Int8Array.from([5, 4, 0]), w: new Int8Array(3) }, []);
   assert.ok(Math.abs(firstSecond.margin - (Math.exp(5) - Math.exp(4)) / (Math.exp(5) + Math.exp(4) + 1)) < 1e-12);
+});
+
+// ---------------- FMT2: the hidden layer (round 4) ----------------
+// a consistent hidden model of any shape; w1 is feature-major (bucket i, unit j at i*H+j)
+const hm = (K, D, H, over = {}) => ({ K, D, H, s1: 1, s2: 1, b1: new Int8Array(H), w1: new Int8Array(D * H), b2: new Int8Array(K), w2: new Int8Array(K * H), ...over });
+const raw2 = (K, D, H, s1 = 1, s2 = 1, extra = 0) => {
+  const b = new Uint8Array(HEADER2 + H + D * H + K + K * H + extra);
+  const dv = new DataView(b.buffer);
+  b.set(MAGIC2, 0); b[4] = K; dv.setUint16(5, D, true); dv.setUint16(7, H, true); dv.setFloat32(9, s1, true); dv.setFloat32(13, s2, true);
+  return b;
+};
+const I8 = (a) => Int8Array.from(a);
+test('quantizeHidden: one scale per layer, the biases count towards it', () => {
+  const m = quantizeHidden({ w1: [1, -2, 0, 3], b1: [0.5, -1], w2: [0.5, -0.25, 1.5, 2], b2: [0, -2] }, 2, 2, 2);
+  assert.equal(m.K, 2); assert.equal(m.D, 2); assert.equal(m.H, 2);
+  assert.equal(m.s1, Math.fround(3 / 127)); assert.equal(m.s2, Math.fround(2 / 127));
+  assert.deepEqual([...m.w1], [42, -85, 0, 127]); assert.deepEqual([...m.b1], [21, -42]);
+  assert.deepEqual([...m.w2], [32, -16, 95, 127]); assert.deepEqual([...m.b2], [0, -127]);
+  assert.ok(m.w1 instanceof Int8Array && m.b1 instanceof Int8Array && m.w2 instanceof Int8Array && m.b2 instanceof Int8Array);
+  const bigBias = quantizeHidden({ w1: [0, 0], b1: [-4], w2: [0, 0], b2: [8, 0] }, 2, 2, 1);
+  assert.equal(bigBias.s1, Math.fround(4 / 127)); assert.equal(bigBias.s2, Math.fround(8 / 127));
+  assert.deepEqual([...bigBias.b1], [-127]); assert.deepEqual([...bigBias.b2], [127, 0]);
+  const z = quantizeHidden({ w1: [0, 0], b1: [0], w2: [0, 0], b2: [0, 0] }, 2, 2, 1);
+  assert.equal(z.s1, 1); assert.equal(z.s2, 1);
+  assert.ok(quantizeHidden({ w1: new Array(2 * 3).fill(0), b1: [0, 0, 0], w2: new Array(255 * 3).fill(0), b2: new Array(255).fill(0) }, 255, 2, 3));
+});
+test('quantizeHidden refuses each bad input on its own', () => {
+  const g = () => ({ w1: [0, 0], b1: [0], w2: [0, 0], b2: [0, 0] });
+  assert.ok(quantizeHidden(g(), 2, 2, 1));
+  const bad = [
+    [null, 2, 2, 1], [{ ...g(), w1: null }, 2, 2, 1], [{ ...g(), b1: null }, 2, 2, 1], [{ ...g(), w2: null }, 2, 2, 1], [{ ...g(), b2: null }, 2, 2, 1],
+    [{ ...g(), w1: [0] }, 2, 2, 1], [{ ...g(), b1: [0, 0] }, 2, 2, 1], [{ ...g(), w2: [0] }, 2, 2, 1], [{ ...g(), b2: [0] }, 2, 2, 1],
+    [g(), 1, 2, 1], [g(), 2.5, 2, 1], [g(), 2, 0, 1], [g(), 2, 2, 0], [g(), 2, 2, 1.5], [g(), 2, 2, '1'],
+    [{ ...g(), w1: [NaN, 0] }, 2, 2, 1], [{ ...g(), b1: [Infinity] }, 2, 2, 1], [{ ...g(), w2: [0, -Infinity] }, 2, 2, 1], [{ ...g(), b2: [NaN, 0] }, 2, 2, 1],
+  ];
+  bad.forEach((b, i) => assert.equal(quantizeHidden(...b), null, 'bad #' + i));
+});
+test('pack/unpack hidden: round trip, exact size, header layout, payload order', () => {
+  const m = hm(2, 3, 2, { s1: 0.5, s2: 0.25, b1: I8([1, -3]), w1: I8([2, 4, -6, 1, 0, -128]), b2: I8([0, 2]), w2: I8([4, 1, -2, 127]) });
+  const b = pack(m);
+  assert.equal(b.length, HEADER2 + 2 + 6 + 2 + 4);
+  assert.deepEqual([...b.slice(0, 4)], MAGIC2);
+  assert.equal(b[4], 2);
+  const dv = new DataView(b.buffer);
+  assert.equal(dv.getUint16(5, true), 3); assert.equal(dv.getUint16(7, true), 2);
+  assert.equal(dv.getFloat32(9, true), 0.5); assert.equal(dv.getFloat32(13, true), 0.25);
+  assert.deepEqual([...b.slice(HEADER2)], [1, 253, 2, 4, 250, 1, 0, 128, 0, 2, 4, 1, 254, 127]);
+  const u = unpack(b);
+  assert.equal(u.K, 2); assert.equal(u.D, 3); assert.equal(u.H, 2); assert.equal(u.s1, 0.5); assert.equal(u.s2, 0.25);
+  for (const f of ['b1', 'w1', 'b2', 'w2']) assert.deepEqual([...u[f]], [...m[f]], f);
+  assert.deepEqual([...pack(u)], [...b]);
+  const wide = pack(hm(2, 300, 3));
+  assert.equal(wide[5], 300 & 255); assert.equal(wide[6], 1); assert.equal(wide[7], 3); assert.equal(wide[8], 0);
+  const tall = pack(hm(2, 1, 300));
+  assert.equal(tall[5], 1); assert.equal(tall[6], 0); assert.equal(tall[7], 300 & 255); assert.equal(tall[8], 1);
+  assert.equal(unpack(wide).D, 300); assert.equal(unpack(tall).H, 300);
+  assert.ok(pack(hm(255, 1, 1))); assert.ok(pack(hm(2, 65535, 1))); assert.ok(pack(hm(2, 1, 65535)));
+  assert.ok(pack({ ...hm(2, 1, 1), b1: [1], w1: [2], b2: [3, 4], w2: [5, 6] }));
+  const sub = new Uint8Array(b.length + 3); sub.set(b, 3); assert.ok(unpack(sub.subarray(3)));
+  // the flat format still goes through the same door
+  const flat = pack(model()); assert.equal(unpack(flat).H, undefined); assert.deepEqual([...flat.slice(0, 4)], MAGIC);
+});
+test('pack refuses each bad hidden model on its own', () => {
+  const bad = [hm(1, 2, 1), hm(2.5, 1, 1), hm(2, 0, 1), hm(2, 1.5, 1), hm(2, 1, 0), hm(2, 1, 1.5), hm(256, 1, 1), hm(2, 65536, 1), hm(2, 1, 65536),
+    hm(2, 1, 1, { s1: 0 }), hm(2, 1, 1, { s1: -1 }), hm(2, 1, 1, { s1: NaN }), hm(2, 1, 1, { s1: '1' }),
+    hm(2, 1, 1, { s2: 0 }), hm(2, 1, 1, { s2: -1 }), hm(2, 1, 1, { s2: Infinity }), hm(2, 1, 1, { s2: '1' }),
+    hm(2, 1, 1, { b1: null }), hm(2, 1, 1, { w1: null }), hm(2, 1, 1, { b2: null }), hm(2, 1, 1, { w2: null }),
+    hm(2, 1, 1, { b1: new Int8Array(2) }), hm(2, 2, 1, { w1: new Int8Array(1) }), hm(2, 1, 1, { b2: new Int8Array(3) }), hm(2, 1, 2, { w2: new Int8Array(3) })];
+  bad.forEach((b, i) => assert.equal(pack(b), null, 'bad #' + i));
+});
+test('unpack refuses each bad hidden byte string on its own', () => {
+  assert.ok(unpack(raw2(2, 1, 1)));
+  const full = raw2(2, 3, 2).length;
+  for (let n = 0; n < full; n++) assert.equal(unpack(raw2(2, 3, 2).slice(0, n)), null, 'len ' + n);
+  assert.equal(unpack(raw2(2, 3, 2, 1, 1, 1)), null);
+  for (let i = 0; i < 3; i++) { const c = raw2(2, 1, 1); c[i] ^= 1; assert.equal(unpack(c), null, 'magic ' + i); }
+  assert.equal(unpack(raw2(1, 1, 1)), null);
+  assert.equal(unpack(raw2(0, 1, 1)), null);
+  assert.equal(unpack(raw2(2, 0, 1)), null);
+  assert.equal(unpack(raw2(2, 1, 0)), null);
+  for (const bad of [0, -1, NaN, Infinity]) { assert.equal(unpack(raw2(2, 1, 1, bad, 1)), null, 's1 ' + bad); assert.equal(unpack(raw2(2, 1, 1, 1, bad)), null, 's2 ' + bad); }
+  assert.ok(unpack(raw2(2, 1, 1, 0.001, 0.001)));
+  assert.ok(unpack(raw2(255, 1, 1)));
+  assert.ok(unpack(raw2(2, 300, 3)));
+  assert.ok(unpack(raw2(2, 3, 300)));
+  assert.equal(unpack(new Uint8Array(HEADER2)), null);
+  assert.equal(unpack(new Uint8Array([0x46, 0x4d, 0x54, 0x32])), null);
+});
+test('predict hidden: ReLU, per-layer scales, hand-computed', () => {
+  const m = hm(2, 3, 2, { s1: 0.5, s2: 0.25, b1: I8([1, -3]), w1: I8([2, 4, -6, 1, 2, 2]), b2: I8([0, 2]), w2: I8([4, 1, -2, 3]) });
+  const sm = (z) => { const e = z.map((v) => Math.exp(v)); const t = e[0] + e[1]; return e.map((v) => v / t); };
+  const close = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1e-12);
+  // [0]: a = [3, 1] -> h = [1.5, 0.5] -> z = [6.5, 1.5] * 0.25
+  assert.ok(close(predict(m, [0]).probs, sm([1.625, 0.125])));
+  // [1]: a = [-5, -2] -> ReLU kills both -> z = [0, 2] * 0.25
+  assert.ok(close(predict(m, [1]).probs, sm([0, 0.5])));
+  assert.equal(predict(m, [1]).top, 1);
+  // [0, 1]: a = [-3, 2] -> h = [0, 1] -> z = [1, 5] * 0.25  (without the ReLU it would be h = [-1.5, 1])
+  assert.ok(close(predict(m, [0, 1]).probs, sm([0.25, 1.25])));
+  // [2] (the last bucket, D - 1): a = [3, -1] -> h = [1.5, 0]; [0, 0]: a = [5, 5] -> h = [2.5, 2.5]; none active: a = b1 = [1, -3] -> h = [0.5, 0]
+  // the last bucket (D - 1) counts, D and below 0 and non-integers do not; a repeated bucket counts twice
+  assert.ok(close(predict(m, [2]).probs, sm([1.5, -0.25])));
+  assert.ok(close(predict(m, [-1, 3, 99, 1.5, 'x', 0]).probs, predict(m, [0]).probs));
+  assert.ok(close(predict(m, [0, 0]).probs, sm([3.125, 1.125])));
+  assert.ok(close(predict(m, []).probs, sm([0.5, 0.25])));
+  const r = predict(m, [0, 1]);
+  assert.equal(r.top, 1); assert.ok(Math.abs(r.p - r.probs[1]) < 1e-15); assert.ok(Math.abs(r.margin - (r.probs[1] - r.probs[0])) < 1e-15);
+  // the two scales are not interchangeable
+  assert.ok(!close(predict({ ...m, s1: 0.25 }, [0]).probs, predict(m, [0]).probs));
+  assert.ok(!close(predict({ ...m, s2: 0.5 }, [0]).probs, predict(m, [0]).probs));
+});
+test('predict hidden: matches an independent reference on random models, survives pack/unpack', () => {
+  let seed = 7; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  for (let t = 0; t < 12; t++) {
+    const K = 2 + Math.floor(rnd() * 5), D = 4 + Math.floor(rnd() * 30), H = 1 + Math.floor(rnd() * 9);
+    const rv = (n) => Int8Array.from({ length: n }, () => Math.floor(rnd() * 256) - 128);
+    const m = hm(K, D, H, { s1: 0.01 + rnd() * 0.2, s2: 0.01 + rnd() * 0.2, b1: rv(H), w1: rv(D * H), b2: rv(K), w2: rv(K * H) });
+    m.s1 = Math.fround(m.s1); m.s2 = Math.fround(m.s2);
+    const u = unpack(pack(m));
+    for (let q = 0; q < 8; q++) {
+      const idxs = Array.from({ length: Math.floor(rnd() * 12) }, () => Math.floor(rnd() * D));
+      const h = Array.from({ length: H }, (_, j) => Math.max(0, (m.b1[j] + idxs.reduce((a, i) => a + m.w1[i * H + j], 0)) * m.s1));
+      const z = Array.from({ length: K }, (_, k) => (m.b2[k] + h.reduce((a, v, j) => a + m.w2[k * H + j] * v, 0)) * m.s2);
+      const mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), tot = e.reduce((a, b) => a + b, 0);
+      for (const mm of [m, u]) { const p = predict(mm, idxs).probs; p.forEach((v, k) => assert.ok(Math.abs(v - e[k] / tot) < 1e-12)); }
+    }
+  }
+});
+test('predict hidden refuses a broken model, never throws', () => {
+  const g = () => hm(2, 2, 2);
+  assert.ok(predict(g(), []));
+  const bad = [hm(1, 2, 2), hm(2, 0, 2), hm(2, 2, 0), hm(2, 2, 2, { s1: 0 }), hm(2, 2, 2, { s2: NaN }), hm(2, 2, 2, { s1: -1 }), hm(2, 2, 2, { s2: -1 }),
+    hm(2, 2, 2, { b1: null }), hm(2, 2, 2, { w1: null }), hm(2, 2, 2, { b2: null }), hm(2, 2, 2, { w2: null }),
+    hm(2, 2, 2, { b1: new Int8Array(3) }), hm(2, 2, 2, { w1: new Int8Array(3) }), hm(2, 2, 2, { b2: new Int8Array(3) }), hm(2, 2, 2, { w2: new Int8Array(3) })];
+  bad.forEach((b, i) => assert.equal(predict(b, [0]), null, 'bad #' + i));
+  assert.equal(predict(g(), null), null); assert.equal(predict(g(), 'x'), null);
 });

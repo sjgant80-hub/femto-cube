@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fnv1a, buckets, words, textFeatures, shape, configFeatures } from '../src/featurize.mjs';
+import { fnv1a, buckets, words, textFeatures, charGrams, shape, configFeatures } from '../src/featurize.mjs';
 const B = (fs, D) => [...new Set(fs.map((f) => fnv1a(f) % D))].sort((a, b) => a - b);
 const BIG = 1000003;
 
@@ -31,14 +31,28 @@ test('words', () => {
   assert.equal(words('a '.repeat(100)).length, 64);
   assert.equal(words('a '.repeat(64)).length, 64);
 });
+const CG = (w) => { const x = '^' + w + '$', o = []; for (const n of [3, 4]) for (let k = 0; k + n <= x.length; k++) o.push('c:' + x.slice(k, k + n)); return o; };
+test('charGrams: 3- and 4-grams of the bounded word, only for words longer than 3 letters', () => {
+  assert.deepEqual(charGrams('abcd'), ['c:^ab', 'c:abc', 'c:bcd', 'c:cd$', 'c:^abc', 'c:abcd', 'c:bcd$']);
+  assert.deepEqual(charGrams('fix'), []);
+  assert.deepEqual(charGrams('a'), []);
+  assert.deepEqual(charGrams(''), []);
+  assert.equal(charGrams('abcde').length, 5 + 4); // '^abcde$' has 7 characters: 5 trigrams and 4 four-grams
+  assert.deepEqual(charGrams('handling'), CG('handling'));
+  assert.equal(charGrams('handling').length, 8 + 7);
+});
 test('textFeatures exact feature set', () => {
-  assert.deepEqual(textFeatures('Fix crash handling', BIG), B(['f:fix', 'w:fix', 'w:crash', 'p:cras', 'b:fix_crash', 'w:handling', 'p:hand', 'b:crash_handling'], BIG));
+  assert.deepEqual(textFeatures('Fix crash handling', BIG), B(['f:fix', 'w:fix', 'w:crash', 'p:cras', ...CG('crash'), 'b:fix_crash', 'w:handling', 'p:hand', ...CG('handling'), 'b:crash_handling'], BIG));
   assert.deepEqual(textFeatures('a', BIG), B(['f:a', 'w:a'], BIG));
-  assert.deepEqual(textFeatures('abcd abcde', BIG), B(['f:abcd', 'w:abcd', 'w:abcde', 'p:abcd', 'b:abcd_abcde'], BIG));
-  assert.deepEqual(textFeatures('wxyz', BIG), B(['f:wxyz', 'w:wxyz'], BIG));
+  assert.deepEqual(textFeatures('abcd abcde', BIG), B(['f:abcd', 'w:abcd', ...CG('abcd'), 'w:abcde', 'p:abcd', ...CG('abcde'), 'b:abcd_abcde'], BIG));
+  assert.deepEqual(textFeatures('wxyz', BIG), B(['f:wxyz', 'w:wxyz', ...CG('wxyz')], BIG));
+  assert.deepEqual(textFeatures('fix', BIG), B(['f:fix', 'w:fix'], BIG)); // a 3-letter word has no character grams
   assert.deepEqual(textFeatures('', BIG), []);
   assert.deepEqual(textFeatures('!!!', BIG), []);
   assert.deepEqual(textFeatures('x y', 0), []);
+  // a misspelt word still shares character grams with the right spelling, and the right spelling shares none of its word features
+  const a = textFeatures('performance', 512), b = textFeatures('performence', 512);
+  assert.ok(a.filter((i) => b.includes(i)).length >= 10);
 });
 test('shape', () => {
   assert.equal(shape('1.2.3'), '9.9.9');

@@ -25,7 +25,16 @@ export function words(text) {
   return (String(text).toLowerCase().match(/[a-z0-9]+/g) || []).slice(0, 64);
 }
 
-/** textFeatures(text, D) → buckets of: first word, every word, 4-letter prefixes of long words, adjacent word pairs */
+/** charGrams(word) → the character 3-grams and 4-grams of '^word$' (ROUND 4: lets a misspelt, inflected or compound word share features with its relatives); [] for words of 3 letters or fewer */
+export function charGrams(word) {
+  const out = [];
+  if (word.length <= 3) return out;
+  const x = '^' + word + '$';
+  for (let n = 3; n <= 4; n++) for (let k = 0; k + n <= x.length; k++) out.push('c:' + x.slice(k, k + n));
+  return out;
+}
+
+/** textFeatures(text, D) → buckets of: first word, every word, 4-letter prefixes of long words, adjacent word pairs, and (round 4) character 3/4-grams of words longer than 3 letters */
 export function textFeatures(text, D) {
   const w = words(text);
   const f = [];
@@ -33,6 +42,7 @@ export function textFeatures(text, D) {
   for (let i = 0; i < w.length; i++) {
     f.push('w:' + w[i]);
     if (w[i].length > 4) f.push('p:' + w[i].slice(0, 4));
+    f.push(...charGrams(w[i]));
     if (i > 0) f.push('b:' + w[i - 1] + '_' + w[i]);
   }
   return buckets(f, D);

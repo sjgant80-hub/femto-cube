@@ -1,0 +1,57 @@
+{
+ "note": "post-hoc, round 2: the same 400 sealed decisions; each variant swaps lane(s) of the shipped swarm for the lane's GPU teacher (ungated). frontier = 318 of 400.",
+ "shipped": {
+  "correct": 242,
+  "ratio": 0.761,
+  "perLane": {
+   "commit": 101,
+   "scaffold": 64,
+   "config": 77
+  }
+ },
+ "commit femto -> its teacher": {
+  "correct": 269,
+  "ratio": 0.8459
+ },
+ "scaffold femto -> its teacher": {
+  "correct": 256,
+  "ratio": 0.805
+ },
+ "config femto -> its teacher": {
+  "correct": 235,
+  "ratio": 0.739
+ },
+ "all three femtos -> their teachers (what the GPU models would score with no size limit)": {
+  "correct": 276,
+  "ratio": 0.8679,
+  "perLane": {
+   "commit": 128,
+   "scaffold": 78,
+   "config": 70
+  }
+ },
+ "frontier": {
+  "correct": 318,
+  "perLane": {
+   "commit": 158,
+   "scaffold": 80,
+   "config": 80
+  }
+ },
+ "scaffoldMisses": {
+  "node-cli -> node-lib": 1,
+  "node-lib -> node-api": 1,
+  "python-api -> python-lib": 1,
+  "static-site -> node-cli": 1,
+  "node-cli -> null": 2,
+  "node-lib -> null": 1,
+  "python-cli -> node-cli": 1,
+  "python-lib -> null": 1,
+  "node-api -> null": 2,
+  "node-lib -> node-cli": 1,
+  "python-api -> static-site": 1,
+  "node-api -> node-cli": 1,
+  "static-site -> node-lib": 1,
+  "static-site -> python-lib": 1
+ }
+}
