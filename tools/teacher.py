@@ -87,7 +87,7 @@ for lane in only:
         res[name + '_logits'] = np.round(L, 3).tolist()
         res[name + '_acc'] = float((L.argmax(1) == np.array([labels.index(r['label']) for r in rows])).mean())
     res['train_logits'] = np.round(logits(model, tok, X, maxlen), 3).tolist()
-    res['pool_logits'] = np.round(logits(model, tok, [norm(lane, t) for t in pool], maxlen), 3).tolist()
+    res['pool_logits'] = np.round(logits(model, tok, [norm(lane, t['text'] if isinstance(t, dict) else t) for t in pool]  # ROUND 3: pool items may be {text, allow, src}, maxlen), 3).tolist()
     res['seconds'] = round(time.time() - t0)
     json.dump(res, open(f'{OUT}/teacher-{lane}.json', 'w'))
     print(lane, 'DONE', BASE, 'val', res['val_acc'], 'seconds', res['seconds'], flush=True)  # test accuracy is stored in the json but deliberately not printed before the seal is run

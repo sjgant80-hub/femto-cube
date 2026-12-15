@@ -79,3 +79,21 @@ The **frontier baseline is re-run blind on the fresh 400 decisions** (new answer
 **Disclosure.** Round 2 is designed knowing why round 1 failed (its post-hoc diagnostics). The fresh test items are what stop that knowledge from being tuned to the answers; the *design* is informed, the *score* is not. If C1 clears, it clears on items nobody had seen when the recipe was fixed. If it does not, it stays red and round 1 stays red in the record. Both rounds are published.
 
 The rules of the run are unchanged: model choice on VAL only, test read once by `scripts/run.mjs`, only open weights and public / synthetic / hand-written data on the rented GPU, kernels mutation-gated with nothing excused.
+
+---
+
+## ROUND 3 (cycle 3) — the natural description pool
+
+Rounds 1 and 2 are kept (`rounds/r1/`, `rounds/r2/`) and both missed C1 (71.3 %, 74.4 %). Round 3 changes **no word of the claim and no bar**; the scorer and every kernel are again **byte-identical** (`SEAL.json` refuses to be written otherwise) and the gate-floor rule is round 2's.
+
+**Pre-registered expectation.** Round 2's post-hoc diagnostic said the three GPU teachers answering directly (no size limit) would score about 86.6 % — barely over the bar — and that the scaffold femto lost 21 decisions to its teacher while the commit femto lost 27. Round 3 attacks the scaffold gap and adds commit data; it does **not** make the commit femto bigger or load vertex 7. So a pass is not likely; whatever the number is, it is reported, and a miss stays red.
+
+What changes (training side only):
+
+1. **A natural pool for the scaffold femto.** Round 2's pool was written by the same model as its training briefs, so distillation added no new wording. Round 3's pool is **real descriptions of real projects**: PyPI summaries, npm descriptions and GitHub repository descriptions (`tools/fetch-natural.mjs`), plus round 2's briefs. The GPU teacher labels each one; each item remembers its ecosystem (PyPI → only the python classes, npm → only the node classes, GitHub topic → that topic's classes), and the teacher's answer is restricted to what that ecosystem can be. The femto learns the teacher's behaviour on natural text. No weak label is ever used as a training target.
+2. **A natural validation set.** Model choice is on VAL only; VAL is now round 2's held-out-style briefs **plus** 12 % of the natural descriptions held out of the pool, weakly labelled by their source (PyPI classifier, npm `bin` / keywords, GitHub topic). Noisy, but it is real text no recipe has seen.
+3. **More commit data.** The five repos that were round 2's commit test (vitest, svelte, TanStack/query, docusaurus, remix) join the commit training set. The teachers are retrained (same recipe as round 2).
+
+**Fresh test — again nothing from rounds 1–2 is reused:** commit = 240 subjects (30 per class, round-robin over repos) from 8 public repos that appear nowhere before: denoland/deno, unjs/nitro, unocss/unocss, vueuse/vueuse, trpc/trpc, vuejs/pinia, TanStack/router, prisma/prisma; scaffold = 96 new briefs written by the frontier model in a fresh session; config = fresh public npm packages in none of the earlier rounds. The frontier baseline is re-run blind on the fresh 400 decisions.
+
+Disclosure as in round 2: the design is informed by round 2's failure analysis; the fresh items are what keep the score honest.

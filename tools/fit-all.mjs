@@ -80,7 +80,8 @@ for (const lane of lanes) {
         const t = mode === 'hard' ? hard : softmax(T.train_logits[i], T_SOFT).map((v, k) => ALPHA * v + (1 - ALPHA) * hard[k]);
         return { idx: feat(lane, r.text, D), t };
       });
-      if (mode === 'distill') pool.forEach((text, i) => rows.push({ idx: feat(lane, text, D), t: softmax(T.pool_logits[i], T_SOFT) }));
+      // ROUND 3: a pool item may carry the ecosystem it came from (`allow`): the teacher's logits are restricted to the classes that ecosystem can have
+      if (mode === 'distill') pool.forEach((p, i) => { const text = typeof p === 'string' ? p : p.text; const lg = p.allow ? T.pool_logits[i].map((v, k) => (p.allow.includes(labels[k]) ? v : -1e9)) : T.pool_logits[i]; rows.push({ idx: feat(lane, text, D), t: softmax(lg, T_SOFT) }); });
       const { W, b } = fit(rows, K, D, 41);
       const q = quantize(W, b, K, D);
       const bytes = pack(q), model = unpack(bytes);

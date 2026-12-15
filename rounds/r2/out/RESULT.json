@@ -1,0 +1,3031 @@
+{
+ "at": "2026-12-15T13:24:07.259Z",
+ "seal": {
+  "at": "2026-12-15T12:31:11.961Z",
+  "round": 2,
+  "what": "ROUND 2: the same claim, bars, scoring and kernels as round 1 (byte-identical, checked above) plus every round-2 data split and tool, frozen BEFORE any round-2 teacher was trained, any round-2 femto fitted, or any frontier answer on the fresh test read",
+  "unchangedFromRound1": {
+   "src/claims.mjs": true,
+   "src/featurize.mjs": true,
+   "src/femto.mjs": true,
+   "src/gate.mjs": true,
+   "src/router.mjs": true,
+   "src/emit.mjs": true,
+   "src/build.mjs": true,
+   "src/validate.mjs": true,
+   "scripts/run.mjs": true,
+   "scripts/sheet.mjs": true,
+   "scripts/frontier-items.mjs": true
+  },
+  "round1Seal": "5b46f1474ecaa16692db79862ee358c420a2404b1ce267490ff87884aab99632",
+  "files": {
+   "CLAIMS.md": "8be0979da1e4cd83da0109b33cae34aca40344bcd54cc7c55ec60ad7fded2a3d",
+   "src/claims.mjs": "592493a2c6ed83eab3a158d702128ac497581eceff1473bf7492865900839320",
+   "src/featurize.mjs": "2b373988404408e578f74751c78a982db3b1e730b55542f8165350bb98826d49",
+   "src/femto.mjs": "15db3bedf536ebbd7c2d78bd366663678b2d771c00f708e881f70fb05c64f03b",
+   "src/gate.mjs": "783dee1f813ffb9bcaa30ce732168269658055005de8db72879c5cab04027120",
+   "src/router.mjs": "abb2693a1d8607520f8a6f79ef195b7ca93e22cd222be84e913bca1bdcaa9fa8",
+   "src/emit.mjs": "a630beba6a65d0f57a65fff3913401b53671f512c018f11cc580e92b5b5100b1",
+   "src/build.mjs": "8f0ca1a75542732cf758c3476300e2e0ac226dc37b4ac892027942f6cd2d5c98",
+   "src/validate.mjs": "568b06efba8155c772f85e64c4e433b51ba9c6b33f655ed588573ad7b2f15052",
+   "scripts/run.mjs": "565faea75147728268b6fd487758158604ad68444a68cf2cc031df33928e7e39",
+   "scripts/sheet.mjs": "7924f5234f4cddfd1c194594bac880c59dc553d226e23929fa6013fcd2068f3c",
+   "scripts/frontier-items.mjs": "b9f95feebb6804d3d670752e3b2f6fdef072d99d8f510dc559426f7c11cc9298",
+   "tools/fit-all.mjs": "4aaa4b8e30389ce2efd8be731fd1971bd25277fc18d86dbae53b20fd6fdcdeae",
+   "tools/teacher.py": "ab89d06bbe021707ab468c81177c52e937290f7f168f4b188dd0c4adbeab8805",
+   "tools/build-data.mjs": "0680165d0380edcd8f5db0efa6b3cb916900027b4766daa75217de84c3be59c6",
+   "tools/gen-scaffold.mjs": "3edf4cfde510dbe2a990a418d1b5d0ca05c21a5f0fdf1699e54b7b5eebbd6579",
+   "tools/gen_briefs.py": "9735062eba37e1c5542632f748abe5a8b8a79064688109397716de9792e9efc8",
+   "tools/build-data-r2.mjs": "9dae85f9807a38b6c2538a1078364579c35c89dceb74cb05c37c62860a998d20",
+   "tools/fetch-npm-r2.mjs": "0392d5b56cf53dc21c45c7c243592d9256fdd46cb312251fbff734ba6dc0e7f2",
+   "tools/mine-commits.mjs": "daa7f5cb4d781582b517de4db7011d2bfa8d504c4d49d2b7ecc88c6dada54ac8",
+   "data/raw/scaffold-test-r2.json": "f13a1036ce2e0d72c0fdc4f9213ce3b4a56735d8efad64521ec335eebc325d93",
+   "data/TEST-HASHES.json": "6b380218fbc19551502d7115b1b642b2cbbf3844e3f67e190902fe00887cca25",
+   "data/commit-test.json": "c29d7754ed04488361a1b7bc536c8ed10ade9b64a02ceed4574cc95002106b4a",
+   "data/config-test.json": "02bf1d2514c09726b756e99ab5cd7bf6f44b0e0c65d9f367171eb2292282333b",
+   "data/scaffold-test-flat.json": "557bde52edcbda0aed4ca66891a2227f70df491b30e37178d222c77ae8d0d0ae",
+   "data/scaffold-test.json": "7236c9f958cd083248fe359c121e4e0c685c3405451902726a2357addc7d9899",
+   "data/commit-train.json": "5838dbc6c817de31d80e21d878d13b87c566f1a6725e5e1054dd5a71739fb182",
+   "data/commit-val.json": "d7204bf76c3047f27007af58f0bba50127427d3f53a1dfe91e71d2b6093370e4",
+   "data/commit-pool.json": "c884e9066525d0488e765848d863aa6913560477e038d7ecbc0093123fcfe0eb",
+   "data/config-train.json": "08fb112195b265c34209b55edc1f533f961270d4d252f3e9281e4adde32c389e",
+   "data/config-val.json": "4bf5f4643639ce26cb8128ac700b65ad883da17b726fb2c964fa83006804b5cc",
+   "data/config-pool.json": "0ae1921f04028c5f60fab24586ee37e26847c5266c1d738456686442f547c12b",
+   "data/scaffold-train.json": "2e75941f6a1dd1d38d203a35f5c8dd800a02e61ca1b0f3423caf1a6c53fc05fc",
+   "data/scaffold-val.json": "c91b243a419e1b8d87af03d9b99e75532f0586c38d6e12abd3a3a6d64b65810c",
+   "data/scaffold-pool.json": "1d749cee7608f7e9b6f0b91dac862a9235b4ec53a58cc929a536a9f143e4fb9a"
+  }
+ },
+ "taus": {
+  "commit": 0,
+  "scaffold": 0,
+  "config": 0
+ },
+ "laneStats": {
+  "commit": {
+   "n": 240,
+   "femtoRaw": 0.4708333333333333,
+   "gateAccepted": 1,
+   "acceptedAcc": 0.4708333333333333,
+   "frontier": 0.7333333333333333
+  },
+  "scaffold": {
+   "n": 96,
+   "femtoRaw": 0.7604166666666666,
+   "gateAccepted": 0.9270833333333334,
+   "acceptedAcc": 0.8202247191011236,
+   "frontier": 1
+  },
+  "config": {
+   "n": 126,
+   "femtoRaw": 0.9761904761904762,
+   "gateAccepted": 0.9761904761904762,
+   "acceptedAcc": 1,
+   "frontier": 1
+  }
+ },
+ "teacher": {
+  "commit": {
+   "base": "roberta-large",
+   "val_acc": 0.639375,
+   "test_acc": 0.5833333333333334,
+   "seconds": 187
+  },
+  "scaffold": {
+   "base": "roberta-large",
+   "val_acc": 0.9534591194968554,
+   "test_acc": 0.9895833333333334,
+   "seconds": 132
+  },
+  "config": {
+   "base": "roberta-base",
+   "val_acc": 0.934640522875817,
+   "test_acc": 0.8809523809523809,
+   "seconds": 193
+  }
+ },
+ "metrics": {
+  "swarm": {
+   "correct": 250,
+   "total": 400,
+   "strict": 5,
+   "builds": 80,
+   "silentWrong": 142,
+   "deferred": 8,
+   "complete": 72
+  },
+  "frontier": {
+   "correct": 336,
+   "total": 400,
+   "strict": 34,
+   "builds": 80
+  },
+  "gate": {
+   "accAccepted": 0.6836283185840708,
+   "accRaw": 0.6688311688311688,
+   "configSilentWrong": 0
+  },
+  "sizes": [
+   16403,
+   16403,
+   9236
+  ],
+  "noNetwork": true,
+  "deterministic": true,
+  "distill": {
+   "dist": 0.7366333333333334,
+   "hard": 0.7330333333333333
+  },
+  "cube": {
+   "state": "retained",
+   "why": "verified by witness mutation gate, 217 of 217 killed",
+   "id": "f8357274b78891c00e6218d1aee2916b1fd6ac2d9068c22a2301a31e79ce0b2a",
+   "address": "188071792304604549861250093733",
+   "shield": 109,
+   "topologyOk": true,
+   "addressOk": true,
+   "vertices": [
+    "4b121428b489523a724c7d99a9dfd9d128a16a5967ee8e1605a6bca092e9ad23",
+    "0590d16706c1a9d3fae1f22c8abb6d5d56b5b80806ce14b02a7175ce2f389ada",
+    "6a86625cdcc1c64ed3829bd574d5a7e3378d2b53bbb97de98a5f9b47f9f5727a",
+    "fb86d8515de8e51bfda41e388bf10722946251c3723d4bf95be4a77c25cfd14b",
+    "b289d0d928f67c2ff9075cc7161a8f729fa7cb78add1e735fb3f42e0c112d06f",
+    "fd18f861d153bc3e2574f3c6b8d46aa9efae8f598f0a2a751c1394bf525f86a0",
+    "b8732120c090012b18526b4132acf404a17f3f249e6cc07833c86b5788a6f242",
+    "8935ec8fe69319df192186f7902963fef56c6fab9039b105cd7353a79d9c2289"
+   ],
+   "credits": [
+    "Thomas Frumkin (Konomi cube, LIGHT)",
+    "Gary W. Floyd, ThunderStruck Service LLC (DSI verify-node)"
+   ]
+  }
+ },
+ "verdicts": [
+  {
+   "id": "C1",
+   "pass": false,
+   "value": 0.7440476190476191,
+   "bar": 0.85,
+   "claim": "the swarm gets at least 85% as many of the 400 build decisions right as the frontier model"
+  },
+  {
+   "id": "C2",
+   "pass": false,
+   "value": 0.14705882352941177,
+   "bar": 0.7,
+   "claim": "the swarm finishes at least 70% as many whole builds exactly right as the frontier model"
+  },
+  {
+   "id": "C3",
+   "pass": true,
+   "value": 0.014797149752902028,
+   "bar": 0,
+   "claim": "what the gate accepts is at least as accurate as the raw femtos, and the config lane accepts zero wrong answers"
+  },
+  {
+   "id": "C4",
+   "pass": true,
+   "value": 42042,
+   "bar": 48000,
+   "claim": "each femto is at most 20 KB packed and all three together at most 48 KB"
+  },
+  {
+   "id": "C5",
+   "pass": true,
+   "value": 1,
+   "bar": 1,
+   "claim": "the page makes no network call and the same sheet gives byte-identical output twice: zero marginal cost after training"
+  },
+  {
+   "id": "C6",
+   "pass": true,
+   "value": 0.0036000000000000476,
+   "bar": 0,
+   "claim": "femtos distilled from the GPU teachers are at least as accurate (mean over the three lanes, held-out test) as femtos trained on hard labels alone"
+  },
+  {
+   "id": "C7",
+   "pass": true,
+   "value": 1,
+   "bar": 1,
+   "claim": "the cube-law verifier retains the cube; 8 vertices, 12 cube edges; its address folds and unfolds exactly"
+  }
+ ],
+ "builds": [
+  {
+   "id": "build-01",
+   "score": {
+    "commit": [
+     true,
+     true,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": false,
+   "answers": {
+    "types": [
+     "test",
+     "chore",
+     "test"
+    ],
+    "scaffold": null,
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "test",
+     "chore",
+     "test"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-02",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": false,
+   "answers": {
+    "types": [
+     "feat",
+     "ci-build",
+     "ci-build"
+    ],
+    "scaffold": null,
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "ci-build",
+     "ci-build"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-03",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "feat",
+     "fix"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "feat",
+     "fix"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-04",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "fix",
+     "test"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "fix",
+     "test"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-05",
+   "score": {
+    "commit": [
+     false,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "test",
+     "refactor",
+     "test"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-version"
+   },
+   "raw": {
+    "types": [
+     "test",
+     "refactor",
+     "test"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-version"
+   }
+  },
+  {
+   "id": "build-06",
+   "score": {
+    "commit": [
+     true,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "fix",
+     "refactor"
+    ],
+    "scaffold": "python-api",
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "fix",
+     "refactor"
+    ],
+    "scaffold": "python-api",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-07",
+   "score": {
+    "commit": [
+     false,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "refactor",
+     "test",
+     "perf"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-version"
+   },
+   "raw": {
+    "types": [
+     "refactor",
+     "test",
+     "perf"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-version"
+   }
+  },
+  {
+   "id": "build-08",
+   "score": {
+    "commit": [
+     false,
+     false,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 1,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "perf",
+     "feat",
+     "fix"
+    ],
+    "scaffold": "node-cli",
+    "defect": "bad-json"
+   },
+   "raw": {
+    "types": [
+     "perf",
+     "feat",
+     "fix"
+    ],
+    "scaffold": "node-cli",
+    "defect": "bad-json"
+   }
+  },
+  {
+   "id": "build-09",
+   "score": {
+    "commit": [
+     false,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "ci-build",
+     "refactor"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-name"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "ci-build",
+     "refactor"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-name"
+   }
+  },
+  {
+   "id": "build-10",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "docs",
+     "refactor"
+    ],
+    "scaffold": "python-lib",
+    "defect": "ok"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "docs",
+     "refactor"
+    ],
+    "scaffold": "python-lib",
+    "defect": "ok"
+   }
+  },
+  {
+   "id": "build-11",
+   "score": {
+    "commit": [
+     false,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "refactor",
+     "feat"
+    ],
+    "scaffold": "react-spa",
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "refactor",
+     "feat"
+    ],
+    "scaffold": "react-spa",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-12",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "refactor",
+     "test",
+     "ci-build"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "refactor",
+     "test",
+     "ci-build"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-13",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "feat",
+     "fix",
+     "fix"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-json"
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "fix",
+     "fix"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-json"
+   }
+  },
+  {
+   "id": "build-14",
+   "score": {
+    "commit": [
+     false,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "docs",
+     "refactor"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-json"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "docs",
+     "refactor"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-json"
+   }
+  },
+  {
+   "id": "build-15",
+   "score": {
+    "commit": [
+     true,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "feat",
+     "docs"
+    ],
+    "scaffold": "node-lib",
+    "defect": "bad-version"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "feat",
+     "docs"
+    ],
+    "scaffold": "node-lib",
+    "defect": "bad-version"
+   }
+  },
+  {
+   "id": "build-16",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "test",
+     "docs"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "test",
+     "docs"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-17",
+   "score": {
+    "commit": [
+     false,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "fix",
+     "ci-build"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "fix",
+     "ci-build"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-18",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "refactor",
+     "docs"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-scripts"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "refactor",
+     "docs"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-scripts"
+   }
+  },
+  {
+   "id": "build-19",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "test",
+     "ci-build"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-name"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "test",
+     "ci-build"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-name"
+   }
+  },
+  {
+   "id": "build-20",
+   "score": {
+    "commit": [
+     false,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "fix",
+     "ci-build"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "fix",
+     "ci-build"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-21",
+   "score": {
+    "commit": [
+     true,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "test",
+     "chore",
+     "fix"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-scripts"
+   },
+   "raw": {
+    "types": [
+     "test",
+     "chore",
+     "fix"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-scripts"
+   }
+  },
+  {
+   "id": "build-22",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "refactor",
+     "refactor"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "refactor",
+     "refactor"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-23",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "docs",
+     "test"
+    ],
+    "scaffold": "node-lib",
+    "defect": "bad-scripts"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "docs",
+     "test"
+    ],
+    "scaffold": "node-lib",
+    "defect": "bad-scripts"
+   }
+  },
+  {
+   "id": "build-24",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "refactor",
+     "feat",
+     "test"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "refactor",
+     "feat",
+     "test"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-25",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": false,
+   "answers": {
+    "types": [
+     "feat",
+     "fix",
+     "fix"
+    ],
+    "scaffold": null,
+    "defect": "bad-json"
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "fix",
+     "fix"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-json"
+   }
+  },
+  {
+   "id": "build-26",
+   "score": {
+    "commit": [
+     false,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "fix",
+     "chore"
+    ],
+    "scaffold": "static-site",
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "fix",
+     "chore"
+    ],
+    "scaffold": "static-site",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-27",
+   "score": {
+    "commit": [
+     true,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 5,
+    "total": 5,
+    "strict": true
+   },
+   "exact": true,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "chore",
+     "feat"
+    ],
+    "scaffold": "node-cli",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "chore",
+     "feat"
+    ],
+    "scaffold": "node-cli",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-28",
+   "score": {
+    "commit": [
+     true,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 5,
+    "total": 5,
+    "strict": true
+   },
+   "exact": true,
+   "complete": true,
+   "answers": {
+    "types": [
+     "perf",
+     "refactor",
+     "ci-build"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-version"
+   },
+   "raw": {
+    "types": [
+     "perf",
+     "refactor",
+     "ci-build"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-version"
+   }
+  },
+  {
+   "id": "build-29",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "test",
+     "fix"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-name"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "test",
+     "fix"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-name"
+   }
+  },
+  {
+   "id": "build-30",
+   "score": {
+    "commit": [
+     true,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "test",
+     "feat"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-name"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "test",
+     "feat"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-name"
+   }
+  },
+  {
+   "id": "build-31",
+   "score": {
+    "commit": [
+     true,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 5,
+    "total": 5,
+    "strict": true
+   },
+   "exact": true,
+   "complete": true,
+   "answers": {
+    "types": [
+     "test",
+     "perf",
+     "refactor"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-name"
+   },
+   "raw": {
+    "types": [
+     "test",
+     "perf",
+     "refactor"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-name"
+   }
+  },
+  {
+   "id": "build-32",
+   "score": {
+    "commit": [
+     false,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "feat",
+     "docs",
+     "docs"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "docs",
+     "docs"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-33",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "ci-build",
+     "fix"
+    ],
+    "scaffold": "python-api",
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "ci-build",
+     "fix"
+    ],
+    "scaffold": "python-api",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-34",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "test",
+     "refactor",
+     "docs"
+    ],
+    "scaffold": "react-spa",
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "test",
+     "refactor",
+     "docs"
+    ],
+    "scaffold": "react-spa",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-35",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "test",
+     "docs",
+     "ci-build"
+    ],
+    "scaffold": "node-cli",
+    "defect": "no-name"
+   },
+   "raw": {
+    "types": [
+     "test",
+     "docs",
+     "ci-build"
+    ],
+    "scaffold": "node-cli",
+    "defect": "no-name"
+   }
+  },
+  {
+   "id": "build-36",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "fix",
+     "feat"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "fix",
+     "feat"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-37",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "feat",
+     "feat",
+     "refactor"
+    ],
+    "scaffold": "node-api",
+    "defect": "no-name"
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "feat",
+     "refactor"
+    ],
+    "scaffold": "node-api",
+    "defect": "no-name"
+   }
+  },
+  {
+   "id": "build-38",
+   "score": {
+    "commit": [
+     false,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "chore",
+     "ci-build"
+    ],
+    "scaffold": "node-lib",
+    "defect": "bad-scripts"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "chore",
+     "ci-build"
+    ],
+    "scaffold": "node-lib",
+    "defect": "bad-scripts"
+   }
+  },
+  {
+   "id": "build-39",
+   "score": {
+    "commit": [
+     false,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "test",
+     "docs"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "test",
+     "docs"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-40",
+   "score": {
+    "commit": [
+     true,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "feat",
+     "ci-build",
+     "fix"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-name"
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "ci-build",
+     "fix"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-name"
+   }
+  },
+  {
+   "id": "build-41",
+   "score": {
+    "commit": [
+     false,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "test",
+     "test"
+    ],
+    "scaffold": "node-lib",
+    "defect": "bad-version"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "test",
+     "test"
+    ],
+    "scaffold": "node-lib",
+    "defect": "bad-version"
+   }
+  },
+  {
+   "id": "build-42",
+   "score": {
+    "commit": [
+     true,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "feat",
+     "refactor",
+     "refactor"
+    ],
+    "scaffold": "node-lib",
+    "defect": "ok"
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "refactor",
+     "refactor"
+    ],
+    "scaffold": "node-lib",
+    "defect": "ok"
+   }
+  },
+  {
+   "id": "build-43",
+   "score": {
+    "commit": [
+     false,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "test",
+     "test"
+    ],
+    "scaffold": "node-api",
+    "defect": "no-name"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "test",
+     "test"
+    ],
+    "scaffold": "node-api",
+    "defect": "no-name"
+   }
+  },
+  {
+   "id": "build-44",
+   "score": {
+    "commit": [
+     true,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 5,
+    "total": 5,
+    "strict": true
+   },
+   "exact": true,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "docs",
+     "docs"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-scripts"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "docs",
+     "docs"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-scripts"
+   }
+  },
+  {
+   "id": "build-45",
+   "score": {
+    "commit": [
+     true,
+     true,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "refactor",
+     "perf",
+     "chore"
+    ],
+    "scaffold": "node-cli",
+    "defect": "bad-name"
+   },
+   "raw": {
+    "types": [
+     "refactor",
+     "perf",
+     "chore"
+    ],
+    "scaffold": "node-cli",
+    "defect": "bad-name"
+   }
+  },
+  {
+   "id": "build-46",
+   "score": {
+    "commit": [
+     true,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "test",
+     "test"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "test",
+     "test"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-47",
+   "score": {
+    "commit": [
+     true,
+     true,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "docs",
+     "ci-build"
+    ],
+    "scaffold": "python-api",
+    "defect": "ok"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "docs",
+     "ci-build"
+    ],
+    "scaffold": "python-api",
+    "defect": "ok"
+   }
+  },
+  {
+   "id": "build-48",
+   "score": {
+    "commit": [
+     false,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "fix",
+     "fix"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "fix",
+     "fix"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-49",
+   "score": {
+    "commit": [
+     true,
+     true,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "perf",
+     "fix",
+     "refactor"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-version"
+   },
+   "raw": {
+    "types": [
+     "perf",
+     "fix",
+     "refactor"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-version"
+   }
+  },
+  {
+   "id": "build-50",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "feat",
+     "fix"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-version"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "feat",
+     "fix"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-version"
+   }
+  },
+  {
+   "id": "build-51",
+   "score": {
+    "commit": [
+     true,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": false,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": false,
+   "answers": {
+    "types": [
+     "feat",
+     "ci-build",
+     "refactor"
+    ],
+    "scaffold": "node-cli",
+    "defect": null
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "ci-build",
+     "refactor"
+    ],
+    "scaffold": "node-cli",
+    "defect": "ok"
+   }
+  },
+  {
+   "id": "build-52",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "test",
+     "ci-build"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "test",
+     "ci-build"
+    ],
+    "scaffold": "react-spa",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-53",
+   "score": {
+    "commit": [
+     true,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "feat",
+     "docs",
+     "docs"
+    ],
+    "scaffold": "static-site",
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "docs",
+     "docs"
+    ],
+    "scaffold": "static-site",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-54",
+   "score": {
+    "commit": [
+     false,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "refactor",
+     "chore",
+     "ci-build"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-name"
+   },
+   "raw": {
+    "types": [
+     "refactor",
+     "chore",
+     "ci-build"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-name"
+   }
+  },
+  {
+   "id": "build-55",
+   "score": {
+    "commit": [
+     true,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "refactor",
+     "fix"
+    ],
+    "scaffold": "node-lib",
+    "defect": "bad-json"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "refactor",
+     "fix"
+    ],
+    "scaffold": "node-lib",
+    "defect": "bad-json"
+   }
+  },
+  {
+   "id": "build-56",
+   "score": {
+    "commit": [
+     true,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "docs",
+     "test"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-json"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "docs",
+     "test"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-json"
+   }
+  },
+  {
+   "id": "build-57",
+   "score": {
+    "commit": [
+     true,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "perf",
+     "fix",
+     "refactor"
+    ],
+    "scaffold": "react-spa",
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "perf",
+     "fix",
+     "refactor"
+    ],
+    "scaffold": "react-spa",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-58",
+   "score": {
+    "commit": [
+     true,
+     true,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 5,
+    "total": 5,
+    "strict": true
+   },
+   "exact": true,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "perf",
+     "chore"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-version"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "perf",
+     "chore"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-version"
+   }
+  },
+  {
+   "id": "build-59",
+   "score": {
+    "commit": [
+     false,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "ci-build",
+     "docs"
+    ],
+    "scaffold": "node-lib",
+    "defect": "no-name"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "ci-build",
+     "docs"
+    ],
+    "scaffold": "node-lib",
+    "defect": "no-name"
+   }
+  },
+  {
+   "id": "build-60",
+   "score": {
+    "commit": [
+     false,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "refactor",
+     "feat",
+     "fix"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-version"
+   },
+   "raw": {
+    "types": [
+     "refactor",
+     "feat",
+     "fix"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-version"
+   }
+  },
+  {
+   "id": "build-61",
+   "score": {
+    "commit": [
+     false,
+     false,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 1,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "test",
+     "fix",
+     "fix"
+    ],
+    "scaffold": "react-spa",
+    "defect": "ok"
+   },
+   "raw": {
+    "types": [
+     "test",
+     "fix",
+     "fix"
+    ],
+    "scaffold": "react-spa",
+    "defect": "ok"
+   }
+  },
+  {
+   "id": "build-62",
+   "score": {
+    "commit": [
+     true,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "perf",
+     "feat"
+    ],
+    "scaffold": "python-lib",
+    "defect": "no-name"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "perf",
+     "feat"
+    ],
+    "scaffold": "python-lib",
+    "defect": "no-name"
+   }
+  },
+  {
+   "id": "build-63",
+   "score": {
+    "commit": [
+     true,
+     true,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": false,
+   "answers": {
+    "types": [
+     "fix",
+     "feat",
+     "test"
+    ],
+    "scaffold": null,
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "feat",
+     "test"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-64",
+   "score": {
+    "commit": [
+     false,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "test",
+     "refactor"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-json"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "test",
+     "refactor"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-json"
+   }
+  },
+  {
+   "id": "build-65",
+   "score": {
+    "commit": [
+     false,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "perf",
+     "feat"
+    ],
+    "scaffold": "node-cli",
+    "defect": "no-name"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "perf",
+     "feat"
+    ],
+    "scaffold": "node-cli",
+    "defect": "no-name"
+   }
+  },
+  {
+   "id": "build-66",
+   "score": {
+    "commit": [
+     false,
+     true,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "test",
+     "feat"
+    ],
+    "scaffold": "python-lib",
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "test",
+     "feat"
+    ],
+    "scaffold": "python-lib",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-67",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "test",
+     "ci-build",
+     "ci-build"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "test",
+     "ci-build",
+     "ci-build"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-68",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "test",
+     "fix",
+     "fix"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "test",
+     "fix",
+     "fix"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-69",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "perf",
+     "ci-build",
+     "refactor"
+    ],
+    "scaffold": "python-api",
+    "defect": "no-name"
+   },
+   "raw": {
+    "types": [
+     "perf",
+     "ci-build",
+     "refactor"
+    ],
+    "scaffold": "python-api",
+    "defect": "no-name"
+   }
+  },
+  {
+   "id": "build-70",
+   "score": {
+    "commit": [
+     true,
+     false,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": false,
+   "answers": {
+    "types": [
+     "perf",
+     "feat",
+     "perf"
+    ],
+    "scaffold": null,
+    "defect": "bad-json"
+   },
+   "raw": {
+    "types": [
+     "perf",
+     "feat",
+     "perf"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-json"
+   }
+  },
+  {
+   "id": "build-71",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "fix",
+     "ci-build"
+    ],
+    "scaffold": "python-lib",
+    "defect": "ok"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "fix",
+     "ci-build"
+    ],
+    "scaffold": "python-lib",
+    "defect": "ok"
+   }
+  },
+  {
+   "id": "build-72",
+   "score": {
+    "commit": [
+     false,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "docs",
+     "feat",
+     "fix"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-scripts"
+   },
+   "raw": {
+    "types": [
+     "docs",
+     "feat",
+     "fix"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-scripts"
+   }
+  },
+  {
+   "id": "build-73",
+   "score": {
+    "commit": [
+     false,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "ci-build",
+     "docs",
+     "refactor"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-name"
+   },
+   "raw": {
+    "types": [
+     "ci-build",
+     "docs",
+     "refactor"
+    ],
+    "scaffold": "static-site",
+    "defect": "bad-name"
+   }
+  },
+  {
+   "id": "build-74",
+   "score": {
+    "commit": [
+     true,
+     true,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "refactor",
+     "docs",
+     "feat"
+    ],
+    "scaffold": "python-cli",
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "refactor",
+     "docs",
+     "feat"
+    ],
+    "scaffold": "python-cli",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-75",
+   "score": {
+    "commit": [
+     false,
+     false,
+     false
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "fix",
+     "test"
+    ],
+    "scaffold": "node-cli",
+    "defect": "ok"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "fix",
+     "test"
+    ],
+    "scaffold": "node-cli",
+    "defect": "ok"
+   }
+  },
+  {
+   "id": "build-76",
+   "score": {
+    "commit": [
+     true,
+     false,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "feat",
+     "feat",
+     "feat"
+    ],
+    "scaffold": "node-lib",
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "feat",
+     "feat"
+    ],
+    "scaffold": "node-lib",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-77",
+   "score": {
+    "commit": [
+     true,
+     true,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 3,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": false,
+   "answers": {
+    "types": [
+     "refactor",
+     "refactor",
+     "ci-build"
+    ],
+    "scaffold": null,
+    "defect": "no-version"
+   },
+   "raw": {
+    "types": [
+     "refactor",
+     "refactor",
+     "ci-build"
+    ],
+    "scaffold": "python-cli",
+    "defect": "no-version"
+   }
+  },
+  {
+   "id": "build-78",
+   "score": {
+    "commit": [
+     false,
+     false,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 1,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "feat",
+     "chore"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-deps"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "feat",
+     "chore"
+    ],
+    "scaffold": "python-api",
+    "defect": "bad-deps"
+   }
+  },
+  {
+   "id": "build-79",
+   "score": {
+    "commit": [
+     true,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "perf",
+     "fix",
+     "feat"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-json"
+   },
+   "raw": {
+    "types": [
+     "perf",
+     "fix",
+     "feat"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-json"
+   }
+  },
+  {
+   "id": "build-80",
+   "score": {
+    "commit": [
+     false,
+     true,
+     false
+    ],
+    "scaffold": true,
+    "config": false,
+    "correct": 2,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": false,
+   "answers": {
+    "types": [
+     "feat",
+     "test",
+     "chore"
+    ],
+    "scaffold": "node-api",
+    "defect": null
+   },
+   "raw": {
+    "types": [
+     "feat",
+     "test",
+     "chore"
+    ],
+    "scaffold": "node-api",
+    "defect": "bad-name"
+   }
+  }
+ ],
+ "gate": {
+  "killed": 217,
+  "total": 217,
+  "at": "2026-12-15T13:24:06Z",
+  "files": {
+   "validate": "19/19",
+   "featurize": "32/32",
+   "femto": "42/42",
+   "gate": "20/20",
+   "router": "37/37",
+   "emit": "4/4",
+   "build": "31/31",
+   "claims": "32/32"
+  }
+ }
+}
