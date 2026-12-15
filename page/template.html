@@ -52,7 +52,7 @@ footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
 </head>
 <body>
 <header>
-  <div class="mut mono">femto-cube · round 3 of a sealed experiment · rounds 1 and 2 are kept</div>
+  <div class="mut mono">femto-cube · round 4 of a sealed experiment · rounds 1, 2 and 3 are kept</div>
   <h1>A whole small build, done by <span style="color:var(--acc)">three kilobyte models</span> — in this tab.</h1>
   <p class="lede">No server. No GPU. No account. Three tiny expert models (a few kilobytes each) read a project brief, a package file and three change messages; a plain-rules router moves their answers around a cube; a gate at the centre checks every answer before anything uses it. The result is the scaffold, the version bump, the changelog and a manifest verdict. Below: the live demo, and — measured honestly against a frontier model — how well it really did.</p>
   <nav class="toc" aria-label="Sections"><a href="#verdict">Result</a><a href="#demo">Try it</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#adopt">Adoption</a><a href="#limits">Limits</a><a href="#verify">Verify it yourself</a></nav>
@@ -62,8 +62,8 @@ footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
 <section id="verdict" aria-labelledby="verdict-h">
   <h2 id="verdict-h">The sealed result</h2>
   <div id="verdict-box"></div>
-  <p class="mut">This is <b>round 3</b>. The claim and every bar are word-for-word the ones sealed for round 1, which missed, and round 2, which missed again; each round was sealed again — with the training recipe changed and a <b>fresh test</b> — before any model of that round was trained or any frontier answer on its fresh test was read (all three seals are in the repository). A bar that was missed stays red. Nothing on this page was tuned to look better after the run.</p>
-  <h3>The three rounds, side by side</h3>
+  <p class="mut">This is <b>round 4</b>. The claim and every bar are word-for-word the ones sealed for round 1, which missed, and rounds 2 and 3, which missed again; each round was sealed again — with something changed and a <b>fresh test</b> — before any model of that round was trained or any frontier answer on its fresh test was read (all four seals are in the repository). Round 4 changed the femto itself: a hidden layer and character features. A bar that was missed stays red. Nothing on this page was tuned to look better after the run.</p>
+  <h3>The four rounds, side by side</h3>
   <div id="rounds"></div>
   <div id="claims"></div>
   <h3>Lane by lane (held-out test sets)</h3>
@@ -144,7 +144,7 @@ footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
 
 <section id="gap" aria-labelledby="gap-h">
   <h2 id="gap-h">Where the gap is (after the fact — not part of the sealed claim)</h2>
-  <p>These re-runs were done <b>after</b> seeing the round-3 result, swapping one lane at a time for its GPU teacher on the very same 400 decisions of the latest round. They explain the miss; they do <b>not</b> change it. A fix chosen after looking at the test items cannot count — it would need a fresh sealed round on fresh items (round 4).</p>
+  <p>These re-runs were done <b>after</b> seeing the round-3 result, swapping one lane at a time for its GPU teacher on the very same 400 decisions of the latest round. They explain the miss; they do <b>not</b> change it. A fix chosen after looking at the test items cannot count — it would need a fresh sealed round on fresh items.</p>
   <div id="diag"></div>
   <div class="honest" id="gapnote"></div>
 </section>
