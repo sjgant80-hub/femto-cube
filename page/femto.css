@@ -39,3 +39,12 @@ svg text{font-family:var(--sans);fill:var(--soft)}
 .facet{left:var(--gut)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero h1{max-width:14ch}.wins{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.eyebrow{letter-spacing:.16em}.step{grid-template-columns:1fr}.hero .wrap{padding-block:28px 56px}.live-out{max-height:46vh}}
+
+.seg .btn[aria-pressed="false"]{background:transparent;color:var(--ink);border-color:var(--line)}
+.glass #panelOwn textarea{margin-bottom:2px}
+.filebtn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:500 12px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:10px 16px;min-height:44px;margin:0}
+.filebtn:hover{border-color:var(--cyan);color:var(--cyan)}
+.filebtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.filebtn:focus-within{outline:2px solid var(--cyan);outline-offset:3px}
+.exportbar{margin-top:6px}
+.exportbar .btn{font-size:12.5px;padding:10px 14px;min-height:42px}

@@ -92,6 +92,42 @@
 
   // ---------- running one build ----------
   const verdictTag = (x) => `<span class="tag ${x}">${x}</span>`;
+  let lastBuild = null;
+  // ---------- take the result away: the scaffold, the changelog, the manifest and the full record, as a zip, as a json, or copied ----------
+  const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc32 = (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i++) c = crcT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  function zipOf(files) { // a store-only zip: each file as it is, one local header and one central entry
+    const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+    for (const f of files) {
+      const name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data), lh = new DataView(new ArrayBuffer(30)), ch = new DataView(new ArrayBuffer(46));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true);
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+      parts.push(new Uint8Array(lh.buffer), name, data); central.push(new Uint8Array(ch.buffer), name); off += 30 + name.length + data.length;
+    }
+    const cen = central.reduce((a, p) => a + p.length, 0), end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cen, true); end.setUint32(16, off, true);
+    return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+  }
+  function exportFiles() {
+    const { task, r } = lastBuild, a = r.artifacts, release = a ? a.release : { bump: 'deferred', changelog: '' }, man = a ? a.manifest : { status: 'deferred', file: '-' };
+    const files = [];
+    if (a) for (const p of a.files) if (p !== 'CHANGELOG.md') files.push({ name: 'scaffold/' + p, text: p === 'package.json' && p === man.file && man.status === 'valid' ? task.config : '' });
+    files.push({ name: 'CHANGELOG.md', text: '# Changelog\n\nRelease: ' + release.bump + '\n\n' + (release.changelog || '(no accepted change types)') + '\n' });
+    files.push({ name: 'manifest.json', text: JSON.stringify(man, null, 2) + '\n' });
+    files.push({ name: 'build.json', text: JSON.stringify({ brief: task.brief, changes: task.changes, decisions: r.steps.map((s) => ({ step: s.step, label: s.out ? s.out.label : null, p: s.out ? +s.out.p.toFixed(3) : null, gate: s.verdict, findings: s.findings })), files: a ? a.files : [], release, manifest: man, complete: r.complete }, null, 2) + '\n' });
+    return files;
+  }
+  const save = (blob, name) => { const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
+  const said = (t) => { $('exportMsg').textContent = t; };
+  const copy = async (text, what) => { try { await navigator.clipboard.writeText(text); said('Copied the ' + what + '.'); } catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); said(ok ? 'Copied the ' + what + '.' : 'Copy was refused by the browser: download the build instead.'); } };
+  $('dlZip').onclick = () => { if (!lastBuild) return; const f = exportFiles(); save(zipOf(f), 'femto-cube-build.zip'); said('Downloaded femto-cube-build.zip: ' + f.length + ' files (the scaffold layout, CHANGELOG.md, manifest.json, build.json).'); };
+  $('dlJson').onclick = () => { if (!lastBuild) return; const f = exportFiles().find((x) => x.name === 'build.json'); save(new Blob([f.text], { type: 'application/json' }), 'build.json'); said('Downloaded build.json.'); };
+  $('cpLog').onclick = () => { if (lastBuild) copy(exportFiles().find((x) => x.name === 'CHANGELOG.md').text, 'changelog'); };
+  $('cpMan').onclick = () => { if (lastBuild) copy(exportFiles().find((x) => x.name === 'manifest.json').text, 'manifest'); };
+  // ---------- the input path: your own text, or your own package file ----------
+  const mode = (own) => { $('panelOwn').hidden = !own; $('panelSealed').hidden = own; $('modeOwn').setAttribute('aria-pressed', String(own)); $('modeSealed').setAttribute('aria-pressed', String(!own)); $('modeOwn').className = own ? 'btn primary' : 'btn ghost'; $('modeSealed').className = own ? 'btn ghost' : 'btn primary'; };
+  $('modeOwn').onclick = () => mode(true); $('modeSealed').onclick = () => mode(false);
+  $('cfgfile').onchange = async () => { const f = $('cfgfile').files[0]; if (!f) return; $('config').value = await f.text(); $('runstat').textContent = 'loaded ' + f.name; };
   function renderRun(task, truth, ids) {
     const r = runBuild(task, models, taus);
     const onV = new Set([0]), onE = new Set();
@@ -119,6 +155,8 @@
     }
     html += `<p class="mut">Wires that carried a payload: ${r.wires.filter((w) => w.ok).length} of 12.</p></div>`;
     $('out').innerHTML = html;
+    lastBuild = { task, r };
+    for (const id of ['dlZip', 'dlJson', 'cpLog', 'cpMan']) $(id).disabled = false;
   }
   function loadBuild(i) { const b = sheet[i]; $('brief').value = b.task.brief; $('config').value = b.task.config; $('changes').value = b.task.changes.join('\n'); }
   $('pick').innerHTML = sheet.map((b, i) => `<option value="${i}">${b.id}</option>`).join('');
@@ -136,7 +174,7 @@
   }
   M.house.reveal(document); M.house.light(document);
   document.querySelectorAll('.stat .n .now, .stat .n .bad').forEach((el) => M.house.count(el, el.textContent));
-  $('run1').click();
+  mode(true); $('runc').click();
 
   // ---------- run all 80, score live ----------
   $('runall').onclick = () => {

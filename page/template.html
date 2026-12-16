@@ -24,15 +24,35 @@
         <div class="cta"><a class="btn primary" href="#result">The numbers ↓</a><a class="btn ghost" href="#cubes-live">Watch the cube decide</a></div>
       </div>
       <div class="glass" id="live">
-        <h3>A whole build, running here</h3>
-        <p class="hint">Pick one of 80 sealed builds. Five decisions, each checked by the gate.</p>
-        <div class="row">
-          <label for="pick">Sealed build<select id="pick"></select></label>
-          <button id="run1" class="btn primary" type="button">Run it</button>
-          <button id="runall" class="btn ghost" type="button">Score all 80</button>
+        <h3>Build a project, in this tab</h3>
+        <p class="hint">Paste your own brief, package file and change messages, or run one of 80 sealed builds. The result is yours to take.</p>
+        <div class="row seg" role="group" aria-label="Input">
+          <button id="modeOwn" class="btn primary" type="button" aria-pressed="true">Your own text</button>
+          <button id="modeSealed" class="btn ghost" type="button" aria-pressed="false">Sealed builds</button>
+        </div>
+        <div id="panelOwn">
+          <label for="brief">Project brief</label><textarea id="brief" rows="2"></textarea>
+          <label for="changes">Change messages, one per line</label><textarea id="changes" rows="3"></textarea>
+          <label for="config">Package file (JSON)</label><textarea id="config" rows="4"></textarea>
+          <div class="row"><button id="runc" class="btn primary" type="button">Build from my text</button><label for="cfgfile" class="filebtn">Load a package file<input id="cfgfile" type="file" accept=".json,application/json"></label></div>
+        </div>
+        <div id="panelSealed" hidden>
+          <div class="row">
+            <label for="pick">Sealed build<select id="pick"></select></label>
+            <button id="run1" class="btn primary" type="button">Run it</button>
+            <button id="runall" class="btn ghost" type="button">Score all 80</button>
+          </div>
         </div>
         <p class="out" id="runstat" role="status" aria-live="polite"></p>
         <div class="live-out" id="out" aria-live="polite"></div>
+        <div class="row exportbar" role="group" aria-label="Take the result away">
+          <button id="dlZip" class="btn primary" type="button" disabled>Download the build (.zip)</button>
+          <button id="dlJson" class="btn ghost" type="button" disabled>Download build.json</button>
+          <button id="cpLog" class="btn ghost" type="button" disabled>Copy the changelog</button>
+          <button id="cpMan" class="btn ghost" type="button" disabled>Copy the manifest</button>
+        </div>
+        <p class="out" id="exportMsg" role="status" aria-live="polite"></p>
+        <div id="allout"></div>
       </div>
     </div>
   </div>
@@ -99,20 +119,12 @@
 
     <details class="honest wide reveal"><summary>Start here</summary><div class="in">
       <ol>
-        <li><b>Press “Run it”.</b> Build 1 is loaded: three commit types, the project scaffold, whether the package file is valid.</li>
+        <li><b>Press “Build from my text”.</b> A sample is loaded: three commit types, the project scaffold, whether the package file is valid. Replace it with yours.</li>
         <li><b>Read the trace.</b> <span class="tag ACCEPT">ACCEPT</span> means the gate let the answer through; <span class="tag REJECT">REJECT</span> means it was deferred.</li>
-        <li><b>Break it.</b> Open “Edit the inputs”, delete a quote in the package file, run your version, and watch the gate refuse.</li>
-        <li><b>Press “Score all 80”.</b> The page scores the whole sealed sheet against the real answers and the frontier's recorded answers, and checks it reproduces the sealed numbers.</li>
+        <li><b>Use your own text.</b> Paste a brief, a package file and change messages (or load a package file) and press “Build from my text”. Delete a quote in the package file to watch the gate refuse.</li>
+        <li><b>Take it away.</b> “Download the build” gives a zip with the scaffold, CHANGELOG.md, manifest.json and build.json.</li>
+        <li><b>Press “Score all 80”</b> under “Sealed builds”.</li> The page scores the whole sealed sheet against the real answers and the frontier's recorded answers, and checks it reproduces the sealed numbers.</li>
       </ol>
-    </div></details>
-
-    <details class="honest wide reveal"><summary>Edit the inputs and break it</summary><div class="in">
-      <div class="glass" style="margin-top:0">
-        <div class="two"><div><label for="brief">1 · Project brief</label><textarea id="brief"></textarea></div><div><label for="changes">3 · Change records (one per line)</label><textarea id="changes"></textarea></div></div>
-        <label for="config" style="margin-top:12px">2 · Package file (JSON)</label><textarea id="config" style="min-height:110px"></textarea>
-        <div class="row" style="margin-top:12px"><button id="runc" class="btn ghost" type="button">Run my edited version</button></div>
-      </div>
-      <div id="allout"></div>
     </div></details>
 
     <details class="honest wide reveal"><summary>The eight rounds, side by side</summary><div class="in"><div class="tw" id="rounds"></div></div></details>

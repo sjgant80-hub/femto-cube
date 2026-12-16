@@ -206,6 +206,15 @@ svg text{font-family:var(--sans);fill:var(--soft)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero h1{max-width:14ch}.wins{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.eyebrow{letter-spacing:.16em}.step{grid-template-columns:1fr}.hero .wrap{padding-block:28px 56px}.live-out{max-height:46vh}}
 
+.seg .btn[aria-pressed="false"]{background:transparent;color:var(--ink);border-color:var(--line)}
+.glass #panelOwn textarea{margin-bottom:2px}
+.filebtn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:500 12px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:10px 16px;min-height:44px;margin:0}
+.filebtn:hover{border-color:var(--cyan);color:var(--cyan)}
+.filebtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.filebtn:focus-within{outline:2px solid var(--cyan);outline-offset:3px}
+.exportbar{margin-top:6px}
+.exportbar .btn{font-size:12.5px;padding:10px 14px;min-height:42px}
+
 </style>
 </head>
 <body>
@@ -221,15 +230,35 @@ svg text{font-family:var(--sans);fill:var(--soft)}
         <div class="cta"><a class="btn primary" href="#result">The numbers ↓</a><a class="btn ghost" href="#cubes-live">Watch the cube decide</a></div>
       </div>
       <div class="glass" id="live">
-        <h3>A whole build, running here</h3>
-        <p class="hint">Pick one of 80 sealed builds. Five decisions, each checked by the gate.</p>
-        <div class="row">
-          <label for="pick">Sealed build<select id="pick"></select></label>
-          <button id="run1" class="btn primary" type="button">Run it</button>
-          <button id="runall" class="btn ghost" type="button">Score all 80</button>
+        <h3>Build a project, in this tab</h3>
+        <p class="hint">Paste your own brief, package file and change messages, or run one of 80 sealed builds. The result is yours to take.</p>
+        <div class="row seg" role="group" aria-label="Input">
+          <button id="modeOwn" class="btn primary" type="button" aria-pressed="true">Your own text</button>
+          <button id="modeSealed" class="btn ghost" type="button" aria-pressed="false">Sealed builds</button>
+        </div>
+        <div id="panelOwn">
+          <label for="brief">Project brief</label><textarea id="brief" rows="2"></textarea>
+          <label for="changes">Change messages, one per line</label><textarea id="changes" rows="3"></textarea>
+          <label for="config">Package file (JSON)</label><textarea id="config" rows="4"></textarea>
+          <div class="row"><button id="runc" class="btn primary" type="button">Build from my text</button><label for="cfgfile" class="filebtn">Load a package file<input id="cfgfile" type="file" accept=".json,application/json"></label></div>
+        </div>
+        <div id="panelSealed" hidden>
+          <div class="row">
+            <label for="pick">Sealed build<select id="pick"></select></label>
+            <button id="run1" class="btn primary" type="button">Run it</button>
+            <button id="runall" class="btn ghost" type="button">Score all 80</button>
+          </div>
         </div>
         <p class="out" id="runstat" role="status" aria-live="polite"></p>
         <div class="live-out" id="out" aria-live="polite"></div>
+        <div class="row exportbar" role="group" aria-label="Take the result away">
+          <button id="dlZip" class="btn primary" type="button" disabled>Download the build (.zip)</button>
+          <button id="dlJson" class="btn ghost" type="button" disabled>Download build.json</button>
+          <button id="cpLog" class="btn ghost" type="button" disabled>Copy the changelog</button>
+          <button id="cpMan" class="btn ghost" type="button" disabled>Copy the manifest</button>
+        </div>
+        <p class="out" id="exportMsg" role="status" aria-live="polite"></p>
+        <div id="allout"></div>
       </div>
     </div>
   </div>
@@ -319,20 +348,12 @@ svg text{font-family:var(--sans);fill:var(--soft)}
 
     <details class="honest wide reveal"><summary>Start here</summary><div class="in">
       <ol>
-        <li><b>Press “Run it”.</b> Build 1 is loaded: three commit types, the project scaffold, whether the package file is valid.</li>
+        <li><b>Press “Build from my text”.</b> A sample is loaded: three commit types, the project scaffold, whether the package file is valid. Replace it with yours.</li>
         <li><b>Read the trace.</b> <span class="tag ACCEPT">ACCEPT</span> means the gate let the answer through; <span class="tag REJECT">REJECT</span> means it was deferred.</li>
-        <li><b>Break it.</b> Open “Edit the inputs”, delete a quote in the package file, run your version, and watch the gate refuse.</li>
-        <li><b>Press “Score all 80”.</b> The page scores the whole sealed sheet against the real answers and the frontier's recorded answers, and checks it reproduces the sealed numbers.</li>
+        <li><b>Use your own text.</b> Paste a brief, a package file and change messages (or load a package file) and press “Build from my text”. Delete a quote in the package file to watch the gate refuse.</li>
+        <li><b>Take it away.</b> “Download the build” gives a zip with the scaffold, CHANGELOG.md, manifest.json and build.json.</li>
+        <li><b>Press “Score all 80”</b> under “Sealed builds”.</li> The page scores the whole sealed sheet against the real answers and the frontier's recorded answers, and checks it reproduces the sealed numbers.</li>
       </ol>
-    </div></details>
-
-    <details class="honest wide reveal"><summary>Edit the inputs and break it</summary><div class="in">
-      <div class="glass" style="margin-top:0">
-        <div class="two"><div><label for="brief">1 · Project brief</label><textarea id="brief"></textarea></div><div><label for="changes">3 · Change records (one per line)</label><textarea id="changes"></textarea></div></div>
-        <label for="config" style="margin-top:12px">2 · Package file (JSON)</label><textarea id="config" style="min-height:110px"></textarea>
-        <div class="row" style="margin-top:12px"><button id="runc" class="btn ghost" type="button">Run my edited version</button></div>
-      </div>
-      <div id="allout"></div>
     </div></details>
 
     <details class="honest wide reveal"><summary>The eight rounds, side by side</summary><div class="in"><div class="tw" id="rounds"></div></div></details>
@@ -1864,6 +1885,42 @@ return __m; })();
 
   // ---------- running one build ----------
   const verdictTag = (x) => `<span class="tag ${x}">${x}</span>`;
+  let lastBuild = null;
+  // ---------- take the result away: the scaffold, the changelog, the manifest and the full record, as a zip, as a json, or copied ----------
+  const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc32 = (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i++) c = crcT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  function zipOf(files) { // a store-only zip: each file as it is, one local header and one central entry
+    const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+    for (const f of files) {
+      const name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data), lh = new DataView(new ArrayBuffer(30)), ch = new DataView(new ArrayBuffer(46));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true);
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+      parts.push(new Uint8Array(lh.buffer), name, data); central.push(new Uint8Array(ch.buffer), name); off += 30 + name.length + data.length;
+    }
+    const cen = central.reduce((a, p) => a + p.length, 0), end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cen, true); end.setUint32(16, off, true);
+    return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+  }
+  function exportFiles() {
+    const { task, r } = lastBuild, a = r.artifacts, release = a ? a.release : { bump: 'deferred', changelog: '' }, man = a ? a.manifest : { status: 'deferred', file: '-' };
+    const files = [];
+    if (a) for (const p of a.files) if (p !== 'CHANGELOG.md') files.push({ name: 'scaffold/' + p, text: p === 'package.json' && p === man.file && man.status === 'valid' ? task.config : '' });
+    files.push({ name: 'CHANGELOG.md', text: '# Changelog\n\nRelease: ' + release.bump + '\n\n' + (release.changelog || '(no accepted change types)') + '\n' });
+    files.push({ name: 'manifest.json', text: JSON.stringify(man, null, 2) + '\n' });
+    files.push({ name: 'build.json', text: JSON.stringify({ brief: task.brief, changes: task.changes, decisions: r.steps.map((s) => ({ step: s.step, label: s.out ? s.out.label : null, p: s.out ? +s.out.p.toFixed(3) : null, gate: s.verdict, findings: s.findings })), files: a ? a.files : [], release, manifest: man, complete: r.complete }, null, 2) + '\n' });
+    return files;
+  }
+  const save = (blob, name) => { const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
+  const said = (t) => { $('exportMsg').textContent = t; };
+  const copy = async (text, what) => { try { await navigator.clipboard.writeText(text); said('Copied the ' + what + '.'); } catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); said(ok ? 'Copied the ' + what + '.' : 'Copy was refused by the browser: download the build instead.'); } };
+  $('dlZip').onclick = () => { if (!lastBuild) return; const f = exportFiles(); save(zipOf(f), 'femto-cube-build.zip'); said('Downloaded femto-cube-build.zip: ' + f.length + ' files (the scaffold layout, CHANGELOG.md, manifest.json, build.json).'); };
+  $('dlJson').onclick = () => { if (!lastBuild) return; const f = exportFiles().find((x) => x.name === 'build.json'); save(new Blob([f.text], { type: 'application/json' }), 'build.json'); said('Downloaded build.json.'); };
+  $('cpLog').onclick = () => { if (lastBuild) copy(exportFiles().find((x) => x.name === 'CHANGELOG.md').text, 'changelog'); };
+  $('cpMan').onclick = () => { if (lastBuild) copy(exportFiles().find((x) => x.name === 'manifest.json').text, 'manifest'); };
+  // ---------- the input path: your own text, or your own package file ----------
+  const mode = (own) => { $('panelOwn').hidden = !own; $('panelSealed').hidden = own; $('modeOwn').setAttribute('aria-pressed', String(own)); $('modeSealed').setAttribute('aria-pressed', String(!own)); $('modeOwn').className = own ? 'btn primary' : 'btn ghost'; $('modeSealed').className = own ? 'btn ghost' : 'btn primary'; };
+  $('modeOwn').onclick = () => mode(true); $('modeSealed').onclick = () => mode(false);
+  $('cfgfile').onchange = async () => { const f = $('cfgfile').files[0]; if (!f) return; $('config').value = await f.text(); $('runstat').textContent = 'loaded ' + f.name; };
   function renderRun(task, truth, ids) {
     const r = runBuild(task, models, taus);
     const onV = new Set([0]), onE = new Set();
@@ -1891,6 +1948,8 @@ return __m; })();
     }
     html += `<p class="mut">Wires that carried a payload: ${r.wires.filter((w) => w.ok).length} of 12.</p></div>`;
     $('out').innerHTML = html;
+    lastBuild = { task, r };
+    for (const id of ['dlZip', 'dlJson', 'cpLog', 'cpMan']) $(id).disabled = false;
   }
   function loadBuild(i) { const b = sheet[i]; $('brief').value = b.task.brief; $('config').value = b.task.config; $('changes').value = b.task.changes.join('\n'); }
   $('pick').innerHTML = sheet.map((b, i) => `<option value="${i}">${b.id}</option>`).join('');
@@ -1908,7 +1967,7 @@ return __m; })();
   }
   M.house.reveal(document); M.house.light(document);
   document.querySelectorAll('.stat .n .now, .stat .n .bad').forEach((el) => M.house.count(el, el.textContent));
-  $('run1').click();
+  mode(true); $('runc').click();
 
   // ---------- run all 80, score live ----------
   $('runall').onclick = () => {
