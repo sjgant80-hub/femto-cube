@@ -21,7 +21,7 @@ sheet.forEach((b, i) => {
 const sum = (o) => o.commit + o.scaffold + o.config, F = sum(per.frontier);
 const swap = (lane) => ({ ...per.swarm, [lane]: per.teacher[lane] });
 const out = {
-  note: 'post-hoc, round 4: the same 400 sealed decisions; each variant swaps lane(s) of the shipped swarm for the lane\'s GPU teacher (ungated). frontier = ' + F + ' of 400.',
+  note: 'post-hoc, round 5: the same 400 sealed decisions; each variant swaps lane(s) of the shipped swarm for the lane\'s GPU teacher (ungated). frontier = ' + F + ' of 400.',
   shipped: { correct: sum(per.swarm), ratio: +(sum(per.swarm) / F).toFixed(4), perLane: per.swarm },
   'commit femto -> its teacher': { correct: sum(swap('commit')), ratio: +(sum(swap('commit')) / F).toFixed(4) },
   'scaffold femto -> its teacher': { correct: sum(swap('scaffold')), ratio: +(sum(swap('scaffold')) / F).toFixed(4) },

@@ -52,18 +52,18 @@ footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
 </head>
 <body>
 <header>
-  <div class="mut mono">femto-cube · round 4 of a sealed experiment · rounds 1, 2 and 3 are kept</div>
+  <div class="mut mono">femto-cube · round 5 of a sealed experiment · rounds 1 to 4 are kept</div>
   <h1>A whole small build, done by <span style="color:var(--acc)">three kilobyte models</span> — in this tab.</h1>
   <p class="lede">No server. No GPU. No account. Three tiny expert models (a few kilobytes each) read a project brief, a package file and three change messages; a plain-rules router moves their answers around a cube; a gate at the centre checks every answer before anything uses it. The result is the scaffold, the version bump, the changelog and a manifest verdict. Below: the live demo, and — measured honestly against a frontier model — how well it really did.</p>
-  <nav class="toc" aria-label="Sections"><a href="#verdict">Result</a><a href="#demo">Try it</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#adopt">Adoption</a><a href="#limits">Limits</a><a href="#verify">Verify it yourself</a></nav>
+  <nav class="toc" aria-label="Sections"><a href="#verdict">Result</a><a href="#fold">The fold</a><a href="#demo">Try it</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#adopt">Adoption</a><a href="#limits">Limits</a><a href="#verify">Verify it yourself</a></nav>
 </header>
 <main>
 
 <section id="verdict" aria-labelledby="verdict-h">
   <h2 id="verdict-h">The sealed result</h2>
   <div id="verdict-box"></div>
-  <p class="mut">This is <b>round 4</b>. The claim and every bar are word-for-word the ones sealed for round 1, which missed, and rounds 2 and 3, which missed again; each round was sealed again — with something changed and a <b>fresh test</b> — before any model of that round was trained or any frontier answer on its fresh test was read (all four seals are in the repository). Round 4 changed the femto itself: a hidden layer and character features. A bar that was missed stays red. Nothing on this page was tuned to look better after the run.</p>
-  <h3>The four rounds, side by side</h3>
+  <p class="mut">This is <b>round 5</b>. The claim and every bar are word-for-word the ones sealed for round 1, which missed, and rounds 2 to 4, which missed again; each round was sealed again — with something changed and a <b>fresh test</b> — before any model of that round was trained or any frontier answer on its fresh test was read (all five seals are in the repository). Round 4 changed the femto itself (a hidden layer and character features). Round 5 changes how the femtos are <b>composed</b> — see the next section. A bar that was missed stays red. Nothing on this page was tuned to look better after the run.</p>
+  <h3>The five rounds, side by side</h3>
   <div id="rounds"></div>
   <div id="claims"></div>
   <h3>Lane by lane (held-out test sets)</h3>
@@ -140,6 +140,14 @@ footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
     <div class="card"><h3>How to roll it out</h3><ol style="padding-left:1.1em;margin:.3em 0"><li>Pick one narrow lane you already decide by hand.</li><li>Collect examples; mint a femto from them.</li><li>Put an independent check at the gate.</li><li>Run beside the human for a month; count deferrals.</li><li>Only then let it act.</li></ol></div>
   </div>
   <p class="mut">To mint your own femto from your own examples, see <a href="https://sjgant80-hub.github.io/fallforgemint/">fallforgemint</a> (the minter this builds on).</p>
+</section>
+
+<section id="fold" aria-labelledby="fold-h">
+  <h2 id="fold-h">Round 5: do the femtos compose, or only vote? (new sealed claims C8–C11)</h2>
+  <p>A committee that averages its members cannot beat its members. The structural alternative is a <b>fold</b>: each small femto answers only the part of the decision it owns, and the label is the <b>product</b> of their answers (scaffold = <i>stack</i> × <i>shape</i>; commit = <i>group</i> → <i>type</i>). Four new bars were sealed in <code>src/claims-fold.mjs</code> before any round-5 femto existed: the fold must beat a vote of equal bytes (C8) and the best single-femto swarm (C9) by at least 12 of the 400 decisions, beat the unshrunk GPU teachers (C10), and do it fairly at equal bytes (C11). If it only matches them, it is still voting, and the claim stays red.</p>
+  <div id="foldtable"></div>
+  <div id="foldclaims"></div>
+  <div class="honest" id="foldnote"></div>
 </section>
 
 <section id="gap" aria-labelledby="gap-h">

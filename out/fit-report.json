@@ -2,508 +2,298 @@
  "commit": {
   "candidates": [
    {
-    "arch": "hidden",
-    "mode": "hard",
-    "D": 256,
-    "H": 60,
-    "bytes": 15925,
-    "val": 0.4544,
-    "test": 0.3417
-   },
-   {
-    "arch": "hidden",
-    "mode": "hard",
-    "D": 512,
-    "H": 30,
-    "bytes": 15655,
-    "val": 0.4856,
-    "test": 0.3333
-   },
-   {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "hard",
     "D": 1024,
     "H": 15,
     "bytes": 15520,
     "val": 0.5131,
-    "test": 0.3417
+    "test": 0.45
    },
    {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "hard",
     "D": 2048,
     "H": 7,
     "bytes": 14424,
     "val": 0.5262,
-    "test": 0.3667
+    "test": 0.4917
    },
    {
-    "arch": "hidden",
-    "mode": "distill",
-    "D": 256,
-    "H": 60,
-    "bytes": 15925,
-    "val": 0.4575,
-    "test": 0.3542
-   },
-   {
-    "arch": "hidden",
-    "mode": "distill",
-    "D": 512,
-    "H": 30,
-    "bytes": 15655,
-    "val": 0.4894,
-    "test": 0.3333
-   },
-   {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "distill",
     "D": 1024,
     "H": 15,
     "bytes": 15520,
     "val": 0.52,
-    "test": 0.4292
+    "test": 0.5083
    },
    {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "distill",
     "D": 2048,
     "H": 7,
     "bytes": 14424,
     "val": 0.5375,
-    "test": 0.4208
+    "test": 0.4583
    },
    {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 512,
-    "bytes": 4115,
-    "val": 0.4619,
-    "test": 0.3417
-   },
-   {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 1024,
-    "bytes": 8211,
-    "val": 0.5169,
-    "test": 0.3292
-   },
-   {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 2048,
-    "bytes": 16403,
-    "val": 0.5406,
-    "test": 0.3625
-   },
-   {
-    "arch": "flat",
-    "mode": "distill",
-    "D": 512,
-    "bytes": 4115,
-    "val": 0.4481,
-    "test": 0.3083
-   },
-   {
-    "arch": "flat",
+    "structure": "fold: group -> type",
     "mode": "distill",
     "D": 1024,
-    "bytes": 8211,
-    "val": 0.5138,
-    "test": 0.3708
+    "H": 4,
+    "bytes": 12460,
+    "val": 0.5162,
+    "test": 0.4917
    },
    {
-    "arch": "flat",
+    "structure": "fold: group -> type",
+    "mode": "distill",
+    "D": 1024,
+    "H": 5,
+    "bytes": 15545,
+    "val": 0.5194,
+    "test": 0.5167
+   },
+   {
+    "structure": "fold: group -> type",
     "mode": "distill",
     "D": 2048,
-    "bytes": 16403,
-    "val": 0.5525,
-    "test": 0.4042
+    "H": 2,
+    "bytes": 12434,
+    "val": 0.5038,
+    "test": 0.4542
    }
   ],
   "teacher": {
    "base": "roberta-large",
    "val_acc": 0.633125,
-   "test_acc": 0.5416666666666666,
-   "seconds": 329
+   "test_acc": 0.5875,
+   "seconds": 335
   },
   "bestHard": {
-   "arch": "hidden",
+   "structure": "monolith",
    "mode": "hard",
    "D": 2048,
    "H": 7,
    "bytes": 14424,
    "val": 0.5262,
-   "test": 0.3667
+   "test": 0.4917
   },
   "bestDistill": {
-   "arch": "hidden",
+   "structure": "monolith",
    "mode": "distill",
    "D": 2048,
    "H": 7,
    "bytes": 14424,
    "val": 0.5375,
-   "test": 0.4208
-  },
-  "flat": {
-   "bestHard": {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 2048,
-    "bytes": 16403,
-    "val": 0.5406,
-    "test": 0.3625
-   },
-   "bestDistill": {
-    "arch": "flat",
-    "mode": "distill",
-    "D": 2048,
-    "bytes": 16403,
-    "val": 0.5525,
-    "test": 0.4042
-   }
+   "test": 0.4583
   },
   "shipped": {
-   "arch": "hidden",
+   "structure": "monolith",
    "mode": "distill",
    "D": 2048,
    "H": 7,
    "bytes": 14424,
    "val": 0.5375,
-   "test": 0.4208
+   "test": 0.4583
+  },
+  "vote": {
+   "D": 1024,
+   "H": 5,
+   "members": 3,
+   "bytes": 15589,
+   "val": 0.49,
+   "test": 0.4708
   }
  },
  "scaffold": {
   "candidates": [
    {
-    "arch": "hidden",
-    "mode": "hard",
-    "D": 256,
-    "H": 60,
-    "bytes": 15925,
-    "val": 0.5876,
-    "test": 0.4792
-   },
-   {
-    "arch": "hidden",
-    "mode": "hard",
-    "D": 512,
-    "H": 30,
-    "bytes": 15655,
-    "val": 0.6478,
-    "test": 0.5625
-   },
-   {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "hard",
     "D": 1024,
     "H": 15,
     "bytes": 15520,
     "val": 0.6643,
-    "test": 0.5938
+    "test": 0.7813
    },
    {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "hard",
     "D": 2048,
     "H": 7,
     "bytes": 14424,
     "val": 0.6624,
-    "test": 0.7083
+    "test": 0.8125
    },
    {
-    "arch": "hidden",
-    "mode": "distill",
-    "D": 256,
-    "H": 60,
-    "bytes": 15925,
-    "val": 0.6377,
-    "test": 0.5938
-   },
-   {
-    "arch": "hidden",
-    "mode": "distill",
-    "D": 512,
-    "H": 30,
-    "bytes": 15655,
-    "val": 0.6891,
-    "test": 0.625
-   },
-   {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "distill",
     "D": 1024,
     "H": 15,
     "bytes": 15520,
     "val": 0.7088,
-    "test": 0.6875
+    "test": 0.7083
    },
    {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "distill",
     "D": 2048,
     "H": 7,
     "bytes": 14424,
     "val": 0.7202,
-    "test": 0.7604
+    "test": 0.8542
    },
    {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 512,
-    "bytes": 4115,
-    "val": 0.6231,
-    "test": 0.5208
-   },
-   {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 1024,
-    "bytes": 8211,
-    "val": 0.658,
-    "test": 0.625
-   },
-   {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 2048,
-    "bytes": 16403,
-    "val": 0.6815,
-    "test": 0.6875
-   },
-   {
-    "arch": "flat",
-    "mode": "distill",
-    "D": 512,
-    "bytes": 4115,
-    "val": 0.6764,
-    "test": 0.625
-   },
-   {
-    "arch": "flat",
+    "structure": "fold: stack x shape",
     "mode": "distill",
     "D": 1024,
-    "bytes": 8211,
-    "val": 0.6999,
-    "test": 0.6354
+    "H": 4,
+    "bytes": 8320,
+    "val": 0.7011,
+    "test": 0.7813
    },
    {
-    "arch": "flat",
+    "structure": "fold: stack x shape",
     "mode": "distill",
-    "D": 2048,
-    "bytes": 16403,
+    "D": 1024,
+    "H": 6,
+    "bytes": 12434,
     "val": 0.7132,
-    "test": 0.6771
+    "test": 0.7083
+   },
+   {
+    "structure": "fold: stack x shape",
+    "mode": "distill",
+    "D": 2048,
+    "H": 3,
+    "bytes": 12407,
+    "val": 0.7272,
+    "test": 0.8646
    }
   ],
   "teacher": {
    "base": "roberta-large",
    "val_acc": 0.7043147208121827,
-   "test_acc": 0.96875,
-   "seconds": 97
+   "test_acc": 1,
+   "seconds": 99
   },
   "bestHard": {
-   "arch": "hidden",
+   "structure": "monolith",
    "mode": "hard",
    "D": 1024,
    "H": 15,
    "bytes": 15520,
    "val": 0.6643,
-   "test": 0.5938
+   "test": 0.7813
   },
   "bestDistill": {
-   "arch": "hidden",
+   "structure": "monolith",
    "mode": "distill",
    "D": 2048,
    "H": 7,
    "bytes": 14424,
    "val": 0.7202,
-   "test": 0.7604
-  },
-  "flat": {
-   "bestHard": {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 2048,
-    "bytes": 16403,
-    "val": 0.6815,
-    "test": 0.6875
-   },
-   "bestDistill": {
-    "arch": "flat",
-    "mode": "distill",
-    "D": 2048,
-    "bytes": 16403,
-    "val": 0.7132,
-    "test": 0.6771
-   }
+   "test": 0.8542
   },
   "shipped": {
-   "arch": "hidden",
+   "structure": "fold: stack x shape",
    "mode": "distill",
    "D": 2048,
-   "H": 7,
-   "bytes": 14424,
-   "val": 0.7202,
-   "test": 0.7604
+   "H": 3,
+   "bytes": 12407,
+   "val": 0.7272,
+   "test": 0.8646
+  },
+  "vote": {
+   "D": 1024,
+   "H": 4,
+   "members": 3,
+   "bytes": 12490,
+   "val": 0.7183,
+   "test": 0.7917
   }
  },
  "config": {
   "candidates": [
    {
-    "arch": "hidden",
-    "mode": "hard",
-    "D": 256,
-    "H": 60,
-    "bytes": 15986,
-    "val": 0.9559,
-    "test": 0.9603
-   },
-   {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "hard",
     "D": 512,
     "H": 30,
     "bytes": 15686,
     "val": 0.9886,
-    "test": 0.9841
+    "test": 0.9762
    },
    {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "hard",
     "D": 1024,
     "H": 15,
     "bytes": 15536,
     "val": 0.9951,
-    "test": 1
+    "test": 0.9841
    },
    {
-    "arch": "hidden",
-    "mode": "distill",
-    "D": 256,
-    "H": 60,
-    "bytes": 15986,
-    "val": 0.9542,
-    "test": 0.9524
-   },
-   {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "distill",
     "D": 512,
     "H": 30,
     "bytes": 15686,
-    "val": 0.9837,
-    "test": 0.9841
+    "val": 0.9853,
+    "test": 0.9603
    },
    {
-    "arch": "hidden",
+    "structure": "monolith",
     "mode": "distill",
     "D": 1024,
     "H": 15,
     "bytes": 15536,
     "val": 0.9902,
-    "test": 1
-   },
-   {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 256,
-    "bytes": 2324,
-    "val": 0.9624,
-    "test": 0.9365
-   },
-   {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 512,
-    "bytes": 4628,
-    "val": 0.9902,
-    "test": 0.9762
-   },
-   {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 1024,
-    "bytes": 9236,
-    "val": 0.9935,
-    "test": 1
-   },
-   {
-    "arch": "flat",
-    "mode": "distill",
-    "D": 256,
-    "bytes": 2324,
-    "val": 0.9542,
-    "test": 0.9603
-   },
-   {
-    "arch": "flat",
-    "mode": "distill",
-    "D": 512,
-    "bytes": 4628,
-    "val": 0.9853,
-    "test": 0.9841
-   },
-   {
-    "arch": "flat",
-    "mode": "distill",
-    "D": 1024,
-    "bytes": 9236,
-    "val": 0.9902,
-    "test": 0.9921
+    "test": 0.9683
    }
   ],
   "teacher": {
    "base": "roberta-base",
-   "val_acc": 0.8676470588235294,
-   "test_acc": 0.8412698412698413,
-   "seconds": 147
+   "val_acc": 0.9281045751633987,
+   "test_acc": 0.873015873015873,
+   "seconds": 148
   },
   "bestHard": {
-   "arch": "hidden",
+   "structure": "monolith",
    "mode": "hard",
    "D": 1024,
    "H": 15,
    "bytes": 15536,
    "val": 0.9951,
-   "test": 1
+   "test": 0.9841
   },
   "bestDistill": {
-   "arch": "hidden",
+   "structure": "monolith",
    "mode": "distill",
    "D": 1024,
    "H": 15,
    "bytes": 15536,
    "val": 0.9902,
-   "test": 1
-  },
-  "flat": {
-   "bestHard": {
-    "arch": "flat",
-    "mode": "hard",
-    "D": 1024,
-    "bytes": 9236,
-    "val": 0.9935,
-    "test": 1
-   },
-   "bestDistill": {
-    "arch": "flat",
-    "mode": "distill",
-    "D": 1024,
-    "bytes": 9236,
-    "val": 0.9902,
-    "test": 0.9921
-   }
+   "test": 0.9683
   },
   "shipped": {
-   "arch": "hidden",
+   "structure": "monolith",
    "mode": "hard",
    "D": 1024,
    "H": 15,
    "bytes": 15536,
    "val": 0.9951,
-   "test": 1
+   "test": 0.9841
+  },
+  "vote": {
+   "D": 1024,
+   "H": 5,
+   "members": 3,
+   "bytes": 15607,
+   "val": 0.9837,
+   "test": 0.9603
   }
  }
 }
