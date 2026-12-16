@@ -1,24 +1,24 @@
 {
- "at": "2026-12-16T03:49:39.024Z",
- "seal": "2026-12-16T03:17:36.800Z",
+ "at": "2026-12-16T17:37:05.476Z",
+ "seal": "2026-12-16T17:36:45.853Z",
  "composed": {
-  "correct": 241,
+  "correct": 245,
   "total": 400,
-  "strict": 6,
+  "strict": 5,
   "perLane": {
-   "commit": 100,
-   "scaffold": 63,
+   "commit": 103,
+   "scaffold": 64,
    "config": 78
   },
-  "bytes": 40522,
+  "bytes": 41018,
   "laneBytes": {
-   "commit": 12493,
-   "scaffold": 12493,
+   "commit": 12741,
+   "scaffold": 12741,
    "config": 15536
   },
   "structure": {
-   "commit": "vote",
-   "scaffold": "vote",
+   "commit": "fold (product)",
+   "scaffold": "fold (product)",
    "config": "single femto"
   }
  },
@@ -76,28 +76,28 @@
   {
    "id": "C8",
    "pass": false,
-   "value": -11,
+   "value": -7,
    "bar": 12,
    "claim": "the folded swarm gets at least 12 more of the 400 decisions right than the vote baseline (the same kind of femto, averaged) at about equal bytes"
   },
   {
    "id": "C9",
    "pass": false,
-   "value": -18,
+   "value": -14,
    "bar": 12,
    "claim": "the folded swarm gets at least 12 more decisions right than the best single-femto swarm (round 4's three femtos)"
   },
   {
    "id": "C10",
    "pass": false,
-   "value": -39,
+   "value": -35,
    "bar": 1,
    "claim": "the folded swarm beats the unshrunk GPU teachers answering directly: more decisions right than the ceiling a vote of its members cannot pass"
   },
   {
    "id": "C11",
    "pass": true,
-   "value": 40522,
+   "value": 41018,
    "bar": 44384,
    "claim": "the comparison is fair: the folded swarm uses no more bytes than the single-femto swarm, and the vote baseline has 90% to 115% of the folded swarm's bytes"
   }

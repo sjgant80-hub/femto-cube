@@ -1,9 +1,9 @@
 {
- "at": "2026-12-16T03:49:38.535Z",
+ "at": "2026-12-16T17:37:05.087Z",
  "seal": {
-  "at": "2026-12-16T03:17:36.800Z",
-  "round": 6,
-  "what": "ROUND 6: the same claim, C1-C11 bars (src/claims.mjs byte-identical to round 1; src/claims-fold.mjs and scripts/run-fold.mjs byte-identical to round 5), scoring and the other verifiers; the kernels that changed are src/femto.mjs (FMT4: an entropy-gated router over members that read different views of the text), src/featurize.mjs (three new views) and src/build.mjs (two lines: classify passes the text to the router and answers null for a broken model), each with its own mutation gate; the fresh round-6 test sets and every tool, frozen BEFORE any round-6 teacher was trained, any round-6 femto fitted, or any frontier answer on the fresh test read",
+  "at": "2026-12-16T17:36:45.853Z",
+  "round": 7,
+  "what": "ROUND 7: the same claim, C1-C11 bars (src/claims.mjs byte-identical to round 1; src/claims-fold.mjs and scripts/run-fold.mjs byte-identical to round 5), scoring and the other verifiers; ONE new kernel piece, src/femto.mjs FMT5 (a stitch: members that read different views are carried by one orthogonal map each into a shared latent, combined there, then decoded; mode 1 = the commit-lane vote control) with its own mutation gate; two NEW sealed bars C12-C13 in src/claims-stitch.mjs (its own gate); the SAME three members per lane as round 6 (rounds/r6/out/femtos), the SAME featurizer, build path, data, fresh round-6 test sets, teacher logits and blind frontier answers, byte for byte (so any difference is the combine and nothing else); frozen BEFORE any stitched femto was scored on a test item",
   "unchangedFromRound1": {
    "src/claims.mjs": true,
    "src/gate.mjs": true,
@@ -14,23 +14,45 @@
    "scripts/sheet.mjs": true,
    "scripts/frontier-items.mjs": true,
    "src/claims-fold.mjs (vs round 5)": true,
-   "scripts/run-fold.mjs (vs round 5)": true
+   "scripts/run-fold.mjs (vs round 5)": true,
+   "src/featurize.mjs (vs round 6)": true,
+   "src/build.mjs (vs round 6)": true,
+   "tools/fit-lib.mjs (vs round 6)": true,
+   "tools/fit-gep.mjs (vs round 6)": true,
+   "data/TEST-HASHES.json (vs round 6)": true,
+   "data/commit-test.json (vs round 6)": true,
+   "data/config-test.json (vs round 6)": true,
+   "data/scaffold-test-flat.json (vs round 6)": true,
+   "data/scaffold-test.json (vs round 6)": true,
+   "data/commit-train.json (vs round 6)": true,
+   "data/commit-val.json (vs round 6)": true,
+   "data/commit-pool.json (vs round 6)": true,
+   "data/scaffold-train.json (vs round 6)": true,
+   "data/scaffold-val.json (vs round 6)": true,
+   "data/scaffold-pool.json (vs round 6)": true,
+   "data/config-train.json (vs round 6)": true,
+   "data/config-val.json (vs round 6)": true,
+   "data/config-pool.json (vs round 6)": true
   },
   "changedKernels": [
-   "src/femto.mjs",
-   "src/featurize.mjs",
-   "src/build.mjs"
+   "src/femto.mjs"
+  ],
+  "newFiles": [
+   "src/claims-stitch.mjs",
+   "tools/fit-stitch.mjs",
+   "scripts/run-stitch.mjs"
   ],
   "round1Seal": "5b46f1474ecaa16692db79862ee358c420a2404b1ce267490ff87884aab99632",
   "round2Seal": "32536533d6a9aec7154d17635ad99e536a78fe95218a44c9259c51b6d511e78f",
   "round3Seal": "dea692be971543df57d8a2008280cc0a8aa6fba7242cf2f7a882b5069b31da8d",
   "round4Seal": "b6abd693390f5baddfd703e28cfb7f812da1250033783133270b31435b4e5df1",
   "round5Seal": "27997dc96a0071b529d9712f5bf184cd6433451650c7e81f83c44ef84c3ffffd",
+  "round6Seal": "ef4cdba5179d8f31f5623ea29b538d513cc60842426e7a7c412a2f50421efe7a",
   "files": {
-   "CLAIMS.md": "48d4bea6c7e2d034c6258d60619f4534b9b2a14db1947d4bfdc46da2b4d53f8e",
+   "CLAIMS.md": "aaee035763c726f956ea52dd2568e952e8675aa0186fe5d67ef69ff7966eba55",
    "src/claims.mjs": "592493a2c6ed83eab3a158d702128ac497581eceff1473bf7492865900839320",
    "src/featurize.mjs": "45a3be848de70481da07c35279d79eb7a63085f791a9b6418ff6dd31edb189a1",
-   "src/femto.mjs": "a86319b8e4827664b01bb002c585a5400cf9ceb5e42857907c47b826d1fd6c17",
+   "src/femto.mjs": "d33317773b2ead16467a6d6fff39caede3a9983b27e8428533c7384d625552f4",
    "src/gate.mjs": "783dee1f813ffb9bcaa30ce732168269658055005de8db72879c5cab04027120",
    "src/router.mjs": "abb2693a1d8607520f8a6f79ef195b7ca93e22cd222be84e913bca1bdcaa9fa8",
    "src/emit.mjs": "a630beba6a65d0f57a65fff3913401b53671f512c018f11cc580e92b5b5100b1",
@@ -62,6 +84,18 @@
    "tools/fit-lib.mjs": "634e27b40ebdd4ed6deed3a7001709804469c68481e04d3905663716fb2e440f",
    "src/claims-fold.mjs": "4cbc62ddbdf024695582ce1b058c224cbef51a432e4568cf17c971eed35f2abe",
    "scripts/run-fold.mjs": "4f4134c65b34eb3e7c74ffa9fc07c839fcdb9e0cb2c6e9c9397bb7ced5546e47",
+   "src/claims-stitch.mjs": "79858ff2d573feff252c03cfbca01934de5b3164ddf38f61b5a3a503026d7c3f",
+   "tools/fit-stitch.mjs": "5ae3fd89559d830d6c5a23f2c499ecbb23eb4544cbbd7e783be30d8c086ce201",
+   "scripts/run-stitch.mjs": "4573a1d92d55b54573536d19ff5607f73f73e275ad9e96e5ef54b05e7e780265",
+   "rounds/r6/out/femtos/commit.fmt": "64c43c87ccbbc7e4fde13014715cb9af5eb42e05a68ac8941fca8e38083ffae2",
+   "rounds/r6/out/femtos/scaffold.fmt": "6f716eb4ce7d8db96277f94226e0ce1ff697bcef9c662a15cc6e9601a55d8235",
+   "rounds/r6/out/femtos/config.fmt": "6e7f4c3126a5b2c3c306bd277b167f330077e4710b56f90f697aca7494ba5006",
+   "rounds/r6/out/vote/commit.fmt": "3928f62bcae92daf13901cbbfed6c6da3ed2059246c40accefaf37c2d8f6eb64",
+   "rounds/r6/out/vote/scaffold.fmt": "ba048338cea0ac52e0d8c154d8e583f6be7ec642cd0f2900991352555fda0337",
+   "out/frontier.json": "89f6673a3be58099b1437b2918f7e4074338a15da7888bd4f54d6911ec634b57",
+   "out/teacher/teacher-commit.json": "9711b028ecfa40c9210cdb3477e3e036d16e0b061aa238383a579709691899c9",
+   "out/teacher/teacher-scaffold.json": "af5b6c48b71ee67828a8ff55de76d89dda7387909fd4b7709893638079a29578",
+   "out/teacher/teacher-config.json": "6b435034970801fe9edd9d4be8ba5d9a817ca8742863ec3016a168538eb7a4ea",
    "data/raw/scaffold-test-r5.json": "16bea4b9475da527a684ab374ba6985ff3d576f1357a018f9ccb677a3a3e98b3",
    "data/raw/r5/commits_all.jsonl": "631fecc495010fa4c7e38116d6afb02a852c867c48fcf228cd8157d5734c1b9a",
    "data/raw/npm_manifests_r5.json": "7e6b6bd2663aaea35245293edf64905331eae1e8d8707db65e102fb263c0ed50",
@@ -97,16 +131,16 @@
  "laneStats": {
   "commit": {
    "n": 240,
-   "femtoRaw": 0.4166666666666667,
+   "femtoRaw": 0.42916666666666664,
    "gateAccepted": 1,
-   "acceptedAcc": 0.4166666666666667,
+   "acceptedAcc": 0.42916666666666664,
    "frontier": 0.6541666666666667
   },
   "scaffold": {
    "n": 96,
-   "femtoRaw": 0.7604166666666666,
-   "gateAccepted": 0.9479166666666666,
-   "acceptedAcc": 0.8021978021978022,
+   "femtoRaw": 0.7916666666666666,
+   "gateAccepted": 0.9583333333333334,
+   "acceptedAcc": 0.8260869565217391,
    "frontier": 1
   },
   "config": {
@@ -139,13 +173,13 @@
  },
  "metrics": {
   "swarm": {
-   "correct": 241,
+   "correct": 245,
    "total": 400,
-   "strict": 6,
+   "strict": 5,
    "builds": 80,
-   "silentWrong": 153,
-   "deferred": 6,
-   "complete": 74
+   "silentWrong": 150,
+   "deferred": 5,
+   "complete": 75
   },
   "frontier": {
    "correct": 316,
@@ -154,13 +188,13 @@
    "builds": 80
   },
   "gate": {
-   "accAccepted": 0.6519823788546255,
-   "accRaw": 0.6406926406926406,
+   "accAccepted": 0.6637362637362637,
+   "accRaw": 0.6536796536796536,
    "configSilentWrong": 0
   },
   "sizes": [
-   12493,
-   12493,
+   12741,
+   12741,
    15536
   ],
   "noNetwork": true,
@@ -171,16 +205,16 @@
   },
   "cube": {
    "state": "retained",
-   "why": "verified by witness mutation gate, 421 of 421 killed",
-   "id": "4ad0d95d34f6ad31596dc6ba82bec397838fcaee4ca2931d2533b17c41407c9b",
-   "address": "297865928968029005860966993978",
-   "shield": 80,
+   "why": "verified by witness mutation gate, 524 of 524 killed",
+   "id": "7d3eb887c229ab3de53ae6ffe698982fb72b7b5735306599bc187e4e29a0b344",
+   "address": "12820296213588387487957880506",
+   "shield": 71,
    "topologyOk": true,
    "addressOk": true,
    "vertices": [
     "c7669abb643fdcf077f758123cbabbc473869521d1adf7992bbc449865fe7eca",
-    "5f889b97a91f06c40e97e62ed0baec4c6098932d70c31f7ae0e2439444bd835a",
-    "8c9589ac9afd945e632021aa2808ae64083120c6251122078b37469f5cf8559c",
+    "15268efe06875668e24dfd69230603d4dae07edab258ae60abe6f7471293eb58",
+    "d1c8c3504ec4a7bf34e5d83c259b230b99dc734cd4389e5cfaef6818cd7ab01c",
     "fb86d8515de8e51bfda41e388bf10722946251c3723d4bf95be4a77c25cfd14b",
     "736470b769fdd7ce5c6d81eed1580569044b9d5dbe4ce77bddeb7a3c0b43110f",
     "fd18f861d153bc3e2574f3c6b8d46aa9efae8f598f0a2a751c1394bf525f86a0",
@@ -197,28 +231,28 @@
   {
    "id": "C1",
    "pass": false,
-   "value": 0.7626582278481012,
+   "value": 0.7753164556962026,
    "bar": 0.85,
    "claim": "the swarm gets at least 85% as many of the 400 build decisions right as the frontier model"
   },
   {
    "id": "C2",
    "pass": false,
-   "value": 0.2857142857142857,
+   "value": 0.23809523809523808,
    "bar": 0.7,
    "claim": "the swarm finishes at least 70% as many whole builds exactly right as the frontier model"
   },
   {
    "id": "C3",
    "pass": true,
-   "value": 0.011289738161984864,
+   "value": 0.010056610056610071,
    "bar": 0,
    "claim": "what the gate accepts is at least as accurate as the raw femtos, and the config lane accepts zero wrong answers"
   },
   {
    "id": "C4",
    "pass": true,
-   "value": 40522,
+   "value": 41018,
    "bar": 48000,
    "claim": "each femto is at most 20 KB packed and all three together at most 48 KB"
   },
@@ -250,12 +284,12 @@
    "score": {
     "commit": [
      true,
-     false,
+     true,
      false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 4,
     "total": 5,
     "strict": false
    },
@@ -264,7 +298,7 @@
    "answers": {
     "types": [
      "test",
-     "fix",
+     "feat",
      "fix"
     ],
     "scaffold": "static-site",
@@ -273,7 +307,7 @@
    "raw": {
     "types": [
      "test",
-     "fix",
+     "feat",
      "fix"
     ],
     "scaffold": "static-site",
@@ -288,21 +322,21 @@
      false,
      false
     ],
-    "scaffold": false,
+    "scaffold": true,
     "config": true,
-    "correct": 2,
+    "correct": 3,
     "total": 5,
     "strict": false
    },
    "exact": false,
-   "complete": false,
+   "complete": true,
    "answers": {
     "types": [
      "feat",
      "chore",
      "test"
     ],
-    "scaffold": null,
+    "scaffold": "python-lib",
     "defect": "bad-scripts"
    },
    "raw": {
@@ -311,7 +345,7 @@
      "chore",
      "test"
     ],
-    "scaffold": "node-lib",
+    "scaffold": "python-lib",
     "defect": "bad-scripts"
    }
   },
@@ -333,7 +367,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "docs",
+     "feat",
      "docs",
      "fix"
     ],
@@ -342,7 +376,7 @@
    },
    "raw": {
     "types": [
-     "docs",
+     "feat",
      "docs",
      "fix"
     ],
@@ -356,11 +390,11 @@
     "commit": [
      false,
      true,
-     true
+     false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 4,
+    "correct": 3,
     "total": 5,
     "strict": false
    },
@@ -370,7 +404,7 @@
     "types": [
      "fix",
      "fix",
-     "docs"
+     "feat"
     ],
     "scaffold": "react-spa",
     "defect": "bad-scripts"
@@ -379,7 +413,7 @@
     "types": [
      "fix",
      "fix",
-     "docs"
+     "feat"
     ],
     "scaffold": "react-spa",
     "defect": "bad-scripts"
@@ -403,7 +437,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "feat",
+     "fix",
      "test",
      "refactor"
     ],
@@ -412,7 +446,7 @@
    },
    "raw": {
     "types": [
-     "feat",
+     "fix",
      "test",
      "refactor"
     ],
@@ -424,13 +458,13 @@
    "id": "build-06",
    "score": {
     "commit": [
-     true,
+     false,
      false,
      true
     ],
     "scaffold": false,
     "config": true,
-    "correct": 3,
+    "correct": 2,
     "total": 5,
     "strict": false
    },
@@ -438,7 +472,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "docs",
+     "refactor",
      "fix",
      "chore"
     ],
@@ -447,7 +481,7 @@
    },
    "raw": {
     "types": [
-     "docs",
+     "refactor",
      "fix",
      "chore"
     ],
@@ -473,7 +507,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "fix",
+     "ci-build",
      "fix",
      "test"
     ],
@@ -482,7 +516,7 @@
    },
    "raw": {
     "types": [
-     "fix",
+     "ci-build",
      "fix",
      "test"
     ],
@@ -508,7 +542,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "docs",
+     "fix",
      "fix",
      "docs"
     ],
@@ -517,7 +551,7 @@
    },
    "raw": {
     "types": [
-     "docs",
+     "fix",
      "fix",
      "docs"
     ],
@@ -529,13 +563,13 @@
    "id": "build-09",
    "score": {
     "commit": [
-     true,
+     false,
      false,
      false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 2,
     "total": 5,
     "strict": false
    },
@@ -543,18 +577,18 @@
    "complete": true,
    "answers": {
     "types": [
-     "chore",
-     "chore",
-     "chore"
+     "docs",
+     "ci-build",
+     "fix"
     ],
     "scaffold": "python-lib",
     "defect": "bad-json"
    },
    "raw": {
     "types": [
-     "chore",
-     "chore",
-     "chore"
+     "docs",
+     "ci-build",
+     "fix"
     ],
     "scaffold": "python-lib",
     "defect": "bad-json"
@@ -564,21 +598,21 @@
    "id": "build-10",
    "score": {
     "commit": [
-     false,
+     true,
      true,
      true
     ],
     "scaffold": true,
     "config": true,
-    "correct": 4,
+    "correct": 5,
     "total": 5,
-    "strict": false
+    "strict": true
    },
-   "exact": false,
+   "exact": true,
    "complete": true,
    "answers": {
     "types": [
-     "docs",
+     "chore",
      "docs",
      "test"
     ],
@@ -587,7 +621,7 @@
    },
    "raw": {
     "types": [
-     "docs",
+     "chore",
      "docs",
      "test"
     ],
@@ -614,7 +648,7 @@
    "answers": {
     "types": [
      "docs",
-     "docs",
+     "chore",
      "fix"
     ],
     "scaffold": "react-spa",
@@ -623,7 +657,7 @@
    "raw": {
     "types": [
      "docs",
-     "docs",
+     "chore",
      "fix"
     ],
     "scaffold": "react-spa",
@@ -648,7 +682,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "test",
+     "ci-build",
      "chore",
      "fix"
     ],
@@ -657,7 +691,7 @@
    },
    "raw": {
     "types": [
-     "test",
+     "ci-build",
      "chore",
      "fix"
     ],
@@ -671,11 +705,11 @@
     "commit": [
      false,
      true,
-     false
+     true
     ],
     "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 4,
     "total": 5,
     "strict": false
    },
@@ -685,7 +719,7 @@
     "types": [
      "fix",
      "docs",
-     "test"
+     "refactor"
     ],
     "scaffold": "node-lib",
     "defect": "bad-type"
@@ -694,7 +728,7 @@
     "types": [
      "fix",
      "docs",
-     "test"
+     "refactor"
     ],
     "scaffold": "node-lib",
     "defect": "bad-type"
@@ -718,18 +752,18 @@
    "complete": true,
    "answers": {
     "types": [
-     "test",
+     "docs",
      "ci-build",
-     "ci-build"
+     "chore"
     ],
     "scaffold": "node-lib",
     "defect": "bad-scripts"
    },
    "raw": {
     "types": [
-     "test",
+     "docs",
      "ci-build",
-     "ci-build"
+     "chore"
     ],
     "scaffold": "node-lib",
     "defect": "bad-scripts"
@@ -844,8 +878,8 @@
    "id": "build-18",
    "score": {
     "commit": [
-     false,
      true,
+     false,
      false
     ],
     "scaffold": true,
@@ -858,18 +892,18 @@
    "complete": true,
    "answers": {
     "types": [
-     "feat",
-     "ci-build",
-     "fix"
+     "refactor",
+     "refactor",
+     "refactor"
     ],
     "scaffold": "python-api",
     "defect": "bad-deps"
    },
    "raw": {
     "types": [
-     "feat",
-     "ci-build",
-     "fix"
+     "refactor",
+     "refactor",
+     "refactor"
     ],
     "scaffold": "python-api",
     "defect": "bad-deps"
@@ -895,7 +929,7 @@
     "types": [
      "fix",
      "test",
-     "chore"
+     "ci-build"
     ],
     "scaffold": "node-lib",
     "defect": "bad-version"
@@ -904,7 +938,7 @@
     "types": [
      "fix",
      "test",
-     "chore"
+     "ci-build"
     ],
     "scaffold": "node-lib",
     "defect": "bad-version"
@@ -928,7 +962,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "chore",
+     "ci-build",
      "docs",
      "fix"
     ],
@@ -937,7 +971,7 @@
    },
    "raw": {
     "types": [
-     "chore",
+     "ci-build",
      "docs",
      "fix"
     ],
@@ -999,7 +1033,7 @@
    "answers": {
     "types": [
      "fix",
-     "test",
+     "docs",
      "feat"
     ],
     "scaffold": "python-lib",
@@ -1008,7 +1042,7 @@
    "raw": {
     "types": [
      "fix",
-     "test",
+     "docs",
      "feat"
     ],
     "scaffold": "python-lib",
@@ -1019,13 +1053,13 @@
    "id": "build-23",
    "score": {
     "commit": [
-     true,
+     false,
      false,
      false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 2,
     "total": 5,
     "strict": false
    },
@@ -1033,8 +1067,8 @@
    "complete": true,
    "answers": {
     "types": [
-     "feat",
      "fix",
+     "feat",
      "test"
     ],
     "scaffold": "python-lib",
@@ -1042,8 +1076,8 @@
    },
    "raw": {
     "types": [
-     "feat",
      "fix",
+     "feat",
      "test"
     ],
     "scaffold": "python-lib",
@@ -1068,7 +1102,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "feat",
+     "fix",
      "feat",
      "ci-build"
     ],
@@ -1077,7 +1111,7 @@
    },
    "raw": {
     "types": [
-     "feat",
+     "fix",
      "feat",
      "ci-build"
     ],
@@ -1087,6 +1121,41 @@
   },
   {
    "id": "build-25",
+   "score": {
+    "commit": [
+     false,
+     false,
+     false
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 1,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "fix",
+     "test",
+     "docs"
+    ],
+    "scaffold": "react-spa",
+    "defect": "no-name"
+   },
+   "raw": {
+    "types": [
+     "fix",
+     "test",
+     "docs"
+    ],
+    "scaffold": "react-spa",
+    "defect": "no-name"
+   }
+  },
+  {
+   "id": "build-26",
    "score": {
     "commit": [
      false,
@@ -1103,44 +1172,9 @@
    "complete": true,
    "answers": {
     "types": [
-     "chore",
-     "test",
-     "docs"
-    ],
-    "scaffold": "static-site",
-    "defect": "no-name"
-   },
-   "raw": {
-    "types": [
-     "chore",
-     "test",
-     "docs"
-    ],
-    "scaffold": "static-site",
-    "defect": "no-name"
-   }
-  },
-  {
-   "id": "build-26",
-   "score": {
-    "commit": [
-     false,
-     false,
-     true
-    ],
-    "scaffold": true,
-    "config": true,
-    "correct": 3,
-    "total": 5,
-    "strict": false
-   },
-   "exact": false,
-   "complete": true,
-   "answers": {
-    "types": [
      "docs",
-     "fix",
-     "fix"
+     "feat",
+     "ci-build"
     ],
     "scaffold": "static-site",
     "defect": "bad-deps"
@@ -1148,8 +1182,8 @@
    "raw": {
     "types": [
      "docs",
-     "fix",
-     "fix"
+     "feat",
+     "ci-build"
     ],
     "scaffold": "static-site",
     "defect": "bad-deps"
@@ -1173,7 +1207,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "docs",
+     "fix",
      "test",
      "fix"
     ],
@@ -1182,7 +1216,7 @@
    },
    "raw": {
     "types": [
-     "docs",
+     "fix",
      "test",
      "fix"
     ],
@@ -1233,9 +1267,9 @@
      false,
      true
     ],
-    "scaffold": false,
+    "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 4,
     "total": 5,
     "strict": false
    },
@@ -1247,7 +1281,7 @@
      "fix",
      "feat"
     ],
-    "scaffold": "python-lib",
+    "scaffold": "python-api",
     "defect": "no-name"
    },
    "raw": {
@@ -1256,7 +1290,7 @@
      "fix",
      "feat"
     ],
-    "scaffold": "python-lib",
+    "scaffold": "python-api",
     "defect": "no-name"
    }
   },
@@ -1279,7 +1313,7 @@
    "answers": {
     "types": [
      "docs",
-     "docs",
+     "fix",
      "chore"
     ],
     "scaffold": "static-site",
@@ -1288,7 +1322,7 @@
    "raw": {
     "types": [
      "docs",
-     "docs",
+     "fix",
      "chore"
     ],
     "scaffold": "static-site",
@@ -1301,11 +1335,11 @@
     "commit": [
      false,
      false,
-     true
+     false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 2,
     "total": 5,
     "strict": false
    },
@@ -1315,7 +1349,7 @@
     "types": [
      "chore",
      "chore",
-     "docs"
+     "chore"
     ],
     "scaffold": "node-api",
     "defect": "bad-type"
@@ -1324,7 +1358,7 @@
     "types": [
      "chore",
      "chore",
-     "docs"
+     "chore"
     ],
     "scaffold": "node-api",
     "defect": "bad-type"
@@ -1380,23 +1414,23 @@
     "strict": false
    },
    "exact": false,
-   "complete": true,
+   "complete": false,
    "answers": {
     "types": [
-     "fix",
+     "refactor",
      "refactor",
      "chore"
     ],
-    "scaffold": "node-cli",
+    "scaffold": null,
     "defect": "bad-name"
    },
    "raw": {
     "types": [
-     "fix",
+     "refactor",
      "refactor",
      "chore"
     ],
-    "scaffold": "node-cli",
+    "scaffold": "python-api",
     "defect": "bad-name"
    }
   },
@@ -1404,13 +1438,13 @@
    "id": "build-34",
    "score": {
     "commit": [
-     true,
-     true,
+     false,
+     false,
      false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 4,
+    "correct": 2,
     "total": 5,
     "strict": false
    },
@@ -1418,18 +1452,18 @@
    "complete": true,
    "answers": {
     "types": [
-     "docs",
-     "fix",
-     "fix"
+     "chore",
+     "feat",
+     "feat"
     ],
     "scaffold": "python-cli",
     "defect": "bad-json"
    },
    "raw": {
     "types": [
-     "docs",
-     "fix",
-     "fix"
+     "chore",
+     "feat",
+     "feat"
     ],
     "scaffold": "python-cli",
     "defect": "bad-json"
@@ -1454,7 +1488,7 @@
    "answers": {
     "types": [
      "fix",
-     "docs",
+     "feat",
      "test"
     ],
     "scaffold": "python-cli",
@@ -1463,7 +1497,7 @@
    "raw": {
     "types": [
      "fix",
-     "docs",
+     "feat",
      "test"
     ],
     "scaffold": "python-cli",
@@ -1525,7 +1559,7 @@
     "types": [
      "feat",
      "ci-build",
-     "fix"
+     "refactor"
     ],
     "scaffold": "node-api",
     "defect": "bad-name"
@@ -1534,7 +1568,7 @@
     "types": [
      "feat",
      "ci-build",
-     "fix"
+     "refactor"
     ],
     "scaffold": "node-api",
     "defect": "bad-name"
@@ -1579,13 +1613,13 @@
    "id": "build-39",
    "score": {
     "commit": [
-     true,
+     false,
      false,
      false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 2,
     "total": 5,
     "strict": false
    },
@@ -1593,8 +1627,8 @@
    "complete": true,
    "answers": {
     "types": [
-     "feat",
      "docs",
+     "chore",
      "feat"
     ],
     "scaffold": "react-spa",
@@ -1602,8 +1636,8 @@
    },
    "raw": {
     "types": [
-     "feat",
      "docs",
+     "chore",
      "feat"
     ],
     "scaffold": "react-spa",
@@ -1653,21 +1687,21 @@
      true,
      false
     ],
-    "scaffold": false,
+    "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 4,
     "total": 5,
     "strict": false
    },
    "exact": false,
-   "complete": false,
+   "complete": true,
    "answers": {
     "types": [
      "test",
      "test",
      "test"
     ],
-    "scaffold": null,
+    "scaffold": "node-lib",
     "defect": "bad-name"
    },
    "raw": {
@@ -1676,7 +1710,7 @@
      "test",
      "test"
     ],
-    "scaffold": "python-lib",
+    "scaffold": "node-lib",
     "defect": "bad-name"
    }
   },
@@ -1685,12 +1719,12 @@
    "score": {
     "commit": [
      false,
-     false,
+     true,
      true
     ],
-    "scaffold": false,
+    "scaffold": true,
     "config": true,
-    "correct": 2,
+    "correct": 4,
     "total": 5,
     "strict": false
    },
@@ -1699,19 +1733,19 @@
    "answers": {
     "types": [
      "feat",
-     "fix",
+     "refactor",
      "fix"
     ],
-    "scaffold": "node-cli",
+    "scaffold": "python-cli",
     "defect": "bad-deps"
    },
    "raw": {
     "types": [
      "feat",
-     "fix",
+     "refactor",
      "fix"
     ],
-    "scaffold": "node-cli",
+    "scaffold": "python-cli",
     "defect": "bad-deps"
    }
   },
@@ -1768,7 +1802,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "docs",
+     "refactor",
      "fix",
      "fix"
     ],
@@ -1777,7 +1811,7 @@
    },
    "raw": {
     "types": [
-     "docs",
+     "refactor",
      "fix",
      "fix"
     ],
@@ -1805,7 +1839,7 @@
     "types": [
      "feat",
      "docs",
-     "fix"
+     "ci-build"
     ],
     "scaffold": "python-lib",
     "defect": null
@@ -1814,7 +1848,7 @@
     "types": [
      "feat",
      "docs",
-     "fix"
+     "ci-build"
     ],
     "scaffold": "python-lib",
     "defect": "ok"
@@ -1861,21 +1895,21 @@
     "commit": [
      true,
      true,
-     true
+     false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 5,
+    "correct": 4,
     "total": 5,
-    "strict": true
+    "strict": false
    },
-   "exact": true,
+   "exact": false,
    "complete": true,
    "answers": {
     "types": [
      "fix",
      "feat",
-     "fix"
+     "feat"
     ],
     "scaffold": "node-api",
     "defect": "bad-deps"
@@ -1884,7 +1918,7 @@
     "types": [
      "fix",
      "feat",
-     "fix"
+     "feat"
     ],
     "scaffold": "node-api",
     "defect": "bad-deps"
@@ -1895,12 +1929,12 @@
    "score": {
     "commit": [
      true,
-     false,
+     true,
      false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 4,
     "total": 5,
     "strict": false
    },
@@ -1909,7 +1943,7 @@
    "answers": {
     "types": [
      "test",
-     "docs",
+     "feat",
      "docs"
     ],
     "scaffold": "python-lib",
@@ -1918,7 +1952,7 @@
    "raw": {
     "types": [
      "test",
-     "docs",
+     "feat",
      "docs"
     ],
     "scaffold": "python-lib",
@@ -1978,7 +2012,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "chore",
+     "ci-build",
      "feat",
      "ci-build"
     ],
@@ -1987,7 +2021,7 @@
    },
    "raw": {
     "types": [
-     "chore",
+     "ci-build",
      "feat",
      "ci-build"
     ],
@@ -2036,11 +2070,11 @@
     "commit": [
      true,
      false,
-     false
+     true
     ],
     "scaffold": false,
     "config": true,
-    "correct": 2,
+    "correct": 3,
     "total": 5,
     "strict": false
    },
@@ -2050,7 +2084,7 @@
     "types": [
      "docs",
      "chore",
-     "ci-build"
+     "fix"
     ],
     "scaffold": "python-lib",
     "defect": "bad-deps"
@@ -2059,7 +2093,7 @@
     "types": [
      "docs",
      "chore",
-     "ci-build"
+     "fix"
     ],
     "scaffold": "python-lib",
     "defect": "bad-deps"
@@ -2069,78 +2103,8 @@
    "id": "build-53",
    "score": {
     "commit": [
-     false,
-     false,
-     true
-    ],
-    "scaffold": true,
-    "config": true,
-    "correct": 3,
-    "total": 5,
-    "strict": false
-   },
-   "exact": false,
-   "complete": true,
-   "answers": {
-    "types": [
-     "test",
-     "feat",
-     "chore"
-    ],
-    "scaffold": "node-cli",
-    "defect": "bad-version"
-   },
-   "raw": {
-    "types": [
-     "test",
-     "feat",
-     "chore"
-    ],
-    "scaffold": "node-cli",
-    "defect": "bad-version"
-   }
-  },
-  {
-   "id": "build-54",
-   "score": {
-    "commit": [
-     false,
-     false,
-     true
-    ],
-    "scaffold": true,
-    "config": true,
-    "correct": 3,
-    "total": 5,
-    "strict": false
-   },
-   "exact": false,
-   "complete": true,
-   "answers": {
-    "types": [
-     "docs",
-     "test",
-     "refactor"
-    ],
-    "scaffold": "python-cli",
-    "defect": "bad-name"
-   },
-   "raw": {
-    "types": [
-     "docs",
-     "test",
-     "refactor"
-    ],
-    "scaffold": "python-cli",
-    "defect": "bad-name"
-   }
-  },
-  {
-   "id": "build-55",
-   "score": {
-    "commit": [
-     false,
      true,
+     false,
      false
     ],
     "scaffold": true,
@@ -2153,25 +2117,60 @@
    "complete": true,
    "answers": {
     "types": [
+     "ci-build",
      "feat",
-     "fix",
-     "feat"
+     "fix"
     ],
-    "scaffold": "python-lib",
-    "defect": "bad-type"
+    "scaffold": "node-cli",
+    "defect": "bad-version"
    },
    "raw": {
     "types": [
+     "ci-build",
      "feat",
-     "fix",
-     "feat"
+     "fix"
     ],
-    "scaffold": "python-lib",
-    "defect": "bad-type"
+    "scaffold": "node-cli",
+    "defect": "bad-version"
    }
   },
   {
-   "id": "build-56",
+   "id": "build-54",
+   "score": {
+    "commit": [
+     true,
+     false,
+     true
+    ],
+    "scaffold": true,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "chore",
+     "test",
+     "refactor"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-name"
+   },
+   "raw": {
+    "types": [
+     "chore",
+     "test",
+     "refactor"
+    ],
+    "scaffold": "python-cli",
+    "defect": "bad-name"
+   }
+  },
+  {
+   "id": "build-55",
    "score": {
     "commit": [
      true,
@@ -2188,20 +2187,55 @@
    "complete": true,
    "answers": {
     "types": [
-     "feat",
-     "chore",
+     "test",
+     "fix",
      "feat"
     ],
-    "scaffold": "node-api",
+    "scaffold": "python-lib",
+    "defect": "bad-type"
+   },
+   "raw": {
+    "types": [
+     "test",
+     "fix",
+     "feat"
+    ],
+    "scaffold": "python-lib",
+    "defect": "bad-type"
+   }
+  },
+  {
+   "id": "build-56",
+   "score": {
+    "commit": [
+     true,
+     true,
+     true
+    ],
+    "scaffold": false,
+    "config": true,
+    "correct": 4,
+    "total": 5,
+    "strict": false
+   },
+   "exact": false,
+   "complete": true,
+   "answers": {
+    "types": [
+     "feat",
+     "chore",
+     "refactor"
+    ],
+    "scaffold": "node-lib",
     "defect": "bad-json"
    },
    "raw": {
     "types": [
      "feat",
      "chore",
-     "feat"
+     "refactor"
     ],
-    "scaffold": "node-api",
+    "scaffold": "node-lib",
     "defect": "bad-json"
    }
   },
@@ -2260,7 +2294,7 @@
     "types": [
      "ci-build",
      "fix",
-     "chore"
+     "docs"
     ],
     "scaffold": "react-spa",
     "defect": "bad-version"
@@ -2269,7 +2303,7 @@
     "types": [
      "ci-build",
      "fix",
-     "chore"
+     "docs"
     ],
     "scaffold": "react-spa",
     "defect": "bad-version"
@@ -2281,11 +2315,11 @@
     "commit": [
      false,
      true,
-     false
+     true
     ],
     "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 4,
     "total": 5,
     "strict": false
    },
@@ -2295,7 +2329,7 @@
     "types": [
      "docs",
      "test",
-     "fix"
+     "ci-build"
     ],
     "scaffold": "node-lib",
     "defect": "ok"
@@ -2304,7 +2338,7 @@
     "types": [
      "docs",
      "test",
-     "fix"
+     "ci-build"
     ],
     "scaffold": "node-lib",
     "defect": "ok"
@@ -2365,7 +2399,7 @@
     "types": [
      "docs",
      "docs",
-     "docs"
+     "chore"
     ],
     "scaffold": "python-api",
     "defect": "ok"
@@ -2374,7 +2408,7 @@
     "types": [
      "docs",
      "docs",
-     "docs"
+     "chore"
     ],
     "scaffold": "python-api",
     "defect": "ok"
@@ -2398,7 +2432,7 @@
    "complete": true,
    "answers": {
     "types": [
-     "docs",
+     "refactor",
      "ci-build",
      "fix"
     ],
@@ -2407,7 +2441,7 @@
    },
    "raw": {
     "types": [
-     "docs",
+     "refactor",
      "ci-build",
      "fix"
     ],
@@ -2435,7 +2469,7 @@
     "types": [
      "ci-build",
      "docs",
-     "fix"
+     "refactor"
     ],
     "scaffold": "react-spa",
     "defect": "bad-deps"
@@ -2444,7 +2478,7 @@
     "types": [
      "ci-build",
      "docs",
-     "fix"
+     "refactor"
     ],
     "scaffold": "react-spa",
     "defect": "bad-deps"
@@ -2468,7 +2502,7 @@
    "complete": false,
    "answers": {
     "types": [
-     "docs",
+     "refactor",
      "docs",
      "fix"
     ],
@@ -2477,7 +2511,7 @@
    },
    "raw": {
     "types": [
-     "docs",
+     "refactor",
      "docs",
      "fix"
     ],
@@ -2560,12 +2594,12 @@
    "score": {
     "commit": [
      true,
-     false,
+     true,
      true
     ],
     "scaffold": false,
     "config": true,
-    "correct": 3,
+    "correct": 4,
     "total": 5,
     "strict": false
    },
@@ -2574,7 +2608,7 @@
    "answers": {
     "types": [
      "docs",
-     "fix",
+     "refactor",
      "fix"
     ],
     "scaffold": null,
@@ -2583,10 +2617,10 @@
    "raw": {
     "types": [
      "docs",
-     "fix",
+     "refactor",
      "fix"
     ],
-    "scaffold": "python-lib",
+    "scaffold": "python-api",
     "defect": "bad-version"
    }
   },
@@ -2629,13 +2663,13 @@
    "id": "build-69",
    "score": {
     "commit": [
-     false,
+     true,
      false,
      false
     ],
     "scaffold": false,
     "config": true,
-    "correct": 1,
+    "correct": 2,
     "total": 5,
     "strict": false
    },
@@ -2643,8 +2677,8 @@
    "complete": false,
    "answers": {
     "types": [
+     "ci-build",
      "chore",
-     "fix",
      "fix"
     ],
     "scaffold": null,
@@ -2652,8 +2686,8 @@
    },
    "raw": {
     "types": [
+     "ci-build",
      "chore",
-     "fix",
      "fix"
     ],
     "scaffold": "node-cli",
@@ -2771,9 +2805,9 @@
     "commit": [
      false,
      true,
-     false
+     true
     ],
-    "scaffold": true,
+    "scaffold": false,
     "config": true,
     "correct": 3,
     "total": 5,
@@ -2783,20 +2817,20 @@
    "complete": true,
    "answers": {
     "types": [
-     "fix",
+     "refactor",
      "ci-build",
-     "chore"
+     "ci-build"
     ],
-    "scaffold": "static-site",
+    "scaffold": "node-lib",
     "defect": "bad-type"
    },
    "raw": {
     "types": [
-     "fix",
+     "refactor",
      "ci-build",
-     "chore"
+     "ci-build"
     ],
-    "scaffold": "static-site",
+    "scaffold": "node-lib",
     "defect": "bad-type"
    }
   },
@@ -2875,12 +2909,12 @@
    "score": {
     "commit": [
      true,
-     false,
+     true,
      false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 3,
+    "correct": 4,
     "total": 5,
     "strict": false
    },
@@ -2889,7 +2923,7 @@
    "answers": {
     "types": [
      "test",
-     "ci-build",
+     "refactor",
      "fix"
     ],
     "scaffold": "node-cli",
@@ -2898,7 +2932,7 @@
    "raw": {
     "types": [
      "test",
-     "ci-build",
+     "refactor",
      "fix"
     ],
     "scaffold": "node-cli",
@@ -2994,8 +3028,8 @@
    "answers": {
     "types": [
      "test",
-     "chore",
-     "docs"
+     "refactor",
+     "refactor"
     ],
     "scaffold": "node-cli",
     "defect": "no-version"
@@ -3003,8 +3037,8 @@
    "raw": {
     "types": [
      "test",
-     "chore",
-     "docs"
+     "refactor",
+     "refactor"
     ],
     "scaffold": "node-cli",
     "defect": "no-version"
@@ -3016,21 +3050,21 @@
     "commit": [
      true,
      true,
-     true
+     false
     ],
     "scaffold": true,
     "config": true,
-    "correct": 5,
+    "correct": 4,
     "total": 5,
-    "strict": true
+    "strict": false
    },
-   "exact": true,
+   "exact": false,
    "complete": true,
    "answers": {
     "types": [
      "docs",
      "chore",
-     "test"
+     "ci-build"
     ],
     "scaffold": "static-site",
     "defect": "no-name"
@@ -3039,7 +3073,7 @@
     "types": [
      "docs",
      "chore",
-     "test"
+     "ci-build"
     ],
     "scaffold": "static-site",
     "defect": "no-name"
@@ -3047,20 +3081,21 @@
   }
  ],
  "gate": {
-  "killed": 421,
-  "total": 421,
-  "at": "2026-12-16T03:17:35Z",
+  "killed": 524,
+  "total": 524,
+  "at": "2026-12-16T17:36:14Z",
   "files": {
    "validate": "19/19",
    "featurize": "50/50",
-   "femto": "209/209",
+   "femto": "295/295",
    "gate": "20/20",
    "router": "37/37",
    "emit": "4/4",
    "build": "31/31",
    "claims": "32/32",
-   "claims-fold": "19/19"
+   "claims-fold": "19/19",
+   "claims-stitch": "17/17"
   },
-  "note": "round 6: femto.mjs (FMT4 router), featurize.mjs (three views) and build.mjs (two lines) were gated from scratch (clean, nothing baselined; the first femto run left 3 survivors, fixed in the code or the tests before the seal); claims-fold.mjs keeps its round-5 gate (19/19, byte-identical); validate, gate, router, emit, claims are byte-identical to the round-2 gated copies (cmp)"
+  "note": "round 7: femto.mjs (FMT5 stitch added to the FMT1-4 kernel) was re-gated from scratch (clean, nothing baselined; the first run left 6 survivors, fixed in the code or the tests before the seal: two equivalent loop-bound mutants removed by building the latent and the mean with Array.from/reduce, two equivalent length guards removed in favour of the final length test + zero-padded copies, the orthogonality tolerance made a power of two so a test can sit exactly on it, and a missing H = 255 edge test); claims-stitch.mjs (new, C12-C13) gated 17/17; featurize, build, validate, gate, router, emit, claims, claims-fold are byte-identical to their gated round-6 copies (git diff)"
  }
 }

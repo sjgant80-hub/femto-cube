@@ -1,0 +1,91 @@
+{
+ "note": "post-hoc, round 7: raw (ungated) femto answers on the sealed test items, per lane; stitchOnly = right where the stitch is right and the arm wrong, armOnly = the reverse; p = exact two-sided sign test on those disagreements. Not a claim.",
+ "commit": {
+  "n": 240,
+  "raw": {
+   "stitch": 103,
+   "voteViews": 104,
+   "identity": 94,
+   "seeds": 102,
+   "router6": 100,
+   "vote6": 106,
+   "r4": 109
+  },
+  "vs": {
+   "voteViews": {
+    "stitchOnly": 12,
+    "armOnly": 13,
+    "p": 1
+   },
+   "identity": {
+    "stitchOnly": 13,
+    "armOnly": 4,
+    "p": 0.049
+   },
+   "seeds": {
+    "stitchOnly": 16,
+    "armOnly": 15,
+    "p": 1
+   },
+   "router6": {
+    "stitchOnly": 16,
+    "armOnly": 13,
+    "p": 0.7111
+   },
+   "vote6": {
+    "stitchOnly": 13,
+    "armOnly": 16,
+    "p": 0.7111
+   },
+   "r4": {
+    "stitchOnly": 21,
+    "armOnly": 27,
+    "p": 0.4709
+   }
+  }
+ },
+ "scaffold": {
+  "n": 96,
+  "raw": {
+   "stitch": 76,
+   "voteViews": 75,
+   "identity": 74,
+   "seeds": 77,
+   "router6": 73,
+   "vote6": 81,
+   "r4": 87
+  },
+  "vs": {
+   "voteViews": {
+    "stitchOnly": 4,
+    "armOnly": 3,
+    "p": 1
+   },
+   "identity": {
+    "stitchOnly": 5,
+    "armOnly": 3,
+    "p": 0.7266
+   },
+   "seeds": {
+    "stitchOnly": 11,
+    "armOnly": 12,
+    "p": 1
+   },
+   "router6": {
+    "stitchOnly": 6,
+    "armOnly": 3,
+    "p": 0.5078
+   },
+   "vote6": {
+    "stitchOnly": 5,
+    "armOnly": 10,
+    "p": 0.3018
+   },
+   "r4": {
+    "stitchOnly": 4,
+    "armOnly": 15,
+    "p": 0.0192
+   }
+  }
+ }
+}

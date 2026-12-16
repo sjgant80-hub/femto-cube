@@ -41,6 +41,38 @@
     $('foldclaims').innerHTML = '<table><thead><tr><th>#</th><th>Sealed claim</th><th class="num">Measured</th><th class="num">Bar</th><th>Result</th></tr></thead><tbody>' + F.verdicts.map((x) => `<tr><td>${x.id}</td><td>${esc(x.claim)}</td><td class="num">${x.id === 'C11' ? x.value + ' B' : (x.value >= 0 ? '+' : '') + x.value + ' decisions'}</td><td class="num">${x.id === 'C11' ? '≤ ' + x.bar + ' B' : x.id === 'C10' ? '≥ +1' : '≥ +' + x.bar}</td><td><span class="tag ${x.pass ? 'pass' : 'fail'}">${x.pass ? 'PASS' : 'FAIL'}</span></td></tr>`).join('') + '</tbody></table>';
     $('foldnote').innerHTML = D.foldnote.map((x) => `<p style="margin:.3em 0">${esc(x)}</p>`).join('');
   }
+  // ---------- round 7: the stitch ----------
+  if (D.stitch) {
+    const S = D.stitch, lane3 = (x) => x.perLane.commit + ' / ' + x.perLane.scaffold + ' / ' + x.perLane.config;
+    const srow = (name, x, note) => `<tr><td>${esc(name)}</td><td class="num"><b>${x.correct}</b> / 400</td><td class="num">${lane3(x)}</td><td class="num">${x.bytes} B</td><td>${esc(note)}</td></tr>`;
+    const F = D.fold;
+    $('stitchtable').innerHTML = '<table><thead><tr><th>Arm (same 400 sealed decisions, same three members per lane unless said)</th><th class="num">Right</th><th class="num">commit / scaffold / config</th><th class="num">Femto bytes</th><th>Built as</th></tr></thead><tbody>' +
+      srow('Rotation-stitch (shipped)', S.stitch, S.rows.stitch.structure) + srow('Commit-lane vote, same members', S.voteViews, S.rows.voteViews.structure) + srow('Shared latent, identity map', S.identity, S.rows.identity.structure) +
+      srow('Round 6 entropy router, same members', S.router6, S.rows.router6.structure) + srow('Stitch of three same-view seeds (diagnostic)', S.seeds, S.rows.seeds.structure) +
+      srow('Round 6 vote: three same-view seeds', F.vote, 'three seeds of the plain-words femto, answers averaged') + srow('Round 4 single femtos (best single)', F.single, 'one full-size femto per lane') +
+      `<tr><td>Unshrunk GPU teachers answering directly (the ceiling)</td><td class="num"><b>${F.teachers.correct}</b> / 400</td><td class="num">${lane3(F.teachers)}</td><td class="num">–</td><td>no size limit, no gate</td></tr>` +
+      `<tr><td>Frontier model (blind, recorded)</td><td class="num"><b>${fr.correct}</b> / 400</td><td class="num">–</td><td class="num">–</td><td>the denominator of C1; the bar is 85% of it = ${Math.ceil(0.85 * fr.correct)}</td></tr></tbody></table>`;
+    $('stitchclaims').innerHTML = '<table><thead><tr><th>#</th><th>Sealed claim</th><th class="num">Measured</th><th class="num">Bar</th><th>Result</th></tr></thead><tbody>' + S.verdicts.map((x) => `<tr><td>${x.id}</td><td>${esc(x.claim)}</td><td class="num">${x.value >= 0 ? '+' : ''}${x.value}</td><td class="num">≥ +${x.bar}</td><td><span class="tag ${x.pass ? 'pass' : 'fail'}">${x.pass ? 'PASS' : 'FAIL'}</span></td></tr>`).join('') + '</tbody></table>';
+    $('stitchnote').innerHTML = D.stitchnote.map((x) => `<p style="margin:.3em 0">${esc(x)}</p>`).join('');
+  }
+  const VIEWN = ['words', 'word order', 'characters only', 'surface'], n2 = (a) => '[' + a.map((v) => v.toFixed(2)).join(', ') + ']';
+  function traceStitch() {
+    const lane = $('stitchlane').value, m = models[lane], text = $('stitchtext').value, labels = M.gate.LANE_LABELS[lane];
+    if (!m || !m.faces) { $('stitchtrace').innerHTML = '<p class="mut">This lane does not ship a stitch.</p>'; return; }
+    const H = m.H, rows = m.members.map((x, j) => {
+      const idx = M.featurize.viewFeatures(m.faces[j], text, x.D), a = Array.from(x.b1, (b, q) => idx.reduce((t, i) => t + x.w1[i * H + q], b) * x.s1);
+      const c = Array.from({ length: H }, (_, k) => a.reduce((t, v, q) => t + m.rots[j][k * H + q] * v, 0)), own = M.femto.predict(x, idx);
+      return { view: VIEWN[m.faces[j]], a, c, own, ownProbs: own.probs };
+    });
+    const u = Array.from({ length: H }, (_, k) => rows.reduce((t, r) => t + r.c[k], 0) / rows.length), h = u.map((v) => Math.max(0, v));
+    const fin = M.femto.predict(m, [], text), vote = labels.map((_, k) => rows.reduce((t, r) => t + r.ownProbs[k], 0) / rows.length), vtop = vote.indexOf(Math.max(...vote));
+    $('stitchtrace').innerHTML = '<table><thead><tr><th>Member (view)</th><th>its latent (4 numbers)</th><th>carried by its rotation</th><th>its own answer (not used)</th></tr></thead><tbody>' +
+      rows.map((r) => `<tr><td>${esc(r.view)}</td><td class="mono">${n2(r.a)}</td><td class="mono">${n2(r.c)}</td><td>${esc(labels[r.own.top])} <span class="mut">(p ${r.own.p.toFixed(2)})</span></td></tr>`).join('') + '</tbody></table>' +
+      `<p>Shared latent = mean of the carried latents: <span class="mono">${n2(u)}</span> → ReLU <span class="mono">${n2(h)}</span> → shared head → <b>${esc(labels[fin.top])}</b> <span class="mut">(p ${fin.p.toFixed(2)})</span>.</p>
+      <p>The commit-lane vote of the same three members would say <b>${esc(labels[vtop])}</b> <span class="mut">(p ${vote[vtop].toFixed(2)})</span>. ${labels[fin.top] === labels[vtop] ? 'Same answer here.' : 'They disagree here.'} Over the 400 sealed decisions: stitch ${D.stitch.stitch.correct}, vote ${D.stitch.voteViews.correct}.</p>`;
+  }
+  $('stitchrun').onclick = traceStitch;
+  traceStitch();
   $('gapnote').innerHTML = D.gapnote.map((x) => `<p style="margin:.3em 0">${esc(x)}</p>`).join('');
   $('limitbox').innerHTML = '<ul style="margin:0;padding-left:1.1em">' + D.limits.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
   $('bp').innerHTML = '<table><thead><tr><th>Vertex</th><th>Part</th><th>What it is</th><th class="num">Bytes</th></tr></thead><tbody>' + D.blueprint.map((r) => `<tr><td class="mono">${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="num">${r[3]}</td></tr>`).join('') + '</tbody></table>';
