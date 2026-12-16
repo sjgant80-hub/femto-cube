@@ -1,0 +1,41 @@
+/* femto.css — what the house kit does not carry: the build runner, the arm tables and the cube drawing, in house tokens */
+.hero{min-height:0}
+.hero .wrap{padding-block:clamp(40px,8vh,84px) clamp(48px,8vh,84px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{max-width:12ch;font-size:clamp(40px,6.4vw,84px)}
+.hero .glass{margin-top:0;background:linear-gradient(180deg,rgba(7,18,29,.92),rgba(4,11,19,.94));backdrop-filter:blur(6px)}
+.live-out{max-height:min(54vh,520px);overflow:auto;margin-top:14px;padding-right:4px}
+.live-out::-webkit-scrollbar{width:6px}.live-out::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.glass .row select{min-width:150px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;color:var(--soft)}
+th{font:500 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+td b{color:var(--ink)}
+td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+.tag.pass,.tag.ACCEPT{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.fail,.tag.REJECT{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+.tag.def{color:var(--gold);border:1px solid rgba(255,207,106,.34)}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;border-bottom:1px solid var(--line2);padding:10px 0;font-size:13px}
+.step .in{color:var(--muted);font-size:12.5px;word-break:break-word}
+.box{border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:rgba(2,7,12,.5)}
+.box h3{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font:500 12px var(--mono);color:var(--soft)}
+.mut,small{color:var(--muted)}
+.win.flat .wn{color:var(--soft)}.win.neg .wn{color:var(--red)}
+.wins{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats{margin-top:48px;padding-top:40px}
+.glass textarea{min-height:64px}
+details.honest.wide{max-width:1080px}
+details.honest .in table{color:var(--soft)}
+details.honest .in h3{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:18px 0 6px}
+details.honest .in ol,details.honest .in ul{margin:0 0 10px;padding-left:1.2em}
+details.honest .in li{margin:6px 0}
+details.honest .in pre{background:rgba(2,7,12,.6);border:1px solid var(--line2);border-radius:10px;padding:12px;overflow:auto}
+.cube-v{fill:#0a1826;stroke:#4f6a7d;stroke-width:1.5}.cube-v.on{fill:#0f3b36;stroke:var(--cyan);stroke-width:2.5}
+.cube-e{stroke:#244154;stroke-width:2}.cube-e.on{stroke:var(--cyan);stroke-width:4}
+.cube-g{fill:#2b2410;stroke:var(--gold);stroke-width:2}.cube-g.on{fill:#5a4818}
+svg text{font-family:var(--sans);fill:var(--soft)}
+.facet{left:var(--gut)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero h1{max-width:14ch}.wins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.eyebrow{letter-spacing:.16em}.step{grid-template-columns:1fr}.hero .wrap{padding-block:28px 56px}.live-out{max-height:46vh}}

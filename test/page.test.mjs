@@ -45,3 +45,10 @@ test('headless: the page code reproduces the sealed numbers', () => {
   assert.equal(D.sheet.length, 80);
   assert.ok(M.router.topology().ok);
 });
+test('the house standard ship gate passes: crystal hero, receipts with sources, a stack, a glass, honest expanders, both credits, no price', async () => {
+  const { check } = await import('../vendor/house/standard.mjs');
+  const r = check(html);
+  assert.ok(r.pass, JSON.stringify(r.rules.filter((x) => !x.pass)));
+  assert.ok(html.includes('Powered by the Konomi architecture, created by Thomas Frumkin.'));
+  assert.ok(html.includes('DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.'));
+});

@@ -17,9 +17,6 @@
   const passN = v.filter((x) => x.pass).length;
   const sw = R.metrics.swarm, fr = R.metrics.frontier;
   const swAcc = sw.correct / sw.total, frAcc = fr.correct / fr.total;
-  const klass = passN === v.length ? 'pass' : byId.C1.pass ? 'mixed' : 'fail';
-  $('verdict-box').innerHTML = `<div class="verdict ${klass}"><div class="big">${pct(byId.C1.value)} <span style="font-size:1rem;font-weight:600">of a frontier model's correctness — ${byId.C1.pass ? 'bar of 85% met' : 'bar of 85% MISSED'}</span></div>
-    <p style="margin:.4em 0 0">On the 400 decisions of the defined build the swarm got <b>${sw.correct}</b> right (${pct(swAcc)}); the frontier model got <b>${fr.correct}</b> (${pct(frAcc)}). Whole builds finished exactly right: swarm <b>${sw.strict}</b> of ${sw.builds}, frontier <b>${fr.strict}</b> of ${fr.builds} (${pct(byId.C2.value)} — bar 70%: ${byId.C2.pass ? 'met' : 'MISSED'}). ${passN} of ${v.length} sealed claims pass.</p></div>`;
   $('claims').innerHTML = '<table><thead><tr><th>#</th><th>Sealed claim</th><th class="num">Measured</th><th class="num">Bar</th><th>Result</th></tr></thead><tbody>' + v.map((x) => {
     const val = x.id === 'C1' || x.id === 'C2' ? pct(x.value) : x.id === 'C4' ? x.value + ' B' : x.id === 'C3' || x.id === 'C6' ? (x.value >= 0 ? '+' : '') + (100 * x.value).toFixed(1) + ' pts' : x.id === 'C5' || x.id === 'C7' ? (x.value ? 'yes' : 'no') : x.value;
     const bar = x.id === 'C1' || x.id === 'C2' ? pct(x.bar) : x.id === 'C4' ? '≤ ' + x.bar + ' B' : x.id === 'C3' || x.id === 'C6' ? '≥ 0' : 'yes';
@@ -102,7 +99,7 @@
     drawCube(onV, onE);
     const ans = (lane, i) => (lane === 'commit' ? truth && truth.types[i] : lane === 'scaffold' ? truth && truth.scaffold : truth && truth.defect);
     const fAns = (lane, i) => (!ids ? null : lane === 'commit' ? D.frontier.commit[ids.commit[i]] : lane === 'scaffold' ? D.frontier.scaffold[ids.scaffold] : D.frontier.config[ids.config]);
-    let html = '<div class="card"><h3 style="margin-top:0">Trace — what each tiny model said, and what the gate did</h3>';
+    let html = '<div class="box"><h3>Trace — what each tiny model said, and what the gate did</h3>';
     r.steps.forEach((s, i) => {
       const li = s.step.startsWith('commit') ? +s.step.split('#')[1] : 0;
       const t = truth ? ans(s.lane, li) : null, fa = fAns(s.lane, li);
@@ -110,7 +107,7 @@
       html += `<div class="step"><div><b>${esc(s.step)}</b><br><span class="mut">${s.lane}</span></div><div><div class="in">${esc(String(s.input).replace(/\s+/g, ' ').slice(0, 150))}</div>
         <div>femto says <b>${esc(s.out ? s.out.label : '—')}</b> <span class="mut">(p ${s.out ? s.out.p.toFixed(2) : '–'}, margin ${s.out ? s.out.margin.toFixed(2) : '–'}${taus[s.lane] ? ', floor ' + taus[s.lane] : ''})</span> → gate ${verdictTag(s.verdict)} ${s.findings.map((f) => `<span class="pill">${esc(f)}</span>`).join('')}${mark}${fa ? ` <span class="mut">frontier said ${esc(fa)}</span>` : ''}</div></div></div>`;
     });
-    html += '</div><div class="card"><h3 style="margin-top:0">What the cube built</h3>';
+    html += '</div><div class="box"><h3>What the cube built</h3>';
     if (r.artifacts) {
       const a = r.artifacts;
       html += `<p><b>Files:</b> ${a.files.map((f) => `<span class="pill mono">${esc(f)}</span>`).join('')}</p><p><b>Release:</b> <span class="tag def">${esc(a.release.bump)}</span></p><p><b>Changelog</b></p><pre>${esc(a.release.changelog || '(no accepted types)')}</pre><p><b>Manifest:</b> ${esc(a.manifest.file)} → <b>${esc(a.manifest.status)}</b>${a.manifest.defect ? ' (' + esc(a.manifest.defect) + ')' : ''}</p>`;
@@ -129,6 +126,17 @@
   $('run1').onclick = () => { const i = +$('pick').value; loadBuild(i); renderRun(sheet[i].task, sheet[i].truth, sheet[i].ids); $('runstat').textContent = 'ran ' + sheet[i].id; };
   $('runc').onclick = () => { renderRun({ brief: $('brief').value, config: $('config').value, changes: $('changes').value.split('\n').map((x) => x.trim()).filter(Boolean) }, null, null); $('runstat').textContent = 'ran your version'; };
   loadBuild(0);
+  // ---------- the house kit: the crystal lit by the sealed claims, the motion, and the first build already running ----------
+  const claimsAll = [...R.verdicts, ...(D.cube ? D.cube.verdicts : [])];
+  const crystal = M.crystal.mount($('crystal'), { energy: 0.9 });
+  if (crystal) {
+    crystal.setFaces(Array.from({ length: 32 }, (_, i) => (claimsAll[i] ? (claimsAll[i].pass ? 1 : 3) : 0)));
+    crystal.onHover((i) => { const c = claimsAll[i]; $('facet').innerHTML = c ? `<b>${c.id}</b> · ${c.pass ? 'passed' : 'FAILED'} · ${esc(c.claim)}` : 'Hover a face: each is one sealed claim.'; });
+    M.house.bindScroll(crystal);
+  }
+  M.house.reveal(document); M.house.light(document);
+  document.querySelectorAll('.stat .n .now, .stat .n .bad').forEach((el) => M.house.count(el, el.textContent));
+  $('run1').click();
 
   // ---------- run all 80, score live ----------
   $('runall').onclick = () => {
@@ -143,7 +151,7 @@
       deferred += r.answers.types.filter((t) => t === null).length + (r.answers.scaffold === null) + (r.answers.defect === null);
     }
     const same = sc === sw.correct && sStrict === sw.strict && fc === fr.correct && fStrict === fr.strict;
-    $('allout').innerHTML = `<div class="card"><h3 style="margin-top:0">Live score, computed just now in this tab</h3><table><thead><tr><th></th><th class="num">Decisions right (of ${st})</th><th class="num">Whole builds exact (of ${sheet.length})</th></tr></thead><tbody>
+    $('allout').innerHTML = `<div class="box"><h3>Live score, computed just now in this tab</h3><table><thead><tr><th></th><th class="num">Decisions right (of ${st})</th><th class="num">Whole builds exact (of ${sheet.length})</th></tr></thead><tbody>
       <tr><td><b>Femto swarm + gate</b></td><td class="num">${sc} (${pct(sc / st)})</td><td class="num">${sStrict}</td></tr>
       <tr><td><b>Frontier model</b> (recorded answers)</td><td class="num">${fc} (${pct(fc / ft)})</td><td class="num">${fStrict}</td></tr></tbody></table>
       <p>Ratio swarm / frontier: <b>${pct(sc / fc)}</b>. Wrong answers the gate let through: ${silent}. Decisions the gate deferred: ${deferred}.</p>

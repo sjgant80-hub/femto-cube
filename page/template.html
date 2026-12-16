@@ -2,210 +2,173 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>femto-cube — a whole small build, done by three kilobyte models, in this tab</title>
-<meta name="description" content="A swarm of tiny kilobyte models plus a deterministic router and a verify-gate, one cube, one HTML page, no server. It completes a defined build and says honestly how it scored against a frontier model.">
+<meta name="description" content="A cube of tiny models plus a deterministic router and a verify-gate: one HTML page, no server. Eight sealed rounds against a frontier model, reds kept.">
+<meta name="theme-color" content="#02070c">
 <style>
-:root{--bg:#fbfaf7;--fg:#1c1b19;--mut:#6b675f;--line:#dcd8cf;--card:#fff;--acc:#1f5f8b;--ok:#17703a;--okbg:#e6f4ea;--bad:#a4281d;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4de;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:var(--acc)}a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
-header,main,footer{max-width:1040px;margin:0 auto;padding:0 20px}
-header{padding-top:28px}
-h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}
-h2{font-size:1.45rem;margin:2.2em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
-h3{font-size:1.1rem;margin:1.4em 0 .3em}
-p{margin:.6em 0}small,.mut{color:var(--mut)}
-nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:.92rem}
-.lede{font-size:1.15rem;max-width:62ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
-.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.verdict{border-radius:10px;padding:14px 18px;margin:16px 0;border:1px solid}
-.verdict.pass{background:var(--okbg);border-color:#9ccfae}.verdict.fail{background:var(--badbg);border-color:#e3a39d}.verdict.mixed{background:var(--warnbg);border-color:#e6c27a}
-.big{font-size:2rem;font-weight:700;line-height:1.1}
-table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{font-weight:600;background:#f4f1ea}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.tag{display:inline-block;border-radius:5px;padding:1px 7px;font-size:.8rem;font-weight:700;font-family:var(--mono)}
-.tag.pass,.tag.ACCEPT{background:var(--okbg);color:var(--ok)}.tag.fail,.tag.REJECT{background:var(--badbg);color:var(--bad)}.tag.def{background:var(--warnbg);color:var(--warn)}
-.mono{font-family:var(--mono);font-size:.88rem}
-button{font:inherit;font-weight:600;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
-button.sec{background:#fff;color:var(--acc)}button:disabled{opacity:.5;cursor:default}
-select,textarea,input[type=text]{font:inherit;border:1px solid #b9b4a8;border-radius:8px;padding:7px 9px;width:100%;background:#fff;color:var(--fg)}
-textarea{font-family:var(--mono);font-size:.85rem;min-height:120px}
-label{display:block;font-weight:600;margin:.7em 0 .2em}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-svg text{font-family:system-ui,sans-serif}
-.cube-v{fill:#fff;stroke:#7d786d;stroke-width:1.5}.cube-v.on{fill:#d7ebf7;stroke:var(--acc);stroke-width:2.5}
-.cube-e{stroke:#c7c2b6;stroke-width:2}.cube-e.on{stroke:var(--acc);stroke-width:4}
-.cube-g{fill:#fff3d6;stroke:#b8860b;stroke-width:2}.cube-g.on{fill:#ffd978}
-pre{background:#f4f1ea;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;font-size:.85rem}
-code{font-family:var(--mono);font-size:.9em;background:#f4f1ea;padding:1px 4px;border-radius:4px}
-.step{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;border-bottom:1px solid var(--line);padding:8px 0}
-.step .in{color:var(--mut);font-size:.88rem;word-break:break-word}
-details summary{cursor:pointer;font-weight:600}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:2px 4px 2px 0;font-size:.85rem;background:#fff}
-ol.steps{padding-left:1.2em}ol.steps li{margin:.5em 0}
-.honest{border-left:5px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
-footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/*HOUSE_CSS*/
+/*FEMTO_CSS*/
 </style>
 </head>
 <body>
-<header>
-  <div class="mut mono">femto-cube · round 8 of a sealed experiment · rounds 1 to 7 are kept</div>
-  <h1>A whole small build, done by <span style="color:var(--acc)">three kilobyte models</span> — in this tab.</h1>
-  <p class="lede">No server. No GPU. No account. Three tiny expert models (a few kilobytes each) read a project brief, a package file and three change messages; a plain-rules router moves their answers around a cube; a gate at the centre checks every answer before anything uses it. The result is the scaffold, the version bump, the changelog and a manifest verdict. Below: the live demo, and — measured honestly against a frontier model — how well it really did.</p>
-  <nav class="toc" aria-label="Sections"><a href="#verdict">Result</a><a href="#cubes">Round 8: the cube</a><a href="#demo">Try it</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#adopt">Adoption</a><a href="#limits">Limits</a><a href="#verify">Verify it yourself</a></nav>
-</header>
-<main>
-
-<section id="verdict" aria-labelledby="verdict-h">
-  <h2 id="verdict-h">The sealed result</h2>
-  <div id="verdict-box"></div>
-  <p class="mut">This is <b>round 8</b>. The claim and the C1–C7 bars are word-for-word the ones sealed for round 1, which missed, and rounds 2 to 7, which missed again; each round was sealed again — with something changed — before any model of that round was scored on its test or any frontier answer was read (all eight seals are in the repository). Round 4 changed the femto itself. Rounds 5 and 6 changed how femtos are <b>composed</b>; round 7 tried a mechanism from outside the estate (a rotation into a shared latent) and named its own cause for failing: the views were not independent. <b>Round 8 fixes that cause and builds the whole design</b> — independent observations, joint training, an entropy-surface combine, the cube as the real topology — on a <b>fresh test</b>, and measures what each piece was worth. A bar that was missed stays red. Nothing on this page was tuned to look better after the run.</p>
-  <h3>The eight rounds, side by side</h3>
-  <div id="rounds"></div>
-  <div id="claims"></div>
-  <h3>Lane by lane (held-out test sets)</h3>
-  <div id="lanes"></div>
-</section>
-
-<section id="cubes" aria-labelledby="cubes-h">
-  <h2 id="cubes-h">Round 8: the full cube (sealed claims C14–C18)</h2>
-  <p><b>What changed, in plain words.</b> Round 7 combined small models in a shared space, as a 2026 paper by <b>Balestriero &amp; LeCun</b> (Brown / NYU / AMI Labs, “Proving and Improving the Platonic Representation Hypothesis with JEPAs”, <a href="https://arxiv.org/abs/2610.39302">arXiv 2610.39302</a>) suggests — and it tied a plain vote. Its own post-mortem named the cause: that paper needs <b>good views</b>, two <i>independent</i> observations of one thing, and round 7's models only re-read one string. Round 8 gives them genuinely different observations of the same commit, trains them <b>together</b> instead of aligning them afterwards, combines them with an <b>entropy-surface rule</b> (GEP, <b>Gary W. Floyd</b>: coast while the surface is flat, intervene when it steepens), and wires them as a real <b>cube</b> (the Konomi topology, <b>Thomas Frumkin</b>). Each piece is switched off in turn to measure what it was worth.</p>
-  <h3>How the cube works, step by step</h3>
-  <ol class="steps">
-    <li><b>One commit, five observations.</b> The subject line; the files it touched; the shape of the change (how many files, docs / tests / CI / lock files); the first lines of the body; and whether a bot or a person wrote it. Different sources, not re-readings of one text.</li>
-    <li><b>Eight vertices.</b> Each reads one observation (the subject is also read three ways: words, characters, order). Each squeezes it into eight numbers, its <i>latent</i>.</li>
-    <li><b>Trained together.</b> One shared head must decode the mean latent <i>and</i> every vertex's latent alone, and along each of the cube's 12 edges a small predictor must predict the neighbour's latent — so the eight land in one space by construction, not by rotation afterwards.</li>
-    <li><b>The entropy surface.</b> At run time each vertex's latent is decoded alone; how unsure it is (its entropy) is its height on the surface; the gradient is how far it sits from its three cube neighbours.</li>
-    <li><b>The centre coasts or intervenes.</b> Flat surface: the plain mean, nothing to do. Steep surface: weights from entropy and gradient — an unsure vertex, or one its neighbours disagree with, counts for less.</li>
-    <li><b>Decode once, then the gate.</b> The shared head answers; the gate at the centre checks it exactly as in every round.</li>
-  </ol>
-  <h3>The arms, side by side (same 400 sealed decisions, fresh test)</h3>
-  <div id="cubetable"></div>
-  <div id="cubeclaims"></div>
-  <h3>What each piece was worth</h3>
-  <div id="cubepieces"></div>
-  <h3>How independent are the views?</h3>
-  <div id="cubeindep"></div>
-  <div class="honest" id="cubenote"></div>
-  <h3>Watch a cube decide, on a real record</h3>
-  <div class="card">
-    <label for="cuberec">A commit record (subject ␟ files ␟ body ␟ author)</label>
-    <textarea id="cuberec" style="min-height:70px"></textarea>
-    <div class="row"><button id="cuberun">Trace it</button><button id="cubepick" class="sec">Load another sealed commit</button></div>
-    <div id="cubetrace" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="demo" aria-labelledby="demo-h">
-  <h2 id="demo-h">Try it — run the build in your browser</h2>
-  <p>Pick one of the 80 sealed builds, or type your own. Everything below runs on <b>this page</b>: the same kernels that were mutation-gated, the same three femto files. Switch off your wifi — it still works.</p>
-  <div class="card">
-    <div class="row"><label for="pick" style="margin:0">Sealed build</label>
-      <select id="pick" style="max-width:260px"></select>
-      <button id="run1">Run this build</button>
-      <button id="runall" class="sec">Run all 80 and score them</button>
-      <span id="runstat" class="mut" role="status" aria-live="polite"></span></div>
-    <div class="grid g2">
-      <div><label for="brief">1 · Project brief</label><textarea id="brief" style="min-height:90px"></textarea></div>
-      <div><label for="changes">3 · Change messages (one per line)</label><textarea id="changes" style="min-height:90px"></textarea></div>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one sealed claim: cyan when it passed, red when it failed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">AI Native Solutions · femto-cube</p>
+        <h1>Three tiny models. <em>One whole build.</em></h1>
+        <p class="sub">A cube of kilobyte models reads a brief, a package file and three commits, and the gate checks every answer. It runs in your tab. Round 8 scored <b>76.5%</b> of a frontier model against an 85% bar: red, kept.</p>
+        <div class="cta"><a class="btn primary" href="#result">The numbers ↓</a><a class="btn ghost" href="#cubes-live">Watch the cube decide</a></div>
+      </div>
+      <div class="glass" id="live">
+        <h3>A whole build, running here</h3>
+        <p class="hint">Pick one of 80 sealed builds. Five decisions, each checked by the gate.</p>
+        <div class="row">
+          <label for="pick">Sealed build<select id="pick"></select></label>
+          <button id="run1" class="btn primary" type="button">Run it</button>
+          <button id="runall" class="btn ghost" type="button">Score all 80</button>
+        </div>
+        <p class="out" id="runstat" role="status" aria-live="polite"></p>
+        <div class="live-out" id="out" aria-live="polite"></div>
+      </div>
     </div>
-    <label for="config">2 · Package file (JSON)</label><textarea id="config"></textarea>
-    <div class="row"><button id="runc" class="sec">Run my edited version</button><small class="mut">Edit any box, then run. Break the JSON on purpose and watch the gate.</small></div>
   </div>
-  <div id="out" aria-live="polite"></div>
-  <div id="allout"></div>
-</section>
+  <p class="facet" id="facet" aria-live="polite">Hover a face: each is one sealed claim.</p>
+</header>
 
-<section id="cube" aria-labelledby="cube-h">
-  <h2 id="cube-h">The cube</h2>
-  <p>Eight parts at the corners, twelve wires along the edges, one gate at the centre. Parts and wires light up as the build runs.</p>
-  <div class="card"><svg id="cubesvg" viewBox="0 0 640 400" role="img" aria-label="A cube: eight vertices, twelve edges, a gate at the centre" style="width:100%;height:auto"></svg><div id="cubeinfo" class="mut"></div></div>
-</section>
-
-<section id="start" aria-labelledby="start-h">
-  <h2 id="start-h">Start here</h2>
-  <ol class="steps">
-    <li><b>Press “Run this build”.</b> Build 1 is loaded. You will see five decisions: the type of each of three changes, the project scaffold, and whether the package file is valid.</li>
-    <li><b>Read the trace.</b> Each row is one tiny model's answer with its confidence, then the <b>gate's verdict</b>: <span class="tag ACCEPT">ACCEPT</span> means the answer passed the checks and may be used; <span class="tag REJECT">REJECT</span> means it is <i>deferred</i> — nothing downstream touches it.</li>
-    <li><b>See what it built.</b> The file list, the version bump (<code>minor</code>, <code>patch</code>, <code>none</code>, or <code>hold</code> when the package file is broken), the changelog and the manifest verdict.</li>
-    <li><b>Break it.</b> Delete a quote in the package file, or write a brief that mixes python and npm. Watch the gate refuse.</li>
-    <li><b>Press “Run all 80”.</b> The page scores the whole sealed sheet against the real answers <i>and</i> against the frontier model's recorded answers, live, and checks that it reproduces the sealed numbers.</li>
-  </ol>
-</section>
-
-<section id="how" aria-labelledby="how-h">
-  <h2 id="how-h">How it works</h2>
-  <h3>The idea in one paragraph</h3>
-  <p>Most of what a software shop does all day is <b>small, decidable questions</b>: what kind of change is this, which project template does this brief need, is this config valid. You do not need a 70-billion-parameter model for those — you need a few kilobytes that have seen enough examples, <i>and a checker that does not trust them</i>. The big model is kept for the open-ended remainder. This page is the first, bounded proof that the split works.</p>
-  <h3>One build, step by step</h3>
-  <ol class="steps">
-    <li><b>Vertex 0 · featurize.</b> Turns text into a set of hashed word/shape features. No model.</li>
-    <li><b>Vertices 1, 2, 4 · three femtos.</b> Commit-type expert, scaffold expert, config-shape expert. Each is an int8 table of weights, 4–16 KB, one multiply-add per active feature.</li>
-    <li><b>The 12 edges · a deterministic router.</b> A fixed table of typed wires. A payload may only travel an edge that carries its kind. No LLM decides where anything goes.</li>
-    <li><b>The centre · the gate.</b> Every femto answer is judged before use: a closed label set, a confidence floor, and — for two lanes — an <i>independent</i> check the femto does not share (the exact config validator; a python-vs-javascript contradiction scan). Any finding refuses.</li>
-    <li><b>Vertices 3, 5, 6, 7 · plain rules.</b> Template (scaffold → files + changelog), semver (types → bump), manifest, assemble.</li>
-  </ol>
-  <h3>Where the kilobytes came from</h3>
-  <p>A GPU was rented <b>once</b>, for minutes, to fine-tune one open-weight <i>teacher</i> per lane on public or synthetic data. The teachers' answers were then <b>distilled</b> into the femtos on an ordinary laptop CPU, and the GPU was switched off. At run time there is no GPU, no server, and no per-use cost. <span id="gpucost"></span></p>
-  <h3>The 90 / 10 split</h3>
-  <p>The femtos handle the structured, decidable part — for free, verified, on your own machine. Anything the gate refuses is <i>deferred</i>: in a full dev-shop it goes to one larger generator for the open-ended 10%. <b>This v0 does not load that generator</b>; deferred decisions simply score zero, which is the honest, conservative way to count them.</p>
-</section>
-
-<section id="blueprint" aria-labelledby="bp-h">
-  <h2 id="bp-h">Blueprint — organ by organ</h2>
-  <div id="bp"></div>
-  <p class="lede" style="font-size:1rem">Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.<br>Rotation / JEPA mechanism: Balestriero &amp; LeCun (Brown / NYU / AMI Labs, arXiv 2610.39302).</p>
-  <h3>The cube law, applied</h3>
-  <p>Every cube is 8 parts + 12 wirings + 1 gate at the centre, born <b>provisional</b> and retained only when a verifier that is not its maker passes it. Here the verifier is the mutation gate: <span id="gatecount"></span> mutants of the kernels, all killed, nothing excused. The cube's own address is its 12-byte content hash, folded into one integer and carried in LIGHT: <span id="addr" class="mono"></span> <button id="addrbtn" class="sec" style="padding:2px 10px">verify live</button> <span id="addrout" class="mut"></span></p>
-</section>
-
-<section id="adopt" aria-labelledby="adopt-h">
-  <h2 id="adopt-h">Adoption — what this means for a shop</h2>
-  <div class="grid g3">
-    <div class="card"><h3>What it removes</h3><p>Per-call cost and data egress for the routine, decidable questions: triage, templating, config checks. They run on a laptop, a CI runner or a phone.</p></div>
-    <div class="card"><h3>What it keeps honest</h3><p>Nothing a femto says is used until the gate accepts it; refusals are counted, not hidden; the claim was sealed before the run.</p></div>
-    <div class="card"><h3>How to roll it out</h3><ol style="padding-left:1.1em;margin:.3em 0"><li>Pick one narrow lane you already decide by hand.</li><li>Collect examples; mint a femto from them.</li><li>Put an independent check at the gate.</li><li>Run beside the human for a month; count deferrals.</li><li>Only then let it act.</li></ol></div>
+<section class="pad" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result · fresh sealed test</p>
+    <h2 class="claim reveal">Eight rounds, all red. <b>Now we know which part works.</b></h2>
+    <div class="stats" id="receipts"><!--RECEIPTS--></div>
   </div>
-  <p class="mut">To mint your own femto from your own examples, see <a href="https://sjgant80-hub.github.io/fallforgemint/">fallforgemint</a> (the minter this builds on).</p>
 </section>
 
-<section id="fold" aria-labelledby="fold-h">
-  <h2 id="fold-h">Rounds 5, 6 and 7: do the femtos compose, or only vote? (sealed claims C8–C11)</h2>
-  <p>A committee that averages its members cannot beat its members. Round 5 tried a <b>fold</b> (the label is the product of specialists' answers); round 6 gave the members <b>different views</b> and an <b>entropy-gated router</b>; round 7 combined them in a <b>shared latent</b>. All three are held to the same four sealed bars (<code>src/claims-fold.mjs</code>, byte-identical across the rounds): the composed swarm must beat a vote of equal bytes (C8) and round 4's single femtos (C9) by at least 12 of the 400 decisions, beat the unshrunk GPU teachers (C10), and do it fairly at equal bytes (C11). The table below is round 7; rounds 5 and 6 are in <code>rounds/r5/</code>, <code>rounds/r6/</code> and in the note.</p>
-  <div id="foldtable"></div>
-  <div id="foldclaims"></div>
-  <div class="honest" id="foldnote"></div>
+<section class="pad alt" id="claims-stack">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">Passes in cyan. <b>Fails in red.</b></h2>
+    <div class="stack reveal" id="claimStack"><!--STACK--></div>
+  </div>
 </section>
 
-<section id="gap" aria-labelledby="gap-h">
-  <h2 id="gap-h">Where the gap is (after the fact — not part of the sealed claim)</h2>
-  <p>These re-runs were done <b>after</b> seeing the round-3 result, swapping one lane at a time for its GPU teacher on the very same 400 decisions of the latest round. They explain the miss; they do <b>not</b> change it. A fix chosen after looking at the test items cannot count — it would need a fresh sealed round on fresh items.</p>
-  <div id="diag"></div>
-  <div class="honest" id="gapnote"></div>
+<section class="pad" id="pieces">
+  <div class="wrap">
+    <p class="kline reveal">What each piece was worth</p>
+    <h2 class="claim reveal">Independent views <b>did the work.</b></h2>
+    <div class="wins reveal" id="wins"><!--WINS--></div>
+  </div>
 </section>
 
-<section id="limits" aria-labelledby="limits-h">
-  <h2 id="limits-h">What this is not (said plainly)</h2>
-  <div class="honest" id="limitbox"></div>
+<section class="pad alt" id="cubes-live">
+  <div class="wrap">
+    <p class="kline reveal">The cube, live</p>
+    <h2 class="claim reveal">Eight vertices. <b>One decision.</b></h2>
+    <div class="glass reveal">
+      <h3>Trace a commit through the cube</h3>
+      <p class="hint">Each vertex reads one observation of the commit. The centre coasts on the plain mean or intervenes, by the entropy surface.</p>
+      <label for="cuberec">A commit record: subject ␟ files ␟ body ␟ author</label>
+      <textarea id="cuberec"></textarea>
+      <div class="row"><button id="cuberun" class="btn primary" type="button">Trace it</button><button id="cubepick" class="btn ghost" type="button">Another sealed commit</button></div>
+      <div class="live-out tw" id="cubetrace" aria-live="polite"></div>
+    </div>
+  </div>
 </section>
 
-<section id="verify" aria-labelledby="verify-h">
-  <h2 id="verify-h">Verify it yourself</h2>
-  <pre>git clone https://github.com/sjgant80-hub/femto-cube
+<section class="pad proof" id="more">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust the page.</span><br><span class="b">Open the proof.</span></h2>
+    <div class="links reveal"><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/RESULT.md">RESULT.md</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/CLAIMS.md">CLAIMS.md</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/SEAL.json">SEAL.json</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube">The repository</a></div>
+
+    <details class="honest wide reveal"><summary>How it works, step by step</summary><div class="in">
+      <h3>One commit through the cube</h3>
+      <ol>
+        <li><b>One commit, five observations.</b> The subject line; the files it touched; the shape of the change (how many files; docs, tests, CI, lock files); the first lines of the body; whether a bot or a person wrote it.</li>
+        <li><b>Eight vertices.</b> Each reads one observation (the subject is also read as characters, order and surface) and squeezes it into eight numbers, its latent.</li>
+        <li><b>Trained together.</b> One shared head decodes the mean latent and every vertex's latent alone; along each of the cube's 12 edges a small predictor predicts the neighbour's latent.</li>
+        <li><b>The entropy surface.</b> Each vertex's latent is decoded alone; its entropy is its height; the gradient is how far it sits from its three cube neighbours.</li>
+        <li><b>The centre coasts or intervenes.</b> Flat surface: the plain mean. Steep surface: weights from entropy and gradient.</li>
+        <li><b>Decode once, then the gate.</b> The shared head answers; the gate checks it. A refused answer is deferred and scores zero.</li>
+      </ol>
+      <h3>Where the kilobytes came from</h3>
+      <p>A GPU was rented once, for minutes, to fine-tune one open-weight teacher per lane on public data. The teachers' answers were distilled into the femtos on a laptop CPU. At run time there is no GPU, no server and no per-use cost. <span id="gpucost"></span></p>
+    </div></details>
+
+    <details class="honest wide reveal"><summary>Start here</summary><div class="in">
+      <ol>
+        <li><b>Press “Run it”.</b> Build 1 is loaded: three commit types, the project scaffold, whether the package file is valid.</li>
+        <li><b>Read the trace.</b> <span class="tag ACCEPT">ACCEPT</span> means the gate let the answer through; <span class="tag REJECT">REJECT</span> means it was deferred.</li>
+        <li><b>Break it.</b> Open “Edit the inputs”, delete a quote in the package file, run your version, and watch the gate refuse.</li>
+        <li><b>Press “Score all 80”.</b> The page scores the whole sealed sheet against the real answers and the frontier's recorded answers, and checks it reproduces the sealed numbers.</li>
+      </ol>
+    </div></details>
+
+    <details class="honest wide reveal"><summary>Edit the inputs and break it</summary><div class="in">
+      <div class="glass" style="margin-top:0">
+        <div class="two"><div><label for="brief">1 · Project brief</label><textarea id="brief"></textarea></div><div><label for="changes">3 · Change records (one per line)</label><textarea id="changes"></textarea></div></div>
+        <label for="config" style="margin-top:12px">2 · Package file (JSON)</label><textarea id="config" style="min-height:110px"></textarea>
+        <div class="row" style="margin-top:12px"><button id="runc" class="btn ghost" type="button">Run my edited version</button></div>
+      </div>
+      <div id="allout"></div>
+    </div></details>
+
+    <details class="honest wide reveal"><summary>The eight rounds, side by side</summary><div class="in"><div class="tw" id="rounds"></div></div></details>
+
+    <details class="honest wide reveal"><summary>Every arm of round 8, and the claims C14–C18</summary><div class="in">
+      <div class="tw" id="cubetable"></div>
+      <h3>Claims C14 to C18</h3><div class="tw" id="cubeclaims"></div>
+      <h3>What each piece was worth</h3><div class="tw" id="cubepieces"></div>
+      <h3>How independent the views are</h3><div class="tw" id="cubeindep"></div>
+      <h3>The notes</h3><div id="cubenote"></div>
+    </div></details>
+
+    <details class="honest wide reveal"><summary>Claims C1 to C7 and the lanes</summary><div class="in">
+      <div class="tw" id="claims"></div><h3>Lane by lane (held-out test sets)</h3><div class="tw" id="lanes"></div>
+    </div></details>
+
+    <details class="honest wide reveal"><summary>Where the gap is</summary><div class="in">
+      <div class="tw" id="diag"></div><div id="gapnote"></div>
+    </div></details>
+
+    <details class="honest wide reveal"><summary>Blueprint — organ by organ</summary><div class="in">
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
+      <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+      <p>The rotation and JEPA mechanism: Balestriero &amp; LeCun, Brown / NYU / AMI Labs, <a href="https://arxiv.org/abs/2610.39302">arXiv 2610.39302</a>.</p>
+      <div class="tw" id="bp"></div>
+      <h3>The cube law, applied</h3>
+      <p>Every cube is 8 parts, 12 wirings and 1 gate at the centre, born provisional and retained only when a verifier that is not its maker passes it. Here the verifier is the mutation gate: <span id="gatecount"></span> mutants of the kernels, all killed, nothing excused. The cube's address is its 12-byte content hash, folded into one integer: <span id="addr" class="mono"></span> <button id="addrbtn" class="btn ghost" type="button">Verify it unfolds</button><span id="addrout"></span></p>
+      <svg id="cubesvg" viewBox="0 0 640 400" role="img" aria-label="A cube: eight vertices, twelve edges, a gate at the centre" style="width:100%;height:auto"></svg><p class="mut" id="cubeinfo"></p>
+    </div></details>
+
+    <details class="honest wide reveal"><summary>Adoption — what this means for a shop</summary><div class="in">
+      <p><b>What it removes.</b> Per-call cost and data egress for routine, decidable questions: triage, templating, config checks. They run on a laptop, a CI runner or a phone.</p>
+      <p><b>What it keeps honest.</b> Nothing a femto says is used until the gate accepts it. Refusals are counted. The claim was sealed before the run.</p>
+      <p><b>How to roll it out.</b> Pick one narrow lane you already decide by hand. Collect examples and mint a femto from them. Put an independent check at the gate. Run beside the human for a month and count deferrals. Then let it act. To mint your own, see <a href="https://sjgant80-hub.github.io/fallforgemint/">fallforgemint</a>.</p>
+    </div></details>
+
+    <details class="honest wide reveal"><summary>Limits — what this is not</summary><div class="in" id="limitbox"></div></details>
+
+    <details class="honest wide reveal"><summary>Verify it yourself</summary><div class="in">
+      <pre>git clone https://github.com/sjgant80-hub/femto-cube
 cd femto-cube
-node --test test/*.test.mjs        # all kernel tests
-node scripts/run.mjs               # re-computes every number on this page from the shipped files
+node --test test/*.test.mjs        # every kernel and page test
+node scripts/run.mjs               # re-computes the sealed numbers from the shipped files
+node scripts/run-cube.mjs          # every arm of round 8
 cat SEAL.json                      # the hashes frozen before any model was trained</pre>
-  <p>The mutation gate (witness) re-runs with <code>node witness.mjs mutate src/&lt;file&gt;.mjs --cap 100000 --timeout 60000 --test node --test test/&lt;file&gt;.test.mjs</code>.</p>
+      <p>The mutation gate re-runs with <code>node witness.mjs mutate src/&lt;file&gt;.mjs --cap 3000 --timeout 90000 --test node --test test/&lt;file&gt;.test.mjs</code>.</p>
+    </div></details>
+  </div>
 </section>
-</main>
+
 <footer>
-  <p><b>Credit.</b> Powered by the Konomi architecture, created by Thomas Frumkin.</p>
-  <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
-  <p>The rotation / JEPA mechanism of rounds 7 and 8 is Balestriero &amp; LeCun, “Proving and Improving the Platonic Representation Hypothesis with JEPAs” (Brown / NYU / AMI Labs, 2026, <a href="https://arxiv.org/abs/2610.39302">arXiv 2610.39302</a>). The cube (8 parts, 12 wires, one resolving centre) and LIGHT are Konomi. The centre gate (born provisional, retained only by a verifier that is not its maker, any finding refuses, deferral is a verdict) and the entropy-surface combine are Gary W. Floyd's DSI / GEP. Training data: public commit history from open-source repositories, public npm package manifests, hand-written briefs.</p>
+  <div class="wrap frow">
+    <div><div class="brand">femto-cube</div>
+      <div class="fnote">Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.<br>Rotation and JEPA mechanism: Balestriero &amp; LeCun, Brown / NYU / AMI Labs (<a href="https://arxiv.org/abs/2610.39302">arXiv 2610.39302</a>).<br>Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a></div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
+  </div>
 </footer>
 <script>/*__DATA__*/</script>
 <script>/*__KERNELS__*/</script>

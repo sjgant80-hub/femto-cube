@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { buildSheet } from './sheet.mjs';
 const R = (f) => new URL('../' + f, import.meta.url);
 const read = (f) => fs.readFileSync(R(f), 'utf8');
-const MODS = [['validate', 'src/validate.mjs'], ['featurize', 'src/featurize.mjs'], ['femto', 'src/femto.mjs'], ['gate', 'src/gate.mjs'], ['router', 'src/router.mjs'], ['emit', 'src/emit.mjs'], ['build', 'src/build.mjs'], ['claims', 'src/claims.mjs'], ['fold12', 'vendor/fold12.mjs']];
+const MODS = [['validate', 'src/validate.mjs'], ['featurize', 'src/featurize.mjs'], ['femto', 'src/femto.mjs'], ['gate', 'src/gate.mjs'], ['router', 'src/router.mjs'], ['emit', 'src/emit.mjs'], ['build', 'src/build.mjs'], ['claims', 'src/claims.mjs'], ['fold12', 'vendor/fold12.mjs'], ['crystal', 'kit/crystal.js'], ['house', 'kit/house.js']];
 
 export function bundle() {
   let out = 'window.FC_M = (function(){ const __m = {};\n';
@@ -102,8 +102,30 @@ export function build() {
     ],
     fit: {},
   };
+  // ---- the house page's static parts: receipts, the claim stack and the wins are baked into the HTML (a reader with scripts off sees them) ----
+  const SRC = 'https://github.com/sjgant80-hub/femto-cube/blob/main/';
+  const V1 = Object.fromEntries(result.verdicts.map((v) => [v.id, v])), V8 = Object.fromEntries(CUBE.verdicts.map((v) => [v.id, v]));
+  const sg = (n) => (n >= 0 ? '+' : '\u2212') + Math.abs(n);
+  const stat = (num, cls, was, lab, href, srcText) => `<div class="stat"><div class="n"><span class="${cls}">${num}</span>${was ? ` <span class="was">${was}</span>` : ''}</div><div class="lab">${lab}</div><a class="src" href="${href}">${srcText}</a></div>`;
+  const receipts = [
+    stat(pctS(c1), 'bad', '/ 85%', `<b>C1, red and kept.</b> ${result.metrics.swarm.correct} of the frontier's ${result.metrics.frontier.correct} decisions`, SRC + 'RESULT.md', 'RESULT.md'),
+    stat(sg(V8.C14.value), 'now', '', '<b>C14, passed.</b> The cube over a plain vote of the same members', SRC + 'RESULT.md', 'RESULT.md'),
+    stat(sg(A.FULL.correct - A.BFULL.correct), 'now', '', '<b>Independent views.</b> Over re-reads of one string, p &lt; 0.0001', SRC + 'out/CUBE.json', 'out/CUBE.json'),
+    stat(sg(V8.C15.value), 'bad', '', '<b>C15, red.</b> The cube against one femto reading every observation', SRC + 'RESULT.md', 'RESULT.md'),
+    stat(sg(V8.C17.value), 'bad', '', '<b>C17, red.</b> The cube against the unshrunk teachers', SRC + 'RESULT.md', 'RESULT.md'),
+    stat(gate.killed + '/' + gate.total, 'now', '', '<b>Planted bugs caught</b> in the kernels, nothing excused', SRC + 'out/gate.json', 'out/gate.json'),
+  ].join('\n');
+  const rows = [
+    ['C1', 'Swarm vs frontier, decisions right', pctS(c1) + ' · bar 85%', V1.C1], ['C2', 'Whole builds exactly right', pctS(c2) + ' · bar 70%', V1.C2], ['C3', 'What the gate accepts is at least as accurate', sg(+(100 * V1.C3.value).toFixed(1)) + ' pt', V1.C3],
+    ['C4', 'Femto size', V1.C4.value.toLocaleString('en-US') + ' B · limit 48,000', V1.C4], ['C5', 'No network, same answer twice', 'yes', V1.C5], ['C6', 'Distilled at least as good as hard labels', sg(+(100 * V1.C6.value).toFixed(2)) + ' pt', V1.C6], ['C7', 'The cube is retained by its verifier', 'yes', V1.C7],
+    ['C14', 'Cube over a plain vote of the same members', sg(V8.C14.value) + ' · bar +12', V8.C14], ['C15', 'Cube over the best single femto', sg(V8.C15.value) + ' · bar +12', V8.C15], ['C16', 'Cube over round 7\'s rotation-average', sg(V8.C16.value) + ' · bar +12', V8.C16],
+    ['C17', 'Cube over the unshrunk teachers', sg(V8.C17.value) + ' · bar +1', V8.C17], ['C18', 'Equal bytes, fair comparison', V8.C18.value.toLocaleString('en-US') + ' B', V8.C18],
+  ];
+  const stack = rows.map(([id, name, meas, v]) => `<div class="srow${v.pass ? '' : ' red'}"><div class="d">${id}</div><div class="nm"><b>${name}</b><span>${meas}</span><span class="tag ${v.pass ? 'cy' : 'rd'}">${v.pass ? 'pass' : 'fail'}</span></div></div>`).join('\n');
+  const win = (label, x, y) => { const d = A[x].correct - A[y].correct, p = P[x + ' vs ' + y].commit.p, cls = p >= 0.05 ? ' flat' : d < 0 ? ' neg' : ''; return `<div class="win${cls}"><div class="wn">${sg(d)}</div><div class="wl"><b>${label}</b><br>${p < 0.0001 ? 'p &lt; 0.0001' : 'p = ' + p} · decisions</div></div>`; };
+  const wins = [win('Independent views', 'FULL', 'BFULL'), win('Latent combine over a vote', 'A3', 'A2'), win('Joint training over round 7', 'FULL', 'A3'), win('JEPA alignment', 'J2', 'J0'), win('Cube topology', 'FULL', 'J4'), win('GEP combine', 'FULL', 'J2'), win('Cube over one femto', 'FULL', CUBE.bestSingle), win('Cube over round 7', 'FULL', 'r7')].join('\n');
   const tpl = read('page/template.html');
-  const html = tpl.replace('/*__DATA__*/', () => 'window.FC_DATA = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';').replace('/*__KERNELS__*/', () => bundle()).replace('/*__APP__*/', () => read('page/app.js'));
+  const html = tpl.replace('/*HOUSE_CSS*/', () => read('kit/house.css')).replace('/*FEMTO_CSS*/', () => read('page/femto.css')).replace('<!--RECEIPTS-->', () => receipts).replace('<!--STACK-->', () => stack).replace('<!--WINS-->', () => wins).replace('/*__DATA__*/', () => 'window.FC_DATA = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';').replace('/*__KERNELS__*/', () => bundle()).replace('/*__APP__*/', () => read('page/app.js'));
   return html;
 }
 
