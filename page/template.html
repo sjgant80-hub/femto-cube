@@ -52,7 +52,7 @@ footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
 </head>
 <body>
 <header>
-  <div class="mut mono">femto-cube · round 5 of a sealed experiment · rounds 1 to 4 are kept</div>
+  <div class="mut mono">femto-cube · round 6 of a sealed experiment · rounds 1 to 5 are kept</div>
   <h1>A whole small build, done by <span style="color:var(--acc)">three kilobyte models</span> — in this tab.</h1>
   <p class="lede">No server. No GPU. No account. Three tiny expert models (a few kilobytes each) read a project brief, a package file and three change messages; a plain-rules router moves their answers around a cube; a gate at the centre checks every answer before anything uses it. The result is the scaffold, the version bump, the changelog and a manifest verdict. Below: the live demo, and — measured honestly against a frontier model — how well it really did.</p>
   <nav class="toc" aria-label="Sections"><a href="#verdict">Result</a><a href="#fold">The fold</a><a href="#demo">Try it</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#adopt">Adoption</a><a href="#limits">Limits</a><a href="#verify">Verify it yourself</a></nav>
@@ -62,8 +62,8 @@ footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
 <section id="verdict" aria-labelledby="verdict-h">
   <h2 id="verdict-h">The sealed result</h2>
   <div id="verdict-box"></div>
-  <p class="mut">This is <b>round 5</b>. The claim and every bar are word-for-word the ones sealed for round 1, which missed, and rounds 2 to 4, which missed again; each round was sealed again — with something changed and a <b>fresh test</b> — before any model of that round was trained or any frontier answer on its fresh test was read (all five seals are in the repository). Round 4 changed the femto itself (a hidden layer and character features). Round 5 changes how the femtos are <b>composed</b> — see the next section. A bar that was missed stays red. Nothing on this page was tuned to look better after the run.</p>
-  <h3>The five rounds, side by side</h3>
+  <p class="mut">This is <b>round 6</b>. The claim and every bar are word-for-word the ones sealed for round 1, which missed, and rounds 2 to 5, which missed again; each round was sealed again — with something changed and a <b>fresh test</b> — before any model of that round was trained or any frontier answer on its fresh test was read (all six seals are in the repository). Round 4 changed the femto itself (a hidden layer and character features). Rounds 5 and 6 change how the femtos are <b>composed</b> — see the next section. A bar that was missed stays red. Nothing on this page was tuned to look better after the run.</p>
+  <h3>The six rounds, side by side</h3>
   <div id="rounds"></div>
   <div id="claims"></div>
   <h3>Lane by lane (held-out test sets)</h3>
@@ -143,8 +143,8 @@ footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
 </section>
 
 <section id="fold" aria-labelledby="fold-h">
-  <h2 id="fold-h">Round 5: do the femtos compose, or only vote? (new sealed claims C8–C11)</h2>
-  <p>A committee that averages its members cannot beat its members. The structural alternative is a <b>fold</b>: each small femto answers only the part of the decision it owns, and the label is the <b>product</b> of their answers (scaffold = <i>stack</i> × <i>shape</i>; commit = <i>group</i> → <i>type</i>). Four new bars were sealed in <code>src/claims-fold.mjs</code> before any round-5 femto existed: the fold must beat a vote of equal bytes (C8) and the best single-femto swarm (C9) by at least 12 of the 400 decisions, beat the unshrunk GPU teachers (C10), and do it fairly at equal bytes (C11). If it only matches them, it is still voting, and the claim stays red.</p>
+  <h2 id="fold-h">Rounds 5 and 6: do the femtos compose, or only vote? (sealed claims C8–C11)</h2>
+  <p>A committee that averages its members cannot beat its members. Round 5 tried a structural alternative, a <b>fold</b>: each small femto answers only the part of the decision it owns and the label is the <b>product</b> of their answers. It did not beat its parts. Round 6 acted on that finding: the members now read <b>different views</b> of the text (word order, characters only, surface features) so that arranging them could add information, and an <b>entropy-gated router</b> combines them — while the entropy surface over the members is flat it coasts and the most certain member answers alone; when the gradient steepens it pools them by certainty. Four sealed bars (<code>src/claims-fold.mjs</code>, the same in both rounds): the composed swarm must beat a vote of equal bytes (C8) and round 4's single femtos (C9) by at least 12 of the 400 decisions, beat the unshrunk GPU teachers (C10), and do it fairly at equal bytes (C11). The table below is round 6; round 5's numbers are in <code>rounds/r5/</code> and in the note.</p>
   <div id="foldtable"></div>
   <div id="foldclaims"></div>
   <div class="honest" id="foldnote"></div>
@@ -173,7 +173,7 @@ cat SEAL.json                      # the hashes frozen before any model was trai
 </section>
 </main>
 <footer>
-  <p><b>Credit.</b> The cube (8 parts, 12 wires, one resolving centre), LIGHT, and the idea the round-5 fold tests — cubes nested inside cubes, every vertex itself a cube (his Konomi hypercube seed) — are <b>Thomas Frumkin</b>'s Konomi architecture. Round 5 tested one simple reading of that idea (a product of conditional specialists over the same words), not his full recursive design. The centre gate — a part is born provisional, retained only by a verifier that is not its maker, any finding refuses, deferral is a verdict — is <b>Gary W. Floyd</b>'s DSI / NEXUS work (ThunderStruck Service, LLC). Built by Kar for Simon Gant. Training data: public commit subjects from open-source repositories, public npm package manifests, synthetic and hand-written briefs.</p>
+  <p><b>Credit.</b> The cube (8 parts, 12 wires, one resolving centre), LIGHT, and the idea the round-5 fold tests — cubes nested inside cubes, every vertex itself a cube (his Konomi hypercube seed) — are <b>Thomas Frumkin</b>'s Konomi architecture. Round 5 tested one simple reading of that idea (a product of conditional specialists over the same words), not his full recursive design; round 6 did not test it either. The centre gate — a part is born provisional, retained only by a verifier that is not its maker, any finding refuses, deferral is a verdict — is <b>Gary W. Floyd</b>'s DSI / NEXUS work. The entropy-gated router of round 6 is the estate's reading of his Guided Entropy Principle (<i>Laws of Entropy-Time</i>; intelligence in the entropy surface over the members, act on a steepening gradient and otherwise coast) — Gary W. Floyd, Lumiea Systems Research Division, ThunderStruck Service, LLC — and is <b>not an implementation of his work</b>; his equations are not used and it carries no claim about them. Built by Kar for Simon Gant. Training data: public commit subjects from open-source repositories, public npm package manifests, synthetic and hand-written briefs.</p>
 </footer>
 <script>/*__DATA__*/</script>
 <script>/*__KERNELS__*/</script>
