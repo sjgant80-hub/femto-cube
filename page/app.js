@@ -174,6 +174,10 @@
   }
   M.house.reveal(document); M.house.light(document);
   document.querySelectorAll('.stat .n .now, .stat .n .bad').forEach((el) => M.house.count(el, el.textContent));
+  // the first screen opens on a clean starter the stranger can overwrite: a brief, three change records, a valid package file
+  $('brief').value = 'A command line tool that renames photos by the date in their EXIF data, with a dry-run flag.';
+  $('changes').value = ['add a dry-run flag \u241f files: M src/photo_rename/cli.py, M README.md \u241f body: (none) \u241f by: human', 'handle photos that have no EXIF date \u241f files: M src/photo_rename/exif.py, A tests/test_exif.py \u241f body: (none) \u241f by: human', 'document the options \u241f files: M README.md \u241f body: (none) \u241f by: human'].join('\n');
+  $('config').value = JSON.stringify({ name: 'photo-rename', version: '1.2.0', description: 'Rename photos by EXIF date', license: 'MIT', scripts: { test: 'pytest' } }, null, 2);
   mode(true); $('runc').click();
 
   // ---------- run all 80, score live ----------

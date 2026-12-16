@@ -32,7 +32,8 @@
         </div>
         <div id="panelOwn">
           <label for="brief">Project brief</label><textarea id="brief" rows="2"></textarea>
-          <label for="changes">Change messages, one per line</label><textarea id="changes" rows="3"></textarea>
+          <label for="changes">Change messages, one per line</label>
+          <p class="hint" style="margin:0 0 6px">A plain subject works. To give the cube more to read, add “␟ files: M path, A path ␟ body: … ␟ by: human”.</p><textarea id="changes" rows="3"></textarea>
           <label for="config">Package file (JSON)</label><textarea id="config" rows="4"></textarea>
           <div class="row"><button id="runc" class="btn primary" type="button">Build from my text</button><label for="cfgfile" class="filebtn">Load a package file<input id="cfgfile" type="file" accept=".json,application/json"></label></div>
         </div>
