@@ -1,0 +1,241 @@
+{
+ "commit": {
+  "arms": {
+   "S0-hard": {
+    "bytes": 16755,
+    "val": 0.598,
+    "test": 0.4
+   },
+   "S0": {
+    "bytes": 16755,
+    "val": 0.6045,
+    "test": 0.4083,
+    "tau": 0,
+    "mode": "distill"
+   },
+   "S1-hard": {
+    "bytes": 16755,
+    "val": 0.676,
+    "test": 0.4792
+   },
+   "S1": {
+    "bytes": 16755,
+    "val": 0.687,
+    "test": 0.4708,
+    "tau": 0,
+    "mode": "distill"
+   },
+   "A2": {
+    "bytes": 17381,
+    "val": 0.6315,
+    "test": 0.3333,
+    "tau": 0
+   },
+   "A3": {
+    "bytes": 18908,
+    "val": 0.6655,
+    "test": 0.4333,
+    "tau": 0
+   },
+   "J0": {
+    "bytes": 16860,
+    "val": 0.6815,
+    "test": 0.4375,
+    "tau": 0
+   },
+   "J1": {
+    "bytes": 16860,
+    "val": 0.6725,
+    "test": 0.4292,
+    "tau": 0
+   },
+   "J2": {
+    "bytes": 16860,
+    "val": 0.6805,
+    "test": 0.425,
+    "tau": 0
+   },
+   "J5": {
+    "bytes": 16860,
+    "val": 0.6835,
+    "test": 0.4667,
+    "tau": 0
+   },
+   "J4": {
+    "bytes": 16860,
+    "val": 0.673,
+    "test": 0.4542,
+    "tau": 0
+   },
+   "FULL": {
+    "bytes": 16860,
+    "val": 0.685,
+    "test": 0.4458,
+    "tau": 0,
+    "gep": {
+     "beta": 4,
+     "gamma": 2,
+     "coast": 0.05
+    }
+   },
+   "B0": {
+    "bytes": 16604,
+    "val": 0.578,
+    "test": 0.3208,
+    "tau": 0
+   },
+   "BFULL": {
+    "bytes": 16604,
+    "val": 0.5655,
+    "test": 0.3208,
+    "tau": 0,
+    "gep": {
+     "beta": 4,
+     "gamma": 2,
+     "coast": 0.05
+    }
+   }
+  },
+  "K": 8,
+  "H": 8,
+  "trainRows": 101688,
+  "hard": false,
+  "sepUnshared": {
+   "rotation": 0.3677,
+   "identity": 0.6647
+  },
+  "shippedArm": "FULL",
+  "bestHard": {
+   "bytes": 16755,
+   "val": 0.676,
+   "test": 0.4792
+  },
+  "bestDistill": {
+   "bytes": 16755,
+   "val": 0.687,
+   "test": 0.4708,
+   "tau": 0,
+   "mode": "distill"
+  },
+  "shipped": {
+   "bytes": 16860,
+   "val": 0.685,
+   "test": 0.4458,
+   "tau": 0,
+   "gep": {
+    "beta": 4,
+    "gamma": 2,
+    "coast": 0.05
+   }
+  },
+  "teacher": {
+   "base": "roberta-large",
+   "val_acc": 0.7075,
+   "test_acc": 0.6,
+   "seconds": 1514
+  }
+ },
+ "scaffold": {
+  "arms": {
+   "S0-hard": {
+    "bytes": 11891,
+    "val": 0.6834,
+    "test": 0.7292
+   },
+   "S0": {
+    "bytes": 11891,
+    "val": 0.7214,
+    "test": 0.7292,
+    "tau": 0,
+    "mode": "distill"
+   },
+   "A2": {
+    "bytes": 12517,
+    "val": 0.566,
+    "test": 0.5313,
+    "tau": 0
+   },
+   "A3": {
+    "bytes": 14044,
+    "val": 0.5381,
+    "test": 0.4375,
+    "tau": 0
+   },
+   "J0": {
+    "bytes": 11996,
+    "val": 0.6548,
+    "test": 0.6563,
+    "tau": 0
+   },
+   "J1": {
+    "bytes": 11996,
+    "val": 0.625,
+    "test": 0.5833,
+    "tau": 0
+   },
+   "J2": {
+    "bytes": 11996,
+    "val": 0.6402,
+    "test": 0.6563,
+    "tau": 0
+   },
+   "J5": {
+    "bytes": 11996,
+    "val": 0.6555,
+    "test": 0.6979,
+    "tau": 0
+   },
+   "J4": {
+    "bytes": 11996,
+    "val": 0.6301,
+    "test": 0.6563,
+    "tau": 0
+   },
+   "FULL": {
+    "bytes": 11996,
+    "val": 0.6434,
+    "test": 0.625,
+    "tau": 0,
+    "gep": {
+     "beta": 4,
+     "gamma": 2,
+     "coast": 0.05
+    }
+   }
+  },
+  "K": 8,
+  "H": 8,
+  "trainRows": 19924,
+  "hard": false,
+  "sepUnshared": {
+   "rotation": 0.2302,
+   "identity": 0.7056
+  },
+  "shippedArm": "S0",
+  "bestHard": {
+   "bytes": 11891,
+   "val": 0.6834,
+   "test": 0.7292
+  },
+  "bestDistill": {
+   "bytes": 11891,
+   "val": 0.7214,
+   "test": 0.7292,
+   "tau": 0,
+   "mode": "distill"
+  },
+  "shipped": {
+   "bytes": 11891,
+   "val": 0.7214,
+   "test": 0.7292,
+   "tau": 0,
+   "mode": "distill"
+  },
+  "teacher": {
+   "base": "roberta-large",
+   "val_acc": 0.7093908629441624,
+   "test_acc": 0.8645833333333334,
+   "seconds": 98
+  }
+ }
+}

@@ -1,0 +1,795 @@
+{
+ "at": "2026-12-16T21:07:30.302Z",
+ "seal": "2026-12-16T20:27:00.172Z",
+ "arms": {
+  "FULL": {
+   "name": "FULL",
+   "correct": 247,
+   "total": 400,
+   "strict": 2,
+   "perLane": {
+    "commit": 107,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 107,
+    "scaffold": 70
+   },
+   "bytes": 44287,
+   "laneBytes": {
+    "commit": 16860,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "S0": {
+   "name": "S0",
+   "correct": 238,
+   "total": 400,
+   "strict": 3,
+   "perLane": {
+    "commit": 98,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 98,
+    "scaffold": 70
+   },
+   "bytes": 44182,
+   "laneBytes": {
+    "commit": 16755,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "S1": {
+   "name": "S1",
+   "correct": 253,
+   "total": 400,
+   "strict": 4,
+   "perLane": {
+    "commit": 113,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 113,
+    "scaffold": 70
+   },
+   "bytes": 44182,
+   "laneBytes": {
+    "commit": 16755,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "A2": {
+   "name": "A2",
+   "correct": 220,
+   "total": 400,
+   "strict": 0,
+   "perLane": {
+    "commit": 80,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 80,
+    "scaffold": 70
+   },
+   "bytes": 44808,
+   "laneBytes": {
+    "commit": 17381,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "A3": {
+   "name": "A3",
+   "correct": 244,
+   "total": 400,
+   "strict": 3,
+   "perLane": {
+    "commit": 104,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 104,
+    "scaffold": 70
+   },
+   "bytes": 46335,
+   "laneBytes": {
+    "commit": 18908,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "J0": {
+   "name": "J0",
+   "correct": 245,
+   "total": 400,
+   "strict": 3,
+   "perLane": {
+    "commit": 105,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 105,
+    "scaffold": 70
+   },
+   "bytes": 44287,
+   "laneBytes": {
+    "commit": 16860,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "J1": {
+   "name": "J1",
+   "correct": 243,
+   "total": 400,
+   "strict": 3,
+   "perLane": {
+    "commit": 103,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 103,
+    "scaffold": 70
+   },
+   "bytes": 44287,
+   "laneBytes": {
+    "commit": 16860,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "J2": {
+   "name": "J2",
+   "correct": 242,
+   "total": 400,
+   "strict": 2,
+   "perLane": {
+    "commit": 102,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 102,
+    "scaffold": 70
+   },
+   "bytes": 44287,
+   "laneBytes": {
+    "commit": 16860,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "J4": {
+   "name": "J4",
+   "correct": 249,
+   "total": 400,
+   "strict": 3,
+   "perLane": {
+    "commit": 109,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 109,
+    "scaffold": 70
+   },
+   "bytes": 44287,
+   "laneBytes": {
+    "commit": 16860,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "J5": {
+   "name": "J5",
+   "correct": 252,
+   "total": 400,
+   "strict": 4,
+   "perLane": {
+    "commit": 112,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 112,
+    "scaffold": 70
+   },
+   "bytes": 44287,
+   "laneBytes": {
+    "commit": 16860,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "B0": {
+   "name": "B0",
+   "correct": 217,
+   "total": 400,
+   "strict": 1,
+   "perLane": {
+    "commit": 77,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 77,
+    "scaffold": 70
+   },
+   "bytes": 44031,
+   "laneBytes": {
+    "commit": 16604,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "BFULL": {
+   "name": "BFULL",
+   "correct": 217,
+   "total": 400,
+   "strict": 1,
+   "perLane": {
+    "commit": 77,
+    "scaffold": 60,
+    "config": 80
+   },
+   "raw": {
+    "commit": 77,
+    "scaffold": 70
+   },
+   "bytes": 44031,
+   "laneBytes": {
+    "commit": 16604,
+    "scaffold": 11891,
+    "config": 15536
+   }
+  },
+  "r7": {
+   "name": "r7",
+   "correct": 225,
+   "total": 400,
+   "strict": 3,
+   "perLane": {
+    "commit": 95,
+    "scaffold": 50,
+    "config": 80
+   },
+   "raw": {
+    "commit": 95,
+    "scaffold": 62
+   },
+   "bytes": 41018,
+   "laneBytes": {
+    "commit": 12741,
+    "scaffold": 12741,
+    "config": 15536
+   }
+  }
+ },
+ "bestSingle": "S1",
+ "teachers": {
+  "correct": 282,
+  "perLane": {
+   "commit": 144,
+   "scaffold": 68,
+   "config": 70
+  }
+ },
+ "verdicts": [
+  {
+   "id": "C14",
+   "pass": true,
+   "value": 27,
+   "bar": 12,
+   "claim": "the cube gets at least 12 more of the 400 decisions right than a plain vote of the SAME members (same views, trained separately, answers averaged in the output lane)"
+  },
+  {
+   "id": "C15",
+   "pass": false,
+   "value": -6,
+   "bar": 12,
+   "claim": "the cube gets at least 12 more decisions right than the best single-femto swarm at equal bytes (one femto per lane reading either the subject alone or every observation in one bag)"
+  },
+  {
+   "id": "C16",
+   "pass": false,
+   "value": 3,
+   "bar": 12,
+   "claim": "the cube gets at least 12 more decisions right than round 7's rotation-average of the same members (separately trained, one orthogonal map each, mean in a shared latent)"
+  },
+  {
+   "id": "C17",
+   "pass": false,
+   "value": -35,
+   "bar": 1,
+   "claim": "the cube beats the unshrunk GPU teachers answering directly (given the same observations): more decisions right than the ceiling a vote of its members cannot pass"
+  },
+  {
+   "id": "C18",
+   "pass": true,
+   "value": 44287,
+   "bar": 48000,
+   "claim": "the comparison is fair: the cube swarm uses at most 48,000 bytes, and every baseline (single, vote, rotation-average) has 90% to 115% of its bytes"
+  }
+ ],
+ "pairs": {
+  "FULL vs A2": {
+   "commit": {
+    "xOnly": 29,
+    "yOnly": 2,
+    "p": 0
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "FULL vs A3": {
+   "commit": {
+    "xOnly": 16,
+    "yOnly": 13,
+    "p": 0.7111
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "FULL vs S1": {
+   "commit": {
+    "xOnly": 8,
+    "yOnly": 14,
+    "p": 0.2863
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "FULL vs S0": {
+   "commit": {
+    "xOnly": 34,
+    "yOnly": 25,
+    "p": 0.2976
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "FULL vs J2": {
+   "commit": {
+    "xOnly": 6,
+    "yOnly": 1,
+    "p": 0.125
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "FULL vs J0": {
+   "commit": {
+    "xOnly": 7,
+    "yOnly": 5,
+    "p": 0.7744
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "J2 vs J0": {
+   "commit": {
+    "xOnly": 4,
+    "yOnly": 7,
+    "p": 0.5488
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "J1 vs J0": {
+   "commit": {
+    "xOnly": 6,
+    "yOnly": 8,
+    "p": 0.7905
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "J2 vs J1": {
+   "commit": {
+    "xOnly": 4,
+    "yOnly": 5,
+    "p": 1
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "FULL vs J4": {
+   "commit": {
+    "xOnly": 3,
+    "yOnly": 5,
+    "p": 0.7266
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "FULL vs J5": {
+   "commit": {
+    "xOnly": 6,
+    "yOnly": 11,
+    "p": 0.3323
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "J5 vs J0": {
+   "commit": {
+    "xOnly": 9,
+    "yOnly": 2,
+    "p": 0.0654
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "FULL vs BFULL": {
+   "commit": {
+    "xOnly": 41,
+    "yOnly": 11,
+    "p": 0
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "J0 vs B0": {
+   "commit": {
+    "xOnly": 41,
+    "yOnly": 13,
+    "p": 0.0002
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "J0 vs A2": {
+   "commit": {
+    "xOnly": 29,
+    "yOnly": 4,
+    "p": 0
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  },
+  "FULL vs r7": {
+   "commit": {
+    "xOnly": 35,
+    "yOnly": 23,
+    "p": 0.148
+   },
+   "scaffold": {
+    "xOnly": 18,
+    "yOnly": 10,
+    "p": 0.1849
+   }
+  },
+  "A3 vs A2": {
+   "commit": {
+    "xOnly": 34,
+    "yOnly": 10,
+    "p": 0.0004
+   },
+   "scaffold": {
+    "xOnly": 0,
+    "yOnly": 0,
+    "p": 1
+   }
+  }
+ },
+ "independence": {
+  "good views, trained jointly (FULL)": {
+   "unsharedAfterRotation": 0.3283,
+   "unsharedUnrotated": 0.4977,
+   "meanAbsEdgeCorrelation": 0.6246
+  },
+  "good views, trained separately (A2 nodes)": {
+   "unsharedAfterRotation": 0.3875,
+   "unsharedUnrotated": 0.673,
+   "meanAbsEdgeCorrelation": 0.5009
+  },
+  "same-string views, trained jointly (BFULL)": {
+   "unsharedAfterRotation": 0.1405,
+   "unsharedUnrotated": 0.165,
+   "meanAbsEdgeCorrelation": 0.895
+  }
+ },
+ "fit": {
+  "commit": {
+   "arms": {
+    "S0-hard": {
+     "bytes": 16755,
+     "val": 0.598,
+     "test": 0.4
+    },
+    "S0": {
+     "bytes": 16755,
+     "val": 0.6045,
+     "test": 0.4083,
+     "tau": 0,
+     "mode": "distill"
+    },
+    "S1-hard": {
+     "bytes": 16755,
+     "val": 0.676,
+     "test": 0.4792
+    },
+    "S1": {
+     "bytes": 16755,
+     "val": 0.687,
+     "test": 0.4708,
+     "tau": 0,
+     "mode": "distill"
+    },
+    "A2": {
+     "bytes": 17381,
+     "val": 0.6315,
+     "test": 0.3333,
+     "tau": 0
+    },
+    "A3": {
+     "bytes": 18908,
+     "val": 0.6655,
+     "test": 0.4333,
+     "tau": 0
+    },
+    "J0": {
+     "bytes": 16860,
+     "val": 0.6815,
+     "test": 0.4375,
+     "tau": 0
+    },
+    "J1": {
+     "bytes": 16860,
+     "val": 0.6725,
+     "test": 0.4292,
+     "tau": 0
+    },
+    "J2": {
+     "bytes": 16860,
+     "val": 0.6805,
+     "test": 0.425,
+     "tau": 0
+    },
+    "J5": {
+     "bytes": 16860,
+     "val": 0.6835,
+     "test": 0.4667,
+     "tau": 0
+    },
+    "J4": {
+     "bytes": 16860,
+     "val": 0.673,
+     "test": 0.4542,
+     "tau": 0
+    },
+    "FULL": {
+     "bytes": 16860,
+     "val": 0.685,
+     "test": 0.4458,
+     "tau": 0,
+     "gep": {
+      "beta": 4,
+      "gamma": 2,
+      "coast": 0.05
+     }
+    },
+    "B0": {
+     "bytes": 16604,
+     "val": 0.578,
+     "test": 0.3208,
+     "tau": 0
+    },
+    "BFULL": {
+     "bytes": 16604,
+     "val": 0.5655,
+     "test": 0.3208,
+     "tau": 0,
+     "gep": {
+      "beta": 4,
+      "gamma": 2,
+      "coast": 0.05
+     }
+    }
+   },
+   "K": 8,
+   "H": 8,
+   "trainRows": 101688,
+   "hard": false,
+   "sepUnshared": {
+    "rotation": 0.3677,
+    "identity": 0.6647
+   },
+   "shippedArm": "FULL",
+   "bestHard": {
+    "bytes": 16755,
+    "val": 0.676,
+    "test": 0.4792
+   },
+   "bestDistill": {
+    "bytes": 16755,
+    "val": 0.687,
+    "test": 0.4708,
+    "tau": 0,
+    "mode": "distill"
+   },
+   "shipped": {
+    "bytes": 16860,
+    "val": 0.685,
+    "test": 0.4458,
+    "tau": 0,
+    "gep": {
+     "beta": 4,
+     "gamma": 2,
+     "coast": 0.05
+    }
+   },
+   "teacher": {
+    "base": "roberta-large",
+    "val_acc": 0.7075,
+    "test_acc": 0.6,
+    "seconds": 1514
+   }
+  },
+  "scaffold": {
+   "arms": {
+    "S0-hard": {
+     "bytes": 11891,
+     "val": 0.6834,
+     "test": 0.7292
+    },
+    "S0": {
+     "bytes": 11891,
+     "val": 0.7214,
+     "test": 0.7292,
+     "tau": 0,
+     "mode": "distill"
+    },
+    "A2": {
+     "bytes": 12517,
+     "val": 0.566,
+     "test": 0.5313,
+     "tau": 0
+    },
+    "A3": {
+     "bytes": 14044,
+     "val": 0.5381,
+     "test": 0.4375,
+     "tau": 0
+    },
+    "J0": {
+     "bytes": 11996,
+     "val": 0.6548,
+     "test": 0.6563,
+     "tau": 0
+    },
+    "J1": {
+     "bytes": 11996,
+     "val": 0.625,
+     "test": 0.5833,
+     "tau": 0
+    },
+    "J2": {
+     "bytes": 11996,
+     "val": 0.6402,
+     "test": 0.6563,
+     "tau": 0
+    },
+    "J5": {
+     "bytes": 11996,
+     "val": 0.6555,
+     "test": 0.6979,
+     "tau": 0
+    },
+    "J4": {
+     "bytes": 11996,
+     "val": 0.6301,
+     "test": 0.6563,
+     "tau": 0
+    },
+    "FULL": {
+     "bytes": 11996,
+     "val": 0.6434,
+     "test": 0.625,
+     "tau": 0,
+     "gep": {
+      "beta": 4,
+      "gamma": 2,
+      "coast": 0.05
+     }
+    }
+   },
+   "K": 8,
+   "H": 8,
+   "trainRows": 19924,
+   "hard": false,
+   "sepUnshared": {
+    "rotation": 0.2302,
+    "identity": 0.7056
+   },
+   "shippedArm": "S0",
+   "bestHard": {
+    "bytes": 11891,
+    "val": 0.6834,
+    "test": 0.7292
+   },
+   "bestDistill": {
+    "bytes": 11891,
+    "val": 0.7214,
+    "test": 0.7292,
+    "tau": 0,
+    "mode": "distill"
+   },
+   "shipped": {
+    "bytes": 11891,
+    "val": 0.7214,
+    "test": 0.7292,
+    "tau": 0,
+    "mode": "distill"
+   },
+   "teacher": {
+    "base": "roberta-large",
+    "val_acc": 0.7093908629441624,
+    "test_acc": 0.8645833333333334,
+    "seconds": 98
+   }
+  }
+ },
+ "frontier": {
+  "correct": 323,
+  "total": 400,
+  "strict": 26,
+  "builds": 80
+ }
+}

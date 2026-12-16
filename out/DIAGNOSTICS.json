@@ -1,55 +1,56 @@
 {
- "note": "post-hoc, round 5: the same 400 sealed decisions; each variant swaps lane(s) of the shipped swarm for the lane's GPU teacher (ungated). frontier = 316 of 400.",
+ "note": "post-hoc, round 5: the same 400 sealed decisions; each variant swaps lane(s) of the shipped swarm for the lane's GPU teacher (ungated). frontier = 323 of 400.",
  "shipped": {
-  "correct": 245,
-  "ratio": 0.7753,
+  "correct": 247,
+  "ratio": 0.7647,
   "perLane": {
-   "commit": 103,
-   "scaffold": 64,
-   "config": 78
+   "commit": 107,
+   "scaffold": 60,
+   "config": 80
   }
  },
  "commit femto -> its teacher": {
-  "correct": 271,
-  "ratio": 0.8576
+  "correct": 284,
+  "ratio": 0.8793
  },
  "scaffold femto -> its teacher": {
-  "correct": 259,
-  "ratio": 0.8196
+  "correct": 255,
+  "ratio": 0.7895
  },
  "config femto -> its teacher": {
-  "correct": 240,
-  "ratio": 0.7595
+  "correct": 237,
+  "ratio": 0.7337
  },
  "all three femtos -> their teachers (what the GPU models would score with no size limit)": {
-  "correct": 280,
-  "ratio": 0.8861,
+  "correct": 282,
+  "ratio": 0.8731,
   "perLane": {
-   "commit": 129,
-   "scaffold": 78,
-   "config": 73
+   "commit": 144,
+   "scaffold": 68,
+   "config": 70
   }
  },
  "frontier": {
-  "correct": 316,
+  "correct": 323,
   "perLane": {
-   "commit": 157,
-   "scaffold": 80,
-   "config": 79
+   "commit": 167,
+   "scaffold": 76,
+   "config": 80
   }
  },
  "scaffoldMisses": {
-  "node-cli -> python-lib": 1,
-  "python-cli -> python-lib": 3,
-  "node-api -> node-cli": 2,
-  "node-lib -> python-lib": 1,
-  "static-site -> react-spa": 1,
-  "python-api -> python-lib": 1,
   "node-api -> null": 2,
-  "python-lib -> python-cli": 1,
-  "node-cli -> node-lib": 1,
-  "node-api -> node-lib": 1,
-  "python-cli -> null": 1,
-  "static-site -> node-lib": 1
+  "static-site -> react-spa": 2,
+  "python-cli -> node-cli": 5,
+  "python-lib -> null": 1,
+  "python-lib -> node-lib": 2,
+  "node-cli -> node-api": 1,
+  "node-cli -> python-cli": 1,
+  "python-api -> python-lib": 1,
+  "node-lib -> python-lib": 1,
+  "python-cli -> python-lib": 1,
+  "static-site -> node-lib": 1,
+  "node-cli -> static-site": 1,
+  "python-api -> node-api": 1
  }
 }
