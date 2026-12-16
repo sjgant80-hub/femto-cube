@@ -52,44 +52,50 @@ footer{padding:30px 20px 60px;color:var(--mut);font-size:.9rem}
 </head>
 <body>
 <header>
-  <div class="mut mono">femto-cube · round 7 of a sealed experiment · rounds 1 to 6 are kept</div>
+  <div class="mut mono">femto-cube · round 8 of a sealed experiment · rounds 1 to 7 are kept</div>
   <h1>A whole small build, done by <span style="color:var(--acc)">three kilobyte models</span> — in this tab.</h1>
   <p class="lede">No server. No GPU. No account. Three tiny expert models (a few kilobytes each) read a project brief, a package file and three change messages; a plain-rules router moves their answers around a cube; a gate at the centre checks every answer before anything uses it. The result is the scaffold, the version bump, the changelog and a manifest verdict. Below: the live demo, and — measured honestly against a frontier model — how well it really did.</p>
-  <nav class="toc" aria-label="Sections"><a href="#verdict">Result</a><a href="#stitch">Round 7: the stitch</a><a href="#fold">The fold</a><a href="#demo">Try it</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#adopt">Adoption</a><a href="#limits">Limits</a><a href="#verify">Verify it yourself</a></nav>
+  <nav class="toc" aria-label="Sections"><a href="#verdict">Result</a><a href="#cubes">Round 8: the cube</a><a href="#demo">Try it</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#adopt">Adoption</a><a href="#limits">Limits</a><a href="#verify">Verify it yourself</a></nav>
 </header>
 <main>
 
 <section id="verdict" aria-labelledby="verdict-h">
   <h2 id="verdict-h">The sealed result</h2>
   <div id="verdict-box"></div>
-  <p class="mut">This is <b>round 7</b>. The claim and every bar are word-for-word the ones sealed for round 1, which missed, and rounds 2 to 6, which missed again; each round was sealed again — with something changed — before any model of that round was scored on its test or any frontier answer was read (all seven seals are in the repository). Round 4 changed the femto itself (a hidden layer and character features). Rounds 5 and 6 changed how the femtos are <b>composed</b> from the estate's own ideas. Round 7 tries a mechanism from <b>outside</b> the estate — combine the members in a shared latent, not in the output lane — and <b>re-uses round 6's test on purpose</b>, so that only the combine differs (said plainly in the round-7 section). A bar that was missed stays red. Nothing on this page was tuned to look better after the run.</p>
-  <h3>The seven rounds, side by side</h3>
+  <p class="mut">This is <b>round 8</b>. The claim and the C1–C7 bars are word-for-word the ones sealed for round 1, which missed, and rounds 2 to 7, which missed again; each round was sealed again — with something changed — before any model of that round was scored on its test or any frontier answer was read (all eight seals are in the repository). Round 4 changed the femto itself. Rounds 5 and 6 changed how femtos are <b>composed</b>; round 7 tried a mechanism from outside the estate (a rotation into a shared latent) and named its own cause for failing: the views were not independent. <b>Round 8 fixes that cause and builds the whole design</b> — independent observations, joint training, an entropy-surface combine, the cube as the real topology — on a <b>fresh test</b>, and measures what each piece was worth. A bar that was missed stays red. Nothing on this page was tuned to look better after the run.</p>
+  <h3>The eight rounds, side by side</h3>
   <div id="rounds"></div>
   <div id="claims"></div>
   <h3>Lane by lane (held-out test sets)</h3>
   <div id="lanes"></div>
 </section>
 
-<section id="stitch" aria-labelledby="stitch-h">
-  <h2 id="stitch-h">Round 7: combine in a shared latent, not in the output lane (sealed claims C12–C13)</h2>
-  <p><b>The idea, in plain words.</b> Rounds 5 and 6 combined the small models' <i>answers</i>. A 2026 paper, <b>Balestriero &amp; LeCun, “Proving and Improving the Platonic Representation Hypothesis with JEPAs”</b> (Brown / NYU / AMI Labs, <a href="https://arxiv.org/abs/2610.39302">arXiv 2610.39302</a>), argues that models trained <i>separately</i> on <b>good views</b> — two genuine, independent observations of the same thing, not corruptions of one — end up with the same internal representation <b>up to a single rotation</b>, so they should be combined by rotating them into one shared space, not by voting on their outputs; they also report good views are about 42 times more sample-efficient than bad ones. This round is the estate's small, honest test of that reading on three-kilobyte models. It does not reproduce their experiments, and a miss here says nothing against their theorem.</p>
-  <h3>How the stitch works, step by step</h3>
+<section id="cubes" aria-labelledby="cubes-h">
+  <h2 id="cubes-h">Round 8: the full cube (sealed claims C14–C18)</h2>
+  <p><b>What changed, in plain words.</b> Round 7 combined small models in a shared space, as a 2026 paper by <b>Balestriero &amp; LeCun</b> (Brown / NYU / AMI Labs, “Proving and Improving the Platonic Representation Hypothesis with JEPAs”, <a href="https://arxiv.org/abs/2610.39302">arXiv 2610.39302</a>) suggests — and it tied a plain vote. Its own post-mortem named the cause: that paper needs <b>good views</b>, two <i>independent</i> observations of one thing, and round 7's models only re-read one string. Round 8 gives them genuinely different observations of the same commit, trains them <b>together</b> instead of aligning them afterwards, combines them with an <b>entropy-surface rule</b> (<b>Gary W. Floyd</b>'s Guided Entropy Principle: coast while the surface is flat, intervene when it steepens), and wires them as a real <b>cube</b> (<b>Thomas Frumkin</b>'s Konomi topology). Each piece is switched off in turn so the page can say what it was worth.</p>
+  <h3>How the cube works, step by step</h3>
   <ol class="steps">
-    <li><b>Three members, three views.</b> The same three small models as round 6 each read the <i>same text</i> through a different view (words, word order, and characters or surface form).</li>
-    <li><b>Each member's latent.</b> A member squeezes the text into four numbers inside (its hidden layer, before the ReLU). That is its latent.</li>
-    <li><b>One rotation each.</b> One orthogonal 4 × 4 map per member carries its latent into a shared space. The maps were learned with no labels: for the same text, pull all three members' latents together (generalised Procrustes).</li>
-    <li><b>Combine there.</b> The shared latent is the mean of the three carried latents.</li>
-    <li><b>Decode once.</b> One shared head turns the shared latent into the answer. The members' own heads are not used.</li>
-    <li><b>The control.</b> The very same members' own answers, averaged in the output lane, are scored beside it — and so is the shared-latent combine <i>without</i> the rotation.</li>
+    <li><b>One commit, five observations.</b> The subject line; the files it touched; the shape of the change (how many files, docs / tests / CI / lock files); the first lines of the body; and whether a bot or a person wrote it. Different sources, not re-readings of one text.</li>
+    <li><b>Eight vertices.</b> Each reads one observation (the subject is also read three ways: words, characters, order). Each squeezes it into eight numbers, its <i>latent</i>.</li>
+    <li><b>Trained together.</b> One shared head must decode the mean latent <i>and</i> every vertex's latent alone, and along each of the cube's 12 edges a small predictor must predict the neighbour's latent — so the eight land in one space by construction, not by rotation afterwards.</li>
+    <li><b>The entropy surface.</b> At run time each vertex's latent is decoded alone; how unsure it is (its entropy) is its height on the surface; the gradient is how far it sits from its three cube neighbours.</li>
+    <li><b>The centre coasts or intervenes.</b> Flat surface: the plain mean, nothing to do. Steep surface: weights from entropy and gradient — an unsure vertex, or one its neighbours disagree with, counts for less.</li>
+    <li><b>Decode once, then the gate.</b> The shared head answers; the gate at the centre checks it exactly as in every round.</li>
   </ol>
-  <div id="stitchtable"></div>
-  <div id="stitchclaims"></div>
-  <div class="honest" id="stitchnote"></div>
-  <h3>Watch a stitch decide, on any text</h3>
+  <h3>The arms, side by side (same 400 sealed decisions, fresh test)</h3>
+  <div id="cubetable"></div>
+  <div id="cubeclaims"></div>
+  <h3>What each piece was worth</h3>
+  <div id="cubepieces"></div>
+  <h3>How independent are the views?</h3>
+  <div id="cubeindep"></div>
+  <div class="honest" id="cubenote"></div>
+  <h3>Watch a cube decide, on a real record</h3>
   <div class="card">
-    <div class="row"><label for="stitchlane" style="margin:0">Lane</label><select id="stitchlane" style="max-width:200px"><option value="commit">commit message</option><option value="scaffold">project brief</option></select><button id="stitchrun">Trace it</button></div>
-    <label for="stitchtext">Text</label><textarea id="stitchtext" style="min-height:60px">fix crash when the config file is empty</textarea>
-    <div id="stitchtrace" aria-live="polite"></div>
+    <label for="cuberec">A commit record (subject ␟ files ␟ body ␟ author)</label>
+    <textarea id="cuberec" style="min-height:70px"></textarea>
+    <div class="row"><button id="cuberun">Trace it</button><button id="cubepick" class="sec">Load another sealed commit</button></div>
+    <div id="cubetrace" aria-live="polite"></div>
   </div>
 </section>
 
@@ -196,7 +202,7 @@ cat SEAL.json                      # the hashes frozen before any model was trai
 </section>
 </main>
 <footer>
-  <p><b>Credit.</b> The cube (8 parts, 12 wires, one resolving centre), LIGHT, and the idea the round-5 fold tests — cubes nested inside cubes, every vertex itself a cube (his Konomi hypercube seed) — are <b>Thomas Frumkin</b>'s Konomi architecture. Round 5 tested one simple reading of that idea (a product of conditional specialists over the same words), not his full recursive design; round 6 did not test it either. The centre gate — a part is born provisional, retained only by a verifier that is not its maker, any finding refuses, deferral is a verdict — is <b>Gary W. Floyd</b>'s DSI / NEXUS work. The entropy-gated router of round 6 is the estate's reading of his Guided Entropy Principle (<i>Laws of Entropy-Time</i>; intelligence in the entropy surface over the members, act on a steepening gradient and otherwise coast) — Gary W. Floyd, Lumiea Systems Research Division, ThunderStruck Service, LLC — and is <b>not an implementation of his work</b>; his equations are not used and it carries no claim about them. Round 7's mechanism is <b>Balestriero &amp; LeCun</b>, “Proving and Improving the Platonic Representation Hypothesis with JEPAs” (Brown / NYU / AMI Labs, 2026, arXiv 2610.39302): models trained separately on good views converge to one representation up to a rotation, so they combine by a rotation into a shared latent. The stitch here is the estate's small reading of that, on three-kilobyte models with deterministic views of one string — not their method and not a test of their theorem. Built by Kar for Simon Gant. Training data: public commit subjects from open-source repositories, public npm package manifests, synthetic and hand-written briefs.</p>
+  <p><b>Credit.</b> The cube (8 parts, 12 wires, one resolving centre), LIGHT, and the idea the round-5 fold tests — cubes nested inside cubes, every vertex itself a cube (his Konomi hypercube seed) — are <b>Thomas Frumkin</b>'s Konomi architecture. Round 5 tested one simple reading of that idea (a product of conditional specialists over the same words), not his full recursive design; round 6 did not test it either. The centre gate — a part is born provisional, retained only by a verifier that is not its maker, any finding refuses, deferral is a verdict — is <b>Gary W. Floyd</b>'s DSI / NEXUS work. The entropy-gated router of round 6 is the estate's reading of his Guided Entropy Principle (<i>Laws of Entropy-Time</i>; intelligence in the entropy surface over the members, act on a steepening gradient and otherwise coast) — Gary W. Floyd, Lumiea Systems Research Division, ThunderStruck Service, LLC — and is <b>not an implementation of his work</b>; his equations are not used and it carries no claim about them. Round 7's mechanism is <b>Balestriero &amp; LeCun</b>, “Proving and Improving the Platonic Representation Hypothesis with JEPAs” (Brown / NYU / AMI Labs, 2026, arXiv 2610.39302): models trained separately on good views converge to one representation up to a rotation, so they combine by a rotation into a shared latent. The stitch here is the estate's small reading of that, on three-kilobyte models with deterministic views of one string — not their method and not a test of their theorem. Round 8 adds the Konomi cube as the real combine topology (Thomas Frumkin) and the entropy-surface combine (Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service, LLC; the estate's reading of his Guided Entropy Principle, not an implementation of his work). Built by Kar for Simon Gant. Training data: public commit subjects from open-source repositories, public npm package manifests, synthetic and hand-written briefs.</p>
 </footer>
 <script>/*__DATA__*/</script>
 <script>/*__KERNELS__*/</script>

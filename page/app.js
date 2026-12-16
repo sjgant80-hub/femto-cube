@@ -34,45 +34,38 @@
   $('addr').textContent = R.metrics.cube.address ? R.metrics.cube.address.slice(0, 22) + '…' : 'n/a';
   $('rounds').innerHTML = '<table><thead><tr><th>Round</th><th class="num">Swarm / frontier (400 decisions)</th><th class="num">C1 (bar 85%)</th><th class="num">C2 (bar 70%)</th><th>What changed</th></tr></thead><tbody>' + D.rounds.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${x.swarm} / ${x.frontier}</td><td class="num"><span class="tag ${x.c1pass ? 'pass' : 'fail'}">${pct(x.c1)} ${x.c1pass ? 'PASS' : 'FAIL'}</span></td><td class="num"><span class="tag ${x.c2pass ? 'pass' : 'fail'}">${pct(x.c2)} ${x.c2pass ? 'PASS' : 'FAIL'}</span></td><td>${esc(x.what)}</td></tr>`).join('') + '</tbody></table>';
   $('diag').innerHTML = '<table><thead><tr><th>Variant (same 400 decisions)</th><th class="num">Decisions right</th><th class="num">vs frontier</th></tr></thead><tbody>' + Object.entries(D.diag).filter(([k, x]) => x && typeof x === 'object' && 'correct' in x && k !== 'frontier').map(([k, x]) => `<tr><td>${esc(k)}</td><td class="num">${x.correct}</td><td class="num">${x.ratio !== undefined ? pct(x.ratio) : '–'}</td></tr>`).join('') + '</tbody></table><p class="mut">' + esc(D.diag.note) + '</p>';
-  if (D.fold) {
-    const F = D.fold, row = (name, x) => `<tr><td>${esc(name)}</td><td class="num"><b>${x.correct}</b> / 400</td><td class="num">${x.perLane.commit} / ${x.perLane.scaffold} / ${x.perLane.config}</td><td class="num">${x.bytes} B</td><td>${esc(['commit', 'scaffold', 'config'].map((l) => l + ': ' + x.structure[l]).join(' · '))}</td></tr>`;
-    $('foldtable').innerHTML = '<table><thead><tr><th>Swarm (same 400 sealed decisions)</th><th class="num">Right</th><th class="num">commit / scaffold / config</th><th class="num">Femto bytes</th><th>Built as</th></tr></thead><tbody>' + row('Composed swarm (shipped)', F.composed) + row('Vote baseline (three seeds, averaged, ~equal bytes)', F.vote) + row('Best single-femto swarm (round 4)', F.single) +
-      `<tr><td>Unshrunk GPU teachers answering directly (the ceiling)</td><td class="num"><b>${F.teachers.correct}</b> / 400</td><td class="num">${F.teachers.perLane.commit} / ${F.teachers.perLane.scaffold} / ${F.teachers.perLane.config}</td><td class="num">–</td><td>no size limit, no gate</td></tr></tbody></table>`;
-    $('foldclaims').innerHTML = '<table><thead><tr><th>#</th><th>Sealed claim</th><th class="num">Measured</th><th class="num">Bar</th><th>Result</th></tr></thead><tbody>' + F.verdicts.map((x) => `<tr><td>${x.id}</td><td>${esc(x.claim)}</td><td class="num">${x.id === 'C11' ? x.value + ' B' : (x.value >= 0 ? '+' : '') + x.value + ' decisions'}</td><td class="num">${x.id === 'C11' ? '≤ ' + x.bar + ' B' : x.id === 'C10' ? '≥ +1' : '≥ +' + x.bar}</td><td><span class="tag ${x.pass ? 'pass' : 'fail'}">${x.pass ? 'PASS' : 'FAIL'}</span></td></tr>`).join('') + '</tbody></table>';
-    $('foldnote').innerHTML = D.foldnote.map((x) => `<p style="margin:.3em 0">${esc(x)}</p>`).join('');
+  // ---------- round 8: the cube ----------
+  const VIEWN = ['subject words', 'subject order', 'subject characters', 'subject surface', 'files touched', 'shape of the change', 'body', 'author', 'everything in one bag'];
+  if (D.cube) {
+    const C = D.cube, A = C.arms, lane3 = (x) => x.perLane.commit + ' / ' + x.perLane.scaffold + ' / ' + x.perLane.config, p1 = (n, d) => (Number.isFinite(n) ? (100 * n / d).toFixed(1) + '%' : '–');
+    const row = (key, name, note) => { const x = A[key]; return `<tr><td><b>${esc(key)}</b> ${esc(name)}</td><td class="num"><b>${x.correct}</b> / 400</td><td class="num">${lane3(x)}</td><td class="num">${p1(x.raw.commit, 240)} / ${p1(x.raw.scaffold, 96)}</td><td class="num">${x.bytes} B</td><td>${esc(note)}</td></tr>`; };
+    $('cubetable').innerHTML = '<table><thead><tr><th>Arm</th><th class="num">Right</th><th class="num">commit / scaffold / config</th><th class="num">raw commit / scaffold</th><th class="num">Bytes</th><th>What it is</th></tr></thead><tbody>' +
+      D.cuberows.map(([k, n, note]) => row(k, n, note)).join('') +
+      `<tr><td>Unshrunk GPU teachers answering directly (the ceiling)</td><td class="num"><b>${C.teachers.correct}</b> / 400</td><td class="num">${lane3(C.teachers)}</td><td class="num">–</td><td class="num">–</td><td>no size limit, no gate; the commit teacher reads the same record</td></tr><tr><td>Frontier model (blind, recorded)</td><td class="num"><b>${fr.correct}</b> / 400</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>the denominator of C1; it reads the same record; the bar is 85% of it = ${Math.ceil(0.85 * fr.correct)}</td></tr></tbody></table>`;
+    $('cubeclaims').innerHTML = '<table><thead><tr><th>#</th><th>Sealed claim</th><th class="num">Measured</th><th class="num">Bar</th><th>Result</th></tr></thead><tbody>' + C.verdicts.map((x) => `<tr><td>${x.id}</td><td>${esc(x.claim)}</td><td class="num">${x.id === 'C18' ? x.value + ' B' : (x.value >= 0 ? '+' : '') + x.value}</td><td class="num">${x.id === 'C18' ? '≤ ' + x.bar + ' B' : '≥ +' + x.bar}</td><td><span class="tag ${x.pass ? 'pass' : 'fail'}">${x.pass ? 'PASS' : 'FAIL'}</span></td></tr>`).join('') + '</tbody></table>';
+    $('cubepieces').innerHTML = '<table><thead><tr><th>Piece</th><th>Measured as (two arms that differ in this piece only)</th><th class="num">whole swarm, decisions</th><th class="num">commit lane, raw items</th><th class="num">sign test p</th></tr></thead><tbody>' + D.cubepieces.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="num">${r[2] >= 0 ? '+' : ''}${r[2]}</td><td class="num">${r[3] >= 0 ? '+' : ''}${r[3]}</td><td class="num">${r[4]}</td></tr>`).join('') + '</tbody></table><p class="mut">The sign test counts items one arm gets right and the other wrong and asks whether that split could be a coin flip (exact, two-sided); with 240 commit items a difference under about 10 items is within noise. Post-hoc and descriptive, not a claim.</p>';
+    $('cubeindep').innerHTML = '<table><thead><tr><th>Nodes (fresh commit test, no labels used)</th><th class="num">latent energy NOT common after the best rotations</th><th class="num">…with no rotation</th><th class="num">mean |correlation| across cube edges</th></tr></thead><tbody>' + Object.entries(C.independence).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${(100 * v.unsharedAfterRotation).toFixed(1)}%</td><td class="num">${(100 * v.unsharedUnrotated).toFixed(1)}%</td><td class="num">${v.meanAbsEdgeCorrelation}</td></tr>`).join('') + '</tbody></table><p class="mut">0% = the nodes say the same thing (redundant views); 100% = unrelated. Independent observations of one commit should leave a large share that is not common; eight re-readings of one string should leave little.</p>';
+    $('cubenote').innerHTML = D.cubenote.map((x) => `<p style="margin:.3em 0">${esc(x)}</p>`).join('');
+    const cm = models.commit;
+    const relu = (a) => a.map((v) => Math.max(0, v)), softm = (z) => { const mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); };
+    const ent = (p) => -p.reduce((a, x) => a + (x > 0 ? x * Math.log(x) : 0), 0) / Math.log(p.length);
+    const commitTests = sheet.flatMap((b) => b.task.changes.map((c, k) => ({ text: c, label: b.truth.types[k] })));
+    let pickAt = 0;
+    const loadRec = () => { $('cuberec').value = commitTests[pickAt % commitTests.length].text; pickAt += 7; };
+    function traceCube() {
+      const text = $('cuberec').value, labels = M.gate.LANE_LABELS.commit;
+      if (!cm || !cm.nodes) { $('cubetrace').innerHTML = '<p class="mut">The commit lane does not ship a cube.</p>'; return; }
+      const H = cm.H, hd = cm.head, decode = (h) => softm(Array.from({ length: cm.K }, (_, k) => h.reduce((s, v, q) => s + hd.w[k * H + q] * v, hd.bias[k]) * hd.scale));
+      const lat = cm.nodes.map((n) => { const idx = M.featurize.viewFeatures(n.view, text, n.D); return Array.from(n.b1, (b, j) => idx.reduce((s, i) => s + n.w1[i * H + j], b) * n.s1); });
+      const ps = lat.map((a) => decode(relu(a))), E = ps.map(ent), g = E.map((e, j) => [j ^ 1, j ^ 2, j ^ 4].reduce((s, n) => s + Math.abs(e - E[n]), 0) / 3), steep = Math.max(...g) >= cm.coast;
+      const w = steep ? softm(E.map((e, j) => -cm.beta * e - cm.gamma * g[j])) : lat.map(() => 1 / lat.length);
+      const fin = M.femto.predict(cm, [], text), mean = decode(relu(Array.from({ length: H }, (_, k) => lat.reduce((s, a) => s + a[k] / lat.length, 0))));
+      $('cubetrace').innerHTML = '<table><thead><tr><th>Vertex</th><th>reads</th><th>says alone</th><th class="num">entropy</th><th class="num">gradient</th><th class="num">weight</th></tr></thead><tbody>' + cm.nodes.map((n, j) => `<tr><td class="mono">${j.toString(2).padStart(3, '0')}</td><td>${esc(VIEWN[n.view])}</td><td>${esc(labels[ps[j].indexOf(Math.max(...ps[j]))])} <span class="mut">(p ${Math.max(...ps[j]).toFixed(2)})</span></td><td class="num">${E[j].toFixed(2)}</td><td class="num">${g[j].toFixed(2)}</td><td class="num">${w[j].toFixed(2)}</td></tr>`).join('') + '</tbody></table>' +
+        `<p>Steepest gradient ${Math.max(...g).toFixed(2)} against the coasting threshold ${cm.coast}: the centre <b>${steep ? 'INTERVENES' : 'COASTS'}</b> (${steep ? 'weights from entropy and gradient' : 'plain mean'}). Cube answer: <b>${esc(labels[fin.top])}</b> <span class="mut">(p ${fin.p.toFixed(2)})</span>. The plain mean alone would say <b>${esc(labels[mean.indexOf(Math.max(...mean))])}</b>.</p>`;
+    }
+    $('cuberun').onclick = traceCube; $('cubepick').onclick = () => { loadRec(); traceCube(); };
+    loadRec(); traceCube();
   }
-  // ---------- round 7: the stitch ----------
-  if (D.stitch) {
-    const S = D.stitch, lane3 = (x) => x.perLane.commit + ' / ' + x.perLane.scaffold + ' / ' + x.perLane.config;
-    const srow = (name, x, note) => `<tr><td>${esc(name)}</td><td class="num"><b>${x.correct}</b> / 400</td><td class="num">${lane3(x)}</td><td class="num">${x.bytes} B</td><td>${esc(note)}</td></tr>`;
-    const F = D.fold;
-    $('stitchtable').innerHTML = '<table><thead><tr><th>Arm (same 400 sealed decisions, same three members per lane unless said)</th><th class="num">Right</th><th class="num">commit / scaffold / config</th><th class="num">Femto bytes</th><th>Built as</th></tr></thead><tbody>' +
-      srow('Rotation-stitch (shipped)', S.stitch, S.rows.stitch.structure) + srow('Commit-lane vote, same members', S.voteViews, S.rows.voteViews.structure) + srow('Shared latent, identity map', S.identity, S.rows.identity.structure) +
-      srow('Round 6 entropy router, same members', S.router6, S.rows.router6.structure) + srow('Stitch of three same-view seeds (diagnostic)', S.seeds, S.rows.seeds.structure) +
-      srow('Round 6 vote: three same-view seeds', F.vote, 'three seeds of the plain-words femto, answers averaged') + srow('Round 4 single femtos (best single)', F.single, 'one full-size femto per lane') +
-      `<tr><td>Unshrunk GPU teachers answering directly (the ceiling)</td><td class="num"><b>${F.teachers.correct}</b> / 400</td><td class="num">${lane3(F.teachers)}</td><td class="num">–</td><td>no size limit, no gate</td></tr>` +
-      `<tr><td>Frontier model (blind, recorded)</td><td class="num"><b>${fr.correct}</b> / 400</td><td class="num">–</td><td class="num">–</td><td>the denominator of C1; the bar is 85% of it = ${Math.ceil(0.85 * fr.correct)}</td></tr></tbody></table>`;
-    $('stitchclaims').innerHTML = '<table><thead><tr><th>#</th><th>Sealed claim</th><th class="num">Measured</th><th class="num">Bar</th><th>Result</th></tr></thead><tbody>' + S.verdicts.map((x) => `<tr><td>${x.id}</td><td>${esc(x.claim)}</td><td class="num">${x.value >= 0 ? '+' : ''}${x.value}</td><td class="num">≥ +${x.bar}</td><td><span class="tag ${x.pass ? 'pass' : 'fail'}">${x.pass ? 'PASS' : 'FAIL'}</span></td></tr>`).join('') + '</tbody></table>';
-    $('stitchnote').innerHTML = D.stitchnote.map((x) => `<p style="margin:.3em 0">${esc(x)}</p>`).join('');
-  }
-  const VIEWN = ['words', 'word order', 'characters only', 'surface'], n2 = (a) => '[' + a.map((v) => v.toFixed(2)).join(', ') + ']';
-  function traceStitch() {
-    const lane = $('stitchlane').value, m = models[lane], text = $('stitchtext').value, labels = M.gate.LANE_LABELS[lane];
-    if (!m || !m.faces) { $('stitchtrace').innerHTML = '<p class="mut">This lane does not ship a stitch.</p>'; return; }
-    const H = m.H, rows = m.members.map((x, j) => {
-      const idx = M.featurize.viewFeatures(m.faces[j], text, x.D), a = Array.from(x.b1, (b, q) => idx.reduce((t, i) => t + x.w1[i * H + q], b) * x.s1);
-      const c = Array.from({ length: H }, (_, k) => a.reduce((t, v, q) => t + m.rots[j][k * H + q] * v, 0)), own = M.femto.predict(x, idx);
-      return { view: VIEWN[m.faces[j]], a, c, own, ownProbs: own.probs };
-    });
-    const u = Array.from({ length: H }, (_, k) => rows.reduce((t, r) => t + r.c[k], 0) / rows.length), h = u.map((v) => Math.max(0, v));
-    const fin = M.femto.predict(m, [], text), vote = labels.map((_, k) => rows.reduce((t, r) => t + r.ownProbs[k], 0) / rows.length), vtop = vote.indexOf(Math.max(...vote));
-    $('stitchtrace').innerHTML = '<table><thead><tr><th>Member (view)</th><th>its latent (4 numbers)</th><th>carried by its rotation</th><th>its own answer (not used)</th></tr></thead><tbody>' +
-      rows.map((r) => `<tr><td>${esc(r.view)}</td><td class="mono">${n2(r.a)}</td><td class="mono">${n2(r.c)}</td><td>${esc(labels[r.own.top])} <span class="mut">(p ${r.own.p.toFixed(2)})</span></td></tr>`).join('') + '</tbody></table>' +
-      `<p>Shared latent = mean of the carried latents: <span class="mono">${n2(u)}</span> → ReLU <span class="mono">${n2(h)}</span> → shared head → <b>${esc(labels[fin.top])}</b> <span class="mut">(p ${fin.p.toFixed(2)})</span>.</p>
-      <p>The commit-lane vote of the same three members would say <b>${esc(labels[vtop])}</b> <span class="mut">(p ${vote[vtop].toFixed(2)})</span>. ${labels[fin.top] === labels[vtop] ? 'Same answer here.' : 'They disagree here.'} Over the 400 sealed decisions: stitch ${D.stitch.stitch.correct}, vote ${D.stitch.voteViews.correct}.</p>`;
-  }
-  $('stitchrun').onclick = traceStitch;
-  traceStitch();
   $('gapnote').innerHTML = D.gapnote.map((x) => `<p style="margin:.3em 0">${esc(x)}</p>`).join('');
   $('limitbox').innerHTML = '<ul style="margin:0;padding-left:1.1em">' + D.limits.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
   $('bp').innerHTML = '<table><thead><tr><th>Vertex</th><th>Part</th><th>What it is</th><th class="num">Bytes</th></tr></thead><tbody>' + D.blueprint.map((r) => `<tr><td class="mono">${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="num">${r[3]}</td></tr>`).join('') + '</tbody></table>';

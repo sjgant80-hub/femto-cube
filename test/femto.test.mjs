@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { viewFeatures } from '../src/featurize.mjs';
-import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2, MAGIC3, FOLD_PRODUCT, FOLD_VOTE, MAGIC4, MAGIC5, STITCH_ROTATE, STITCH_VOTE, ORTHO_TOL } from '../src/femto.mjs';
+import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2, MAGIC3, FOLD_PRODUCT, FOLD_VOTE, MAGIC4, MAGIC5, STITCH_ROTATE, STITCH_VOTE, ORTHO_TOL, MAGIC6, CUBE_MEAN, CUBE_GEP, CUBE_VOTE } from '../src/femto.mjs';
 
 // consistent model of any shape, so a test can break exactly one thing at a time
 const mdl = (K, D, over = {}) => ({ K, D, scale: 1, bias: new Int8Array(K), w: new Int8Array(K * D), ...over });
@@ -771,4 +771,245 @@ test('stitch is one door: pack and unpack dispatch on it, a router or fold is no
   const router = unpack(pack(rt([bias3([2, 0, 0]), fm(3, 32, [0, 1, 0])], [1, 3], 0.3)));
   assert.ok(router.faces === undefined && router.views !== undefined);
   assert.equal(unpack(new Uint8Array([0x46, 0x4d, 0x54, 0x36, 0, 0, 0, 0])), null); // "FMT6" is nothing
+});
+
+// ---------------- FMT6: the cube of independent views in a shared latent (round 8) ----------------
+const nd = (view, D, H, b1, s1 = 1, over = {}) => ({ view, D, s1, b1: I8(b1), w1: new Int8Array(D * H), ...over });
+const ownh = (b2, w2, s2 = 1) => ({ s2, b2: I8(b2), w2: I8(w2) });
+const cb = ({ nodes, head, K = 3, mode = CUBE_MEAN, topo = 0, beta = 0, gamma = 0, coast = 0, rots, H = nodes[0].b1.length }) => {
+  const m = { mode, K, H, topo, beta, gamma, coast, nodes };
+  if (mode !== CUBE_VOTE) m.head = head || flat(K, H, 1, new Array(K).fill(0), new Array(K * H).fill(0));
+  if (rots) m.rots = rots;
+  return m;
+};
+const relu = (a) => a.map((v) => Math.max(0, v));
+// an independent reference of the whole cube
+function refCube(m, text) {
+  const H = m.H, M = m.nodes.length;
+  const lat = m.nodes.map((n) => { const idx = viewFeatures(n.view, text, n.D); return Array.from({ length: H }, (_, j) => (n.b1[j] + idx.reduce((s, i) => s + n.w1[i * H + j], 0)) * n.s1); });
+  if (m.mode === CUBE_VOTE) { const ps = m.nodes.map((n, j) => smaxOf(Array.from({ length: m.K }, (_, k) => (n.own.b2[k] + relu(lat[j]).reduce((s, v, q) => s + n.own.w2[k * H + q] * v, 0)) * n.own.s2))); return Array.from({ length: m.K }, (_, k) => ps.reduce((a, p) => a + p[k], 0) / M); }
+  const car = m.rots ? lat.map((a, j) => Array.from({ length: H }, (_, k) => a.reduce((s, v, q) => s + m.rots[j][k * H + q] * v, 0))) : lat;
+  const dec = (h) => smaxOf(Array.from({ length: m.K }, (_, k) => (m.head.bias[k] + h.reduce((s, v, q) => s + m.head.w[k * H + q] * v, 0)) * m.head.scale));
+  let w = new Array(M).fill(1 / M);
+  if (m.mode === CUBE_GEP) {
+    const E = car.map((a) => ent(dec(relu(a))));
+    const g = E.map((e, j) => { const nb = []; for (let n = 0; n < M; n++) if (m.topo === 1 ? [1, 2, 4].some((b) => (j ^ b) === n) : n !== j) nb.push(n); return nb.length ? nb.reduce((s, n) => s + Math.abs(e - E[n]), 0) / nb.length : 0; });
+    if (Math.max(...g) >= m.coast) w = smaxOf(E.map((e, j) => -m.beta * e - m.gamma * g[j]));
+  }
+  return dec(relu(Array.from({ length: H }, (_, k) => car.reduce((s, a, j) => s + w[j] * a[k], 0))));
+}
+const rec = (subject, files = '(none)', body = '(none)', by = 'human') => [subject, 'files: ' + files, 'body: ' + body, 'by: ' + by].join(' \u241f ');
+const cubeHand = () => cb({ nodes: [nd(0, 4, 2, [8, -16], 0.125), nd(4, 4, 2, [24, 32], 0.125)], head: flat(3, 2, 0.5, [2, 0, -2], [4, 2, 0, 1, -2, 6]) });
+test('cube MEAN: the mean of the latents, a ReLU, one shared head — worked by hand', () => {
+  // a1 = [1, -2], a2 = [3, 4]; mean = [2, 1]; z = 0.5 * ([2, 0, -2] + [4*2 + 2*1, 0*2 + 1*1, -2*2 + 6*1]) = [6, 0.5, 0]
+  const r = predict(cubeHand(), [], 'anything');
+  assert.ok(near(r.probs, smaxOf([6, 0.5, 0])));
+  assert.equal(r.top, 0); assert.ok(Math.abs(r.p - r.probs[0]) < 1e-15); assert.ok(Math.abs(r.margin - (r.probs[0] - r.probs[1])) < 1e-15);
+  assert.ok(near(predict(cubeHand(), [999], 'other').probs, r.probs)); // the lane's bucket list is ignored: the nodes read the text
+  // the ReLU is applied after the mean: [1, -2] and [-3, 0] average to [-1, -1] -> [0, 0], not the ReLU of each
+  const m2 = cb({ nodes: [nd(0, 4, 2, [8, -16], 0.125), nd(0, 4, 2, [-24, 0], 0.125)], head: flat(3, 2, 1, [0, 0, 0], [1, 1, 0, 0, 0, 0]) });
+  assert.ok(near(predict(m2, [], 'x').probs, smaxOf([0, 0, 0])));
+  const S = cubeHand(); S.nodes[0].s1 = 0.25; assert.ok(!near(predict(S, [], 'x').probs, predict(cubeHand(), [], 'x').probs)); // each node's own scale counts
+  const Q = cubeHand(); Q.head = { ...Q.head, scale: 1 }; assert.ok(!near(predict(Q, [], 'x').probs, predict(cubeHand(), [], 'x').probs));
+  const one = cb({ nodes: [nd(0, 4, 2, [8, -16], 0.125)], head: flat(3, 2, 0.5, [2, 0, -2], [4, 2, 0, 1, -2, 6]) }); // one node is a plain femto with a head: a = [1, -2] -> h = [1, 0]
+  assert.ok(near(predict(one, [], 'x').probs, smaxOf([3, 0, -2])));
+});
+test('cube: nodes read their own VIEW of a record; an independent view changes the answer', () => {
+  const w = new Int8Array(64 * 2).map((_, i) => ((i * 7919) % 255) - 127);
+  const mk = (view) => cb({ nodes: [nd(view, 64, 2, [1, 1], 0.004, { w1: w })], head: flat(3, 2, 0.4, [0, 0, 0], [3, -2, 1, 1, 2, -3]) });
+  const a = rec('fix it now', 'M src/a.ts, M test/a.test.ts', 'because of a bug', 'bot'), b = rec('fix it now', 'M docs/a.md', 'because of a bug', 'bot');
+  assert.ok(near(predict(mk(0), [], a).probs, predict(mk(0), [], b).probs)); // the subject view cannot see the files
+  assert.ok(!near(predict(mk(4), [], a).probs, predict(mk(4), [], b).probs)); // the files view can
+  assert.ok(!near(predict(mk(5), [], a).probs, predict(mk(5), [], b).probs)); // so can the shape view
+  assert.ok(near(predict(mk(6), [], a).probs, predict(mk(6), [], b).probs)); // same body: the body view cannot
+  assert.ok(!near(predict(mk(7), [], a).probs, predict(mk(7), [], rec('fix it now', 'M src/a.ts', 'because of a bug', 'human')).probs)); // the author view sees who
+  assert.ok(!near(predict(mk(8), [], a).probs, predict(mk(8), [], b).probs)); // the union sees everything
+  assert.ok(!near(predict(mk(1), [], 'fix it now').probs, predict(mk(1), [], 'now it fix').probs));
+  for (const v of [2, 3]) assert.ok(predict(mk(v), [], 'fix it'));
+});
+test('cube matches an independent reference on random models in every mode, with and without maps, on both topologies, and survives pack/unpack', () => {
+  let seed = 23; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const texts = [rec('fix the parser crash', 'M src/parser.ts, A test/parser.test.ts', 'it threw on empty input', 'human'), rec('update dependency x to v2', 'M package.json, M pnpm-lock.yaml', '(none)', 'bot'), rec('add a docs page', 'A docs/guide.md', '(none)', 'human'), 'a plain subject', ''];
+  const givens = (H) => { let R = Array.from({ length: H * H }, (_, i) => (i % (H + 1) === 0 ? 1 : 0)); for (let g = 0; g < 5 && H > 1; g++) { const p = Math.floor(rnd() * H), q = (p + 1 + Math.floor(rnd() * (H - 1))) % H, a = rnd() * 6.28, c = Math.cos(a), s = Math.sin(a), N = R.slice(); for (let k = 0; k < H; k++) { N[p * H + k] = c * R[p * H + k] - s * R[q * H + k]; N[q * H + k] = s * R[p * H + k] + c * R[q * H + k]; } R = N; } return Float32Array.from(R); };
+  let trial = 0;
+  for (const [mode, topo, withRots, M] of [[CUBE_MEAN, 0, false, 3], [CUBE_MEAN, 0, true, 3], [CUBE_GEP, 0, false, 4], [CUBE_GEP, 1, false, 8], [CUBE_GEP, 1, true, 8], [CUBE_VOTE, 0, false, 3], [CUBE_VOTE, 1, false, 8], [CUBE_MEAN, 1, false, 8]]) for (let rep = 0; rep < 3; rep++) {
+    trial++;
+    const K = 2 + Math.floor(rnd() * 5), H = 2 + Math.floor(rnd() * 5), rv = (n) => Int8Array.from({ length: n }, () => Math.floor(rnd() * 256) - 128);
+    const nodes = Array.from({ length: M }, (_, j) => { const D = 8 + Math.floor(rnd() * 40); const n = { view: j % 9, D, s1: Math.fround(0.005 + rnd() * 0.04), b1: rv(H), w1: rv(D * H) }; if (mode === CUBE_VOTE) n.own = { s2: Math.fround(0.01 + rnd() * 0.05), b2: rv(K), w2: rv(K * H) }; return n; });
+    const m = { mode, K, H, topo, beta: Math.floor(rnd() * 30) / 8, gamma: Math.floor(rnd() * 30) / 8, coast: Math.floor(rnd() * 30) / 100, nodes };
+    if (mode !== CUBE_VOTE) m.head = flat(K, H, Math.fround(0.01 + rnd() * 0.05), Array.from({ length: K }, () => Math.floor(rnd() * 20) - 10), Array.from({ length: K * H }, () => Math.floor(rnd() * 255) - 127));
+    if (withRots) m.rots = nodes.map(() => givens(H));
+    const u = unpack(pack(m));
+    assert.ok(u, 'unpack ' + trial);
+    for (const tx of texts) { const want = refCube(m, tx); for (const mm of [m, u]) predict(mm, [], tx).probs.forEach((v, k) => assert.ok(Math.abs(v - want[k]) < 1e-9, 'trial ' + trial + ' ' + tx)); }
+  }
+});
+test('cube GEP: coasts while the entropy surface is flat, intervenes when it steepens — worked on two nodes', () => {
+  // K = 2, head = identity on the 2 units: node decodes softmax([a0, a1] after ReLU)
+  const head = flat(2, 2, 1, [0, 0], [1, 0, 0, 1]);
+  const m = (coast, beta, gamma = 0) => cb({ K: 2, nodes: [nd(0, 4, 2, [24, 0], 0.125), nd(0, 4, 2, [2, 0], 0.125)], head, mode: CUBE_GEP, beta, gamma, coast }); // a = [3, 0] (sure) and [0.25, 0] (unsure)
+  const pa = smaxOf([3, 0]), pb = smaxOf([0.25, 0]), Ea = ent(pa), Eb = ent(pb), g = Math.abs(Ea - Eb);
+  assert.ok(g > 0.4 && g < 0.9);
+  const mean = predict(cb({ K: 2, nodes: m(0, 0).nodes, head, mode: CUBE_MEAN }), [], 'x').probs;
+  assert.ok(near(mean, smaxOf([1.625, 0])));
+  assert.ok(near(predict(m(Math.round(g * 100) / 100 + 0.01, 8), [], 'x').probs, mean)); // the surface is flatter than the coasting threshold: the plain mean, whatever beta says
+  const steep = predict(m(Math.floor(g * 100) / 100, 4), [], 'x').probs; // intervenes: w = softmax(-4 * [Ea, Eb])
+  const w = smaxOf([-4 * Ea, -4 * Eb]);
+  assert.ok(near(steep, smaxOf([w[0] * 3 + w[1] * 0.25, 0])));
+  assert.ok(steep[0] > mean[0]); // the sure node counts for more
+  assert.ok(near(predict(m(0, 0, 8), [], 'x').probs, mean)); // beta 0 and gamma the same for both nodes: equal weights again
+  assert.ok(near(predict(m(0, 0), [], 'x').probs, mean));
+  assert.ok(near(predict(m(0, 0.5), [], 'x').probs, predict(cb({ K: 2, nodes: m(0, 0).nodes, head, mode: CUBE_GEP, beta: 0.5, coast: 0 }), [], 'x').probs));
+  // gamma: the node that sits far from its neighbours on the surface counts for less. Three nodes: two alike, one far.
+  const three = (gamma) => cb({ K: 2, nodes: [nd(0, 4, 2, [24, 0], 0.125), nd(0, 4, 2, [23, 0], 0.125), nd(0, 4, 2, [1, 0], 0.125)], head, mode: CUBE_GEP, beta: 0, gamma, coast: 0 });
+  const p0 = predict(three(0), [], 'x').probs[0], p4 = predict(three(4), [], 'x').probs[0];
+  assert.ok(p4 > p0); // the outlier (the unsure one) is down-weighted, so the answer moves toward the two sure nodes
+  assert.ok(near(predict(three(4), [], 'x').probs, refCube(three(4), 'x')));
+});
+test('cube topology: on the cube a node has three neighbours (v^1, v^2, v^4); with topo 0 every other node is one', () => {
+  let seed = 3; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const rv = (n) => Int8Array.from({ length: n }, () => Math.floor(rnd() * 100) - 50);
+  const nodes = Array.from({ length: 8 }, (_, j) => ({ view: 0, D: 16, s1: 0.05, b1: rv(2), w1: rv(32) }));
+  const mk = (topo) => cb({ K: 3, nodes, head: flat(3, 2, 0.1, [1, 0, -1], [30, -20, 5, 10, -15, 25]), mode: CUBE_GEP, topo, beta: 6, gamma: 5, coast: 0 });
+  const a = predict(mk(1), [], 'x').probs, b = predict(mk(0), [], 'x').probs;
+  assert.ok(!near(a, b)); // the topology changes who the neighbours are, so the surface and the weights differ
+  assert.ok(near(a, refCube(mk(1), 'x'))); assert.ok(near(b, refCube(mk(0), 'x')));
+  assert.ok(predict(cb({ K: 3, nodes: nodes.slice(0, 1), head: flat(3, 2, 0.1, [1, 0, -1], new Array(6).fill(1)), mode: CUBE_GEP, beta: 3, gamma: 3, coast: 0 }), [], 'x')); // a lone node has no neighbours: no gradient, no failure
+});
+test('cube with maps: each latent is carried by its orthogonal map before the mean (and before the surface is read)', () => {
+  const m = cb({ nodes: [nd(0, 4, 2, [8, -16], 0.125), nd(0, 4, 2, [24, 32], 0.125)], rots: [[1, 0, 0, 1], [0, -1, 1, 0]], head: flat(3, 2, 0.5, [2, 0, -2], [4, 2, 0, 1, -2, 6]) });
+  // a1 = [1, -2]; a2 = [3, 4] carried by the quarter turn = [-4, 3]; mean = [-1.5, 0.5]; ReLU = [0, 0.5]; z = 0.5 * ([2, 0, -2] + [1, 0.5, 3])
+  assert.ok(near(predict(m, [], 'x').probs, smaxOf([1.5, 0.25, 0.5])));
+  const T = { ...m, rots: [[1, 0, 0, 1], [0, 1, -1, 0]] }; // the transpose carries a2 to [4, -3]
+  assert.ok(near(predict(T, [], 'x').probs, smaxOf([6, 0, -3.5])));
+});
+test('cube VOTE (the control): every node through its OWN head, answers averaged in the output lane', () => {
+  const m = cb({ K: 3, mode: CUBE_VOTE, nodes: [nd(0, 4, 2, [8, -16], 0.125, { own: ownh([1, 0, 0], [1, 0, 0, 1, 0, 0], 0.5) }), nd(0, 4, 2, [24, 32], 0.125, { own: ownh([0, 2, 0], [0, 0, 1, 0, 1, 1], 1) })] });
+  // node 1: a = [1, -2] -> h = [1, 0]: z = 0.5 * ([1, 0, 0] + [1, 0, 0]) = [1, 0, 0]; node 2: a = [3, 4]: z = [0, 2, 0] + [0, 3, 7] = [0, 5, 7]
+  const p1 = smaxOf([1, 0, 0]), p2 = smaxOf([0, 5, 7]);
+  assert.ok(near(predict(m, [], 'x').probs, p1.map((v, k) => (v + p2[k]) / 2)));
+  const w = new Int8Array(16 * 2).map((_, i) => ((i * 53) % 13) - 6);
+  const v2 = cb({ K: 3, mode: CUBE_VOTE, nodes: [nd(0, 16, 2, [3, -1], 0.2, { w1: w, own: ownh([5, 0, 1], [3, -2, 1, 4, -1, 1], 0.3) }), nd(1, 16, 2, [0, 3], 0.1, { w1: w.map((x) => -x), own: ownh([0, 4, 0], [-3, 2, 2, 2, 6, -1], 0.2) })] });
+  for (const tx of ['fix it now', 'add a thing']) assert.ok(near(predict(v2, [], tx).probs, refCube(v2, tx)));
+});
+test('pack/unpack a cube: layout, round trip, beta and gamma in eighths, coast in percent, maps as float32', () => {
+  const m = cubeHand(); m.mode = CUBE_GEP; m.beta = 2.5; m.gamma = 0.125; m.coast = 0.07; m.topo = 0; m.nodes[1].view = 7; m.rots = [[1, 0, 0, 1], [0, -1, 1, 0]];
+  const b = pack(m), ln = 7 + 2 + 2 * 4, hn = pack(m.head).length;
+  assert.equal(b.length, 13 + 2 * (ln + 16) + 4 + hn);
+  assert.deepEqual([...b.slice(0, 13)], [...MAGIC6, CUBE_GEP, 3, 2, 2, 0, 20, 1, 7, 1]);
+  const dv = new DataView(b.buffer);
+  assert.equal(b[13], 0); assert.equal(dv.getUint16(14, true), 4); assert.equal(dv.getFloat32(16, true), 0.125);
+  assert.deepEqual([...b.slice(20, 22)], [8, 240]); assert.equal(b[13 + ln + 16], 7);
+  assert.equal(dv.getFloat32(13 + ln, true), 1); assert.equal(dv.getFloat32(13 + ln + 4, true), 0); assert.equal(dv.getFloat32(13 + ln + 8, true), 0); assert.equal(dv.getFloat32(13 + ln + 12, true), 1);
+  assert.equal(dv.getFloat32(13 + 2 * ln + 16 + 4, true), -1);
+  const u = unpack(b);
+  assert.equal(u.mode, CUBE_GEP); assert.equal(u.K, 3); assert.equal(u.H, 2); assert.equal(u.topo, 0); assert.equal(u.beta, 2.5); assert.equal(u.gamma, 0.125); assert.equal(u.coast, 0.07); assert.equal(u.nodes.length, 2); assert.equal(u.nodes[1].view, 7); assert.equal(u.nodes[0].D, 4);
+  assert.deepEqual([...u.rots[1]], [0, -1, 1, 0]); assert.equal(u.head.K, 3);
+  assert.deepEqual([...pack(u)], [...b]);
+  for (const t of ['fix it', rec('a', 'M b.ts')]) assert.ok(near(predict(u, [], t).probs, predict(m, [], t).probs));
+  const sub = new Uint8Array(b.length + 3); sub.set(b, 3); assert.ok(unpack(sub.subarray(3)));
+  const plain = cubeHand(); plain.beta = 0; plain.gamma = 0; const pu = unpack(pack(plain)); assert.equal(pu.rots, undefined); assert.equal(pack(plain)[12], 0);
+  const v = cb({ K: 3, mode: CUBE_VOTE, nodes: [nd(0, 4, 2, [8, -16], 0.125, { own: ownh([1, 0, 0], [1, 0, 0, 1, 0, 0], 0.5) })] }), vb = pack(v);
+  assert.equal(vb.length, 13 + 7 + 2 + 8 + 4 + 3 + 6); assert.equal(vb[4], CUBE_VOTE);
+  const vu = unpack(vb); assert.equal(vu.head, undefined); assert.equal(vu.nodes[0].own.s2, 0.5); assert.deepEqual([...vu.nodes[0].own.b2], [1, 0, 0]); assert.deepEqual([...vu.nodes[0].own.w2], [1, 0, 0, 1, 0, 0]); assert.deepEqual([...pack(vu)], [...vb]);
+  assert.ok(unpack(pack(cb({ K: 2, nodes: Array.from({ length: 255 }, () => nd(0, 1, 1, [0])), head: flat(2, 1, 1, [0, 0], [0, 0]) }))).nodes.length === 255);
+});
+test('pack refuses each bad cube on its own', () => {
+  const ok = () => cubeHand();
+  assert.ok(pack(ok()));
+  const m = (over) => ({ ...ok(), ...over });
+  const bad = [
+    m({ mode: 3 }), m({ mode: -1 }), m({ mode: '0' }), m({ mode: undefined }), m({ K: 1 }), m({ K: 256 }), m({ H: 3 }), m({ H: 0 }), m({ H: 256 }), m({ H: 1.5 }),
+    m({ topo: 2 }), m({ topo: undefined }), m({ topo: 1 }), // the cube topology needs eight nodes
+    m({ nodes: [] }), m({ nodes: null }), m({ nodes: [ok().nodes[0], null] }), m({ nodes: Array.from({ length: 256 }, () => nd(0, 1, 2, [0, 0])) }),
+    m({ nodes: [ok().nodes[0], nd(9, 4, 2, [0, 0])] }), m({ nodes: [ok().nodes[0], nd(-1, 4, 2, [0, 0])] }), m({ nodes: [ok().nodes[0], nd(1.5, 4, 2, [0, 0])] }), m({ nodes: [ok().nodes[0], nd('0', 4, 2, [0, 0])] }),
+    m({ nodes: [ok().nodes[0], nd(0, 0, 2, [0, 0])] }), m({ nodes: [ok().nodes[0], nd(0, 65536, 2, [0, 0], 1, { w1: new Int8Array(0) })] }), m({ nodes: [ok().nodes[0], nd(0, 2.5, 2, [0, 0])] }),
+    m({ nodes: [ok().nodes[0], nd(0, 4, 2, [0, 0], 0)] }), m({ nodes: [ok().nodes[0], nd(0, 4, 2, [0, 0], NaN)] }), m({ nodes: [ok().nodes[0], nd(0, 4, 2, [0, 0], -1)] }),
+    m({ nodes: [ok().nodes[0], nd(0, 4, 2, [0, 0, 0])] }), m({ nodes: [ok().nodes[0], nd(0, 4, 2, [0, 0], 1, { w1: new Int8Array(7) })] }), m({ nodes: [ok().nodes[0], nd(0, 4, 2, [0, 0], 1, { b1: null })] }), m({ nodes: [ok().nodes[0], nd(0, 4, 2, [0, 0], 1, { w1: null })] }),
+    m({ nodes: [ok().nodes[0], nd(0, 4, 2, [0, 0], 1, { own: ownh([0, 0, 0], [0, 0, 0, 0, 0, 0]) })] }), // an own head outside VOTE mode
+    m({ beta: -0.125 }), m({ beta: 0.1 }), m({ beta: 32 }), m({ beta: NaN }), m({ beta: '1' }), m({ gamma: -1 }), m({ gamma: 0.3 }), m({ gamma: 32 }),
+    m({ coast: -0.01 }), m({ coast: 1.01 }), m({ coast: 0.155 }), m({ coast: NaN }), m({ coast: '0.1' }), m({ coast: undefined }),
+    m({ rots: [[1, 0, 0, 1]] }), m({ rots: [[1, 0, 0, 1], [1, 0, 0, 2]] }), m({ rots: [[1, 0, 0, 1], [1, 0, 0]] }), m({ rots: [[1, 0, 0, 1], [NaN, 0, 0, 1]] }), m({ rots: null }),
+    m({ head: null }), m({ head: undefined }), m({ head: flat(2, 2, 1, [0, 0], [0, 0, 0, 0]) }), m({ head: flat(3, 3, 1, [0, 0, 0], new Array(9).fill(0)) }), m({ head: flat(3, 2, 0, [0, 0, 0], new Array(6).fill(0)) }), m({ head: hm(3, 2, 2) }),
+    m({ head: { ...flat(3, 2, 1, [0, 0, 0], new Array(6).fill(0)), bias: null } }), m({ head: flat(3, 2, 1, [0, 0], new Array(6).fill(0)) }), m({ head: flat(3, 2, 1, [0, 0, 0], new Array(5).fill(0)) }),
+    cb({ K: 3, mode: CUBE_VOTE, nodes: [nd(0, 4, 2, [0, 0])] }), // VOTE needs an own head per node
+    cb({ K: 3, mode: CUBE_VOTE, nodes: [nd(0, 4, 2, [0, 0], 1, { own: ownh([0, 0], [0, 0, 0, 0, 0, 0]) })] }), cb({ K: 3, mode: CUBE_VOTE, nodes: [nd(0, 4, 2, [0, 0], 1, { own: ownh([0, 0, 0], [0, 0, 0, 0, 0]) })] }), cb({ K: 3, mode: CUBE_VOTE, nodes: [nd(0, 4, 2, [0, 0], 1, { own: { ...ownh([0, 0, 0], new Array(6).fill(0)), s2: 0 } })] }),
+    { ...cb({ K: 3, mode: CUBE_VOTE, nodes: [nd(0, 4, 2, [0, 0], 1, { own: ownh([0, 0, 0], new Array(6).fill(0)) })] }), head: flat(3, 2, 1, [0, 0, 0], new Array(6).fill(0)) }, // VOTE carries no shared head
+    { ...cb({ K: 3, mode: CUBE_VOTE, nodes: [nd(0, 4, 2, [0, 0], 1, { own: ownh([0, 0, 0], new Array(6).fill(0)) })] }), rots: [[1, 0, 0, 1]] },
+  ];
+  bad.forEach((b, i) => assert.equal(pack(b), null, 'bad #' + i));
+  // the edges that ARE allowed
+  for (const v of [0, 0.125, 31.875, 1]) assert.ok(pack(m({ beta: v })) && pack(m({ gamma: v })), 'eighth ' + v);
+  for (const c of [0, 0.01, 0.07, 1]) assert.ok(pack(m({ coast: c })));
+  assert.ok(pack(m({ nodes: [ok().nodes[0], nd(8, 4, 2, [0, 0])] }))); assert.ok(pack(m({ nodes: [ok().nodes[0], nd(0, 65535, 2, [0, 0])], H: 2 })));
+  assert.ok(pack(cb({ K: 3, topo: 1, nodes: Array.from({ length: 8 }, () => nd(0, 4, 2, [0, 0])) })));
+  assert.equal(pack(cb({ K: 3, topo: 1, nodes: Array.from({ length: 7 }, () => nd(0, 4, 2, [0, 0])) })), null); assert.equal(pack(cb({ K: 3, topo: 1, nodes: Array.from({ length: 9 }, () => nd(0, 4, 2, [0, 0])) })), null);
+  assert.ok(pack(cb({ K: 3, H: 255, nodes: [nd(0, 1, 255, new Array(255).fill(0))], head: flat(3, 255, 1, [0, 0, 0], new Array(765).fill(0)) })));
+});
+test('unpack refuses each bad cube byte string on its own', () => {
+  const m = cubeHand(); m.mode = CUBE_GEP; m.beta = 2; m.gamma = 1; m.coast = 0.1; m.rots = [[1, 0, 0, 1], [0, -1, 1, 0]];
+  const b = pack(m), ln = 7 + 2 + 2 * 4, hn = pack(m.head).length;
+  assert.ok(unpack(b));
+  for (let n = 0; n < b.length; n++) assert.equal(unpack(b.slice(0, n)), null, 'len ' + n);
+  const plus = new Uint8Array(b.length + 1); plus.set(b); assert.equal(unpack(plus), null);
+  for (let i = 0; i < 4; i++) { const c = b.slice(); c[i] ^= 1; assert.equal(unpack(c), null, 'magic ' + i); }
+  const at = (i, v) => { const c = b.slice(); c[i] = v; return c; };
+  assert.equal(unpack(at(4, 3)), null); assert.ok(unpack(at(4, CUBE_MEAN))); // mode
+  assert.equal(unpack(at(5, 1)), null); assert.equal(unpack(at(5, 4)), null); // K must agree with the head
+  assert.equal(unpack(at(6, 0)), null); assert.equal(unpack(at(6, 1)), null); assert.equal(unpack(at(6, 3)), null); // M
+  assert.equal(unpack(at(7, 1)), null); assert.equal(unpack(at(7, 3)), null); assert.equal(unpack(at(7, 0)), null); // H
+  assert.equal(unpack(at(8, 2)), null); assert.equal(unpack(at(8, 1)), null); // topo 1 needs eight nodes
+  assert.ok(unpack(at(9, 255))); assert.equal(unpack(at(9, 255)).beta, 31.875); assert.equal(unpack(at(10, 3)).gamma, 0.375); // beta and gamma: any byte is a number of eighths
+  assert.equal(unpack(at(11, 101)), null); assert.ok(unpack(at(11, 100))); // coast
+  assert.equal(unpack(at(12, 0)), null); // the maps are there but the header says they are not: the bytes no longer add up
+  assert.equal(unpack(at(13, 9)), null); assert.ok(unpack(at(13, 8))); // a view
+  const dv0 = new DataView(b.buffer); assert.equal(dv0.getUint16(14, true), 4);
+  const D = (n) => { const c = b.slice(); new DataView(c.buffer).setUint16(14, n, true); return c; };
+  assert.equal(unpack(D(3)), null); assert.equal(unpack(D(5)), null); assert.equal(unpack(D(0)), null); assert.equal(unpack(D(65535)), null);
+  const f32 = (i, v) => { const c = b.slice(); new DataView(c.buffer).setFloat32(i, v, true); return c; };
+  assert.equal(unpack(f32(16, 0)), null); assert.equal(unpack(f32(16, NaN)), null); // a node's scale
+  assert.equal(unpack(f32(13 + ln, 2)), null); assert.equal(unpack(f32(13 + ln, NaN)), null); // a map that is not orthogonal
+  const hl = b.length - 4 - hn; assert.equal(new DataView(b.buffer).getUint32(hl, true), hn);
+  const len = (n) => { const c = b.slice(); new DataView(c.buffer).setUint32(hl, n, true); return c; };
+  assert.equal(unpack(len(hn + 1)), null); assert.equal(unpack(len(hn - 1)), null); assert.equal(unpack(len(0)), null); assert.equal(unpack(len(0xffffffff)), null);
+  const hm0 = b.slice(); hm0[hl + 4] ^= 1; assert.equal(unpack(hm0), null); // the head's own magic
+  const hdHidden = pack(hm(3, 2, 2)), swap = new Uint8Array(hl + 4 + hdHidden.length); swap.set(b.slice(0, hl)); new DataView(swap.buffer).setUint32(hl, hdHidden.length, true); swap.set(hdHidden, hl + 4); assert.equal(unpack(swap), null);
+  assert.equal(unpack(new Uint8Array([...MAGIC6])), null); assert.equal(unpack(new Uint8Array(13)), null);
+  const v = pack(cb({ K: 3, mode: CUBE_VOTE, nodes: [nd(0, 4, 2, [8, -16], 0.125, { own: ownh([1, 0, 0], [1, 0, 0, 1, 0, 0], 0.5) })] }));
+  assert.ok(unpack(v)); for (let n = 0; n < v.length; n++) assert.equal(unpack(v.slice(0, n)), null, 'vote len ' + n);
+  const vp = new Uint8Array(v.length + 2); vp.set(v); assert.equal(unpack(vp), null);
+  const own0 = v.slice(); new DataView(own0.buffer).setFloat32(13 + 7 + 2 + 8, 0, true); assert.equal(unpack(own0), null);
+});
+test('predict a broken cube: null, never a throw', () => {
+  const ok = cubeHand();
+  assert.ok(predict(ok, [], 'x'));
+  assert.equal(predict(ok, [], 42), null); assert.equal(predict(ok, [], undefined), null); assert.equal(predict(ok, [], null), null); assert.equal(predict(ok, null, 'x'), null);
+  assert.equal(predict({ ...ok, mode: 9 }, [], 'x'), null); assert.equal(predict({ ...ok, nodes: [] }, [], 'x'), null); assert.equal(predict({ ...ok, rots: [[1, 0, 0, 1], [1, 0, 0, 3]] }, [], 'x'), null);
+  const brk = (over) => ({ ...ok, nodes: [ok.nodes[0], { ...ok.nodes[1], ...over }] });
+  for (const [name, over] of [['s1 0', { s1: 0 }], ['no b1', { b1: null }], ['no w1', { w1: null }], ['b1 short', { b1: new Int8Array(1) }], ['w1 short', { w1: new Int8Array(7) }], ['bad view', { view: 12 }]]) assert.equal(predict(brk(over), [], 'x'), null, name);
+});
+test('cube is one door: pack and unpack dispatch on it, nothing else is mistaken for it', () => {
+  assert.deepEqual([...pack(cubeHand()).slice(0, 4)], [...MAGIC6]);
+  assert.ok(unpack(pack(cubeHand())).nodes !== undefined);
+  assert.ok(unpack(pack(hand())).nodes === undefined && unpack(pack(hand())).faces !== undefined);
+  assert.equal(unpack(new Uint8Array([0x46, 0x4d, 0x54, 0x37, 0, 0, 0, 0])), null);
+});
+test('cube GEP: a gradient exactly on the coasting threshold already counts as steep', () => {
+  // K = H = 4, identity head. Node A decodes to a uniform answer (entropy exactly 1), node C to two labels (exactly 0.5), node B to one (exactly 0). On all-pairs neighbours the gradients are
+  // 0.75, 0.5, 0.75: the steepest is exactly 0.75, and the coasting threshold is 0.75
+  const id4 = flat(4, 4, 1, [0, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const mk = (coast, mode = CUBE_GEP) => cb({ K: 4, nodes: [nd(0, 4, 4, [0, 0, 0, 0], 8), nd(0, 4, 4, [127, 127, 0, 0], 8), nd(0, 4, 4, [0, 0, 127, 0], 8)], head: id4, mode, beta: 3, gamma: 0, coast });
+  const mean = predict(mk(0, CUBE_MEAN), [], 'x').probs, on = predict(mk(0.75), [], 'x').probs;
+  assert.ok(near(on, refCube(mk(0.75), 'x'))); assert.ok(!near(on, mean)); // on the edge the centre intervenes (the sure node B takes over)
+  assert.ok(near(predict(mk(0.76), [], 'x').probs, mean)); // a hair above: the surface is flat, the plain mean
+  assert.ok(near(predict(mk(0.74), [], 'x').probs, on));
+});
+test('a VOTE cube is refused on its own bad shapes too (no shared head to catch them)', () => {
+  const vote = (K, H, extra = {}) => cb({ K, H, mode: CUBE_VOTE, nodes: [nd(0, 1, H, new Array(H).fill(0), 1, { own: ownh(new Array(K).fill(0), new Array(K * H).fill(0)) })], ...extra });
+  assert.ok(pack(vote(3, 2)));
+  assert.equal(pack(vote(1, 2)), null); // one label is not a choice
+  assert.equal(pack(vote(3, 0)), null); // no latent at all
+  assert.equal(pack(vote(3, 256)), null); // the header's one byte cannot say it
+  assert.ok(pack(vote(3, 255))); assert.ok(pack(vote(2, 1)));
+  assert.equal(pack(vote(256, 2)), null);
 });

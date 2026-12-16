@@ -1,6 +1,7 @@
 import { viewFeatures } from './featurize.mjs';
 // femto.mjs — a FEMTO: a kilobyte expert. Two formats, one door (pack / unpack / predict dispatch on the model):
 //   FMT1  an int8 softmax regression over hashed features.           Size = 11 + K + K*D bytes (K labels, D buckets).
+//   FMT6  (ROUND 8) a CUBE of members that each read an INDEPENDENT observation, trained jointly into one shared latent and combined there by an entropy-surface rule; see below.
 //   FMT5  (ROUND 7) a STITCH: members that read different views are carried by ONE orthogonal map each into a shared latent, combined THERE, then decoded; see below.
 //   FMT4  (ROUND 6) an entropy-gated ROUTER over members that read different views of the text; see below.
 //   FMT3  (ROUND 5) a FOLD of FMT1/FMT2 members composed by product (nesting) or by vote (the baseline); see below.
@@ -26,6 +27,7 @@ export function quantize(wf, bf, K, D) {
 
 /** pack(model) → Uint8Array | null   (a model with an H is a hidden-layer FMT2 model) */
 export function pack(m) {
+  if (m && m.nodes !== undefined) return packCube(m);
   if (m && m.faces !== undefined) return packStitch(m);
   if (m && m.views !== undefined) return packRouter(m);
   if (m && m.members !== undefined) return packFold(m);
@@ -44,6 +46,7 @@ export function pack(m) {
 
 /** unpack(bytes) → model | null (wrong magic, wrong length, bad scale all refuse) */
 export function unpack(bytes) {
+  if (bytes instanceof Uint8Array && bytes[3] === MAGIC6[3]) return unpackCube(bytes); // "FMT6": a cube
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC5[3]) return unpackStitch(bytes); // "FMT5": a stitch
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC4[3]) return unpackRouter(bytes); // "FMT4": a router
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC3[3]) return unpackFold(bytes); // "FMT3": a fold
@@ -62,7 +65,7 @@ export function unpack(bytes) {
 /** predict(model, idxs) → { probs, top, p, margin } | null.  idxs = active feature buckets; out-of-range buckets are ignored. */
 export function predict(m, idxs, text) {
   if (!m || !Array.isArray(idxs)) return null;
-  const probs = m.faces !== undefined ? stitchProbs(m, text) : m.views !== undefined ? routerProbs(m, text) : m.members !== undefined ? foldProbs(m, idxs) : memberProbs(m, idxs);
+  const probs = m.nodes !== undefined ? cubeProbs(m, text) : m.faces !== undefined ? stitchProbs(m, text) : m.views !== undefined ? routerProbs(m, text) : m.members !== undefined ? foldProbs(m, idxs) : memberProbs(m, idxs);
   if (!probs) return null;
   const top = probs.indexOf(Math.max(...probs));
   const second = Math.max(...probs.filter((_, k) => k !== top));
@@ -423,4 +426,110 @@ function stitchProbs(m, text) {
   });
   const mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), tot = e.reduce((a, b) => a + b, 0);
   return e.map((v) => v / tot);
+}
+
+// ---------------- FMT6: a CUBE of members in a shared latent (round 8) ----------------
+// Round 7 combined separately trained members that all read the same string, and the combine added nothing over a vote. Its named cause: the views were not independent.
+// Round 8 changes the substrate. The members (nodes) of a cube read INDEPENDENT observations of one item (see featurize.mjs: the subject, the files touched, the shape of the
+// change, the body, the author) and are TRAINED TOGETHER, JEPA-style, so their latents land in one space by construction (Balestriero & LeCun, "Proving and Improving the Platonic
+// Representation Hypothesis with JEPAs", Brown / NYU / AMI Labs, 2026: separately trained models on good views converge up to a rotation, and combine in a shared latent, not in the output lane).
+// A node's LATENT is its hidden pre-activation vector (H numbers). ONE shared head decodes any latent after a ReLU. Three ways to combine (mode):
+//   0 MEAN  the mean of the (optionally rotated) latents, then the head: the flat combine.
+//   1 GEP   the entropy-surface combine: each node's latent is decoded alone, the entropy of that answer is its place on the surface, and the gradient at a node is how far its entropy
+//           sits from its neighbours' (the 3 cube neighbours when topo = 1 and there are 8 nodes: vertex v touches v^1, v^2, v^4; every other node when topo = 0). While the steepest gradient
+//           stays under the coasting threshold the surface is flat and the centre COASTS: the plain mean, no intervention. When it steepens the centre intervenes: node weights
+//           softmax(-beta * entropy - gamma * gradient), so an uncertain node, or one the surface disagrees about, counts for less. beta, gamma and coast are data in the file.
+//           (The estate's reading of Gary W. Floyd's Guided Entropy Principle, Lumiea Systems Research Division — ThunderStruck Service, LLC: act on a steepening gradient, otherwise coast. Not an
+//           implementation of his work. The cube — eight vertices, a coordinator at the centre, neighbours across edges — is Thomas Frumkin's Konomi topology.)
+//   2 VOTE  the control: every node decodes through its OWN head and the answers are averaged in the output lane.
+// Layout: "FMT6", mode u8, K u8, M u8, H u8, topo u8, beta u8 (x1/8), gamma u8 (x1/8), coast u8 (percent), rotated u8 (0/1), then M x [view u8, D u16 LE, s1 f32, b1 int8 x H, w1 int8 x D*H,
+// then, in VOTE mode, own head: s2 f32, b2 int8 x K, w2 int8 x K*H; then, when rotated, H*H float32 (a map checked to be orthogonal, as in FMT5)], then (not VOTE) [len u32 LE, head bytes (FMT1, K labels over D = H)].
+export const MAGIC6 = Object.freeze([0x46, 0x4d, 0x54, 0x36]); // "FMT6"
+export const CUBE_MEAN = 0;
+export const CUBE_GEP = 1;
+export const CUBE_VOTE = 2;
+const ownOk = (o, H, K) => !!o && finitePos(o.s2) && !!o.b2 && !!o.w2 && o.b2.length === K && o.w2.length === K * H;
+const nodeOk = (n, H, K, vote) => !!n && Number.isInteger(n.view) && n.view >= 0 && n.view <= 8 && Number.isInteger(n.D) && n.D >= 1 && n.D <= 65535 && finitePos(n.s1) && !!n.b1 && !!n.w1 && n.b1.length === H && n.w1.length === n.D * H && (vote ? ownOk(n.own, H, K) : n.own === undefined);
+const eighths = (x) => typeof x === 'number' && Number.isInteger(x * 8) && x >= 0 && x <= 255 / 8;
+
+function cubeOk(m) {
+  if (!m || (m.mode !== CUBE_MEAN && m.mode !== CUBE_GEP && m.mode !== CUBE_VOTE) || !shapeOk(m.K, 1) || !Number.isInteger(m.H) || m.H < 1 || m.H > 255) return false;
+  if (!Array.isArray(m.nodes) || m.nodes.length < 1 || m.nodes.length > 255 || (m.topo !== 0 && m.topo !== 1) || (m.topo === 1 && m.nodes.length !== 8)) return false;
+  const vote = m.mode === CUBE_VOTE;
+  if (!m.nodes.every((n) => nodeOk(n, m.H, m.K, vote)) || !eighths(m.beta) || !eighths(m.gamma)) return false;
+  if (!(typeof m.coast === 'number' && m.coast >= 0 && m.coast <= 1 && Math.round(m.coast * 100) / 100 === m.coast)) return false;
+  if (vote) return m.rots === undefined && m.head === undefined;
+  if (m.rots !== undefined && !(Array.isArray(m.rots) && m.rots.length === m.nodes.length && m.rots.every((R) => orthoOk(R, m.H)))) return false;
+  const h = m.head;
+  return isMember(h) && h.H === undefined && h.K === m.K && h.D === m.H && finitePos(h.scale) && !!h.bias && !!h.w && h.bias.length === h.K && h.w.length === h.K * h.D;
+}
+
+function packCube(m) {
+  if (!cubeOk(m)) return null;
+  const H = m.H, vote = m.mode === CUBE_VOTE, parts = [Uint8Array.from([...MAGIC6, m.mode, m.K, m.nodes.length, H, m.topo, m.beta * 8, m.gamma * 8, Math.round(m.coast * 100), m.rots === undefined ? 0 : 1])];
+  const f32 = (v) => { const b = new Uint8Array(4); new DataView(b.buffer).setFloat32(0, v, true); return b; };
+  const i8 = (a) => Uint8Array.from(a, (v) => v & 0xff);
+  m.nodes.forEach((n, j) => {
+    const hd = new Uint8Array(3); hd[0] = n.view; new DataView(hd.buffer).setUint16(1, n.D, true);
+    parts.push(hd, f32(n.s1), i8(n.b1), i8(n.w1));
+    if (vote) parts.push(f32(n.own.s2), i8(n.own.b2), i8(n.own.w2));
+    if (m.rots !== undefined) for (const v of m.rots[j]) parts.push(f32(v));
+  });
+  if (!vote) {
+    const hb = pack(m.head);
+    if (!hb) return null;
+    const len = new Uint8Array(4); new DataView(len.buffer).setUint32(0, hb.length, true);
+    parts.push(len, hb);
+  }
+  const out = new Uint8Array(parts.reduce((a, p) => a + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+function unpackCube(bytes) {
+  const head = new Uint8Array(13); // a zero-padded copy: a short input reads as zeros and is refused below, it never throws
+  head.set(bytes.subarray(0, 13));
+  for (let i = 0; i < 4; i++) if (head[i] !== MAGIC6[i]) return null;
+  const mode = head[4], K = head[5], M = head[6], H = head[7], vote = mode === CUBE_VOTE;
+  let o = 13;
+  const pad = (n) => { const a = new Uint8Array(n); a.set(bytes.subarray(o, o + n)); o += n; return a; }; // n bytes from here on, zero-padded when the file ends early
+  const take = (n) => { const a = Int8Array.from(bytes.subarray(o, o + n)); o += n; return a; }; // a short array when the file ends early: refused by cubeOk
+  const nodes = [], rots = [];
+  for (let j = 0; j < M; j++) {
+    const hd = pad(7), dv = new DataView(hd.buffer), D = dv.getUint16(1, true), n = { view: hd[0], D, s1: dv.getFloat32(3, true), b1: take(H), w1: take(D * H) };
+    if (head[8] ? false : false) return null;
+    if (vote) { const sb = pad(4); n.own = { s2: new DataView(sb.buffer).getFloat32(0, true), b2: take(K), w2: take(K * H) }; }
+    nodes.push(n);
+    if (head[12]) { const rb = pad(4 * H * H), rv = new DataView(rb.buffer); rots.push(Float32Array.from({ length: H * H }, (_, i) => rv.getFloat32(4 * i, true))); }
+  }
+  const m = { mode, K, H, topo: head[8], beta: head[9] / 8, gamma: head[10] / 8, coast: head[11] / 100, nodes };
+  if (head[12]) m.rots = rots;
+  if (!vote) {
+    const hlen = new DataView(pad(4).buffer).getUint32(0, true), hb = bytes.subarray(o, o + hlen);
+    o += hlen;
+    m.head = unpack(hb);
+  }
+  return o === bytes.length && cubeOk(m) ? m : null;
+}
+
+// the cube's answer: probabilities over the K labels, or null (a broken model, a text that is not a string)
+function cubeProbs(m, text) {
+  if (!cubeOk(m) || typeof text !== 'string') return null;
+  const H = m.H, M = m.nodes.length, soft = (z) => { const mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); };
+  const relu = (a) => a.map((v) => Math.max(0, v));
+  const lat = m.nodes.map((n) => { const idx = viewFeatures(n.view, text, n.D); return Array.from(n.b1, (b, j) => idx.reduce((s, i) => s + n.w1[i * H + j], b) * n.s1); });
+  if (m.mode === CUBE_VOTE) {
+    const ps = m.nodes.map((n, j) => { const h = relu(lat[j]); return soft(Array.from({ length: m.K }, (_, k) => h.reduce((s, v, q) => s + n.own.w2[k * H + q] * v, n.own.b2[k]) * n.own.s2)); });
+    return Array.from({ length: m.K }, (_, k) => ps.reduce((a, p) => a + p[k], 0) / M);
+  }
+  const hd = m.head, car = m.rots === undefined ? lat : lat.map((a, j) => Array.from({ length: H }, (_, k) => a.reduce((s, v, q) => s + m.rots[j][k * H + q] * v, 0)));
+  const decode = (h) => soft(Array.from({ length: m.K }, (_, k) => h.reduce((s, v, q) => s + hd.w[k * H + q] * v, hd.bias[k]) * hd.scale));
+  let w = new Array(M).fill(1 / M);
+  if (m.mode === CUBE_GEP) {
+    const E = car.map((a) => entropyOf(decode(relu(a))));
+    const g = E.map((e, j) => { const nb = m.topo === 1 ? [j ^ 1, j ^ 2, j ^ 4] : E.map((_, n) => n).filter((n) => n !== j); return nb.length ? nb.reduce((s, n) => s + Math.abs(e - E[n]), 0) / nb.length : 0; });
+    if (Math.max(...g) >= m.coast) w = soft(E.map((e, j) => -m.beta * e - m.gamma * g[j])); // the surface is steep: the centre intervenes; flat: it coasts on the plain mean
+  }
+  return decode(relu(Array.from({ length: H }, (_, k) => car.reduce((s, a, j) => s + w[j] * a[k], 0))));
 }

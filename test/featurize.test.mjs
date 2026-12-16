@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fnv1a, buckets, words, textFeatures, charGrams, shape, configFeatures, orderFeatures, charFeatures, surfaceFeatures, viewFeatures } from '../src/featurize.mjs';
+import { fnv1a, buckets, words, textFeatures, charGrams, shape, configFeatures, orderFeatures, charFeatures, surfaceFeatures, viewFeatures, SEP, subjectOf, filesOf, pathFeatures, shapeFeatures, bodyFeatures, authorFeatures, unionFeatures } from '../src/featurize.mjs';
 const B = (fs, D) => [...new Set(fs.map((f) => fnv1a(f) % D))].sort((a, b) => a - b);
 const BIG = 1000003;
 
@@ -148,6 +148,71 @@ test('viewFeatures dispatches on the view number', () => {
   assert.deepEqual(viewFeatures(1, t, 512), orderFeatures(t, 512));
   assert.deepEqual(viewFeatures(2, t, 512), charFeatures(t, 512));
   assert.deepEqual(viewFeatures(3, t, 512), surfaceFeatures(t, 512));
-  for (const v of [4, -1, 1.5, '0', null, undefined, 255]) assert.deepEqual(viewFeatures(v, t, 512), []);
+  for (const v of [9, -1, 1.5, '0', null, undefined, 255]) assert.deepEqual(viewFeatures(v, t, 512), []);
+  const rec = t + SEP + 'files: M src/a.ts' + SEP + 'body: handle it' + SEP + 'by: bot';
+  assert.deepEqual(viewFeatures(4, rec, 512), pathFeatures(rec, 512)); assert.deepEqual(viewFeatures(5, rec, 512), shapeFeatures(rec, 512));
+  assert.deepEqual(viewFeatures(6, rec, 512), bodyFeatures(rec, 512)); assert.deepEqual(viewFeatures(7, rec, 512), authorFeatures(rec, 512)); assert.deepEqual(viewFeatures(8, rec, 512), unionFeatures(rec, 512));
   assert.notDeepEqual(viewFeatures(1, t, 512), viewFeatures(0, t, 512));
+});
+
+// ---------------- ROUND 8: records with several independent observations ----------------
+const rec = (subject, files, body, by) => [subject, 'files: ' + files, 'body: ' + body, 'by: ' + by].join(SEP);
+test('a record: subject, files, body and author are separate segments of one line', () => {
+  assert.equal(SEP, ' \u241f ');
+  const r = rec('fix the parser', 'M src/a.ts, A test/a.test.ts', 'it crashed', 'bot');
+  assert.equal(subjectOf(r), 'fix the parser'); assert.equal(subjectOf('no separator here'), 'no separator here'); assert.equal(subjectOf(''), '');
+  assert.deepEqual(filesOf(r), [['M', 'src/a.ts'], ['A', 'test/a.test.ts']]);
+  assert.deepEqual(filesOf('plain subject'), []); assert.deepEqual(filesOf(rec('s', '(none)', 'b', 'human')), []);
+  assert.deepEqual(filesOf(rec('s', 'X src/a.ts, M, M  , D x/y.md, Msrc/z.ts', 'b', 'human')), [['D', 'x/y.md']]); // an unknown status, a missing path, a missing space: all refused
+  const many = rec('s', Array.from({ length: 15 }, (_, i) => 'M f' + i + '.ts').join(', '), 'b', 'human');
+  assert.equal(filesOf(many).length, 12); assert.deepEqual(filesOf(many)[11], ['M', 'f11.ts']);
+  assert.deepEqual(filesOf('s' + SEP + 'body: files: M a.ts'), []); // a key must start its segment
+});
+test('the subject views read only the subject of a record', () => {
+  const r = rec('Fix the crash', 'M src/a.ts', 'because of the bug', 'bot');
+  for (const f of [textFeatures, orderFeatures, charFeatures, surfaceFeatures]) assert.deepEqual(f(r, BIG), f('Fix the crash', BIG));
+});
+test('pathFeatures: status, directory names, file names, extension, top-level directory; a marker when none', () => {
+  const r = rec('x', 'M src/Config.ts, A test/a.test.ts', '(none)', 'human');
+  assert.deepEqual(pathFeatures(r, BIG), B(['st:M', 'b:config.ts', 'x:ts', 'sx:Mts', 't:src', 'd:src', 'n:config', 'n:ts', 'st:A', 'b:a.test.ts', 'x:ts', 'sx:Ats', 't:test', 'd:test', 'n:a', 'n:test', 'n:ts'], BIG));
+  assert.deepEqual(pathFeatures(rec('x', '(none)', '(none)', 'human'), BIG), B(['nofiles'], BIG));
+  assert.deepEqual(pathFeatures('just a subject', BIG), B(['nofiles'], BIG));
+  assert.deepEqual(pathFeatures(rec('x', 'M LICENSE', '(none)', 'human'), BIG), B(['st:M', 'b:license', 'x:', 'sx:M', 't:license', 'n:license'], BIG)); // no extension, no directory
+  assert.deepEqual(pathFeatures(rec('x', 'M a/b/c.d.js', '(none)', 'human'), BIG), B(['st:M', 'b:c.d.js', 'x:js', 'sx:Mjs', 't:a', 'd:a', 'd:b', 'n:c', 'n:d', 'n:js'], BIG));
+  assert.deepEqual(pathFeatures(r, 0), []);
+});
+test('shapeFeatures: how many files, which kinds and what share, the statuses, the depth', () => {
+  assert.deepEqual(shapeFeatures(rec('x', 'M docs/guide.md', '(none)', 'human'), BIG), B(['n:1', 's:M', 'doc:all', 'docq:4', 'test:none', 'testq:0', 'ci:none', 'ciq:0', 'lock:none', 'lockq:0', 'pkg:none', 'pkgq:0', 'typ:none', 'typq:0', 'depth:2', 'only:M'], BIG));
+  assert.deepEqual(shapeFeatures(rec('x', '(none)', '(none)', 'human'), BIG), B(['n:0', 'doc:none', 'test:none', 'ci:none', 'lock:none', 'pkg:none', 'typ:none', 'depth:0', 'only:'], BIG));
+  assert.deepEqual(shapeFeatures(rec('x', 'M src/a.ts, M src/a.test.ts, A .github/workflows/ci.yml, M pnpm-lock.yaml', '(none)', 'human'), BIG),
+    B(['n:2', 's:M', 's:A', 'doc:none', 'docq:0', 'test:some', 'testq:1', 'ci:some', 'ciq:2', 'lock:some', 'lockq:1', 'pkg:none', 'pkgq:0', 'typ:none', 'typq:0', 'depth:3', 'only:AM'], BIG));
+  assert.deepEqual(shapeFeatures(rec('x', 'M package.json, M types/a.d.ts', '(none)', 'human'), BIG), B(['n:1', 's:M', 'doc:none', 'docq:0', 'test:none', 'testq:0', 'ci:none', 'ciq:0', 'lock:none', 'lockq:0', 'pkg:some', 'pkgq:2', 'typ:some', 'typq:2', 'depth:2', 'only:M'], BIG));
+  const big = rec('x', Array.from({ length: 12 }, (_, i) => 'D deep/a/b/c/d/e/f' + i + '.ts').join(', '), '(none)', 'human');
+  assert.ok(shapeFeatures(big, BIG).includes(B(['n:3'], BIG)[0])); assert.ok(shapeFeatures(big, BIG).includes(B(['depth:5'], BIG)[0])); assert.ok(shapeFeatures(big, BIG).includes(B(['only:D'], BIG)[0]));
+  assert.ok(shapeFeatures(rec('x', Array.from({ length: 12 }, (_, i) => 'M f' + i + '.ts').join(', '), '(none)', 'human'), BIG).includes(B(['n:3'], BIG)[0])); // 12 files: log2(13) is 3.7: the step is 3
+  assert.deepEqual(shapeFeatures('plain', 0), []);
+});
+test('shapeFeatures: each kind of file is recognised on its own', () => {
+  const kind = (p) => { const f = shapeFeatures(rec('x', 'M ' + p, '(none)', 'human'), BIG); return ['doc', 'test', 'ci', 'lock', 'pkg', 'typ'].filter((k) => f.includes(B([k + ':all'], BIG)[0])); };
+  assert.deepEqual(kind('README.md'), ['doc']); assert.deepEqual(kind('docs/a.ts'), ['doc']); assert.deepEqual(kind('a/documentation/b.js'), ['doc']); assert.deepEqual(kind('notes.txt'), ['doc']); assert.deepEqual(kind('a.rst'), ['doc']); assert.deepEqual(kind('CHANGELOG'), ['doc']); assert.deepEqual(kind('x/License'), ['doc']);
+  assert.deepEqual(kind('test/a.js'), ['test']); assert.deepEqual(kind('src/__tests__/a.js'), ['test']); assert.deepEqual(kind('a.spec.js'), ['test']); assert.deepEqual(kind('x/e2e/a.js'), ['test']); assert.deepEqual(kind('fixtures/a.js'), ['test']); assert.deepEqual(kind('a_test.go'), ['test']);
+  assert.deepEqual(kind('.github/a.js'), ['ci']); assert.deepEqual(kind('.circleci/a.js'), ['ci']); assert.deepEqual(kind('scripts/a.js'), ['ci']); assert.deepEqual(kind('Dockerfile'), ['ci']); assert.deepEqual(kind('Makefile'), ['ci']); assert.deepEqual(kind('a/b.yml'), ['ci']); assert.deepEqual(kind('b.yaml'), ['ci']);
+  assert.deepEqual(kind('yarn.lock'), ['lock']); assert.deepEqual(kind('package-lock.json'), ['lock']); assert.deepEqual(kind('src/a.js'), []);
+  assert.deepEqual(kind('package.json'), ['pkg']); assert.deepEqual(kind('packages/a/package.json'), ['pkg']); assert.deepEqual(kind('a.d.ts'), ['typ']);
+});
+test('bodyFeatures and authorFeatures', () => {
+  assert.deepEqual(bodyFeatures(rec('x', 'M a.ts', 'Handle the Empty case', 'human'), BIG), B(['w:handle', 'w:the', 'w:empty', 'w:case', 'has'], BIG));
+  for (const r of [rec('x', 'M a.ts', '(none)', 'human'), rec('x', 'M a.ts', '', 'human'), 'plain']) assert.deepEqual(bodyFeatures(r, BIG), B(['none'], BIG));
+  assert.deepEqual(bodyFeatures(rec('x', 'M a.ts', '!!!', 'human'), BIG), B(['none'], BIG)); // no words at all counts as no body
+  assert.deepEqual(bodyFeatures(rec('x', 'M a.ts', 'b', 'human'), 0), []);
+  assert.deepEqual(authorFeatures(rec('x', 'M a.ts', 'b', 'bot'), BIG), B(['by:bot'], BIG)); assert.deepEqual(authorFeatures(rec('x', 'M a.ts', 'b', 'human'), BIG), B(['by:human'], BIG));
+  for (const r of [rec('x', 'M a.ts', 'b', 'robot'), 'plain', rec('x', 'M a.ts', 'b', '')]) assert.deepEqual(authorFeatures(r, BIG), B(['by:unknown'], BIG));
+});
+test('unionFeatures: every observation in its own fifth of the buckets', () => {
+  const r = rec('Fix the crash', 'M src/a.ts', 'because bug', 'bot'), D = 1000;
+  const parts = [textFeatures(r, 200).map((i) => i), pathFeatures(r, 200).map((i) => i + 200), shapeFeatures(r, 200).map((i) => i + 400), bodyFeatures(r, 200).map((i) => i + 600), authorFeatures(r, 200).map((i) => i + 800)].flat();
+  assert.deepEqual(unionFeatures(r, D), parts);
+  assert.deepEqual(unionFeatures(r, 1003), parts); // the buckets left over are unused
+  assert.deepEqual(unionFeatures(r, 4), []); assert.deepEqual(unionFeatures(r, 0), []);
+  assert.ok(unionFeatures(r, D).every((i) => i >= 0 && i < D));
 });
