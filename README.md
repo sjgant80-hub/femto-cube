@@ -21,5 +21,5 @@ node --test test/*.test.mjs
 node scripts/run.mjs
 ```
 
-Credit: the cube and LIGHT are **Thomas Frumkin**'s Konomi architecture; the centre gate (born provisional, retained only by a
+Credit: the cube, LIGHT and the nested cube-in-cube idea behind the round-5 fold (his Konomi hypercube seed) are **Thomas Frumkin**'s Konomi architecture; the centre gate (born provisional, retained only by a
 non-maker verifier, any finding refuses) is **Gary W. Floyd**'s DSI / NEXUS work — ThunderStruck Service, LLC.
