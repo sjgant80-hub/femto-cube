@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fnv1a, buckets, words, textFeatures, charGrams, shape, configFeatures } from '../src/featurize.mjs';
+import { fnv1a, buckets, words, textFeatures, charGrams, shape, configFeatures, orderFeatures, charFeatures, surfaceFeatures, viewFeatures } from '../src/featurize.mjs';
 const B = (fs, D) => [...new Set(fs.map((f) => fnv1a(f) % D))].sort((a, b) => a - b);
 const BIG = 1000003;
 
@@ -107,4 +107,47 @@ test('configFeatures caps: 40 keys, 30 entries', () => {
   const w2 = ['OK', 'k:name', 't:name:string', 's:name:a', 'l:name:ok', 'k:version', 't:version:string', 's:version:9.0.0', 'l:version:ok', 'k:dependencies', 't:dependencies:object'];
   for (let i = 0; i < 30; i++) w2.push('e:dependencies:' + (i % 2 ? 'string' : 'number'));
   assert.deepEqual(g, B(w2, BIG));
+});
+
+// ---------------- round 6: views ----------------
+test('orderFeatures: positions, endings, positional bigrams, trigrams, skip-trigrams, length', () => {
+  assert.deepEqual(orderFeatures('Fix the crash in parser now', BIG), B(['p0:fix', 'p1:the', 'p2:crash', 'e1:parser', 'e0:now', 'b1:fix_the', 'b2:the_crash', 'b3:crash_in', 't:fix_the_crash', 's:fix_*_crash', 't:the_crash_in', 's:the_*_in', 't:crash_in_parser', 's:crash_*_parser', 't:in_parser_now', 's:in_*_now', 'n:6'], BIG));
+  assert.deepEqual(orderFeatures('a', BIG), B(['p0:a', 'e0:a', 'n:1'], BIG));
+  assert.deepEqual(orderFeatures('a b', BIG), B(['p0:a', 'p1:b', 'e1:a', 'e0:b', 'b1:a_b', 'n:2'], BIG));
+  assert.deepEqual(orderFeatures('', BIG), B(['n:0'], BIG));
+  assert.ok(orderFeatures('one two three four five six seven eight nine ten eleven twelve thirteen fourteen', BIG).includes(B(['n:12'], BIG)[0])); // capped at 12
+  assert.ok(!orderFeatures('one two three four five six seven eight nine ten eleven twelve thirteen fourteen', BIG).includes(B(['n:14'], BIG)[0]));
+  assert.notDeepEqual(orderFeatures('add test fix', BIG), orderFeatures('fix test add', BIG)); // order matters
+  assert.deepEqual(orderFeatures('x y', 0), []);
+});
+test('charFeatures: character grams only, long words only', () => {
+  assert.deepEqual(charFeatures('Fix handling', BIG), B([...CG('handling'), 'x'], BIG));
+  assert.deepEqual(charFeatures('a b c', BIG), B(['x'], BIG));
+  assert.deepEqual(charFeatures('', BIG), B(['x'], BIG));
+  assert.deepEqual(charFeatures('abcd abcd', BIG), B([...CG('abcd'), 'x'], BIG));
+  assert.deepEqual(charFeatures('x y', 0), []);
+});
+test('surfaceFeatures: how the text looks', () => {
+  assert.deepEqual(surfaceFeatures('Fix (deps): bump 2.0', BIG), B(['cap:true', 'dig:true', 'par:true', 'len:1', 'pun:2', 'suf:ix', 'suf:ps', 'suf:mp', 'suf:2', 'suf:0', 'f:fix'], BIG));
+  assert.deepEqual(surfaceFeatures('add it', BIG), B(['cap:false', 'dig:false', 'par:false', 'len:0', 'pun:0', 'suf:dd', 'suf:it', 'f:add'], BIG));
+  assert.deepEqual(surfaceFeatures('', BIG), B(['cap:false', 'dig:false', 'par:false', 'len:0', 'pun:0'], BIG));
+  assert.deepEqual(surfaceFeatures('x'.repeat(14), BIG), B(['cap:false', 'dig:false', 'par:false', 'len:0', 'pun:0', 'suf:xx', 'f:' + 'x'.repeat(14)], BIG));
+  assert.deepEqual(surfaceFeatures('x'.repeat(15), BIG), B(['cap:false', 'dig:false', 'par:false', 'len:1', 'pun:0', 'suf:xx', 'f:' + 'x'.repeat(15)], BIG));
+  assert.ok(surfaceFeatures('x'.repeat(200), BIG).includes(B(['len:8'], BIG)[0])); // capped at 8
+  assert.ok(!surfaceFeatures('x'.repeat(200), BIG).includes(B(['len:13'], BIG)[0]));
+  assert.ok(surfaceFeatures('a. b: c; d, e! f?', BIG).includes(B(['pun:6'], BIG)[0]));
+  assert.ok(surfaceFeatures('Zed', BIG).includes(B(['cap:true'], BIG)[0])); assert.ok(!surfaceFeatures('zed', BIG).includes(B(['cap:true'], BIG)[0]));
+  assert.ok(!surfaceFeatures('a Zed', BIG).includes(B(['cap:true'], BIG)[0])); // only the first letter counts
+  assert.ok(surfaceFeatures('a1', BIG).includes(B(['dig:true'], BIG)[0]));
+  assert.ok(surfaceFeatures('a(b', BIG).includes(B(['par:true'], BIG)[0])); assert.ok(!surfaceFeatures('a)b', BIG).includes(B(['par:true'], BIG)[0]));
+  assert.deepEqual(surfaceFeatures('x y', 0), []);
+});
+test('viewFeatures dispatches on the view number', () => {
+  const t = 'Fix the crash in the parser';
+  assert.deepEqual(viewFeatures(0, t, 512), textFeatures(t, 512));
+  assert.deepEqual(viewFeatures(1, t, 512), orderFeatures(t, 512));
+  assert.deepEqual(viewFeatures(2, t, 512), charFeatures(t, 512));
+  assert.deepEqual(viewFeatures(3, t, 512), surfaceFeatures(t, 512));
+  for (const v of [4, -1, 1.5, '0', null, undefined, 255]) assert.deepEqual(viewFeatures(v, t, 512), []);
+  assert.notDeepEqual(viewFeatures(1, t, 512), viewFeatures(0, t, 512));
 });

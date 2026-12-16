@@ -1,5 +1,7 @@
+import { viewFeatures } from './featurize.mjs';
 // femto.mjs — a FEMTO: a kilobyte expert. Two formats, one door (pack / unpack / predict dispatch on the model):
 //   FMT1  an int8 softmax regression over hashed features.           Size = 11 + K + K*D bytes (K labels, D buckets).
+//   FMT4  (ROUND 6) an entropy-gated ROUTER over members that read different views of the text; see below.
 //   FMT3  (ROUND 5) a FOLD of FMT1/FMT2 members composed by product (nesting) or by vote (the baseline); see below.
 //   FMT2  (ROUND 4) the same features into ONE HIDDEN LAYER of H ReLU units, then a softmax over K labels. int8 at rest, one scale per layer.
 //         Size = 17 + H + D*H + K + K*H bytes. The hidden layer lets two features act together (a flat model can only add them up).
@@ -23,6 +25,7 @@ export function quantize(wf, bf, K, D) {
 
 /** pack(model) → Uint8Array | null   (a model with an H is a hidden-layer FMT2 model) */
 export function pack(m) {
+  if (m && m.views !== undefined) return packRouter(m);
   if (m && m.members !== undefined) return packFold(m);
   if (m && m.H !== undefined) return pack2(m);
   if (!m || !shapeOk(m.K, m.D) || !finitePos(m.scale) || !m.bias || !m.w || m.bias.length !== m.K || m.w.length !== m.K * m.D) return null;
@@ -39,6 +42,7 @@ export function pack(m) {
 
 /** unpack(bytes) → model | null (wrong magic, wrong length, bad scale all refuse) */
 export function unpack(bytes) {
+  if (bytes instanceof Uint8Array && bytes[3] === MAGIC4[3]) return unpackRouter(bytes); // "FMT4": a router
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC3[3]) return unpackFold(bytes); // "FMT3": a fold
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC2[3]) return unpack2(bytes); // "FMT2": the hidden-layer format
   // one length test covers every short input: a missing byte makes the expected length NaN
@@ -53,9 +57,9 @@ export function unpack(bytes) {
 }
 
 /** predict(model, idxs) → { probs, top, p, margin } | null.  idxs = active feature buckets; out-of-range buckets are ignored. */
-export function predict(m, idxs) {
+export function predict(m, idxs, text) {
   if (!m || !Array.isArray(idxs)) return null;
-  const probs = m.members !== undefined ? foldProbs(m, idxs) : memberProbs(m, idxs);
+  const probs = m.views !== undefined ? routerProbs(m, text) : m.members !== undefined ? foldProbs(m, idxs) : memberProbs(m, idxs);
   if (!probs) return null;
   const top = probs.indexOf(Math.max(...probs));
   const second = Math.max(...probs.filter((_, k) => k !== top));
@@ -217,4 +221,78 @@ function foldProbs(m, idxs) {
   const raw = m.terms.map((t) => t.reduce((a, [mi, ci]) => a * ps[mi].probs[ci], 1));
   const tot = raw.reduce((a, b) => a + b, 0);
   return tot > 0 ? raw.map((v) => v / tot) : null;
+}
+
+// ---------------- FMT4: an entropy-gated ROUTER over members that read DIFFERENT views of the text (round 6) ----------------
+// Members are FMT1/FMT2 femtos, each reading its own view of the same text (0 words, 1 order, 2 characters, 3 surface; see featurize.mjs viewFeatures), so that
+// rearranging them can add information a bag of words does not hold. The router does not vote: it reads the ENTROPY SURFACE over the members, one normalised
+// entropy per member (0 = certain, 1 = no idea). While the surface is flat (the members' entropies differ by less than the model's coast threshold) it COASTS: the most certain member
+// answers alone and nothing is combined. When the gradient steepens it acts: a log-linear pool in which each member counts by (1 - entropy)^2.
+// (The estate's reading of Gary W. Floyd's Guided Entropy Principle — act on a steepening gradient, otherwise coast — not an implementation of his work.)
+// The coasting threshold is part of the model (percent, u8), so it is data in the file, not a constant hidden in the code.
+// Layout: "FMT4", K u8, M u8, coast u8 (percent), then M x [view u8, len u32 LE, member bytes].
+export const MAGIC4 = Object.freeze([0x46, 0x4d, 0x54, 0x34]); // "FMT4"
+const LOG_FLOOR = 1e-9;
+
+function routerOk(m) {
+  if (!shapeOk(m.K, 1) || !Array.isArray(m.members) || m.members.length < 1 || m.members.length > 255 || !m.members.every(isMember)) return false;
+  if (!m.members.every((x) => x.K === m.K) || m.D !== m.members[0].D) return false;
+  if (!(typeof m.coast === 'number' && m.coast >= 0 && m.coast <= 1)) return false;
+  return Array.isArray(m.views) && m.views.length === m.members.length && m.views.every((v) => Number.isInteger(v) && v >= 0 && v <= 3);
+}
+
+function packRouter(m) {
+  if (!routerOk(m) || Math.round(m.coast * 100) / 100 !== m.coast) return null; // the threshold is stored as a whole percent
+  const parts = [Uint8Array.from([...MAGIC4, m.K, m.members.length, Math.round(m.coast * 100)])];
+  for (let j = 0; j < m.members.length; j++) {
+    const b = pack(m.members[j]);
+    if (!b) return null;
+    const hdr = new Uint8Array(5);
+    hdr[0] = m.views[j];
+    new DataView(hdr.buffer).setUint32(1, b.length, true);
+    parts.push(hdr, b);
+  }
+  const out = new Uint8Array(parts.reduce((a, p) => a + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+function unpackRouter(bytes) {
+  const head = new Uint8Array(7); // a zero-padded copy: a short input reads as zeros and is refused below, it never throws
+  head.set(bytes.subarray(0, 7));
+  for (let i = 0; i < 4; i++) if (head[i] !== MAGIC4[i]) return null;
+  const K = head[4], M = head[5], coast = head[6] / 100;
+  let o = 7;
+  const members = [], views = [];
+  for (let j = 0; j < M; j++) {
+    const hdr = new Uint8Array(5);
+    hdr.set(bytes.subarray(o, o + 5));
+    const len = new DataView(hdr.buffer).getUint32(1, true);
+    o += 5;
+    if (len > bytes.length - o) return null;
+    const x = unpack(bytes.subarray(o, o + len));
+    if (!isMember(x)) return null;
+    views.push(hdr[0]);
+    members.push(x);
+    o += len;
+  }
+  const m = { K, D: members.length ? members[0].D : 0, coast, views, members };
+  return o === bytes.length && routerOk(m) ? m : null;
+}
+
+const entropyOf = (p) => -p.reduce((a, x) => a + (x > 0 ? x * Math.log(x) : 0), 0) / Math.log(p.length);
+
+// the routed answer: probabilities over the K labels, or null (a broken model, a member that cannot answer, a text that is not a string)
+function routerProbs(m, text) {
+  if (!routerOk(m) || typeof text !== 'string') return null;
+  const ps = m.members.map((x, j) => predict(x, viewFeatures(m.views[j], text, x.D)));
+  if (ps.some((p) => p === null)) return null;
+  const H = ps.map((p) => entropyOf(p.probs));
+  const low = Math.min(...H);
+  if (Math.max(...H) - low < m.coast) return ps[H.indexOf(low)].probs; // a flat surface: coast, the most certain member answers alone
+  const w = H.map((h) => (1 - h) ** 2), z = w.reduce((a, b) => a + b, 0);
+  const score = ps[0].probs.map((_, k) => ps.reduce((a, p, j) => a + (w[j] / z) * Math.log(p.probs[k] + LOG_FLOOR), 0)); // z > 0: the surface is steep, so some member is not at entropy 1
+  const mx = Math.max(...score), e = score.map((v) => Math.exp(v - mx)), tot = e.reduce((a, b) => a + b, 0);
+  return e.map((v) => v / tot);
 }

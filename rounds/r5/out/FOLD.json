@@ -1,0 +1,160 @@
+{
+ "at": "2026-12-16T01:55:02.167Z",
+ "seal": "2026-12-16T01:03:21.158Z",
+ "composed": {
+  "correct": 256,
+  "total": 400,
+  "strict": 5,
+  "perLane": {
+   "commit": 110,
+   "scaffold": 68,
+   "config": 78
+  },
+  "bytes": 42367,
+  "laneBytes": {
+   "commit": 14424,
+   "scaffold": 12407,
+   "config": 15536
+  },
+  "structure": {
+   "commit": "single femto",
+   "scaffold": "fold (product)",
+   "config": "single femto"
+  }
+ },
+ "vote": {
+  "correct": 251,
+  "total": 400,
+  "strict": 7,
+  "perLane": {
+   "commit": 113,
+   "scaffold": 63,
+   "config": 75
+  },
+  "bytes": 43686,
+  "laneBytes": {
+   "commit": 15589,
+   "scaffold": 12490,
+   "config": 15607
+  },
+  "structure": {
+   "commit": "vote",
+   "scaffold": "vote",
+   "config": "vote"
+  }
+ },
+ "single": {
+  "correct": 256,
+  "total": 400,
+  "strict": 6,
+  "perLane": {
+   "commit": 110,
+   "scaffold": 68,
+   "config": 78
+  },
+  "bytes": 44384,
+  "laneBytes": {
+   "commit": 14424,
+   "scaffold": 14424,
+   "config": 15536
+  },
+  "structure": {
+   "commit": "single femto",
+   "scaffold": "single femto",
+   "config": "single femto"
+  }
+ },
+ "teachers": {
+  "correct": 287,
+  "perLane": {
+   "commit": 141,
+   "scaffold": 80,
+   "config": 66
+  }
+ },
+ "verdicts": [
+  {
+   "id": "C8",
+   "pass": false,
+   "value": 5,
+   "bar": 12,
+   "claim": "the folded swarm gets at least 12 more of the 400 decisions right than the vote baseline (the same kind of femto, averaged) at about equal bytes"
+  },
+  {
+   "id": "C9",
+   "pass": false,
+   "value": 0,
+   "bar": 12,
+   "claim": "the folded swarm gets at least 12 more decisions right than the best single-femto swarm (round 4's three femtos)"
+  },
+  {
+   "id": "C10",
+   "pass": false,
+   "value": -31,
+   "bar": 1,
+   "claim": "the folded swarm beats the unshrunk GPU teachers answering directly: more decisions right than the ceiling a vote of its members cannot pass"
+  },
+  {
+   "id": "C11",
+   "pass": true,
+   "value": 42367,
+   "bar": 44384,
+   "claim": "the comparison is fair: the folded swarm uses no more bytes than the single-femto swarm, and the vote baseline has 90% to 115% of the folded swarm's bytes"
+  }
+ ],
+ "voteFit": {
+  "commit": {
+   "D": 1024,
+   "H": 5,
+   "members": 3,
+   "bytes": 15589,
+   "val": 0.49,
+   "test": 0.4708
+  },
+  "scaffold": {
+   "D": 1024,
+   "H": 4,
+   "members": 3,
+   "bytes": 12490,
+   "val": 0.7183,
+   "test": 0.7917
+  },
+  "config": {
+   "D": 1024,
+   "H": 5,
+   "members": 3,
+   "bytes": 15607,
+   "val": 0.9837,
+   "test": 0.9603
+  }
+ },
+ "shipped": {
+  "commit": {
+   "structure": "monolith",
+   "mode": "distill",
+   "D": 2048,
+   "H": 7,
+   "bytes": 14424,
+   "val": 0.5375,
+   "test": 0.4583
+  },
+  "scaffold": {
+   "structure": "fold: stack x shape",
+   "mode": "distill",
+   "D": 2048,
+   "H": 3,
+   "bytes": 12407,
+   "val": 0.7272,
+   "test": 0.8646
+  },
+  "config": {
+   "structure": "monolith",
+   "mode": "hard",
+   "D": 1024,
+   "H": 15,
+   "bytes": 15536,
+   "val": 0.9951,
+   "test": 0.9841
+  }
+ }
+}

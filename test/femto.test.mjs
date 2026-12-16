@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2, MAGIC3, FOLD_PRODUCT, FOLD_VOTE } from '../src/femto.mjs';
+import { viewFeatures } from '../src/featurize.mjs';
+import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2, MAGIC3, FOLD_PRODUCT, FOLD_VOTE, MAGIC4 } from '../src/femto.mjs';
 
 // consistent model of any shape, so a test can break exactly one thing at a time
 const mdl = (K, D, over = {}) => ({ K, D, scale: 1, bias: new Int8Array(K), w: new Int8Array(K * D), ...over });
@@ -402,4 +403,152 @@ test('fold sizes: one member is a fold, 255 members is the most, 256 is refused'
   const um = unpack(b); assert.ok(um); assert.equal(um.members.length, 255);
   assert.equal(pack(vote(Array.from({ length: 256 }, mem))), null);
   const oneVote = unpack(pack(vote([MA()]))); assert.ok(oneVote); assert.equal(oneVote.members.length, 1);
+});
+
+// ---------------- FMT4: the entropy-gated router over different views (round 6) ----------------
+const ent = (p) => -p.reduce((a, x) => a + (x > 0 ? x * Math.log(x) : 0), 0) / Math.log(p.length);
+const rt = (members, views = members.map(() => 0), coast = 0.15, K = members[0].K) => ({ K, D: members[0].D, coast, views, members });
+// an independent reference of the routing rule
+const refRoute = (ps, coast) => {
+  const H = ps.map(ent), low = Math.min(...H);
+  if (Math.max(...H) - low < coast) return ps[H.indexOf(low)];
+  const w = H.map((h) => (1 - h) ** 2), z = w.reduce((a, b) => a + b, 0);
+  const sc = ps[0].map((_, k) => ps.reduce((a, p, j) => a + (w[j] / z) * Math.log(p[k] + 1e-9), 0)), mx = Math.max(...sc), e = sc.map((v) => Math.exp(v - mx)), t = e.reduce((a, b) => a + b, 0);
+  return e.map((v) => v / t);
+};
+const bias3 = (b) => fm(3, 64, b);
+const textBucket = (view, f, D) => { const t = { 0: 'w:', 1: 'p0:' }[view]; return viewFeatures(view, f, D); };
+test('router coasts while the entropy surface is flat: the most certain member answers alone', () => {
+  const a = bias3([4, 0, 0]), b = bias3([5, 0, 0]), pa = predict(a, []).probs, pb = predict(b, []).probs;
+  const gap = ent(pa) - ent(pb);
+  assert.ok(gap > 0 && gap < 0.15);
+  assert.deepEqual(predict(rt([a, b]), [], 'x').probs, pb); // b is more certain: it answers, nothing is combined
+  assert.deepEqual(predict(rt([b, a]), [], 'x').probs, pb);
+  assert.deepEqual(predict(rt([a, a]), [], 'x').probs, pa); // equal entropies: coast, the first
+  assert.deepEqual(predict(rt([bias3([0, 0, 0]), bias3([0, 0, 0])]), [], 'x').probs, [1 / 3, 1 / 3, 1 / 3]);
+  assert.deepEqual(predict(rt([a]), [], 'x').probs, pa); // a lone member
+  // the threshold is the model's own: a surface exactly as steep as the threshold acts, one just under it coasts
+  const exact = ent(pa) - ent(pb);
+  assert.notDeepEqual(predict(rt([a, b], [0, 0], exact), [], 'x').probs, pb); // gradient == threshold: the router acts
+  assert.deepEqual(predict(rt([a, b], [0, 0], exact + 1e-9), [], 'x').probs, pb); // threshold just above: coast
+  assert.deepEqual(predict(rt([a, b], [0, 0], 0), [], 'x').probs, refRoute([pa, pb], 0)); // threshold 0: always acts
+});
+test('router acts on a steepening surface: entropy-weighted log pool, not a vote', () => {
+  const sure = bias3([5, 0, 0]), lost = bias3([0, 0, 0]), lean = bias3([0, 2, 0]);
+  const ps = [sure, lost, lean].map((x) => predict(x, []).probs);
+  assert.ok(Math.max(...ps.map(ent)) - Math.min(...ps.map(ent)) >= 0.15);
+  const r = predict(rt([sure, lost, lean]), [], 'x');
+  assert.ok(near(r.probs, refRoute(ps, 0.15)));
+  assert.ok(Math.abs(r.probs.reduce((a, b) => a + b, 0) - 1) < 1e-12);
+  assert.equal(r.top, 0);
+  const mean = ps[0].map((_, k) => (ps[0][k] + ps[1][k] + ps[2][k]) / 3);
+  assert.ok(!near(r.probs, mean)); // not the average
+  // a member with no idea (entropy 1) has no weight at all
+  assert.ok(near(predict(rt([sure, lost]), [], 'x').probs, refRoute([ps[0], ps[1]], 0.15)));
+  const only = predict(rt([sure, lost]), [], 'x').probs, sureP = ps[0];
+  assert.ok(near(only, sureP.map((v) => v)) || Math.abs(only[0] - sureP[0]) < 1e-6);
+  // two confident members that disagree: the more certain one wins the pool
+  const a = bias3([6, 0, 0]), b = bias3([0, 3, 0]);
+  assert.equal(predict(rt([a, b, lost]), [], 'x').top, 0);
+  assert.equal(predict(rt([b, a, lost]), [], 'x').top, 0);
+  // the answer carries p and margin like any femto
+  assert.ok(Math.abs(r.p - r.probs[r.top]) < 1e-15); assert.ok(r.margin > 0);
+});
+test('router members read DIFFERENT views: the same words in another order give another answer', () => {
+  const D = 4096, K = 3;
+  const wmem = (view, feature, cls, wt = 120) => { const w = new Int8Array(K * D); w[cls * D + viewFeatures(view, feature, D)[0]] = wt; return { K, D, scale: 0.1, bias: new Int8Array(K), w }; };
+  // order view: fires when the text STARTS with "fix"; words view: fires when "fix" is anywhere
+  const first = { K, D, scale: 0.1, bias: new Int8Array(K), w: (() => { const w = new Int8Array(K * D); for (const i of viewFeatures(1, 'fix', D)) w[1 * D + i] = 120; return w; })() };
+  const anywhere = { K, D, scale: 0.1, bias: new Int8Array(K), w: (() => { const w = new Int8Array(K * D); for (const i of viewFeatures(0, 'fix', D)) w[2 * D + i] = 120; return w; })() };
+  const R = rt([first, anywhere], [1, 0], 0);
+  const a = predict(R, [], 'fix it'), b = predict(R, [], 'it fix');
+  assert.ok(!near(a.probs, b.probs));
+  const refFor = (t) => refRoute([first, anywhere].map((x, j) => predict(x, viewFeatures([1, 0][j], t, D)).probs), 0);
+  assert.ok(near(a.probs, refFor('fix it'))); assert.ok(near(b.probs, refFor('it fix')));
+  // the views are not interchangeable: swapping which member reads which view changes the answer
+  assert.ok(!near(predict(rt([first, anywhere], [0, 1], 0), [], 'fix it').probs, a.probs));
+  assert.deepEqual(predict(R, [999], 'fix it').probs, a.probs); // the bucket list of the lane is ignored: the members read the text
+  for (const view of [2, 3]) assert.ok(predict(rt([first], [view], 0), [], 'fix it'));
+});
+test('pack/unpack a router: layout, round trip, coast stored as a percent', () => {
+  const m = rt([bias3([2, 0, 0]), fm(3, 32, [0, 1, 0])], [1, 3], 0.3);
+  const b = pack(m);
+  const la = pack(m.members[0]).length, lb = pack(m.members[1]).length;
+  assert.equal(b.length, 7 + 5 + la + 5 + lb);
+  assert.deepEqual([...b.slice(0, 7)], [...MAGIC4, 3, 2, 30]);
+  assert.equal(b[7], 1); assert.equal(new DataView(b.buffer).getUint32(8, true), la);
+  assert.equal(b[12 + la], 3); assert.equal(new DataView(b.buffer).getUint32(13 + la, true), lb);
+  const u = unpack(b);
+  assert.equal(u.K, 3); assert.equal(u.D, 64); assert.equal(u.coast, 0.3); assert.deepEqual(u.views, [1, 3]); assert.equal(u.members.length, 2);
+  assert.deepEqual([...pack(u)], [...b]);
+  for (const t of ['fix it', 'it fix', '']) assert.ok(near(predict(u, [], t).probs, predict(m, [], t).probs));
+  assert.equal(unpack(pack(rt([bias3([0, 0, 0])], [0], 0))).coast, 0); assert.equal(unpack(pack(rt([bias3([0, 0, 0])], [0], 1))).coast, 1);
+  const hid = rt([hm(3, 8, 2), fm(3, 8, [0, 0, 0])], [0, 2], 0.15); assert.ok(unpack(pack(hid)).members[0].H === 2);
+  const sub = new Uint8Array(b.length + 3); sub.set(b, 3); assert.ok(unpack(sub.subarray(3)));
+  assert.ok(unpack(pack(rt(Array.from({ length: 255 }, () => fm(2, 1, [0, 0])), Array.from({ length: 255 }, () => 0)))).members.length === 255);
+});
+test('pack refuses each bad router on its own', () => {
+  const ok = () => rt([bias3([1, 0, 0]), bias3([0, 1, 0])], [0, 1], 0.15);
+  assert.ok(pack(ok()));
+  const bad = [
+    { ...ok(), views: [0] }, { ...ok(), views: [0, 1, 2] }, { ...ok(), views: [0, 4] }, { ...ok(), views: [0, -1] }, { ...ok(), views: [0, 1.5] }, { ...ok(), views: ['0', 1] }, { ...ok(), views: null },
+    { ...ok(), coast: -0.01 }, { ...ok(), coast: 1.01 }, { ...ok(), coast: NaN }, { ...ok(), coast: '0.15' }, { ...ok(), coast: undefined }, { ...ok(), coast: 0.155 },
+    { ...ok(), K: 4 }, { ...ok(), K: 1 }, { ...ok(), D: 7 }, { ...ok(), members: [] }, { ...ok(), members: null }, { ...ok(), members: [bias3([1, 0, 0]), fm(2, 64, [0, 0])], K: 3 },
+    { ...ok(), members: [bias3([1, 0, 0]), null] }, { ...ok(), members: [bias3([1, 0, 0]), prod([MA()], [[[0, 0]], [[0, 1]]])] },
+    { ...ok(), members: Array.from({ length: 256 }, () => fm(2, 1, [0, 0])), views: Array.from({ length: 256 }, () => 0), K: 2, D: 1 },
+  ];
+  bad.forEach((b, i) => assert.equal(pack(b), null, 'bad #' + i));
+});
+test('unpack refuses each bad router byte string on its own', () => {
+  const A = pack(bias3([1, 0, 0])), B = pack(bias3([0, 1, 0]));
+  const raw4 = ({ K = 3, coast = 15, members = [A, B], views = [0, 1], M = members.length, lens = null }) => {
+    const parts = [Uint8Array.from([...MAGIC4, K, M, coast])];
+    members.forEach((b, j) => { const h = new Uint8Array(5); h[0] = views[j]; new DataView(h.buffer).setUint32(1, lens ? lens[j] : b.length, true); parts.push(h, b); });
+    const out = new Uint8Array(parts.reduce((a, q) => a + q.length, 0)); let o = 0; for (const q of parts) { out.set(q, o); o += q.length; } return out;
+  };
+  const g = raw4({});
+  assert.ok(unpack(g));
+  for (let n = 0; n < g.length; n++) assert.equal(unpack(g.slice(0, n)), null, 'len ' + n);
+  const plus = new Uint8Array(g.length + 1); plus.set(g); assert.equal(unpack(plus), null);
+  for (let i = 0; i < 3; i++) { const c = g.slice(); c[i] ^= 1; assert.equal(unpack(c), null, 'magic ' + i); }
+  assert.equal(unpack(raw4({ K: 2 })), null); assert.equal(unpack(raw4({ K: 1 })), null);
+  assert.equal(unpack(raw4({ M: 0, members: [], views: [] })), null);
+  assert.equal(unpack(raw4({ M: 3 })), null); assert.equal(unpack(raw4({ M: 1 })), null);
+  assert.equal(unpack(raw4({ coast: 101 })), null); assert.ok(unpack(raw4({ coast: 100 }))); assert.ok(unpack(raw4({ coast: 0 })));
+  assert.equal(unpack(raw4({ views: [0, 4] })), null); assert.ok(unpack(raw4({ views: [3, 2] })));
+  assert.equal(unpack(raw4({ lens: [A.length + 1, B.length] })), null); assert.equal(unpack(raw4({ lens: [A.length - 1, B.length] })), null);
+  assert.equal(unpack(raw4({ lens: [0xffffffff, B.length] })), null); assert.equal(unpack(raw4({ lens: [A.length, B.length + 1] })), null);
+  const badMember = A.slice(); badMember[0] ^= 1; assert.equal(unpack(raw4({ members: [badMember, B] })), null);
+  assert.equal(unpack(raw4({ members: [A, pack(fm(2, 64, [0, 0]))] })), null); // a member with another K
+  assert.equal(unpack(raw4({ members: [A, g] })), null); // a router inside a router
+  assert.equal(unpack(raw4({ members: [A, pack(prod([MA()], [[[0, 0]], [[0, 1]]]))] })), null); // a fold inside a router
+  assert.equal(unpack(new Uint8Array([...MAGIC4])), null);
+  assert.ok(unpack(raw4({ members: [A], views: [0] })));
+  assert.ok(unpack(raw4({ members: [A, pack(fm(3, 32, [0, 0, 0]))] }))); // members may differ in D: each reads its own bucket space
+});
+test('predict a broken router: null, never a throw', () => {
+  const ok = rt([bias3([1, 0, 0]), bias3([0, 1, 0])], [0, 1], 0.15);
+  assert.ok(predict(ok, [], 'x'));
+  assert.equal(predict(ok, [], 42), null); assert.equal(predict(ok, [], undefined), null); assert.equal(predict(ok, [], null), null);
+  assert.equal(predict(ok, null, 'x'), null);
+  assert.equal(predict({ ...ok, views: [0] }, [], 'x'), null); assert.equal(predict({ ...ok, coast: 2 }, [], 'x'), null);
+  assert.equal(predict({ ...ok, members: [bias3([1, 0, 0]), hm(3, 64, 2, { s1: 0 })] }, [], 'x'), null); // a member that cannot answer
+  assert.equal(predict({ ...ok, members: [] , views: [] }, [], 'x'), null);
+  assert.ok(predict({ K: 3, D: 64, scale: 1, bias: Int8Array.from([1, 0, 0]), w: new Int8Array(192) }, [], 'x')); // a plain femto ignores the text
+});
+test('router: a member that is certain to the last decimal (a probability of exactly zero) still gives a finite answer', () => {
+  const certain = fm(3, 64, [127, 0, 0], { scale: 100 }); // probabilities [1, 0, 0]
+  const lost = bias3([0, 0, 0]);
+  assert.deepEqual(predict(certain, []).probs, [1, 0, 0]);
+  const r = predict(rt([certain, lost]), [], 'x');
+  assert.ok(r.probs.every(Number.isFinite)); assert.equal(r.top, 0); assert.ok(Math.abs(r.probs.reduce((a, b) => a + b, 0) - 1) < 1e-12);
+  assert.ok(near(r.probs, refRoute([[1, 0, 0], [1 / 3, 1 / 3, 1 / 3]], 0.15)));
+  // coasting with a member at probability zero: the certain one answers alone
+  assert.deepEqual(predict(rt([certain, certain]), [], 'x').probs, [1, 0, 0]);
+});
+test('router coast threshold is stored as a whole percent: one that is not is refused', () => {
+  const m = (c) => rt([bias3([1, 0, 0])], [0], c);
+  for (const c of [0, 0.01, 0.07, 0.15, 0.29, 0.3, 0.57, 0.58, 1]) assert.ok(pack(m(c)), 'coast ' + c);
+  for (const c of [0.155, 0.001, 0.0149, 0.999]) assert.equal(pack(m(c)), null, 'coast ' + c);
+  for (const c of [0.07, 0.29, 0.57, 0.58]) assert.equal(unpack(pack(m(c))).coast, c);
 });

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { classify, runBuild, expectedArtifacts, score } from '../src/build.mjs';
 import { fnv1a } from '../src/featurize.mjs';
+import { pack, unpack } from '../src/femto.mjs';
 import { LANE_LABELS } from '../src/gate.mjs';
 
 const D = 4096;
@@ -112,4 +113,21 @@ test('expectedArtifacts and score', () => {
   assert.equal(score({ types: ['fix', 'feat', 'docs'], scaffold: 'python-cli', defect: 'bad-name' }, truth).strict, false);
   assert.equal(score({ types: ['fix', 'feat'], scaffold: 'python-cli', defect: 'ok' }, truth).correct, 4);
   assert.equal(score({ types: [], scaffold: 'x', defect: 'y' }, { types: [], scaffold: 'x', defect: 'y' }).strict, true);
+});
+
+// ---------------- round 6: a router reads the TEXT through other views ----------------
+test('classify passes the text to a router whose members read the order view', () => {
+  const DM = 4096, labels = LANE_LABELS.commit, K = labels.length;
+  const w = new Int8Array(K * DM);
+  w[labels.indexOf('fix') * DM + (fnv1a('p0:fix') % DM)] = 120; // the ORDER view: 'fix' as the FIRST word
+  const member = { K, D: DM, scale: 0.1, bias: new Int8Array(K), w };
+  const router = { K, D: DM, coast: 0.15, views: [1], members: [member] };
+  assert.equal(classify('commit', router, 'fix the parser').label, 'fix');
+  assert.notEqual(classify('commit', router, 'the parser fix').label, 'fix'); // the same words in another order
+  const again = unpack(pack(router));
+  assert.equal(classify('commit', again, 'fix the parser').label, 'fix');
+  assert.equal(classify('commit', { ...router, views: [9] }, 'fix the parser'), null); // a broken router answers nothing
+  assert.equal(classify('commit', router, 42), null);
+  const out = runBuild({ brief: 'A python tool', config: GOOD, changes: ['fix crash', 'the crash fix', 'add thing'] }, { ...models, commit: router }, {});
+  assert.equal(out.answers.types[0], 'fix'); assert.notEqual(out.answers.types[1], 'fix');
 });

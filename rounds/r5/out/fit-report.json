@@ -1,0 +1,299 @@
+{
+ "commit": {
+  "candidates": [
+   {
+    "structure": "monolith",
+    "mode": "hard",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15520,
+    "val": 0.5131,
+    "test": 0.45
+   },
+   {
+    "structure": "monolith",
+    "mode": "hard",
+    "D": 2048,
+    "H": 7,
+    "bytes": 14424,
+    "val": 0.5262,
+    "test": 0.4917
+   },
+   {
+    "structure": "monolith",
+    "mode": "distill",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15520,
+    "val": 0.52,
+    "test": 0.5083
+   },
+   {
+    "structure": "monolith",
+    "mode": "distill",
+    "D": 2048,
+    "H": 7,
+    "bytes": 14424,
+    "val": 0.5375,
+    "test": 0.4583
+   },
+   {
+    "structure": "fold: group -> type",
+    "mode": "distill",
+    "D": 1024,
+    "H": 4,
+    "bytes": 12460,
+    "val": 0.5162,
+    "test": 0.4917
+   },
+   {
+    "structure": "fold: group -> type",
+    "mode": "distill",
+    "D": 1024,
+    "H": 5,
+    "bytes": 15545,
+    "val": 0.5194,
+    "test": 0.5167
+   },
+   {
+    "structure": "fold: group -> type",
+    "mode": "distill",
+    "D": 2048,
+    "H": 2,
+    "bytes": 12434,
+    "val": 0.5038,
+    "test": 0.4542
+   }
+  ],
+  "teacher": {
+   "base": "roberta-large",
+   "val_acc": 0.633125,
+   "test_acc": 0.5875,
+   "seconds": 335
+  },
+  "bestHard": {
+   "structure": "monolith",
+   "mode": "hard",
+   "D": 2048,
+   "H": 7,
+   "bytes": 14424,
+   "val": 0.5262,
+   "test": 0.4917
+  },
+  "bestDistill": {
+   "structure": "monolith",
+   "mode": "distill",
+   "D": 2048,
+   "H": 7,
+   "bytes": 14424,
+   "val": 0.5375,
+   "test": 0.4583
+  },
+  "shipped": {
+   "structure": "monolith",
+   "mode": "distill",
+   "D": 2048,
+   "H": 7,
+   "bytes": 14424,
+   "val": 0.5375,
+   "test": 0.4583
+  },
+  "vote": {
+   "D": 1024,
+   "H": 5,
+   "members": 3,
+   "bytes": 15589,
+   "val": 0.49,
+   "test": 0.4708
+  }
+ },
+ "scaffold": {
+  "candidates": [
+   {
+    "structure": "monolith",
+    "mode": "hard",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15520,
+    "val": 0.6643,
+    "test": 0.7813
+   },
+   {
+    "structure": "monolith",
+    "mode": "hard",
+    "D": 2048,
+    "H": 7,
+    "bytes": 14424,
+    "val": 0.6624,
+    "test": 0.8125
+   },
+   {
+    "structure": "monolith",
+    "mode": "distill",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15520,
+    "val": 0.7088,
+    "test": 0.7083
+   },
+   {
+    "structure": "monolith",
+    "mode": "distill",
+    "D": 2048,
+    "H": 7,
+    "bytes": 14424,
+    "val": 0.7202,
+    "test": 0.8542
+   },
+   {
+    "structure": "fold: stack x shape",
+    "mode": "distill",
+    "D": 1024,
+    "H": 4,
+    "bytes": 8320,
+    "val": 0.7011,
+    "test": 0.7813
+   },
+   {
+    "structure": "fold: stack x shape",
+    "mode": "distill",
+    "D": 1024,
+    "H": 6,
+    "bytes": 12434,
+    "val": 0.7132,
+    "test": 0.7083
+   },
+   {
+    "structure": "fold: stack x shape",
+    "mode": "distill",
+    "D": 2048,
+    "H": 3,
+    "bytes": 12407,
+    "val": 0.7272,
+    "test": 0.8646
+   }
+  ],
+  "teacher": {
+   "base": "roberta-large",
+   "val_acc": 0.7043147208121827,
+   "test_acc": 1,
+   "seconds": 99
+  },
+  "bestHard": {
+   "structure": "monolith",
+   "mode": "hard",
+   "D": 1024,
+   "H": 15,
+   "bytes": 15520,
+   "val": 0.6643,
+   "test": 0.7813
+  },
+  "bestDistill": {
+   "structure": "monolith",
+   "mode": "distill",
+   "D": 2048,
+   "H": 7,
+   "bytes": 14424,
+   "val": 0.7202,
+   "test": 0.8542
+  },
+  "shipped": {
+   "structure": "fold: stack x shape",
+   "mode": "distill",
+   "D": 2048,
+   "H": 3,
+   "bytes": 12407,
+   "val": 0.7272,
+   "test": 0.8646
+  },
+  "vote": {
+   "D": 1024,
+   "H": 4,
+   "members": 3,
+   "bytes": 12490,
+   "val": 0.7183,
+   "test": 0.7917
+  }
+ },
+ "config": {
+  "candidates": [
+   {
+    "structure": "monolith",
+    "mode": "hard",
+    "D": 512,
+    "H": 30,
+    "bytes": 15686,
+    "val": 0.9886,
+    "test": 0.9762
+   },
+   {
+    "structure": "monolith",
+    "mode": "hard",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15536,
+    "val": 0.9951,
+    "test": 0.9841
+   },
+   {
+    "structure": "monolith",
+    "mode": "distill",
+    "D": 512,
+    "H": 30,
+    "bytes": 15686,
+    "val": 0.9853,
+    "test": 0.9603
+   },
+   {
+    "structure": "monolith",
+    "mode": "distill",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15536,
+    "val": 0.9902,
+    "test": 0.9683
+   }
+  ],
+  "teacher": {
+   "base": "roberta-base",
+   "val_acc": 0.9281045751633987,
+   "test_acc": 0.873015873015873,
+   "seconds": 148
+  },
+  "bestHard": {
+   "structure": "monolith",
+   "mode": "hard",
+   "D": 1024,
+   "H": 15,
+   "bytes": 15536,
+   "val": 0.9951,
+   "test": 0.9841
+  },
+  "bestDistill": {
+   "structure": "monolith",
+   "mode": "distill",
+   "D": 1024,
+   "H": 15,
+   "bytes": 15536,
+   "val": 0.9902,
+   "test": 0.9683
+  },
+  "shipped": {
+   "structure": "monolith",
+   "mode": "hard",
+   "D": 1024,
+   "H": 15,
+   "bytes": 15536,
+   "val": 0.9951,
+   "test": 0.9841
+  },
+  "vote": {
+   "D": 1024,
+   "H": 5,
+   "members": 3,
+   "bytes": 15607,
+   "val": 0.9837,
+   "test": 0.9603
+  }
+ }
+}

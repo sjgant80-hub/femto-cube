@@ -14,7 +14,8 @@ export function classify(lane, model, text) {
   const labels = LANE_LABELS[lane];
   if (!labels || !model || model.K !== labels.length) return null;
   const idxs = lane === 'config' ? configFeatures(text, model.D) : textFeatures(text, model.D);
-  const r = predict(model, idxs);
+  const r = predict(model, idxs, text); // ROUND 6: the text too, for a router whose members read other views of it
+  if (!r) return null; // a broken model answers nothing rather than throwing
   return { label: labels[r.top], p: r.p, margin: r.margin };
 }
 
