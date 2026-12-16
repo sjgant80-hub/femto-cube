@@ -1,6 +1,7 @@
 import { viewFeatures } from './featurize.mjs';
 // femto.mjs — a FEMTO: a kilobyte expert. Two formats, one door (pack / unpack / predict dispatch on the model):
 //   FMT1  an int8 softmax regression over hashed features.           Size = 11 + K + K*D bytes (K labels, D buckets).
+//   FMT5  (ROUND 7) a STITCH: members that read different views are carried by ONE orthogonal map each into a shared latent, combined THERE, then decoded; see below.
 //   FMT4  (ROUND 6) an entropy-gated ROUTER over members that read different views of the text; see below.
 //   FMT3  (ROUND 5) a FOLD of FMT1/FMT2 members composed by product (nesting) or by vote (the baseline); see below.
 //   FMT2  (ROUND 4) the same features into ONE HIDDEN LAYER of H ReLU units, then a softmax over K labels. int8 at rest, one scale per layer.
@@ -25,6 +26,7 @@ export function quantize(wf, bf, K, D) {
 
 /** pack(model) → Uint8Array | null   (a model with an H is a hidden-layer FMT2 model) */
 export function pack(m) {
+  if (m && m.faces !== undefined) return packStitch(m);
   if (m && m.views !== undefined) return packRouter(m);
   if (m && m.members !== undefined) return packFold(m);
   if (m && m.H !== undefined) return pack2(m);
@@ -42,6 +44,7 @@ export function pack(m) {
 
 /** unpack(bytes) → model | null (wrong magic, wrong length, bad scale all refuse) */
 export function unpack(bytes) {
+  if (bytes instanceof Uint8Array && bytes[3] === MAGIC5[3]) return unpackStitch(bytes); // "FMT5": a stitch
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC4[3]) return unpackRouter(bytes); // "FMT4": a router
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC3[3]) return unpackFold(bytes); // "FMT3": a fold
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC2[3]) return unpack2(bytes); // "FMT2": the hidden-layer format
@@ -59,7 +62,7 @@ export function unpack(bytes) {
 /** predict(model, idxs) → { probs, top, p, margin } | null.  idxs = active feature buckets; out-of-range buckets are ignored. */
 export function predict(m, idxs, text) {
   if (!m || !Array.isArray(idxs)) return null;
-  const probs = m.views !== undefined ? routerProbs(m, text) : m.members !== undefined ? foldProbs(m, idxs) : memberProbs(m, idxs);
+  const probs = m.faces !== undefined ? stitchProbs(m, text) : m.views !== undefined ? routerProbs(m, text) : m.members !== undefined ? foldProbs(m, idxs) : memberProbs(m, idxs);
   if (!probs) return null;
   const top = probs.indexOf(Math.max(...probs));
   const second = Math.max(...probs.filter((_, k) => k !== top));
@@ -294,5 +297,130 @@ function routerProbs(m, text) {
   const w = H.map((h) => (1 - h) ** 2), z = w.reduce((a, b) => a + b, 0);
   const score = ps[0].probs.map((_, k) => ps.reduce((a, p, j) => a + (w[j] / z) * Math.log(p.probs[k] + LOG_FLOOR), 0)); // z > 0: the surface is steep, so some member is not at entropy 1
   const mx = Math.max(...score), e = score.map((v) => Math.exp(v - mx)), tot = e.reduce((a, b) => a + b, 0);
+  return e.map((v) => v / tot);
+}
+
+// ---------------- FMT5: a STITCH of members in a SHARED LATENT (round 7) ----------------
+// Round 7 tests one mechanism from outside the estate: Balestriero & LeCun, "Proving and Improving the Platonic Representation Hypothesis with JEPAs"
+// (Brown / NYU / AMI Labs, 2026) — models trained SEPARATELY on good views of the same thing converge to the same representation up to ONE rotation, so
+// they combine by a learned rotation into a shared latent, not by a vote or a concatenation in the output lane. This is the estate's small reading of that, not their
+// result: each member (an FMT2 femto) reads its own view of the text (see featurize.mjs viewFeatures); its HIDDEN PRE-ACTIVATION vector (H numbers, before the ReLU)
+// is its latent; ONE orthogonal H x H map per member (stored as float32, checked to be orthogonal when loaded) carries that latent into the shared space; the shared latent
+// is the MEAN of the carried latents; one shared head (an FMT1 femto over the H shared units, after a ReLU) decodes it. The members' own heads are not used.
+// Mode 1 (VOTE) is the control: the SAME members, the SAME views, but the answers are averaged in the output lane (the "commit lane") and the maps and head are unused.
+// Layout: "FMT5", mode u8, K u8, M u8, H u8, then M x [view u8, len u32 LE, member bytes (FMT2), H*H float32 LE (row-major: carried[k] = sum_q R[k*H+q] * a[q])],
+// then [len u32 LE, head bytes (FMT1, K labels over D = H)].
+export const MAGIC5 = Object.freeze([0x46, 0x4d, 0x54, 0x35]); // "FMT5"
+export const STITCH_ROTATE = 0;
+export const STITCH_VOTE = 1;
+export const ORTHO_TOL = 2 ** -10; // how far from orthogonal (R^T R = I) a stored map may be (about 0.001, a power of two so a test can sit exactly on it): float32 rounding is ~1e-7, so this refuses anything that is not a rotation or a reflection
+const isHidden = (x) => isMember(x) && x.H !== undefined;
+
+// is R (H*H numbers) an orthogonal map? NaN and Infinity fail the comparison, so they are refused here too
+function orthoOk(R, H) {
+  if (!R || R.length !== H * H) return false;
+  for (let p = 0; p < H; p++) for (let q = 0; q < H; q++) {
+    let s = 0;
+    for (let k = 0; k < H; k++) s += R[k * H + p] * R[k * H + q];
+    if (!(Math.abs(s - (p === q ? 1 : 0)) <= ORTHO_TOL)) return false;
+  }
+  return true;
+}
+
+function stitchOk(m) {
+  if (!m || (m.mode !== STITCH_ROTATE && m.mode !== STITCH_VOTE) || !shapeOk(m.K, 1)) return false;
+  if (!Array.isArray(m.members) || m.members.length < 1 || m.members.length > 255 || !m.members.every(isHidden)) return false;
+  const H = m.members[0].H;
+  if (H > 255 || m.H !== H || m.D !== m.members[0].D || !m.members.every((x) => x.D === m.D && x.H === H && x.K === m.K)) return false;
+  if (!Array.isArray(m.faces) || m.faces.length !== m.members.length || !m.faces.every((v) => Number.isInteger(v) && v >= 0 && v <= 3)) return false;
+  if (!Array.isArray(m.rots) || m.rots.length !== m.members.length || !m.rots.every((R) => orthoOk(R, H))) return false;
+  const h = m.head;
+  return isMember(h) && h.H === undefined && h.K === m.K && h.D === H && finitePos(h.scale) && !!h.bias && !!h.w && h.bias.length === h.K && h.w.length === h.K * H;
+}
+
+// a member's latent: its hidden pre-activation s1 * (b1 + sum of w1 over the active buckets), or null for a broken member
+function latentOf(m, idxs) {
+  const { K, D, H, s1, b1, w1 } = m;
+  if (!shape2Ok(K, D, H) || !finitePos(s1) || !b1 || !w1 || b1.length !== H || w1.length !== D * H) return null;
+  return Array.from(b1, (b, j) => idxs.reduce((s, i) => s + w1[i * H + j], b) * s1); // the buckets come from viewFeatures, always in [0, D)
+}
+
+function packStitch(m) {
+  if (!stitchOk(m)) return null;
+  const H = m.H;
+  const parts = [Uint8Array.from([...MAGIC5, m.mode, m.K, m.members.length, H])];
+  for (let j = 0; j < m.members.length; j++) {
+    const b = pack(m.members[j]);
+    if (!b) return null;
+    const hdr = new Uint8Array(5), rot = new Uint8Array(4 * H * H);
+    hdr[0] = m.faces[j];
+    new DataView(hdr.buffer).setUint32(1, b.length, true);
+    const dv = new DataView(rot.buffer);
+    for (let i = 0; i < H * H; i++) dv.setFloat32(4 * i, m.rots[j][i], true);
+    parts.push(hdr, b, rot);
+  }
+  const hb = pack(m.head);
+  if (!hb) return null;
+  const len = new Uint8Array(4);
+  new DataView(len.buffer).setUint32(0, hb.length, true);
+  parts.push(len, hb);
+  const out = new Uint8Array(parts.reduce((a, p) => a + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+function unpackStitch(bytes) {
+  const head = new Uint8Array(8); // a zero-padded copy: a short input reads as zeros and is refused below, it never throws
+  head.set(bytes.subarray(0, 8));
+  for (let i = 0; i < 4; i++) if (head[i] !== MAGIC5[i]) return null;
+  const mode = head[4], K = head[5], M = head[6], H = head[7];
+  let o = 8;
+  const members = [], faces = [], rots = [];
+  for (let j = 0; j < M; j++) {
+    const hdr = new Uint8Array(5);
+    hdr.set(bytes.subarray(o, o + 5));
+    const len = new DataView(hdr.buffer).getUint32(1, true);
+    o += 5;
+    const x = unpack(bytes.subarray(o, o + len)); // a length that overshoots the file leaves o past the end, refused by the last test below
+    if (!isHidden(x)) return null;
+    o += len;
+    const rb = new Uint8Array(4 * H * H); // a zero-padded copy, so a short file reads zeros here and is refused below instead of throwing
+    rb.set(bytes.subarray(o, o + 4 * H * H));
+    const dv = new DataView(rb.buffer);
+    rots.push(Float32Array.from({ length: H * H }, (_, i) => dv.getFloat32(4 * i, true)));
+    o += 4 * H * H;
+    faces.push(hdr[0]);
+    members.push(x);
+  }
+  const lh = new Uint8Array(4);
+  lh.set(bytes.subarray(o, o + 4));
+  const hlen = new DataView(lh.buffer).getUint32(0, true);
+  o += 4;
+  const hd = unpack(bytes.subarray(o, o + hlen));
+  o += hlen;
+  const m = { mode, K, D: members.length ? members[0].D : 0, H, faces, members, rots, head: hd };
+  return o === bytes.length && stitchOk(m) ? m : null;
+}
+
+// the stitched answer: probabilities over the K labels, or null (a broken model, a member that cannot answer, a text that is not a string)
+function stitchProbs(m, text) {
+  if (!stitchOk(m) || typeof text !== 'string') return null;
+  const M = m.members.length, H = m.H;
+  if (m.mode === STITCH_VOTE) { // the control: average the members' own answers in the output lane
+    const ps = m.members.map((x, j) => predict(x, viewFeatures(m.faces[j], text, x.D)));
+    if (ps.some((p) => p === null)) return null;
+    return Array.from({ length: m.K }, (_, k) => ps.reduce((a, p) => a + p.probs[k], 0) / M);
+  }
+  const as = m.members.map((x, j) => latentOf(x, viewFeatures(m.faces[j], text, m.D)));
+  if (as.some((a) => a === null)) return null;
+  const u = Array.from({ length: H }, (_, k) => as.reduce((s, a, j) => s + a.reduce((t, v, q) => t + m.rots[j][k * H + q] * v, 0), 0) / M); // the mean of the carried latents
+  const h = u.map((v) => Math.max(0, v)), hd = m.head;
+  const z = Array.from({ length: m.K }, (_, k) => {
+    let s = hd.bias[k];
+    for (let q = 0; q < H; q++) s += hd.w[k * H + q] * h[q];
+    return s * hd.scale;
+  });
+  const mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), tot = e.reduce((a, b) => a + b, 0);
   return e.map((v) => v / tot);
 }

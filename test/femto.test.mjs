@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { viewFeatures } from '../src/featurize.mjs';
-import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2, MAGIC3, FOLD_PRODUCT, FOLD_VOTE, MAGIC4 } from '../src/femto.mjs';
+import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2, MAGIC3, FOLD_PRODUCT, FOLD_VOTE, MAGIC4, MAGIC5, STITCH_ROTATE, STITCH_VOTE, ORTHO_TOL } from '../src/femto.mjs';
 
 // consistent model of any shape, so a test can break exactly one thing at a time
 const mdl = (K, D, over = {}) => ({ K, D, scale: 1, bias: new Int8Array(K), w: new Int8Array(K * D), ...over });
@@ -551,4 +551,224 @@ test('router coast threshold is stored as a whole percent: one that is not is re
   for (const c of [0, 0.01, 0.07, 0.15, 0.29, 0.3, 0.57, 0.58, 1]) assert.ok(pack(m(c)), 'coast ' + c);
   for (const c of [0.155, 0.001, 0.0149, 0.999]) assert.equal(pack(m(c)), null, 'coast ' + c);
   for (const c of [0.07, 0.29, 0.57, 0.58]) assert.equal(unpack(pack(m(c))).coast, c);
+});
+
+// ---------------- FMT5: the stitch in a shared latent (round 7) ----------------
+const rot2 = (c, s) => [c, -s, s, c]; // a 2 x 2 rotation, row-major
+const I2 = () => [1, 0, 0, 1];
+const flat = (K, H, scale, bias, w) => ({ K, D: H, scale, bias: Int8Array.from(bias), w: Int8Array.from(w) });
+// a stitch of hidden members; every member has b1 only (w1 = 0) unless given, so its latent is the same for every text and can be worked by hand
+const hmb = (K, D, H, b1, s1 = 1, over = {}) => hm(K, D, H, { s1, b1: I8(b1), ...over });
+const st = ({ members, faces = members.map(() => 0), rots = members.map(() => I2()), head, mode = STITCH_ROTATE, K = members[0].K, H = members[0].H }) => ({ mode, K, D: members[0].D, H, faces, members, rots, head: head || flat(K, H, 1, new Array(K).fill(0), new Array(K * H).fill(0)) });
+const smaxOf = (z) => { const mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); };
+const hand = () => st({
+  members: [hmb(3, 4, 2, [8, -16], 0.125, { b2: I8([100, 0, 0]) }), hmb(3, 4, 2, [24, 32], 0.125, { w2: I8([9, 9, 9, 9, 9, 9]) })], // the members' own heads must not matter
+  rots: [I2(), rot2(0, 1)], head: flat(3, 2, 0.5, [2, 0, -2], [4, 2, 0, 1, -2, 6]),
+});
+test('stitch: carried latents are averaged, then ReLU, then the shared head — worked by hand', () => {
+  // a1 = [1, -2]; a2 = [3, 4] carried by the quarter turn = [-4, 3]; mean = [-1.5, 0.5]; ReLU = [0, 0.5]
+  // z = 0.5 * ([2, 0, -2] + [4*0 + 2*0.5, 0*0 + 1*0.5, -2*0 + 6*0.5]) = [1.5, 0.25, 0.5]
+  const p = predict(hand(), [], 'anything').probs;
+  assert.ok(near(p, smaxOf([1.5, 0.25, 0.5])));
+  assert.ok(near(predict(hand(), [999], 'other text').probs, p)); // the bucket list of the lane is ignored: the members read the text
+  const r = predict(hand(), [], 'x'); assert.equal(r.top, 0); assert.ok(Math.abs(r.p - r.probs[0]) < 1e-15); assert.ok(Math.abs(r.margin - (r.probs[0] - r.probs[2])) < 1e-15);
+  // the direction of the map matters: the transpose carries a2 to [4, -3]
+  const T = hand(); T.rots = [I2(), rot2(0, -1)];
+  // mean = [2.5, -2.5]; ReLU = [2.5, 0]; z = 0.5 * ([2, 0, -2] + [10, 0, -5])
+  assert.ok(near(predict(T, [], 'x').probs, smaxOf([6, 0, -3.5])));
+  // the shared latent is a MEAN: one member alone is not halved, three members are divided by three
+  const one = st({ members: [hmb(3, 4, 2, [8, -16], 0.125)], head: flat(3, 2, 0.5, [2, 0, -2], [4, 2, 0, 1, -2, 6]) });
+  assert.ok(near(predict(one, [], 'x').probs, smaxOf([0.5 * (2 + 4), 0.5 * (0 + 0), 0.5 * (-2 - 2)]))); // a = [1, -2] -> h = [1, 0]
+  const three = st({ members: [hmb(3, 4, 2, [8, 0], 0.125), hmb(3, 4, 2, [16, 0], 0.125), hmb(3, 4, 2, [24, 0], 0.125)], head: flat(3, 2, 1, [0, 0, 0], [1, 0, 0, 0, 0, 0]) });
+  assert.ok(near(predict(three, [], 'x').probs, smaxOf([2, 0, 0]))); // mean of 1, 2, 3
+  // the members' scale s1 counts, the head's scale counts
+  const S = hand(); S.members[0].s1 = 0.2; assert.ok(!near(predict(S, [], 'x').probs, predict(hand(), [], 'x').probs));
+  const Q = hand(); Q.head = { ...Q.head, scale: 1 }; assert.ok(!near(predict(Q, [], 'x').probs, predict(hand(), [], 'x').probs));
+});
+test('stitch: matches an independent reference on random models, members read their own views, survives pack/unpack', () => {
+  let seed = 11; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const texts = ['fix the parser crash on empty input', 'Add support for streaming responses', 'docs: update README (typo)', 'the quick brown fox 42', ''];
+  for (let t = 0; t < 8; t++) {
+    const K = 2 + Math.floor(rnd() * 5), D = 8 + Math.floor(rnd() * 40), H = 1 + Math.floor(rnd() * 5), M = 1 + Math.floor(rnd() * 3);
+    const rv = (n) => Int8Array.from({ length: n }, () => Math.floor(rnd() * 256) - 128);
+    const members = Array.from({ length: M }, () => hm(K, D, H, { s1: Math.fround(0.005 + rnd() * 0.05), s2: 1, b1: rv(H), w1: rv(D * H), b2: rv(K), w2: rv(K * H) }));
+    const rots = members.map(() => { // a random orthogonal matrix: a product of Givens rotations
+      let R = Array.from({ length: H * H }, (_, i) => (i % (H + 1) === 0 ? 1 : 0));
+      for (let g = 0; g < 6 && H > 1; g++) { const p = Math.floor(rnd() * H), q = (p + 1 + Math.floor(rnd() * (H - 1))) % H, a = rnd() * 6.28, c = Math.cos(a), s = Math.sin(a); const N = R.slice(); for (let k = 0; k < H; k++) { N[p * H + k] = c * R[p * H + k] - s * R[q * H + k]; N[q * H + k] = s * R[p * H + k] + c * R[q * H + k]; } R = N; }
+      return Float32Array.from(R);
+    });
+    const faces = members.map(() => Math.floor(rnd() * 4));
+    const m = { mode: STITCH_ROTATE, K, D, H, faces, members, rots, head: flat(K, H, Math.fround(0.01 + rnd() * 0.1), Array.from({ length: K }, () => Math.floor(rnd() * 20) - 10), Array.from({ length: K * H }, () => Math.floor(rnd() * 255) - 127)) };
+    const u = unpack(pack(m));
+    for (const tx of texts) {
+      const u0 = new Array(H).fill(0);
+      members.forEach((x, j) => {
+        const a = Array.from({ length: H }, (_, q) => (x.b1[q] + viewFeatures(faces[j], tx, D).reduce((s, i) => s + x.w1[i * H + q], 0)) * x.s1);
+        for (let k = 0; k < H; k++) for (let q = 0; q < H; q++) u0[k] += (rots[j][k * H + q] * a[q]) / M;
+      });
+      const h = u0.map((v) => Math.max(0, v));
+      const z = Array.from({ length: K }, (_, k) => (m.head.bias[k] + h.reduce((s, v, q) => s + m.head.w[k * H + q] * v, 0)) * m.head.scale);
+      const want = smaxOf(z);
+      for (const mm of [m, u]) { const p = predict(mm, [], tx).probs; p.forEach((v, k) => assert.ok(Math.abs(v - want[k]) < 1e-9, 'trial ' + t + ' ' + tx)); }
+    }
+  }
+});
+test('stitch members read DIFFERENT views: the same words in another order give another answer', () => {
+  const w = new Int8Array(16 * 2).map((_, i) => ((i * 37) % 11) - 5);
+  const mk = (face) => st({ members: [hm(3, 16, 2, { s1: 0.3, w1: w, b1: I8([1, 1]) })], faces: [face], head: flat(3, 2, 0.4, [0, 0, 0], [3, -2, 1, 1, 2, -3]) });
+  const a = predict(mk(1), [], 'fix it now').probs, b = predict(mk(1), [], 'now it fix').probs, c = predict(mk(0), [], 'fix it now').probs, d = predict(mk(0), [], 'now it fix').probs;
+  assert.ok(!near(a, b)); // the order view sees the order
+  assert.ok(!near(c, a)); // another view of the same text is another answer
+  assert.ok(d.length === 3);
+  for (const view of [2, 3]) assert.ok(predict(mk(view), [], 'fix it'));
+});
+test('stitch VOTE (the control): the members\' own answers averaged in the output lane; the maps and the head do nothing', () => {
+  const w = new Int8Array(16 * 2).map((_, i) => ((i * 53) % 13) - 6);
+  const A = hm(3, 16, 2, { s1: Math.fround(0.2), s2: Math.fround(0.3), w1: w, b1: I8([2, -1]), b2: I8([5, 0, 1]), w2: I8([3, -2, 1, 4, -1, 1]) });
+  const B = hm(3, 16, 2, { s1: Math.fround(0.1), s2: Math.fround(0.2), w1: w.map((v) => -v), b1: I8([0, 3]), b2: I8([0, 4, 0]), w2: I8([-3, 2, 2, 2, 6, -1]) });
+  const vt = st({ members: [A, B], faces: [0, 1], mode: STITCH_VOTE, rots: [rot2(0, 1), rot2(0, -1)], head: flat(3, 2, 1, [9, 9, 9], [9, 9, 9, 9, 9, 9]) });
+  for (const tx of ['fix it now', 'add a thing']) {
+    const pa = predict(A, viewFeatures(0, tx, 16)).probs, pb = predict(B, viewFeatures(1, tx, 16)).probs;
+    assert.ok(near(predict(vt, [], tx).probs, pa.map((v, k) => (v + pb[k]) / 2)));
+  }
+  const alone = st({ members: [A], mode: STITCH_VOTE }); assert.ok(near(predict(alone, [], 'fix it now').probs, predict(A, viewFeatures(0, 'fix it now', 16)).probs));
+  const u = unpack(pack(vt)); assert.equal(u.mode, STITCH_VOTE); assert.ok(near(predict(u, [], 'fix it now').probs, predict(vt, [], 'fix it now').probs));
+});
+test('pack/unpack a stitch: layout, round trip, maps stored as float32', () => {
+  const m = hand(); m.faces = [1, 3];
+  const b = pack(m);
+  const la = pack(m.members[0]).length, lb = pack(m.members[1]).length, lh = pack(m.head).length;
+  assert.equal(b.length, 8 + 5 + la + 16 + 5 + lb + 16 + 4 + lh);
+  assert.deepEqual([...b.slice(0, 8)], [...MAGIC5, STITCH_ROTATE, 3, 2, 2]);
+  const dv = new DataView(b.buffer);
+  assert.equal(b[8], 1); assert.equal(dv.getUint32(9, true), la);
+  assert.equal(dv.getFloat32(13 + la, true), 1); assert.equal(dv.getFloat32(13 + la + 4, true), 0); assert.equal(dv.getFloat32(13 + la + 12, true), 1);
+  const o2 = 13 + la + 16;
+  assert.equal(b[o2], 3); assert.equal(dv.getUint32(o2 + 1, true), lb);
+  assert.equal(dv.getFloat32(o2 + 5 + lb, true), 0); assert.equal(dv.getFloat32(o2 + 5 + lb + 4, true), -1); assert.equal(dv.getFloat32(o2 + 5 + lb + 8, true), 1); assert.equal(dv.getFloat32(o2 + 5 + lb + 12, true), 0);
+  const oh = o2 + 5 + lb + 16;
+  assert.equal(dv.getUint32(oh, true), lh); assert.equal(b.length, oh + 4 + lh);
+  const u = unpack(b);
+  assert.equal(u.K, 3); assert.equal(u.D, 4); assert.equal(u.H, 2); assert.equal(u.mode, STITCH_ROTATE); assert.deepEqual(u.faces, [1, 3]); assert.equal(u.members.length, 2); assert.equal(u.rots.length, 2);
+  assert.deepEqual([...u.rots[1]], [0, -1, 1, 0]); assert.deepEqual(u.head.K, 3); assert.equal(u.head.D, 2);
+  assert.deepEqual([...pack(u)], [...b]);
+  for (const t of ['fix it', 'it fix', '']) assert.ok(near(predict(u, [], t).probs, predict(m, [], t).probs));
+  const sub = new Uint8Array(b.length + 3); sub.set(b, 3); assert.ok(unpack(sub.subarray(3)));
+  const f32 = hand(); f32.rots[1] = rot2(Math.cos(0.3), Math.sin(0.3)); const back = unpack(pack(f32));
+  assert.ok(back.rots[1].every((v, i) => v === Math.fround(f32.rots[1][i]))); // float32 on disk: exact to the float32 of the value
+  assert.ok(unpack(pack(st({ members: Array.from({ length: 255 }, () => hm(2, 1, 1)), rots: Array.from({ length: 255 }, () => [1]), faces: Array.from({ length: 255 }, () => 0) }))).members.length === 255);
+});
+test('pack refuses each bad stitch on its own', () => {
+  assert.ok(pack(hand()));
+  const m = (over) => ({ ...hand(), ...over });
+  const members2 = () => hand().members;
+  const bad = [
+    m({ mode: 2 }), m({ mode: -1 }), m({ mode: '0' }), m({ mode: undefined }),
+    m({ K: 4 }), m({ K: 1 }), m({ D: 5 }), m({ H: 1 }), m({ H: 3 }),
+    m({ members: [] , faces: [], rots: [] }), m({ members: null }), m({ members: [members2()[0], null] }),
+    m({ members: [members2()[0], fm(3, 4, [0, 0, 0])] }), // a flat femto is not a hidden-layer member
+    m({ members: [members2()[0], hmb(2, 4, 2, [0, 0])] }), // another K
+    m({ members: [members2()[0], hmb(3, 5, 2, [0, 0])] }), // another D
+    m({ members: [members2()[0], hmb(3, 4, 3, [0, 0, 0])] }), // another H
+    m({ faces: [0] }), m({ faces: [0, 0, 0] }), m({ faces: [0, 4] }), m({ faces: [0, -1] }), m({ faces: [0, 1.5] }), m({ faces: ['0', 1] }), m({ faces: null }),
+    m({ rots: [I2()] }), m({ rots: [I2(), I2(), I2()] }), m({ rots: null }), m({ rots: [I2(), null] }), m({ rots: [I2(), [1, 0, 0]] }), m({ rots: [I2(), [1, 0, 0, 1, 0]] }),
+    m({ rots: [I2(), [1, 0, 0, 2]] }), m({ rots: [I2(), [1, 1, 0, 1]] }), m({ rots: [I2(), [NaN, 0, 0, 1]] }), m({ rots: [I2(), [Infinity, 0, 0, 1]] }), m({ rots: [I2(), [0, 0, 0, 0]] }), m({ rots: [I2(), [1, 0, 0, -2]] }),
+    m({ head: null }), m({ head: flat(2, 2, 1, [0, 0], [0, 0, 0, 0]) }), m({ head: flat(3, 3, 1, [0, 0, 0], new Array(9).fill(0)) }), m({ head: flat(3, 2, 0, [0, 0, 0], new Array(6).fill(0)) }), m({ head: flat(3, 2, NaN, [0, 0, 0], new Array(6).fill(0)) }),
+    m({ head: flat(3, 2, -1, [0, 0, 0], new Array(6).fill(0)) }), m({ head: flat(3, 2, 1, [0, 0], new Array(6).fill(0)) }), m({ head: flat(3, 2, 1, [0, 0, 0], new Array(5).fill(0)) }),
+    m({ head: { ...flat(3, 2, 1, [0, 0, 0], new Array(6).fill(0)), bias: null } }), m({ head: { ...flat(3, 2, 1, [0, 0, 0], new Array(6).fill(0)), w: null } }),
+    m({ head: hm(3, 2, 2) }), // the head is a flat femto
+    m({ members: Array.from({ length: 256 }, () => hm(2, 1, 1)), rots: Array.from({ length: 256 }, () => [1]), faces: Array.from({ length: 256 }, () => 0), K: 2, D: 1, H: 1, head: flat(2, 1, 1, [0, 0], [0, 0]) }),
+    m({ members: Array.from({ length: 2 }, () => hm(3, 4, 256)), rots: [[], []], H: 256 }),
+    m({ members: [hmb(3, 4, 2, [0, 0]), hmb(3, 4, 2, [0, 0], 0)] }), // a member whose own scale is broken still packs? it must not: pack2 refuses it
+  ];
+  bad.forEach((b, i) => assert.equal(pack(b), null, 'bad #' + i));
+});
+test('a map must be orthogonal to within float32 rounding: the edges of the tolerance', () => {
+  const tilt = (e) => [1, e, 0, 1], big = (c) => [c, 0, 0, c];
+  assert.ok(pack({ ...hand(), rots: [I2(), tilt(0)] }));
+  assert.ok(pack({ ...hand(), rots: [I2(), tilt(ORTHO_TOL)] })); assert.equal(pack({ ...hand(), rots: [I2(), tilt(ORTHO_TOL * 1.01)] }), null); // exactly on the edge is still a rotation
+  assert.equal(ORTHO_TOL, 2 ** -10);
+  // H = 255 is the most the header's one byte can say; 256 is refused even when its maps are perfect
+  const idn = (n) => Array.from({ length: n * n }, (_, i) => (i % (n + 1) === 0 ? 1 : 0));
+  const bigH = (n) => st({ members: [hm(2, 1, n)], rots: [idn(n)], head: flat(2, n, 1, [0, 0], new Array(2 * n).fill(0)) });
+  assert.ok(pack(bigH(255))); assert.equal(unpack(pack(bigH(255))).H, 255); assert.equal(pack(bigH(256)), null);
+  assert.ok(pack({ ...hand(), rots: [I2(), tilt(0.0009)] })); assert.equal(pack({ ...hand(), rots: [I2(), tilt(0.0011)] }), null);
+  assert.ok(pack({ ...hand(), rots: [I2(), tilt(-0.0009)] })); assert.equal(pack({ ...hand(), rots: [I2(), tilt(-0.0011)] }), null);
+  assert.ok(pack({ ...hand(), rots: [I2(), big(1.0004)] })); assert.equal(pack({ ...hand(), rots: [I2(), big(1.0006)] }), null);
+  assert.ok(pack({ ...hand(), rots: [I2(), big(0.9996)] })); assert.equal(pack({ ...hand(), rots: [I2(), big(0.9994)] }), null);
+  assert.ok(pack({ ...hand(), rots: [I2(), [0, 1, 1, 0]] })); // a reflection is orthogonal too
+  assert.ok(pack({ ...hand(), rots: [I2(), [0.6, 0.8, -0.8, 0.6]] })); assert.equal(pack({ ...hand(), rots: [I2(), [0.6, 0.8, 0.8, 0.6]] }), null);
+  assert.ok(pack({ ...hand(), rots: [I2(), [0.6, -0.8, 0.8, 0.6]] }));
+  // a 3 x 3 where one pair of columns is the only thing wrong
+  const e3 = () => [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  const mk3 = (R) => st({ members: [hm(3, 4, 3), hm(3, 4, 3)], rots: [e3(), R] });
+  assert.ok(pack(mk3(e3()))); assert.equal(pack(mk3([1, 0, 0, 0, 1, 0.01, 0, 0, 1])), null); assert.equal(pack(mk3([1, 0, 0.01, 0, 1, 0, 0, 0, 1])), null); assert.equal(pack(mk3([1, 0.01, 0, 0, 1, 0, 0, 0, 1])), null);
+  assert.equal(pack(mk3([1, 0, 0, 0, 1, 0, 0.01, 0, 1])), null); assert.equal(pack(mk3([1, 0, 0, 0, 1, 0, 0, 0.01, 1])), null);
+  assert.equal(pack(mk3([1, 0, 0, 0, 1, 0, 0, 0, 1.01])), null);
+});
+test('unpack refuses each bad stitch byte string on its own', () => {
+  const b = pack(hand()), la = pack(hand().members[0]).length, lb = pack(hand().members[1]).length, lh = pack(hand().head).length;
+  assert.ok(unpack(b));
+  for (let n = 0; n < b.length; n++) assert.equal(unpack(b.slice(0, n)), null, 'len ' + n);
+  const plus = new Uint8Array(b.length + 1); plus.set(b); assert.equal(unpack(plus), null);
+  for (let i = 0; i < 3; i++) { const c = b.slice(); c[i] ^= 1; assert.equal(unpack(c), null, 'magic ' + i); }
+  const at = (i, v) => { const c = b.slice(); c[i] = v; return c; };
+  assert.equal(unpack(at(4, 2)), null); // mode
+  assert.equal(unpack(at(5, 2)), null); assert.equal(unpack(at(5, 1)), null); assert.equal(unpack(at(5, 4)), null); // K must agree with the members and the head
+  assert.equal(unpack(at(6, 0)), null); assert.equal(unpack(at(6, 1)), null); assert.equal(unpack(at(6, 3)), null); // M
+  assert.equal(unpack(at(7, 1)), null); assert.equal(unpack(at(7, 3)), null); // H
+  assert.equal(unpack(at(8, 4)), null); assert.ok(unpack(at(8, 2))); // a face outside 0..3
+  const dv = new DataView(b.buffer);
+  const lenAt = (o, n) => { const c = b.slice(); new DataView(c.buffer).setUint32(o, n, true); return c; };
+  assert.equal(unpack(lenAt(9, la + 1)), null); assert.equal(unpack(lenAt(9, la - 1)), null); assert.equal(unpack(lenAt(9, 0xffffffff)), null);
+  const oh = b.length - 4 - lh;
+  assert.equal(dv.getUint32(oh, true), lh);
+  assert.equal(unpack(lenAt(oh, lh + 1)), null); assert.equal(unpack(lenAt(oh, lh - 1)), null); assert.equal(unpack(lenAt(oh, 0xffffffff)), null); assert.equal(unpack(lenAt(oh, 0)), null);
+  const o2 = 13 + la + 16;
+  assert.equal(unpack(lenAt(o2 + 1, lb + 1)), null); assert.equal(unpack(lenAt(o2 + 1, 0xffffffff)), null);
+  const badMember = b.slice(); badMember[13] ^= 1; assert.equal(unpack(badMember), null); // the first member's magic
+  const flatMember = rawStitchWith(pack(fm(3, 4, [0, 0, 0])));
+  assert.equal(unpack(flatMember), null); // a flat femto where a hidden member belongs
+  const badRot = b.slice(); new DataView(badRot.buffer).setFloat32(13 + la, 2, true); assert.equal(unpack(badRot), null); // a map that is not orthogonal
+  const nanRot = b.slice(); new DataView(nanRot.buffer).setFloat32(13 + la, NaN, true); assert.equal(unpack(nanRot), null);
+  const hdHidden = rawStitch({ head: pack(hm(3, 2, 2)) }); assert.equal(unpack(hdHidden), null); // a hidden head
+  const hdK = rawStitch({ head: pack(flat(2, 2, 1, [0, 0], [0, 0, 0, 0])) }); assert.equal(unpack(hdK), null);
+  const hdD = rawStitch({ head: pack(flat(3, 3, 1, [0, 0, 0], new Array(9).fill(0))) }); assert.equal(unpack(hdD), null);
+  assert.ok(unpack(rawStitch({})));
+  assert.equal(unpack(new Uint8Array([...MAGIC5])), null);
+  assert.equal(unpack(new Uint8Array(8)), null);
+  // the maps are read from the bytes they sit in, even when the file is a view into a bigger buffer
+  const pad = new Uint8Array(b.length + 5); pad.set(b, 5); assert.deepEqual([...unpack(pad.subarray(5)).rots[1]], [0, -1, 1, 0]);
+  assert.equal(la > 0 && lb > 0, true);
+});
+// hand-built stitch bytes so a test can break exactly one thing
+function rawStitch({ head = pack(flat(3, 2, 0.5, [2, 0, -2], [4, 2, 0, 1, -2, 6])), members = [pack(hmb(3, 4, 2, [10, -20], 0.1)), pack(hmb(3, 4, 2, [30, 40], 0.1))] }) {
+  const parts = [Uint8Array.from([...MAGIC5, STITCH_ROTATE, 3, members.length, 2])];
+  for (const mb of members) { const h = new Uint8Array(5); new DataView(h.buffer).setUint32(1, mb.length, true); const r = new Uint8Array(16); new DataView(r.buffer).setFloat32(0, 1, true); new DataView(r.buffer).setFloat32(12, 1, true); parts.push(h, mb, r); }
+  const l = new Uint8Array(4); new DataView(l.buffer).setUint32(0, head.length, true); parts.push(l, head);
+  const out = new Uint8Array(parts.reduce((a, q) => a + q.length, 0)); let o = 0; for (const q of parts) { out.set(q, o); o += q.length; } return out;
+}
+function rawStitchWith(first) { return rawStitch({ members: [first, pack(hmb(3, 4, 2, [30, 40], 0.1))] }); }
+test('predict a broken stitch: null, never a throw', () => {
+  assert.ok(predict(hand(), [], 'x'));
+  assert.equal(predict(hand(), [], 42), null); assert.equal(predict(hand(), [], undefined), null); assert.equal(predict(hand(), [], null), null);
+  assert.equal(predict(hand(), null, 'x'), null);
+  assert.equal(predict({ ...hand(), faces: [0] }, [], 'x'), null); assert.equal(predict({ ...hand(), rots: [I2(), [1, 0, 0, 2]] }, [], 'x'), null);
+  assert.equal(predict({ ...hand(), mode: 7 }, [], 'x'), null);
+  assert.equal(predict({ ...hand(), members: [], faces: [], rots: [] }, [], 'x'), null);
+  // a member that cannot answer: each way a hidden member can be broken
+  const brk = (over) => { const h = hand(); h.members = [h.members[0], { ...h.members[1], ...over }]; return h; };
+  for (const [name, over] of [['s1 0', { s1: 0 }], ['s1 NaN', { s1: NaN }], ['s1 negative', { s1: -1 }], ['no b1', { b1: null }], ['no w1', { w1: null }], ['b1 short', { b1: new Int8Array(1) }], ['w1 short', { w1: new Int8Array(7) }], ['w1 long', { w1: new Int8Array(9) }], ['b1 long', { b1: new Int8Array(3) }]]) assert.equal(predict(brk(over), [], 'x'), null, name);
+  assert.ok(predict(brk({}), [], 'x'));
+  // and in the vote control
+  const v = { ...brk({ s1: 0 }), mode: STITCH_VOTE }; assert.equal(predict(v, [], 'x'), null);
+  const v2 = { ...hand(), mode: STITCH_VOTE }; v2.members = [v2.members[0], { ...v2.members[1], s2: 0 }]; assert.equal(predict(v2, [], 'x'), null);
+});
+test('stitch is one door: pack and unpack dispatch on it, a router or fold is not mistaken for it', () => {
+  const s = pack(hand());
+  assert.deepEqual([...s.slice(0, 4)], [...MAGIC5]);
+  assert.ok(unpack(s).faces !== undefined);
+  const router = unpack(pack(rt([bias3([2, 0, 0]), fm(3, 32, [0, 1, 0])], [1, 3], 0.3)));
+  assert.ok(router.faces === undefined && router.views !== undefined);
+  assert.equal(unpack(new Uint8Array([0x46, 0x4d, 0x54, 0x36, 0, 0, 0, 0])), null); // "FMT6" is nothing
 });
