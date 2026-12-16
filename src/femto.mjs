@@ -1,5 +1,6 @@
 // femto.mjs — a FEMTO: a kilobyte expert. Two formats, one door (pack / unpack / predict dispatch on the model):
 //   FMT1  an int8 softmax regression over hashed features.           Size = 11 + K + K*D bytes (K labels, D buckets).
+//   FMT3  (ROUND 5) a FOLD of FMT1/FMT2 members composed by product (nesting) or by vote (the baseline); see below.
 //   FMT2  (ROUND 4) the same features into ONE HIDDEN LAYER of H ReLU units, then a softmax over K labels. int8 at rest, one scale per layer.
 //         Size = 17 + H + D*H + K + K*H bytes. The hidden layer lets two features act together (a flat model can only add them up).
 // No float math at rest, no GPU, no library: runs in a browser tab or on a microcontroller. Pure and total: never throws.
@@ -22,6 +23,7 @@ export function quantize(wf, bf, K, D) {
 
 /** pack(model) → Uint8Array | null   (a model with an H is a hidden-layer FMT2 model) */
 export function pack(m) {
+  if (m && m.members !== undefined) return packFold(m);
   if (m && m.H !== undefined) return pack2(m);
   if (!m || !shapeOk(m.K, m.D) || !finitePos(m.scale) || !m.bias || !m.w || m.bias.length !== m.K || m.w.length !== m.K * m.D) return null;
   const out = new Uint8Array(HEADER + m.K + m.K * m.D);
@@ -37,6 +39,7 @@ export function pack(m) {
 
 /** unpack(bytes) → model | null (wrong magic, wrong length, bad scale all refuse) */
 export function unpack(bytes) {
+  if (bytes instanceof Uint8Array && bytes[3] === MAGIC3[3]) return unpackFold(bytes); // "FMT3": a fold
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC2[3]) return unpack2(bytes); // "FMT2": the hidden-layer format
   // one length test covers every short input: a missing byte makes the expected length NaN
   if (!(bytes instanceof Uint8Array) || bytes.length !== HEADER + bytes[4] + bytes[4] * (bytes[5] | (bytes[6] << 8))) return null;
@@ -52,6 +55,15 @@ export function unpack(bytes) {
 /** predict(model, idxs) → { probs, top, p, margin } | null.  idxs = active feature buckets; out-of-range buckets are ignored. */
 export function predict(m, idxs) {
   if (!m || !Array.isArray(idxs)) return null;
+  const probs = m.members !== undefined ? foldProbs(m, idxs) : memberProbs(m, idxs);
+  if (!probs) return null;
+  const top = probs.indexOf(Math.max(...probs));
+  const second = Math.max(...probs.filter((_, k) => k !== top));
+  return { probs, top, p: probs[top], margin: probs[top] - second };
+}
+
+// one femto's softmax (FMT1 flat or FMT2 hidden layer), or null for a broken hidden model
+function memberProbs(m, idxs) {
   const { K, D } = m;
   const z = m.H !== undefined ? hiddenLogits(m, idxs) : Array.from({ length: K }, (_, k) => {
     let s = m.bias[k];
@@ -62,10 +74,7 @@ export function predict(m, idxs) {
   const mx = Math.max(...z);
   const e = z.map((v) => Math.exp(v - mx));
   const tot = e.reduce((a, b) => a + b, 0);
-  const probs = e.map((v) => v / tot);
-  const top = probs.indexOf(Math.max(...probs));
-  const second = Math.max(...probs.filter((_, k) => k !== top));
-  return { probs, top, p: probs[top], margin: probs[top] - second };
+  return e.map((v) => v / tot);
 }
 
 // ---------------- FMT2: one hidden layer (round 4) ----------------
@@ -128,4 +137,84 @@ function hiddenLogits(m, idxs) {
     for (let j = 0; j < H; j++) s += w2[k * H + j] * h[j];
     return s * s2;
   });
+}
+
+// ---------------- FMT3: a FOLD of members (round 5) ----------------
+// Several femtos composed STRUCTURALLY, not just added up. All members read the same hashed buckets (same D). Two ways to compose:
+//   product (mode 0): each label is a list of 1..4 factors (member, class) and its score is the PRODUCT of those members' probabilities, normalised
+//                     over the labels. A label can be "stack python AND shape cli", or "group 0 AND the group-0 specialist's class 2": nesting.
+//   vote    (mode 1): every member answers the same K labels and the answers are averaged. This is the baseline a fold has to beat.
+// A member is an FMT1 or FMT2 femto, never another fold. Layout: "FMT3", mode u8, K u8, M u8, then M x [len u32 LE, member bytes], then (product only)
+// for each label: nf u8, then nf x [member u8, class u8].
+export const MAGIC3 = Object.freeze([0x46, 0x4d, 0x54, 0x33]); // "FMT3"
+export const FOLD_PRODUCT = 0;
+export const FOLD_VOTE = 1;
+const isMember = (x) => !!x && typeof x === 'object' && x.members === undefined && shapeOk(x.K, x.D);
+
+function foldOk(m) {
+  if (!m || !shapeOk(m.K, 1) || (m.mode !== FOLD_PRODUCT && m.mode !== FOLD_VOTE)) return false;
+  if (!Array.isArray(m.members) || m.members.length < 1 || m.members.length > 255 || !m.members.every(isMember)) return false;
+  if (!m.members.every((x) => x.D === m.members[0].D) || m.D !== m.members[0].D) return false;
+  if (m.mode === FOLD_VOTE) return m.members.every((x) => x.K === m.K);
+  if (!Array.isArray(m.terms) || m.terms.length !== m.K) return false;
+  return m.terms.every((t) => Array.isArray(t) && t.length >= 1 && t.length <= 4 && t.every((f) => Array.isArray(f) && f.length === 2 && Number.isInteger(f[0]) && f[0] >= 0 && f[0] < m.members.length && Number.isInteger(f[1]) && f[1] >= 0 && f[1] < m.members[f[0]].K));
+}
+
+function packFold(m) {
+  if (!foldOk(m)) return null;
+  const parts = [Uint8Array.from([...MAGIC3, m.mode, m.K, m.members.length])];
+  for (const x of m.members) {
+    const b = pack(x);
+    if (!b) return null;
+    const len = new Uint8Array(4);
+    new DataView(len.buffer).setUint32(0, b.length, true);
+    parts.push(len, b);
+  }
+  if (m.mode === FOLD_PRODUCT) for (const t of m.terms) parts.push(Uint8Array.from([t.length, ...t.flat()]));
+  const out = new Uint8Array(parts.reduce((a, p) => a + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+function unpackFold(bytes) {
+  const head = new Uint8Array(7); // a zero-padded copy: a short input reads as zeros and is refused below, it never throws
+  head.set(bytes.subarray(0, 7));
+  for (let i = 0; i < 4; i++) if (head[i] !== MAGIC3[i]) return null;
+  const mode = head[4], K = head[5], M = head[6];
+  let o = 7;
+  const members = [];
+  for (let j = 0; j < M; j++) {
+    const hdr = new Uint8Array(4);
+    hdr.set(bytes.subarray(o, o + 4));
+    const len = new DataView(hdr.buffer).getUint32(0, true);
+    o += 4;
+    if (len > bytes.length - o) return null;
+    const x = unpack(bytes.subarray(o, o + len));
+    if (!isMember(x)) return null;
+    members.push(x);
+    o += len;
+  }
+  const terms = [];
+  if (mode === FOLD_PRODUCT) {
+    for (let k = 0; k < K; k++) {
+      const nf = bytes[o++]; // a missing or out-of-range count is refused by foldOk below
+      if (o + 2 * nf > bytes.length) return null;
+      terms.push(Array.from({ length: nf }, (_, f) => [bytes[o + 2 * f], bytes[o + 2 * f + 1]]));
+      o += 2 * nf;
+    }
+  }
+  const m = { K, D: members.length ? members[0].D : 0, mode, members, terms };
+  return o === bytes.length && foldOk(m) ? m : null;
+}
+
+// the composed answer: probabilities over the K labels, or null when a member is broken
+function foldProbs(m, idxs) {
+  if (!foldOk(m)) return null;
+  const ps = m.members.map((x) => predict(x, idxs));
+  if (ps.some((p) => p === null)) return null;
+  if (m.mode === FOLD_VOTE) return Array.from({ length: m.K }, (_, k) => ps.reduce((a, p) => a + p.probs[k], 0) / ps.length);
+  const raw = m.terms.map((t) => t.reduce((a, [mi, ci]) => a * ps[mi].probs[ci], 1));
+  const tot = raw.reduce((a, b) => a + b, 0);
+  return tot > 0 ? raw.map((v) => v / tot) : null;
 }

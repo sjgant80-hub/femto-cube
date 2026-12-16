@@ -1,7 +1,7 @@
 {
- "at": "2026-12-15T17:04:34.867Z",
- "round": 4,
- "what": "ROUND 4: the same claim, bars, scoring and verifiers as rounds 1-3 (byte-identical to round 1, checked above); the ONLY kernels that changed are src/femto.mjs (hidden-layer FMT2) and src/featurize.mjs (character grams), each with its own mutation gate; the fresh round-4 test sets and every tool, frozen BEFORE any round-4 teacher was trained, any round-4 femto fitted, or any frontier answer on the fresh test read",
+ "at": "2026-12-16T01:03:21.158Z",
+ "round": 5,
+ "what": "ROUND 5: the same claim, C1-C7 bars, scoring and verifiers as rounds 1-4 (byte-identical to round 1, checked above; the featurizer identical to round 4); the ONLY kernel that changed is src/femto.mjs (the FMT3 fold: composition of femtos by product or by vote), with its own mutation gate; NEW sealed bars C8-C11 in src/claims-fold.mjs and the new scorer scripts/run-fold.mjs; the fresh round-5 test sets and every tool, frozen BEFORE any round-5 teacher was trained, any round-5 femto fitted, or any frontier answer on the fresh test read",
  "unchangedFromRound1": {
   "src/claims.mjs": true,
   "src/gate.mjs": true,
@@ -11,20 +11,24 @@
   "src/validate.mjs": true,
   "scripts/run.mjs": true,
   "scripts/sheet.mjs": true,
-  "scripts/frontier-items.mjs": true
+  "scripts/frontier-items.mjs": true,
+  "src/featurize.mjs (vs round 4)": true
  },
  "changedKernels": [
-  "src/femto.mjs",
-  "src/featurize.mjs"
+  "src/femto.mjs"
+ ],
+ "newKernels": [
+  "src/claims-fold.mjs"
  ],
  "round1Seal": "5b46f1474ecaa16692db79862ee358c420a2404b1ce267490ff87884aab99632",
  "round2Seal": "32536533d6a9aec7154d17635ad99e536a78fe95218a44c9259c51b6d511e78f",
  "round3Seal": "dea692be971543df57d8a2008280cc0a8aa6fba7242cf2f7a882b5069b31da8d",
+ "round4Seal": "b6abd693390f5baddfd703e28cfb7f812da1250033783133270b31435b4e5df1",
  "files": {
-  "CLAIMS.md": "36ffd383ec5d8470d718910674faf8ef8b05e71425e924a9c9bd1563403976fa",
+  "CLAIMS.md": "cf98ddd7de1ff75feb8d59ccc62290507e6a1871b5a74e09eeda9275b094e6bd",
   "src/claims.mjs": "592493a2c6ed83eab3a158d702128ac497581eceff1473bf7492865900839320",
   "src/featurize.mjs": "31f359634e7b96b38843c4c285cc78c0bd654e7b1226acd32eb7233acec5d9ef",
-  "src/femto.mjs": "664756a89bc37f32ad2161d64773a566515bb691d17ad795d460d7388149fbd8",
+  "src/femto.mjs": "1e76a09840f2a7c6021f0f6c26ef540ced1f3ddb6d2e0d05aa00571d55b2ecb3",
   "src/gate.mjs": "783dee1f813ffb9bcaa30ce732168269658055005de8db72879c5cab04027120",
   "src/router.mjs": "abb2693a1d8607520f8a6f79ef195b7ca93e22cd222be84e913bca1bdcaa9fa8",
   "src/emit.mjs": "a630beba6a65d0f57a65fff3913401b53671f512c018f11cc580e92b5b5100b1",
@@ -44,6 +48,15 @@
   "tools/fetch-npm-r3.mjs": "fdaac7d39dcc63910ddebb616b28ceab006332d06025e855b936e44973cd93c3",
   "tools/fetch-npm-r2.mjs": "0392d5b56cf53dc21c45c7c243592d9256fdd46cb312251fbff734ba6dc0e7f2",
   "tools/build-data-r4.mjs": "c6064685fde8f84812a392241a9358c95a8dcf6f0311224b6b73a2b90fe0bf30",
+  "tools/build-data-r5.mjs": "279fe95de56ea303ce78276a7b47d8e2db0f18bb468a726b5645a0b364c9c8cb",
+  "tools/fetch-npm-r5.mjs": "3736ea47624b3fad697138c3faf9a328797911e260676bb51e8b3788458da5fb",
+  "tools/fit-fold.mjs": "eff643efcc9aa35f62f6f3cf6acd012c374c5fd3af73e82dd5d6ba7b12752075",
+  "tools/fit-lib.mjs": "634e27b40ebdd4ed6deed3a7001709804469c68481e04d3905663716fb2e440f",
+  "src/claims-fold.mjs": "4cbc62ddbdf024695582ce1b058c224cbef51a432e4568cf17c971eed35f2abe",
+  "scripts/run-fold.mjs": "4f4134c65b34eb3e7c74ffa9fc07c839fcdb9e0cb2c6e9c9397bb7ced5546e47",
+  "data/raw/scaffold-test-r5.json": "16bea4b9475da527a684ab374ba6985ff3d576f1357a018f9ccb677a3a3e98b3",
+  "data/raw/r5/commits_all.jsonl": "631fecc495010fa4c7e38116d6afb02a852c867c48fcf228cd8157d5734c1b9a",
+  "data/raw/npm_manifests_r5.json": "7e6b6bd2663aaea35245293edf64905331eae1e8d8707db65e102fb263c0ed50",
   "tools/fetch-npm-r4.mjs": "2a37a482c29fc7b0cb87e56f1be2239419380b6f651aacb9892b795310b10b36",
   "data/raw/scaffold-test-r4.json": "a23f0e1532405a5ff308e5a3778703d5f7648d69a10e9a6fd4cdd295b85899ec",
   "data/raw/r4/commits_all.jsonl": "51897f3b91b332ce5b8d5b6df77e3ee8a9e1e81141efe4247e83bb1e9d78cf1d",
@@ -52,11 +65,11 @@
   "data/raw/scaffold-test-r2.json": "f13a1036ce2e0d72c0fdc4f9213ce3b4a56735d8efad64521ec335eebc325d93",
   "data/raw/scaffold-test-r3.json": "1b1164d55edcd013118f56a9aa89f5c2f359aaf4142741329e7cc6ccd2cf3a1f",
   "data/raw/r3/natural.json": "29c1bef5a607dcddc3f9c0a845260770b554a45ff0e4ff5697fa0418e2b3db3f",
-  "data/TEST-HASHES.json": "6e607cb111a295cc969bb13189d2b762027ef0e76923bdfe64332bef2d63c9c1",
-  "data/commit-test.json": "2e15502ce1990a3cc64365004ba1109b9b859a43390d8d24fb5f3fa8158b7cbc",
-  "data/config-test.json": "32101709889f361b0fa7eb0956350cd0c8cb3d5a86e4b70303c7cc7c1e192573",
-  "data/scaffold-test-flat.json": "131d3c347f32d284dd4c775ea5d78dd57dc6cdae82158082b61ba32475aeb6b1",
-  "data/scaffold-test.json": "0725d1f16627a52588e51e2b82674ff7aa359d3328a0d454f56602094cd52065",
+  "data/TEST-HASHES.json": "356494fbf17aa71a8fa68cc7341318264c8987d425701a64e7125057c8d27369",
+  "data/commit-test.json": "f96079d4f34092fc1c11c4605f378c1282ba00dcec2e59f0a1c1a3f60a528ad2",
+  "data/config-test.json": "d9e5bea0c360879b3006a80c7aa06b6bd2a9e520cb59f24dd9221cc945fb8e58",
+  "data/scaffold-test-flat.json": "dca99c3e2ba0d96935c330cbfa87c36e47637fa92ea0c665f0d949f074cbc335",
+  "data/scaffold-test.json": "6708de24bfa0f86828e818ffefb5a1692734d3b3c864dfd1fe49f5990a0c5129",
   "data/commit-train.json": "779581e7b40dcf95a0d3a66bc674425f3d3dfe354666dcf66843a865fe2faf74",
   "data/commit-val.json": "d7204bf76c3047f27007af58f0bba50127427d3f53a1dfe91e71d2b6093370e4",
   "data/commit-pool.json": "c884e9066525d0488e765848d863aa6913560477e038d7ecbc0093123fcfe0eb",

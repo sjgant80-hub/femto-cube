@@ -1,0 +1,509 @@
+{
+ "commit": {
+  "candidates": [
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 256,
+    "H": 60,
+    "bytes": 15925,
+    "val": 0.4544,
+    "test": 0.3417
+   },
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 512,
+    "H": 30,
+    "bytes": 15655,
+    "val": 0.4856,
+    "test": 0.3333
+   },
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15520,
+    "val": 0.5131,
+    "test": 0.3417
+   },
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 2048,
+    "H": 7,
+    "bytes": 14424,
+    "val": 0.5262,
+    "test": 0.3667
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 256,
+    "H": 60,
+    "bytes": 15925,
+    "val": 0.4575,
+    "test": 0.3542
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 512,
+    "H": 30,
+    "bytes": 15655,
+    "val": 0.4894,
+    "test": 0.3333
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15520,
+    "val": 0.52,
+    "test": 0.4292
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 2048,
+    "H": 7,
+    "bytes": 14424,
+    "val": 0.5375,
+    "test": 0.4208
+   },
+   {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 512,
+    "bytes": 4115,
+    "val": 0.4619,
+    "test": 0.3417
+   },
+   {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 1024,
+    "bytes": 8211,
+    "val": 0.5169,
+    "test": 0.3292
+   },
+   {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 2048,
+    "bytes": 16403,
+    "val": 0.5406,
+    "test": 0.3625
+   },
+   {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 512,
+    "bytes": 4115,
+    "val": 0.4481,
+    "test": 0.3083
+   },
+   {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 1024,
+    "bytes": 8211,
+    "val": 0.5138,
+    "test": 0.3708
+   },
+   {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 2048,
+    "bytes": 16403,
+    "val": 0.5525,
+    "test": 0.4042
+   }
+  ],
+  "teacher": {
+   "base": "roberta-large",
+   "val_acc": 0.633125,
+   "test_acc": 0.5416666666666666,
+   "seconds": 329
+  },
+  "bestHard": {
+   "arch": "hidden",
+   "mode": "hard",
+   "D": 2048,
+   "H": 7,
+   "bytes": 14424,
+   "val": 0.5262,
+   "test": 0.3667
+  },
+  "bestDistill": {
+   "arch": "hidden",
+   "mode": "distill",
+   "D": 2048,
+   "H": 7,
+   "bytes": 14424,
+   "val": 0.5375,
+   "test": 0.4208
+  },
+  "flat": {
+   "bestHard": {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 2048,
+    "bytes": 16403,
+    "val": 0.5406,
+    "test": 0.3625
+   },
+   "bestDistill": {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 2048,
+    "bytes": 16403,
+    "val": 0.5525,
+    "test": 0.4042
+   }
+  },
+  "shipped": {
+   "arch": "hidden",
+   "mode": "distill",
+   "D": 2048,
+   "H": 7,
+   "bytes": 14424,
+   "val": 0.5375,
+   "test": 0.4208
+  }
+ },
+ "scaffold": {
+  "candidates": [
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 256,
+    "H": 60,
+    "bytes": 15925,
+    "val": 0.5876,
+    "test": 0.4792
+   },
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 512,
+    "H": 30,
+    "bytes": 15655,
+    "val": 0.6478,
+    "test": 0.5625
+   },
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15520,
+    "val": 0.6643,
+    "test": 0.5938
+   },
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 2048,
+    "H": 7,
+    "bytes": 14424,
+    "val": 0.6624,
+    "test": 0.7083
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 256,
+    "H": 60,
+    "bytes": 15925,
+    "val": 0.6377,
+    "test": 0.5938
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 512,
+    "H": 30,
+    "bytes": 15655,
+    "val": 0.6891,
+    "test": 0.625
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15520,
+    "val": 0.7088,
+    "test": 0.6875
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 2048,
+    "H": 7,
+    "bytes": 14424,
+    "val": 0.7202,
+    "test": 0.7604
+   },
+   {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 512,
+    "bytes": 4115,
+    "val": 0.6231,
+    "test": 0.5208
+   },
+   {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 1024,
+    "bytes": 8211,
+    "val": 0.658,
+    "test": 0.625
+   },
+   {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 2048,
+    "bytes": 16403,
+    "val": 0.6815,
+    "test": 0.6875
+   },
+   {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 512,
+    "bytes": 4115,
+    "val": 0.6764,
+    "test": 0.625
+   },
+   {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 1024,
+    "bytes": 8211,
+    "val": 0.6999,
+    "test": 0.6354
+   },
+   {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 2048,
+    "bytes": 16403,
+    "val": 0.7132,
+    "test": 0.6771
+   }
+  ],
+  "teacher": {
+   "base": "roberta-large",
+   "val_acc": 0.7043147208121827,
+   "test_acc": 0.96875,
+   "seconds": 97
+  },
+  "bestHard": {
+   "arch": "hidden",
+   "mode": "hard",
+   "D": 1024,
+   "H": 15,
+   "bytes": 15520,
+   "val": 0.6643,
+   "test": 0.5938
+  },
+  "bestDistill": {
+   "arch": "hidden",
+   "mode": "distill",
+   "D": 2048,
+   "H": 7,
+   "bytes": 14424,
+   "val": 0.7202,
+   "test": 0.7604
+  },
+  "flat": {
+   "bestHard": {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 2048,
+    "bytes": 16403,
+    "val": 0.6815,
+    "test": 0.6875
+   },
+   "bestDistill": {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 2048,
+    "bytes": 16403,
+    "val": 0.7132,
+    "test": 0.6771
+   }
+  },
+  "shipped": {
+   "arch": "hidden",
+   "mode": "distill",
+   "D": 2048,
+   "H": 7,
+   "bytes": 14424,
+   "val": 0.7202,
+   "test": 0.7604
+  }
+ },
+ "config": {
+  "candidates": [
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 256,
+    "H": 60,
+    "bytes": 15986,
+    "val": 0.9559,
+    "test": 0.9603
+   },
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 512,
+    "H": 30,
+    "bytes": 15686,
+    "val": 0.9886,
+    "test": 0.9841
+   },
+   {
+    "arch": "hidden",
+    "mode": "hard",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15536,
+    "val": 0.9951,
+    "test": 1
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 256,
+    "H": 60,
+    "bytes": 15986,
+    "val": 0.9542,
+    "test": 0.9524
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 512,
+    "H": 30,
+    "bytes": 15686,
+    "val": 0.9837,
+    "test": 0.9841
+   },
+   {
+    "arch": "hidden",
+    "mode": "distill",
+    "D": 1024,
+    "H": 15,
+    "bytes": 15536,
+    "val": 0.9902,
+    "test": 1
+   },
+   {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 256,
+    "bytes": 2324,
+    "val": 0.9624,
+    "test": 0.9365
+   },
+   {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 512,
+    "bytes": 4628,
+    "val": 0.9902,
+    "test": 0.9762
+   },
+   {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 1024,
+    "bytes": 9236,
+    "val": 0.9935,
+    "test": 1
+   },
+   {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 256,
+    "bytes": 2324,
+    "val": 0.9542,
+    "test": 0.9603
+   },
+   {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 512,
+    "bytes": 4628,
+    "val": 0.9853,
+    "test": 0.9841
+   },
+   {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 1024,
+    "bytes": 9236,
+    "val": 0.9902,
+    "test": 0.9921
+   }
+  ],
+  "teacher": {
+   "base": "roberta-base",
+   "val_acc": 0.8676470588235294,
+   "test_acc": 0.8412698412698413,
+   "seconds": 147
+  },
+  "bestHard": {
+   "arch": "hidden",
+   "mode": "hard",
+   "D": 1024,
+   "H": 15,
+   "bytes": 15536,
+   "val": 0.9951,
+   "test": 1
+  },
+  "bestDistill": {
+   "arch": "hidden",
+   "mode": "distill",
+   "D": 1024,
+   "H": 15,
+   "bytes": 15536,
+   "val": 0.9902,
+   "test": 1
+  },
+  "flat": {
+   "bestHard": {
+    "arch": "flat",
+    "mode": "hard",
+    "D": 1024,
+    "bytes": 9236,
+    "val": 0.9935,
+    "test": 1
+   },
+   "bestDistill": {
+    "arch": "flat",
+    "mode": "distill",
+    "D": 1024,
+    "bytes": 9236,
+    "val": 0.9902,
+    "test": 0.9921
+   }
+  },
+  "shipped": {
+   "arch": "hidden",
+   "mode": "hard",
+   "D": 1024,
+   "H": 15,
+   "bytes": 15536,
+   "val": 0.9951,
+   "test": 1
+  }
+ }
+}

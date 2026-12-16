@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2 } from '../src/femto.mjs';
+import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2, MAGIC3, FOLD_PRODUCT, FOLD_VOTE } from '../src/femto.mjs';
 
 // consistent model of any shape, so a test can break exactly one thing at a time
 const mdl = (K, D, over = {}) => ({ K, D, scale: 1, bias: new Int8Array(K), w: new Int8Array(K * D), ...over });
@@ -252,4 +252,154 @@ test('predict hidden refuses a broken model, never throws', () => {
     hm(2, 2, 2, { b1: new Int8Array(3) }), hm(2, 2, 2, { w1: new Int8Array(3) }), hm(2, 2, 2, { b2: new Int8Array(3) }), hm(2, 2, 2, { w2: new Int8Array(3) })];
   bad.forEach((b, i) => assert.equal(predict(b, [0]), null, 'bad #' + i));
   assert.equal(predict(g(), null), null); assert.equal(predict(g(), 'x'), null);
+});
+
+// ---------------- FMT3: a fold of members (round 5) ----------------
+const fm = (K, D, bias, over = {}) => ({ K, D, scale: 1, bias: Int8Array.from(bias), w: new Int8Array(K * D), ...over });
+const smx = (z) => { const e = z.map((v) => Math.exp(v)); const t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); };
+const near = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-12);
+const MA = () => fm(2, 4, [1, 0]), MB = () => fm(2, 4, [0, 2]), MC = () => fm(3, 4, [0, 0, 0]);
+const prod = (members, terms, K = terms.length) => ({ K, D: members[0].D, mode: FOLD_PRODUCT, members, terms });
+const vote = (members, K = members[0].K) => ({ K, D: members[0].D, mode: FOLD_VOTE, members, terms: [] });
+const u32 = (n) => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n, true); return b; };
+// hand-built fold bytes, so a test can break exactly one thing
+const rawFold = ({ mode = FOLD_PRODUCT, K, members, terms = [], M = members.length, lens = null }) => {
+  const parts = [Uint8Array.from([...MAGIC3, mode, K, M])];
+  members.forEach((b, j) => parts.push(u32(lens ? lens[j] : b.length), b));
+  for (const t of terms) parts.push(Uint8Array.from(t));
+  const out = new Uint8Array(parts.reduce((a, q) => a + q.length, 0)); let o = 0;
+  for (const q of parts) { out.set(q, o); o += q.length; }
+  return out;
+};
+const GOOD = () => rawFold({ K: 3, members: [pack(MA()), pack(MB())], terms: [[2, 0, 0, 1, 0], [2, 0, 0, 1, 1], [1, 0, 1]].map((t, i) => (i < 2 ? [2, ...t.slice(1)] : t)) });
+
+test('fold product: a label is the product of its factors, normalised; nesting, not averaging', () => {
+  const pa = smx([1, 0]), pb = smx([0, 2]);
+  const f = prod([MA(), MB()], [[[0, 0], [1, 0]], [[0, 0], [1, 1]], [[0, 1]]]);
+  const r = predict(f, [0, 1]);
+  assert.ok(near(r.probs, [pa[0] * pb[0], pa[0] * pb[1], pa[1]]));
+  assert.equal(r.top, 1);
+  assert.ok(Math.abs(r.p - r.probs[1]) < 1e-15);
+  assert.ok(Math.abs(r.margin - (r.probs[1] - r.probs[2])) < 1e-12);
+  const g = prod([MA(), MB()], [[[0, 0], [1, 0]], [[0, 1], [1, 1]]]); // the product does not sum to 1: it is normalised
+  const raw = [pa[0] * pb[0], pa[1] * pb[1]], t = raw[0] + raw[1];
+  assert.ok(near(predict(g, []).probs, [raw[0] / t, raw[1] / t]));
+  assert.ok(near(predict(prod([MC()], [[[0, 2]], [[0, 0]]]), []).probs, [0.5, 0.5]));
+  assert.ok(near(predict(prod([MA(), MB(), MC()], [[[0, 0], [1, 1], [2, 0]], [[0, 1], [1, 0], [2, 1]]]), []).probs.map((v) => +v.toFixed(12)), (() => { const x = pa[0] * pb[1], y = pa[1] * pb[0]; return [x / (x + y), y / (x + y)].map((v) => +v.toFixed(12)); })()));
+  // a member sees the active buckets: bucket 1 moves member 1 only
+  const m2 = fm(2, 4, [0, 0], { w: Int8Array.from([0, 3, 0, 0, 0, 0, 0, 0]) });
+  const h = prod([MA(), m2], [[[0, 0], [1, 0]], [[0, 1], [1, 1]]]);
+  assert.ok(!near(predict(h, [1]).probs, predict(h, []).probs));
+  assert.equal(predict(h, [1]).top, 0);
+});
+test('fold vote: the mean of the members, label by label', () => {
+  const pa = smx([1, 0]), pb = smx([0, 2]);
+  assert.ok(near(predict(vote([MA(), MB()]), []).probs, [(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2]));
+  const three = vote([MA(), MB(), fm(2, 4, [5, 0])]);
+  const pc = smx([5, 0]);
+  assert.ok(near(predict(three, []).probs, [(pa[0] + pb[0] + pc[0]) / 3, (pa[1] + pb[1] + pc[1]) / 3]));
+  assert.ok(Math.abs(predict(three, []).probs.reduce((a, b) => a + b, 0) - 1) < 1e-12);
+  assert.equal(predict(vote([MA()]), []).top, 0);
+});
+test('fold of hidden-layer members; predictions survive pack/unpack', () => {
+  const h1 = hm(2, 4, 2, { b2: I8([3, 0]), s2: 0.5 }), h2 = hm(2, 4, 2, { b2: I8([0, 4]), s2: 0.25 });
+  const f = prod([h1, h2, MA()], [[[0, 0], [1, 0]], [[0, 1], [1, 1], [2, 0]], [[2, 1]]]);
+  const u = unpack(pack(f));
+  for (const idxs of [[], [0], [1, 2], [3]]) assert.ok(near(predict(u, idxs).probs, predict(f, idxs).probs));
+  assert.equal(u.members[0].H, 2); assert.equal(u.members[2].H, undefined);
+});
+test('pack/unpack a fold: exact bytes, round trip, terms preserved', () => {
+  const f = prod([MA(), MB()], [[[0, 0], [1, 0]], [[0, 0], [1, 1]], [[0, 1]]]);
+  const b = pack(f);
+  const la = pack(MA()).length, lb = pack(MB()).length;
+  assert.equal(b.length, 7 + 4 + la + 4 + lb + (1 + 4) + (1 + 4) + (1 + 2));
+  assert.deepEqual([...b.slice(0, 7)], [...MAGIC3, FOLD_PRODUCT, 3, 2]);
+  assert.equal(new DataView(b.buffer).getUint32(7, true), la);
+  assert.deepEqual([...b.slice(b.length - 13)], [2, 0, 0, 1, 0, 2, 0, 0, 1, 1, 1, 0, 1]);
+  const u = unpack(b);
+  assert.equal(u.K, 3); assert.equal(u.D, 4); assert.equal(u.mode, FOLD_PRODUCT); assert.equal(u.members.length, 2);
+  assert.deepEqual(u.terms, f.terms);
+  assert.deepEqual([...pack(u)], [...b]);
+  const v = vote([MA(), MB()]); const vb = pack(v);
+  assert.equal(vb.length, 7 + 4 + la + 4 + lb);
+  const vu = unpack(vb); assert.equal(vu.mode, FOLD_VOTE); assert.deepEqual(vu.terms, []); assert.deepEqual([...pack(vu)], [...vb]);
+  const sub = new Uint8Array(b.length + 2); sub.set(b, 2); assert.ok(unpack(sub.subarray(2)));
+  assert.ok(pack(prod([MA()], Array.from({ length: 255 }, () => [[0, 0]]))));
+});
+test('pack refuses each bad fold on its own', () => {
+  const ok = () => prod([MA(), MB()], [[[0, 0], [1, 0]], [[0, 1]]]);
+  assert.ok(pack(ok()));
+  const bad = [
+    { ...ok(), mode: 2 }, { ...ok(), mode: undefined }, { ...ok(), K: 1 }, { ...ok(), K: 3 }, { ...ok(), K: 2.5 }, { ...ok(), members: [] }, { ...ok(), members: null },
+    { ...ok(), members: [MA(), fm(2, 5, [0, 0])] }, { ...ok(), D: 5 }, { ...ok(), members: [MA(), null] }, { ...ok(), members: [MA(), { K: 1, D: 4 }] },
+    { ...ok(), terms: null }, { ...ok(), terms: [[[0, 0]]] }, { ...ok(), terms: [[], [[0, 1]]] }, { ...ok(), terms: [[[0, 0], [1, 0], [0, 1], [1, 1], [0, 0]], [[0, 1]]] },
+    { ...ok(), terms: [[[2, 0]], [[0, 1]]] }, { ...ok(), terms: [[[-1, 0]], [[0, 1]]] }, { ...ok(), terms: [[[0, 2]], [[0, 1]]] }, { ...ok(), terms: [[[0, -1]], [[0, 1]]] },
+    { ...ok(), terms: [[[0.5, 0]], [[0, 1]]] }, { ...ok(), terms: [[[0, 0, 0]], [[0, 1]]] }, { ...ok(), terms: [[0, 0], [[0, 1]]] },
+    { ...vote([MA(), MB()]), members: [MA(), MC()] }, { ...vote([MA(), MB()]), K: 3 },
+    { ...ok(), members: [ok(), MB()] }, // a fold is never a member
+    { ...ok(), members: [MA(), fm(2, 4, [0, 0], { scale: 0 })] },
+  ];
+  bad.forEach((b, i) => assert.equal(pack(b), null, 'bad #' + i));
+  assert.equal(pack(null), null);
+});
+test('unpack refuses each bad fold byte string on its own', () => {
+  const g = GOOD();
+  assert.ok(unpack(g));
+  for (let n = 0; n < g.length; n++) assert.equal(unpack(g.slice(0, n)), null, 'len ' + n);
+  const plus = new Uint8Array(g.length + 1); plus.set(g); assert.equal(unpack(plus), null);
+  for (let i = 0; i < 3; i++) { const c = g.slice(); c[i] ^= 1; assert.equal(unpack(c), null, 'magic ' + i); }
+  const A = pack(MA()), B = pack(MB());
+  const T = [[2, 0, 0, 1, 0], [2, 0, 0, 1, 1], [1, 0, 1]];
+  const mk = (over) => rawFold({ K: 3, members: [A, B], terms: T, ...over });
+  assert.ok(unpack(mk({})));
+  assert.equal(unpack(mk({ mode: 2 })), null);
+  assert.equal(unpack(mk({ K: 1, terms: [T[0]] })), null);
+  assert.equal(unpack(mk({ K: 2 })), null); // one term left over
+  assert.equal(unpack(mk({ K: 4 })), null); // a term missing
+  assert.equal(unpack(mk({ M: 0, members: [], terms: [] })), null);
+  assert.equal(unpack(mk({ M: 3 })), null);
+  assert.equal(unpack(mk({ M: 1 })), null);
+  assert.equal(unpack(mk({ lens: [A.length + 1, B.length] })), null);
+  assert.equal(unpack(mk({ lens: [A.length - 1, B.length] })), null);
+  assert.equal(unpack(mk({ lens: [0xffffffff, B.length] })), null);
+  assert.equal(unpack(mk({ lens: [A.length, B.length + 1] })), null);
+  const badMember = A.slice(); badMember[0] ^= 1;
+  assert.equal(unpack(mk({ members: [badMember, B] })), null);
+  assert.equal(unpack(mk({ members: [A, pack(fm(2, 5, [0, 0]))] })), null); // members must share D
+  assert.equal(unpack(mk({ members: [A, pack(fm(2, 4, [0, 0])).slice(0, -1)] })), null);
+  assert.equal(unpack(mk({ members: [A, g] })), null); // a fold inside a fold
+  assert.equal(unpack(mk({ terms: [[0, 0], T[1], T[2]] })), null); // zero factors
+  assert.equal(unpack(mk({ terms: [[5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], T[1], T[2]] })), null); // five factors
+  assert.equal(unpack(mk({ terms: [[1, 2, 0], T[1], T[2]] })), null); // member index out of range
+  assert.equal(unpack(mk({ terms: [[1, 0, 2], T[1], T[2]] })), null); // class index out of range
+  assert.ok(unpack(mk({ terms: [[4, 0, 0, 1, 0, 0, 1, 1, 1], T[1], T[2]] }))); // four factors is the most
+  const vb = rawFold({ mode: FOLD_VOTE, K: 2, members: [A, B] });
+  assert.ok(unpack(vb));
+  assert.equal(unpack(rawFold({ mode: FOLD_VOTE, K: 3, members: [A, B] })), null);
+  assert.equal(unpack(rawFold({ mode: FOLD_VOTE, K: 2, members: [A, pack(MC())] })), null);
+  assert.equal(unpack(rawFold({ mode: FOLD_VOTE, K: 2, members: [A, B], terms: [[1, 0, 0]] })), null);
+  assert.equal(unpack(new Uint8Array([...MAGIC3])), null);
+});
+test('predict a broken fold: null, never a throw', () => {
+  const ok = prod([MA(), MB()], [[[0, 0], [1, 0]], [[0, 1]]]);
+  assert.ok(predict(ok, []));
+  assert.equal(predict(ok, null), null); assert.equal(predict(ok, 'x'), null);
+  assert.equal(predict({ ...ok, mode: 9 }, []), null);
+  assert.equal(predict({ ...ok, terms: [[[0, 0]]] }, []), null);
+  assert.equal(predict({ ...ok, terms: [[[0, 5]], [[0, 1]]] }, []), null);
+  assert.equal(predict({ ...ok, members: [MA(), hm(2, 4, 2, { s1: 0 })] }, []), null); // a broken member
+  assert.equal(predict({ ...ok, members: [MA(), null] }, []), null);
+  const sure = fm(2, 4, [127, 0], { scale: 100 }); // probabilities [1, 0] exactly
+  assert.equal(predict(prod([sure], [[[0, 1]], [[0, 1]]]), []), null); // every label has probability zero: nothing to normalise
+  assert.ok(near(predict(prod([sure], [[[0, 0]], [[0, 1]]]), []).probs, [1, 0]));
+});
+test('fold sizes: one member is a fold, 255 members is the most, 256 is refused', () => {
+  const one = prod([MA()], [[[0, 0]], [[0, 1]]]);
+  const u = unpack(pack(one)); assert.ok(u); assert.equal(u.members.length, 1); assert.ok(near(predict(u, []).probs, predict(MA(), []).probs));
+  const mem = () => fm(2, 1, [0, 0]);
+  const many = vote(Array.from({ length: 255 }, mem));
+  const b = pack(many); assert.ok(b); assert.equal(b[6], 255);
+  const um = unpack(b); assert.ok(um); assert.equal(um.members.length, 255);
+  assert.equal(pack(vote(Array.from({ length: 256 }, mem))), null);
+  const oneVote = unpack(pack(vote([MA()]))); assert.ok(oneVote); assert.equal(oneVote.members.length, 1);
 });
