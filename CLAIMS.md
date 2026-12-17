@@ -312,3 +312,78 @@ Written down before the run.
 **Gates (witness, clean, nothing baselined).** `src/featurize.mjs` (views 9–20) 88/88. `src/build.mjs` (the vertex-7 hand-off) 35/35. `src/coordinator.mjs` (new) 24/24. `src/claims-open.mjs` (new) 21/21: the first run left one survivor and a test with a non-finite count was added. `src/femto.mjs` (FMT7 added to FMT1–6): the first run was 498/501. The 3 survivors were redundant guards in the open cube's check (K and H are already pinned by the head and by every leaf); they were removed, and a boundary test for a consistent H = 256 model was added. The second run is reported in the result. `src/bpe.mjs` (new) is sealed here and gated after the GPU run, against the Hugging Face parity fixture the run writes. `src/claims.mjs`, `gate.mjs`, `router.mjs`, `emit.mjs` and `validate.mjs` are byte-identical to their gated earlier copies (`SEAL.json`). Test suite: 170, plus the parity test.
 
 **GPU.** Used only for vertex 7 (and the ablation teacher), after the seal. The spend and the termination are reported in the result.
+
+---
+
+## ROUND 10 (cycle 10) — the training substrate: hundreds of repositories
+
+Rounds 1–9 are kept (`rounds/r1/` … `rounds/r9/`). Round 9 cleared C1 for the first time with vertex 7 loaded (85.6 %, 274 against a bar of 272), and its femtos alone missed (70.9 %). It named its own cause: **the commit models do not generalise across repositories**. On validation the femto scored 67.3 %; on the 11 fresh test repositories it scored 37.1 %. Vertex 7 fell from 77.2 % to 58.8 %.
+
+**Measured before this seal, on round 9's own files:** part of that 30-point gap is the class mix, not the repositories. Round 9's validation was scored on its natural mix (726 fix, 393 feat, 379 chore, 287 docs … 45 ci-build, 46 perf), while the test is 30 per class. Scored the way the test is scored (each class weighted equally), round 9's shipped femto made **42.2 % on validation against 37.1 % on the test**. It never got perf or ci-build right (0 %) and almost never refactor (0–1 %). Those are exactly the classes that each repository has only a few of. Round 10 fixes both halves. It changes the **training substrate** (standing rule: every round changes the substrate), and attempts the full mechanism.
+
+**Credit, in full.** Powered by the Konomi architecture, created by Thomas Frumkin: eight vertices and one central coordinator, cubes interlocking across a FACE, every vertex itself a cube. DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC: entropy is the measurement AND the control signal, regulate, do not hardcode. The coordinator is the estate's reading of GEP and BES on kilobyte models; it does not use his equations.
+
+**The changes, every one built and every one ablated:**
+
+1. **HUNDREDS OF REPOSITORIES.** `tools/discover-r10.mjs` searched GitHub across 26 languages and three star bands (pushed after 2026-09-01). A repository qualifies when at least 60 % of its newest 80 non-merge commit subjects carry a Conventional-Commit type the lane maps, at least 40 are non-merges, it has at least 500 commits, and it is not a fork, archived, or in any round 1–9. **1,832 qualified.** `tools/split-r10.mjs` split them **by repository**, by a seeded rule written before any was mined: 16 test, 40 validation, 500 training. `tools/mine-r10.mjs` mines each one from a shallow blobless clone (newest 3,000 commits), fetches only the blobs of the selected commits, computes the diff exactly as round 9, then deletes the clone. `tools/forge-r10.mjs` asks GitHub for each mined commit's pull request: the same rule as round 9 (the PR counts only when its merge commit IS this commit) and the same label-leak rule. **All 500 training repositories were mined, giving 170,216 class-balanced records.** Round 9 had 38 repositories.
+2. **BALANCED PER REPOSITORY AND PER CLASS.** Each training repository contributes at most 400 records, so no repository dominates. Inside a repository the 400 are drawn round-robin over the 8 classes, newest first; a class that runs out leaves its turn to the others. Every repository also gives its newest 400 in their natural mix (the NATURAL arm) and up to 60 more unlabeled records (the distillation pool).
+3. **VALIDATION THAT PREDICTS THE TEST.** The 40 validation repositories are drawn from the same population by the same seeded draw as the test. Validation is **scored like the test**: 100 records per class, round-robin over the 40 repositories (the test is 30 per class, round-robin over its 16). Every choice made before this seal was made on it. A natural-mix validation set is kept beside it for reporting only.
+4. **THE VIEWS THAT TRANSFER, MEASURED ACROSS REPOSITORIES.** Round 9 asked for this. The architecture of the commit femto is chosen on that held-out validation, before the seal, from round 9's four cube designs (FULL: the open cube with the files sub-cube, diff and forge vertices; R8: round 8's cube; FLAT: one flat files vertex; S1: one femto reading everything in one bag), each fitted with hard labels on the round-10 substrate. The rule and the four numbers are below.
+5. **VERTEX 7 RETRAINED ON THE SAME SUBSTRATE.** The same roberta-large with two heads, the same recipe (`tools/teacher10.py`), with the commit head trained on the round-10 class-balanced records. It runs as int8 ONNX on the user's machine, exactly as in round 9. Round 9's vertex 7 (38 repositories) is kept and scored on the fresh test too: the V7R9 arm.
+6. **A FRESH SEALED TEST, everywhere, with SHIFTED STREAMS for C20.**
+   - **Commit:** 240 records, 30 per class, round-robin over **16 repositories** in no earlier round, none of whose subjects appears in any training, pool or validation record of this round or in round 9's data. Two were chosen by rule to give the coordinator streams whose entropy level genuinely shifts (round 9 named this): **the candidate with the largest share of bot-authored commits (Aethersailor/Custom_OpenClash_Rules, 100 % of its newest 80)** and **the candidate with the longest history (openclaw/openclaw, 144,927 commits)**. The other 14 were drawn at random: papis/papis, gql-dart/ferry, quickemu-project/quickemu, Tresjs/tres, FantasticFiasco/mvvm-dialogs, projen/projen, goreleaser/nfpm, abhigyanpatwari/GitNexus, una-ui/una-ui, linshenkx/prompt-optimizer, zhanghai/MaterialFiles, pybind/pybind11, aws-ia/terraform-aws-eks-blueprints, FinMind/FinMind.
+   - **Every test repository's mined records form a STREAM in time order** (`data/commit-streams.json`, no labels).
+   - **Scaffold:** 96 briefs written for this round by a frontier model in a separate agent (`data/raw/scaffold-test-r10.json`), checked against every earlier training and test text.
+   - **Config:** 126 manifests from public npm packages in no earlier round (`tools/fetch-npm-r10.mjs`, 40 new search words).
+   - **Frontier baseline:** run blind **after the seal** on the same records, by three lane agents (the model is stated in the result).
+
+**What ships.** The commit lane ships the architecture chosen in step 4, fitted on the round-10 substrate (class-balanced records of every training repository plus the unlabeled pool), distilled from the retrained vertex 7 (α = 0.5, T as in every round), with round 9's recipe unchanged (H = 8, 8 epochs, per-node decode weight 0.5, predictors 0.03 on the cube edges, the sub-cube recipe, GEP β = 4, γ = 2, coast 0.05). The scaffold and config femtos are round 8's, byte for byte. The open swarm is those femtos plus the coordinator plus vertex 7. The coordinator is round 9's (`src/coordinator.mjs`, unchanged): k is re-fixed by round 9's budget rule on the new validation.
+
+**The arms (`tools/fit-r10.mjs`, `scripts/run-r10.mjs`). Each differs from the shipped swarm in one piece only:**
+- **CLOSED:** vertex 7 unloaded (round 1–9's build path, `scripts/run.mjs` unchanged): the femto-only C1.
+- **R9DATA:** the shipped recipe fitted on **round 9's substrate** (its 38 repositories' training and pool records), distilled from the same retrained vertex 7. **C23.**
+- **NAT:** the same repositories, each repository's newest 400 records in their natural class mix. **C26.**
+- **FEW38 / MANYEQ:** 38 training repositories drawn by seed (their class-balanced records) against **every** training repository at the **same number of records**, spread evenly. Neither uses the pool. **C25.**
+- **REP50 / REP150 / REP300:** 50, 150 and 300 training repositories drawn by seed (nested), class-balanced, no pool: the scaling curve, reported only.
+- **The other three architectures** fitted on the round-10 substrate (and NODIFF if FULL ships): the views, re-measured across repositories, reported only.
+- **R9SHIPPED:** round 9's shipped commit femto.
+- **FIXED / RANDOM / V7ALL:** round 9's routing arms (a validation-fixed threshold; the same number of hand-offs at random; every decision to vertex 7).
+- **V7R9:** the open cube with **round 9's vertex 7** instead of the retrained one.
+
+Every femto arm is scored closed and open. Paired sign tests are over the commit and scaffold decisions.
+
+**THE SEALED BARS.** C1–C7 are `src/claims.mjs`, **byte-identical to round 1**, and their wording does not change. **C1 is judged twice:** on the open cube and on the femtos alone, side by side. C19 and C20 are `src/claims-open.mjs`, unchanged; **C20 is re-measured on a test with deliberately shifted streams.** C21 and C22 measured the topology and the views, which round 10 does not change: they are retired for this round (the FLAT and NODIFF differences are still reported). **C23–C26 are new (`src/claims-r10.mjs`, gated):**
+
+| id | claim | bar |
+|---|---|---|
+| **C23** | the fix: the femtos alone, trained on hundreds of repositories, get ≥ 12 more decisions right on the fresh test than the same recipe trained on round 9's 38 repositories | ≥ +12 |
+| **C24** | validation predicts the test: the shipped commit femto's accuracy on held-out repositories scored like the test is within 8 points of its accuracy on the fresh test, either way | ≤ 8 pts |
+| **C25** | many repositories: at the same number of training records, every repository gets ≥ 12 more decisions right than 38 repositories | ≥ +12 |
+| **C26** | balanced per class: each repository's class-balanced records get ≥ 12 more decisions right than its newest records in their natural mix | ≥ +12 |
+
+C23, C25 and C26 are judged on the femtos alone, where the substrate acts; the open-cube differences are reported beside them. "Equal bytes" means 95 %–105 % (every compared arm has the shipped architecture). C24 reads the shipped commit femto's top-1 accuracy, without the gate.
+
+**C6, said plainly.** Round 9's rule, unchanged: per lane, the single femto on hard labels against the same recipe distilled from the GPU teacher, both read on the held-out test (`tools/c6-r10.mjs`). Commit: S1 on the round-10 substrate, hard against distilled from the retrained vertex 7. Scaffold and config: as round 9.
+
+**C5, said plainly.** As round 9: the sealed static scan reads `page/template.html` and `page/app.js`; vertex 7's loader `page/vertex7.js` is the page's only network code, it downloads vertex 7's weights from the page's own site when the user asks, and the user's records never leave the device.
+
+**The frozen checks (secondary, never the design).** Round 9's and round 8's 400 decisions, records and frontier answers, byte for byte, are scored by the round-10 swarm closed and open (commit lane routed by the same coordinator over each round's test items per repository in file order). They are reported only.
+
+**Pre-registered expectation, from validation-only development before this seal** (hard labels: no round-10 teacher exists before the seal; commit lane; validation scored like the test):
+- Four architectures, hard labels, 8 epochs, on the round-10 substrate (500 repositories, 170,216 class-balanced records), scored on the 800 validation records: **FULL 48.9 %, R8 50.0 %, FLAT 48.3 %, S1 50.9 %.** Round 9's shipped femto, scored the same way on its own validation, made 42.2 %.
+- **The rule:** the first architecture in the order FULL, R8, FLAT, S1 that is within 1 point of the best ships. **R8 ships** (50.0 against 50.9). The other three are the views arms.
+- **k = 0.25** by round 9's budget rule (the largest share of the sheet at or under 40 %: 37.8 %).
+- **perf stays the weakest class in every architecture (0–2 % on validation).** Expected to stay the weakest on the test.
+- **Expected:** C24 passes (validation now scored like the test); C23 passes; C25 and C26 are open questions; the femtos alone stay below C1's bar, and the open cube carries C1 only if the retrained vertex 7 holds its round-9 level on new repositories.
+
+Written down before the run.
+
+**Disclosure of the development done before the seal** (validation only, none on test):
+1. **A dry run of the whole pipeline on partial data** while mining ran: 139 training and 19 validation repositories, 46,458 records, hard labels, validation only. It scored FULL 39.1 %, R8 49.4 %, FLAT 47.5 %, S1 49.9 %. **The 1-point tie rule (cube first) was written after that dry run.** Under a plain best-score rule S1 would ship; under the tie rule R8 ships. No test record was scored at any point before this seal.
+2. **Miner fixes during mining** (none reads a label): submodule entries are skipped (one pulled 470,000 objects; the rows mined before that fix were deleted and mined again); blobs over 400 KB are not read; tags are not fetched (one repository's tag name broke the clone); a class lookup no longer reads inherited object keys (a subject typed "constructor" crashed one repository). Every one of the 556 selected repositories was mined (16 test, 40 validation, 500 training).
+3. **Pull-request lookups:** GitHub's secondary rate limit throttled the lookups; a failing batch is split and retried. **264 of 125,185 commits (0.2 %) still had no answer** and carry no pull-request fields. Only each commit's first associated pull request is read, and it counts only when its merge commit IS that commit.
+4. **Depth:** each repository is read from its newest 3,000 commits.
+
+**Gates (witness, clean, nothing baselined).** `src/claims-r10.mjs` (new) 22/22: the first run was 23/25 (a float-boundary comparison and a redundant type check, restructured: the gap is compared in millionths, and `Number.isFinite` alone decides what a count is). Every other kernel is byte-identical to round 9's gated copy (`SEAL.json`). Test suite: 184 of 185 pass before the run; the one open test is the page fixpoint, because the committed page is round 9's until it is rebuilt from the sealed result.
+
+**GPU.** Used only for vertex 7, after the seal. The spend and the termination are reported in the result.

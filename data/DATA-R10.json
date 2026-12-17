@@ -1,0 +1,126 @@
+{
+ "split": "tools/split-r10.mjs, seed 20261218",
+ "train": {
+  "repos": 500,
+  "bal": {
+   "n": 170216,
+   "diff": 162590,
+   "labels": 25215,
+   "issue": 10717,
+   "classes": {
+    "feat": 33421,
+    "fix": 38025,
+    "docs": 19424,
+    "refactor": 15087,
+    "test": 10521,
+    "chore": 31541,
+    "ci-build": 15812,
+    "perf": 6385
+   }
+  },
+  "nat": {
+   "n": 170216,
+   "diff": 161542,
+   "labels": 28145,
+   "issue": 12817,
+   "classes": {
+    "feat": 31556,
+    "fix": 58833,
+    "docs": 15203,
+    "refactor": 8527,
+    "test": 6502,
+    "chore": 33762,
+    "ci-build": 12153,
+    "perf": 3680
+   }
+  },
+  "pool": 19621
+ },
+ "val": {
+  "repos": 40,
+  "items": {
+   "n": 800,
+   "diff": 774,
+   "labels": 118,
+   "issue": 38,
+   "classes": {
+    "feat": 100,
+    "fix": 100,
+    "docs": 100,
+    "refactor": 100,
+    "test": 100,
+    "chore": 100,
+    "ci-build": 100,
+    "perf": 100
+   }
+  },
+  "perClass": {
+   "feat": 100,
+   "fix": 100,
+   "docs": 100,
+   "refactor": 100,
+   "test": 100,
+   "chore": 100,
+   "ci-build": 100,
+   "perf": 100
+  }
+ },
+ "test": {
+  "repos": 16,
+  "items": {
+   "n": 240,
+   "diff": 231,
+   "labels": 40,
+   "issue": 29,
+   "classes": {
+    "feat": 30,
+    "fix": 30,
+    "docs": 30,
+    "refactor": 30,
+    "test": 30,
+    "chore": 30,
+    "ci-build": 30,
+    "perf": 30
+   }
+  },
+  "byRepo": {
+   "Aethersailor/Custom_OpenClash_Rules": 15,
+   "openclaw/openclaw": 21,
+   "papis/papis": 14,
+   "gql-dart/ferry": 16,
+   "quickemu-project/quickemu": 15,
+   "Tresjs/tres": 17,
+   "FantasticFiasco/mvvm-dialogs": 13,
+   "projen/projen": 8,
+   "goreleaser/nfpm": 15,
+   "abhigyanpatwari/GitNexus": 22,
+   "una-ui/una-ui": 16,
+   "linshenkx/prompt-optimizer": 15,
+   "zhanghai/MaterialFiles": 7,
+   "pybind/pybind11": 17,
+   "aws-ia/terraform-aws-eks-blueprints": 15,
+   "FinMind/FinMind": 14
+  }
+ },
+ "streams_test": {
+  "repos": 16,
+  "records": 18583,
+  "items": 240
+ },
+ "streams_val": {
+  "repos": 40,
+  "records": 34662,
+  "items": 800
+ },
+ "r9": {
+  "train": 70000,
+  "pool": 7991
+ },
+ "config": {
+  "bases": 700,
+  "test": 126
+ },
+ "scaffold": {
+  "test": 96
+ }
+}

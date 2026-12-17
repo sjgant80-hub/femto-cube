@@ -1,0 +1,90 @@
+{
+ "k": 0.25,
+ "W": 64,
+ "n0": 16,
+ "poolForPrior": 5000,
+ "budget": 0.4,
+ "grid": [
+  -1,
+  -0.75,
+  -0.5,
+  -0.25,
+  0,
+  0.25,
+  0.5,
+  0.75,
+  1
+ ],
+ "devShares": [
+  {
+   "k": -1,
+   "share": 0.6461,
+   "commitRate": 0.7995,
+   "scaffoldRate": 0.8319
+  },
+  {
+   "k": -0.75,
+   "share": 0.5814,
+   "commitRate": 0.726,
+   "scaffoldRate": 0.7291
+  },
+  {
+   "k": -0.5,
+   "share": 0.5273,
+   "commitRate": 0.6645,
+   "scaffoldRate": 0.6428
+  },
+  {
+   "k": -0.25,
+   "share": 0.4667,
+   "commitRate": 0.591,
+   "scaffoldRate": 0.5603
+  },
+  {
+   "k": 0,
+   "share": 0.4084,
+   "commitRate": 0.5205,
+   "scaffoldRate": 0.4803
+  },
+  {
+   "k": 0.25,
+   "share": 0.349,
+   "commitRate": 0.4485,
+   "scaffoldRate": 0.3997
+  },
+  {
+   "k": 0.5,
+   "share": 0.2819,
+   "commitRate": 0.3635,
+   "scaffoldRate": 0.3192
+  },
+  {
+   "k": 0.75,
+   "share": 0.2116,
+   "commitRate": 0.268,
+   "scaffoldRate": 0.2538
+  },
+  {
+   "k": 1,
+   "share": 0.1422,
+   "commitRate": 0.174,
+   "scaffoldRate": 0.1891
+  }
+ ],
+ "devFemto": "hard-label FULL (pre-seal, validation only)",
+ "devPriors": {
+  "commit": {
+   "mean": 0.4776687072992808,
+   "sd": 0.2415762412064076,
+   "n": 16
+  },
+  "scaffold": {
+   "mean": 0.43625475562156407,
+   "sd": 0.25357446152923496,
+   "n": 16
+  }
+ },
+ "vertex7Rule": "on the VALIDATION items the shipped coordinator hands over (BES routes + gate rejections), commit and scaffold together: (a) the int8 roberta-large, (b) the local instruct model, (both) a's probabilities + 0.5 on b's label; the most right answers wins, a tie goes to (a)",
+ "fixedRule": "per lane, the constant entropy threshold that hands over the SAME number of validation items as the shipped BES coordinator does (the midpoint between the n-th and the n+1-th highest validation entropy)",
+ "priorRule": "per lane, the mean and spread of the shipped femto's entropy over the first 5000 UNLABELED pool texts, counted as n0 = 16 observations"
+}

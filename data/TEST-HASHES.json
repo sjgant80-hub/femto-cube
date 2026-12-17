@@ -1,6 +1,6 @@
 {
-  "data/commit-test.json": "9810f237b68ae3140801e92b1d09dd61667479ddbcb98849a8895b966e7d3210",
-  "data/config-test.json": "f82a6d62aa5a1e36b3220df88bcc0b38892d3ad142a2fb33d1d6dd57fee8df07",
-  "data/scaffold-test-flat.json": "da871c007880fabf7178e5bfe3629213d38d06b9d12a1512c9b169efa594eafa",
-  "data/commit-streams.json": "ffc918c6b13ca91f5e06cd06622e5771dac5c9bb0af10409579709af01af7f80"
+  "data/commit-test.json": "5da5d304faac439277d3d84268c44cf0ad6e71c2468c3b01f2924862a73f914f",
+  "data/config-test.json": "d6e057d8e281c761da29420824bac9f18e17e7ccdf42cba12e16bdacf3b36dbd",
+  "data/scaffold-test-flat.json": "732e78ccc09bdbc6a9f7b817bfa0b0bb9a0760f7e4d13e04c1df7d4bda2e883d",
+  "data/commit-streams.json": "d7bf3a7cb23738846d625ac6efeec52f53456d4950a0e322219cd2b6ee2a7df9"
 }
