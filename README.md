@@ -16,6 +16,15 @@ A sealed experiment, now in round 10. Rounds 1–9 are kept in `rounds/`. Rounds
 
 Everything is in [`RESULT.md`](RESULT.md) and on the page.
 
+**Run it on your own repository, without a browser (CI):**
+
+```
+git log -n 100 --no-merges -p --format="@@@ %an <%ae>%n%s%n%b%n@@@" > git.log
+node scripts/cli.mjs --log git.log --brief "<one line about the project>" --config package.json [--use-validator] [--v7 <vertex-7 folder>]
+```
+
+It writes `build.json` (every decision, who settled it, the coordinator's entropy and threshold, and the score against your own commit prefixes) and `CHANGELOG.md`.
+
 The question: can **three kilobyte-sized expert models** (femtos), wired as **one cube** (8 parts, 12 deterministic edges,
 one verify-gate at the centre), complete a small defined build in a single HTML page at a respectable fraction of a frontier model's
 correctness — at zero marginal cost after a one-time GPU training run?

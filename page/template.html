@@ -31,10 +31,10 @@
           <button id="modeSealed" class="btn ghost" type="button" aria-pressed="false">Sealed builds</button>
         </div>
         <div id="panelOwn">
-          <label for="brief">Project brief</label><textarea id="brief" rows="2"></textarea>
+          <label for="brief">Project brief</label><p class="hint" style="margin:0 0 6px">Scaffolds it knows: python-cli, python-lib, python-api, node-cli, node-lib, node-api, react-spa, static-site. Package file: npm package.json.</p><textarea id="brief" rows="2"></textarea>
           <label for="changes">Change records, one per line, oldest first</label>
           <p class="hint" style="margin:0 0 6px">A plain subject works. The cube reads more when you give it more: “subject ␟ files: M path ␟ body: … ␟ by: human ␟ labels: … ␟ issue: … ␟ diff: [path] + line”, or read your own history below.</p><textarea id="changes" rows="3"></textarea>
-          <details class="honest"><summary>Read my repository's history</summary><div class="in"><p class="hint">Run this in your repository and paste everything it prints. It never leaves this tab.</p><pre class="mono" id="gitcmd"></pre><label for="gitlog">The output of git log</label><textarea id="gitlog" rows="3"></textarea><div class="row"><button id="gitparse" class="btn ghost" type="button">Read it and build</button></div></div></details>
+          <details class="honest"><summary>Read my repository's history</summary><div class="in"><p class="hint">Run this in your repository and paste everything it prints. It never leaves this tab. For a period instead of a count, replace <code>-n 100</code> with <code>--since=2026-10-01</code>. If your history uses Conventional-Commit prefixes, the build is scored against them.</p><pre class="mono" id="gitcmd"></pre><label for="gitlog">The output of git log</label><textarea id="gitlog" rows="3"></textarea><div class="row"><button id="gitparse" class="btn ghost" type="button">Read it and build</button></div></div></details>
           <label for="config">Package file (JSON)</label><textarea id="config" rows="4"></textarea>
           <div class="row"><button id="runc" class="btn primary" type="button">Build from my text</button><label for="cfgfile" class="filebtn">Load a package file<input id="cfgfile" type="file" accept=".json,application/json"></label></div>
         </div>
@@ -44,8 +44,10 @@
             <button id="run1" class="btn primary" type="button">Run it</button>
             <button id="runall" class="btn ghost" type="button">Score all 80</button>
           </div>
+          <p class="hint">Score all 80 runs the femtos and the coordinator live, and replays vertex 7's and the frontier's recorded answers, then checks the totals against the seal.</p>
         </div>
         <div class="row v7row"><button id="v7load" class="btn ghost" type="button">Load vertex 7 (<span id="v7size">…</span>, once, runs on your machine)</button></div>
+        <p class="hint">One download, then offline. Checked against sha-256 <code id="v7sha"></code>. On one CPU thread each decision it takes needs a few seconds.</p>
         <p class="out" id="v7stat" role="status" aria-live="polite">Vertex 7 is not loaded. The femtos run now; the decisions they hand across wait for it.</p>
         <p class="out" id="runstat" role="status" aria-live="polite"></p>
         <div class="live-out" id="out" aria-live="polite"></div>
@@ -76,6 +78,7 @@
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">Passes in cyan. <b>Fails in red.</b></h2>
     <div class="stack reveal" id="claimStack"><!--STACK--></div>
+    <p class="hint reveal">C1–C7 have been the same since round 1. C8–C18 and C21–C22 tested earlier designs and stay with their rounds; C19–C20 test the coordinator; C23–C26 test this round's training. A +N is decisions out of the 400.</p>
   </div>
 </section>
 
@@ -110,15 +113,15 @@
     <details class="honest wide reveal"><summary>How it works, step by step</summary><div class="in">
       <h3>One commit through the open cube</h3>
       <ol>
-        <li><b>Seven observations of one commit.</b> The subject line, the files it touched, the body, who wrote it (a person or a bot), the pull request's labels, the titles of the issues it closes, and the diff: the lines it added and removed.</li>
-        <li><b>Eight vertices.</b> Each vertex reads one observation and squeezes it into eight numbers, its latent. The subject is read three ways: words, characters, order.</li>
-        <li><b>A vertex that is a cube.</b> The files vertex has eight leaves of its own: paths, extensions, top folders, the A/M/D counts, the test split, the lock/config/CI files, the docs share, and the names. Its centre combines them the same way the top does.</li>
+        <li><b>One record per commit.</b> The subject line, the files it touched, the body, who wrote it (a person or a bot), the pull request's labels, the titles of the issues it closes, and the diff: the lines it added and removed.</li>
+        <li><b>Eight vertices.</b> Each vertex of the commit femto reads one observation and squeezes it into eight numbers, its latent: the subject four ways (words, characters, order, surface), the files, the shape of the change, the body and the author.</li>
+        <li><b>Vertex 7 reads the whole record.</b> Labels, issue titles and the diff included. It was trained on the same 500 repositories.</li>
         <li><b>The entropy surface.</b> Each vertex's latent is decoded alone, and its entropy is its height. The gradient is how far a vertex sits from its three cube neighbours. A flat surface coasts on the plain mean; a steep one gets weights from entropy and gradient.</li>
         <li><b>The coordinator.</b> The answer's entropy is read against the running baseline of its own stream (your history, record by record). Above baseline + k × spread, the decision goes across the face to vertex 7. A decision the gate refuses goes there too.</li>
-        <li><b>Vertex 7.</b> A 355-million-parameter model with two heads (commit type, project scaffold), shrunk to int8. It runs on your machine, in this tab, and its answer goes through the same gate.</li>
+        <li><b>Vertex 7.</b> A 355-million-parameter model with two heads (commit type, project scaffold), shrunk to int8 (358 MB). It runs on your machine, in this tab, and its answer goes through the same gate.</li>
       </ol>
 
-      <p>A GPU was rented once, for about an hour, to train vertex 7 on public data. Its answers were distilled into the femtos on a laptop CPU. At run time there is no GPU, no server and no per-use cost: the femtos ship inside this page, and vertex 7 downloads once from this site and then runs on your machine. <span id="gpucost"></span></p>
+      <p>A GPU was rented once to train vertex 7 on public data. Its answers were distilled into the femtos on a laptop CPU. At run time there is no GPU, no server and no per-use cost: the femtos ship inside this page, and vertex 7 downloads once from this site and then runs on your machine. <span id="gpucost"></span></p>
     </div></details>
 
     <details class="honest wide reveal"><summary>Start here</summary><div class="in">
@@ -126,8 +129,9 @@
         <li><b>Press “Build from my text”.</b> A sample is loaded: a brief, three change records and a package file. The trace shows each decision, who settled it, and the entropy the coordinator read.</li>
         <li><b>Load vertex 7.</b> It downloads once (it is kept for offline use) and runs on your machine. The decisions the femtos handed across now get vertex 7's answer.</li>
         <li><b>Use your own history.</b> Open “Read my repository's history”, run the command shown, paste its output and press “Read it and build”. Or paste your own records, one per line.</li>
-        <li><b>Take it away.</b> “Download the build” gives a zip with the scaffold, CHANGELOG.md, manifest.json and build.json. build.json says who settled each decision.</li>
-        <li><b>Check the seal.</b> Under “Sealed builds”, “Score all 80” re-scores the whole sealed sheet in this tab, the femtos alone and the open cube, and checks it reproduces the sealed numbers.</li>
+        <li><b>Correct and take it away.</b> Any decision can be corrected from its menu; the changelog and the bump follow. “Download the build” gives a zip with the scaffold's file layout (README with your brief, your package file), CHANGELOG.md, manifest.json and build.json, which records who settled each decision and what you corrected.</li>
+        <li><b>Check the seal.</b> Under “Sealed builds”, “Score all 80” re-scores the whole sealed sheet in this tab and checks it reproduces the sealed numbers.</li>
+        <li><b>Run it in CI.</b> <code>node scripts/cli.mjs --log git.log --brief "…" --config package.json</code> writes build.json and CHANGELOG.md with the same kernels, no browser.</li>
       </ol>
     </div></details>
 
@@ -164,10 +168,20 @@
       <svg id="cubesvg" viewBox="0 0 640 400" role="img" aria-label="A cube: eight vertices, twelve edges, a gate at the centre" style="width:100%;height:auto"></svg><p class="mut" id="cubeinfo"></p>
     </div></details>
 
+    <details class="honest wide reveal" id="brochure"><summary>For your business: the brochure</summary><div class="in">
+<!--BROCHURE-->
+    </div></details>
+
     <details class="honest wide reveal"><summary>Adoption — what this means for a shop</summary><div class="in">
-      <p><b>What it removes.</b> Per-call cost and data egress for routine, decidable questions: triage, templating, config checks. They run on a laptop, a CI runner or a phone.</p>
+      <p><b>What it removes.</b> Per-call cost and data egress for routine, decidable questions: triage, templating, config checks. The femtos run anywhere a browser or Node runs, a phone included; vertex 7 (358 MB) wants a laptop, desktop or CI runner.</p>
       <p><b>What it keeps honest.</b> Nothing a femto says is used until the gate accepts it. Refusals are counted. The claim was sealed before the run.</p>
       <p><b>How to roll it out.</b> Pick one narrow lane you already decide by hand. Collect examples and mint a femto from them. Put an independent check at the gate. Run beside the human for a month and count deferrals. Then let it act. To mint your own, see <a href="https://sjgant80-hub.github.io/fallforgemint/">fallforgemint</a>.</p>
+    </div></details>
+
+    <details class="honest wide reveal"><summary>Glossary</summary><div class="in">
+      <p><b>Femto</b>: a model of a few kilobytes that answers one kind of question. <b>Vertex</b>: one part of the cube; in the femto, one reader of one observation. <b>Vertex 7</b>: the bigger model (358 MB) that takes the decisions the femtos hand over. <b>Face</b>: the hand-off between the femtos and vertex 7.</p>
+      <p><b>Entropy</b>: how unsure an answer is, 0 certain to 1 no idea. <b>Coordinator</b>: reads each answer's entropy against the recent ones from the same history and hands the unusual ones to vertex 7. <b>Gate</b>: the checks every answer must pass before anything uses it; a refused answer is held, never guessed.</p>
+      <p><b>Frontier model</b>: a large hosted model, the yardstick. <b>C1, C2…</b>: claims written down and sealed before the run. <b>GEP</b>: Gary W. Floyd's principle that entropy is both the measurement and the control signal. <b>Cube address</b>: the build's 12-byte content hash; “Verify it unfolds” shows the page's cube is the sealed one.</p>
     </div></details>
 
     <details class="honest wide reveal"><summary>Limits — what this is not</summary><div class="in" id="limitbox"></div></details>

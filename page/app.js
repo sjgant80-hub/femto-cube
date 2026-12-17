@@ -25,7 +25,7 @@
   const L = R.laneStats, T = R.teacher;
   $('lanes').innerHTML = '<table><thead><tr><th>Lane</th><th class="num">Test items</th><th class="num">Femto (raw)</th><th class="num">Gate accepts</th><th class="num">Right when accepted</th><th class="num">Frontier</th><th class="num">GPU teacher</th><th class="num">Femto size</th></tr></thead><tbody>' +
     ['commit', 'scaffold', 'config'].map((l, i) => `<tr><td>${l}</td><td class="num">${L[l].n}</td><td class="num">${pct(L[l].femtoRaw)}</td><td class="num">${pct(L[l].gateAccepted)}</td><td class="num">${pct(L[l].acceptedAcc)}</td><td class="num">${pct(L[l].frontier)}</td><td class="num">${T[l] ? pct(T[l].test_acc) : '–'}</td><td class="num">${R.metrics.sizes[i]} B</td></tr>`).join('') +
-    '</tbody></table><p class="mut">Commit lane: real maintainer-chosen types from eight public repos no model ever saw — many are genuinely ambiguous, so even a frontier model is far from 100%. Scaffold lane: briefs written by the frontier model in a fresh session, independent of the training generator. Config lane: real npm package files from packages no model ever saw, defects added by mutation, truth from an exact validator. The GPU-teacher column is the accuracy of the teacher model on the same full test set.</p>';
+    '</tbody></table><p class="mut">Commit lane: real maintainer-chosen types from ' + D.testRepos + ' public repositories no model ever saw — many are genuinely ambiguous, so even a frontier model is far from 100%. Scaffold lane: briefs written by the frontier model in a fresh session, independent of the training generator. Config lane: real npm package files from packages no model ever saw, defects added by mutation, truth from an exact validator. The GPU-teacher column is the accuracy of the teacher model on the same full test set.</p>';
   $('gpucost').textContent = D.gpu ? `The one-time GPU rental here: ${D.gpu.summary}.` : '';
   $('gatecount').textContent = R.gate ? `${R.gate.killed} of ${R.gate.total}` : 'n/a';
   $('addr').textContent = R.metrics.cube.address ? R.metrics.cube.address.slice(0, 22) + '…' : 'n/a';
@@ -92,14 +92,18 @@
     if (st.status === 'ready' && lastBuild && !lastBuild.sealed) runOwn();
   };
   $('v7size').textContent = (D.v7bytes / 1e6).toFixed(0) + ' MB';
+  if ($('v7sha')) $('v7sha').textContent = D.v7sha;
 
   // ---------- a repository's own history: paste `git log -p` and the cube reads the same seven observations it was trained on ----------
   const BOT = /\[bot\]|dependabot|renovate|github-actions|pre-commit-ci|semantic-release|release-please|bot@|-bot\b|\bbot-/i, CCRE = /^(\w+)(?:\([^)]*\))?!?:\s+(.+)$/;
   const PREFIX = /\b(feat|feature|fix|bugfix|hotfix|docs?|refactor|tests?|chore|ci|build|perf|style|revert|types|deps|release|workflow|wip)(\([^)]*\))?!?:\s*/gi;
   const SKIP = /(\.(png|jpe?g|gif|ico|svg|webp|avif|bmp|woff2?|ttf|otf|eot|pdf|zip|gz|tgz|wasm|node|exe|dll|so|dylib|mp4|mp3|wav|webm|snap|map|min\.js|min\.css)$)|(lock\.ya?ml|lock\.json|\.lock|lockb)$|(^|\/)(dist|vendor|node_modules|__snapshots__)\//i;
   const cleanBody = (b) => b.replace(PREFIX, '').split('\n').filter((l) => !/^(co-authored-by|signed-off-by|fixes|closes|resolves|refs?|see|cc|reviewed-by|change-id)\b/i.test(l.trim()) && !/^https?:\/\//i.test(l.trim())).join(' ').replace(/\s+/g, ' ').trim().slice(0, 160);
-  function parseGitLog(textIn) { // → records, oldest first
+  let ownTypes = [], ownFor = null; // the history's own Conventional-Commit types (the answers its maintainers wrote), to score the cube against
+  function parseGitLog(textIn) { // → records, oldest first; fills ownTypes aligned with them
+    ownTypes = [];
     const commits = []; let c = null, mode = '';
+    const TYPE = { feat: 'feat', feature: 'feat', fix: 'fix', bugfix: 'fix', hotfix: 'fix', docs: 'docs', doc: 'docs', refactor: 'refactor', test: 'test', tests: 'test', chore: 'chore', style: 'chore', revert: 'chore', types: 'chore', deps: 'chore', release: 'chore', ci: 'ci-build', build: 'ci-build', workflow: 'ci-build', perf: 'perf' };
     for (const line of String(textIn).replace(/\r/g, '').split('\n')) {
       if (line.startsWith('@@@ ')) { c = { author: line.slice(4), subject: null, body: [], files: [], cur: null }; commits.push(c); mode = 'subject'; continue; }
       if (!c) continue;
@@ -113,7 +117,7 @@
       else if (line.startsWith('+')) c.cur.add.push(line.slice(1)); else if (line.startsWith('-')) c.cur.del.push(line.slice(1));
     }
     return commits.filter((x) => x.subject).reverse().map((x) => {
-      const m = CCRE.exec(x.subject), subject = (m ? m[2] : x.subject).replace(/\s*\(#\d+\)\s*$/, '').trim();
+      const m = CCRE.exec(x.subject), subject = (m ? m[2] : x.subject).replace(/\s*\(#\d+\)\s*$/, '').trim(); ownTypes.push(m && Object.hasOwn(TYPE, m[1].toLowerCase()) ? TYPE[m[1].toLowerCase()] : null);
       const keep = (l) => l.replace(/\s+/g, ' ').trim().replace(PREFIX, '').slice(0, 72), alnum = (l) => (l.match(/[A-Za-z0-9]/g) || []).length >= 3;
       const parts = x.files.filter((f) => !SKIP.test(f.path)).slice(0, 3).map((f) => {
         const left = new Map(); for (const l of f.del) left.set(l.trim(), (left.get(l.trim()) || 0) + 1);
@@ -129,9 +133,9 @@
   $('gitparse').onclick = () => {
     const recs = parseGitLog($('gitlog').value);
     if (!recs.length) { $('runstat').textContent = 'No commits found: run the command shown, in your repository, and paste all of its output.'; return; }
-    $('changes').value = recs.join('\n'); $('runstat').textContent = 'read ' + recs.length + ' commits from your history (oldest first): building'; runOwn();
+    $('changes').value = recs.join('\n'); ownFor = $('changes').value; $('runstat').textContent = 'read ' + recs.length + ' commits from your history (oldest first): building'; runOwn();
   };
-  $('gitcmd').textContent = 'git log -n 20 --no-merges -p --format="@@@ %an <%ae>%n%s%n%b%n@@@"';
+  $('gitcmd').textContent = 'git log -n 100 --no-merges -p --format="@@@ %an <%ae>%n%s%n%b%n@@@"';
 
   // ---------- the open cube's femto, traced: every vertex, the files sub-cube's own leaves, the surface, then the coordinator ----------
   const cm = models.commit, LBL = LANE_LABELS.commit;
@@ -153,7 +157,8 @@
         if (v.sub) rows += v.sub.map((x, q) => `<tr class="mut"><td class="mono">&nbsp;&nbsp;${j.toString(2).padStart(3, '0')}.${q.toString(2).padStart(3, '0')}</td><td>↳ ${esc(x.name)}</td><td>${says(x.lat)}</td><td class="num">${x.E.toFixed(2)}</td><td class="num">${x.g.toFixed(2)}</td><td class="num">${x.w.toFixed(2)}</td></tr>`).join('') + `<tr class="mut"><td></td><td colspan="5">↳ inside the sub-cube the centre ${v.steep ? 'INTERVENES' : 'COASTS'}</td></tr>`;
       });
       $('cubetrace').innerHTML = '<table><thead><tr><th>Vertex</th><th>reads</th><th>says alone</th><th class="num">entropy</th><th class="num">gradient</th><th class="num">weight</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-        `<p>The top centre <b>${top.steep ? 'INTERVENES' : 'COASTS'}</b>. The femto answers <b>${esc(LBL[fin.top])}</b> <span class="mut">(p ${fin.p.toFixed(2)})</span>. Entropy of that answer: <b>${h.toFixed(2)}</b>. The coordinator's threshold for a first record (the prior baseline + ${CD.k} × spread): <b>${thr.toFixed(2)}</b>. So ${h > thr ? 'this decision goes <b>across the face to vertex 7</b>' : 'the <b>femtos settle</b> this decision'}. In a real history the baseline is the repository's own, and it moves record by record.</p>`;
+        `<p>The top centre <b>${top.steep ? 'INTERVENES' : 'COASTS'}</b>. The femto answers <b>${esc(LBL[fin.top])}</b> <span class="mut">(p ${fin.p.toFixed(2)})</span>. Entropy of that answer: <b>${h.toFixed(2)}</b>. The coordinator's threshold for a first record (the prior baseline + ${CD.k} × spread): <b>${thr.toFixed(2)}</b>. So ${h > thr ? 'this decision goes <b>across the face to vertex 7</b>' : 'the <b>femtos settle</b> this decision'}. In a real history the baseline is the repository's own, and it moves record by record.</p><p class="mut">Key: <b>entropy</b> 0 = certain, 1 = no idea · <b>gradient</b> how far a vertex disagrees in certainty with its cube neighbours · <b>weight</b> its share of the femto's answer.</p><p id="tracev7"></p>`;
+      if (h > thr && v7state().status === 'ready') { $('tracev7').textContent = 'vertex 7 is answering on this machine…'; window.FC_V7.answer('commit', text).then((a) => { $('tracev7').innerHTML = a ? `Vertex 7 answers <b>${esc(a.label)}</b> <span class="mut">(p ${a.p.toFixed(2)})</span>.` : 'Vertex 7 gave no answer.'; }); } else if (h > thr) $('tracev7').innerHTML = '<span class="mut">Load vertex 7 above and press “Trace it” again to see its answer.</span>';
     };
     $('cuberun').onclick = traceOpen; $('cubepick').onclick = () => { loadRec(); traceOpen(); };
     loadRec(); traceOpen();
@@ -205,16 +210,16 @@
   function exportFiles() {
     const { task, r } = lastBuild, a = r.artifacts, release = a ? a.release : { bump: 'deferred', changelog: '' }, man = a ? a.manifest : { status: 'deferred', file: '-' };
     const files = [];
-    if (a) for (const p of a.files) if (p !== 'CHANGELOG.md') files.push({ name: 'scaffold/' + p, text: p === 'package.json' && p === man.file && man.status === 'valid' ? task.config : '' });
+    if (a) for (const p of a.files) if (p !== 'CHANGELOG.md') files.push({ name: 'scaffold/' + p, text: p === 'package.json' && p === man.file && man.status === 'valid' ? task.config : p === 'README.md' ? '# ' + (task.brief || 'Project').split('.')[0] + '\n\n' + task.brief + '\n' : '' });
     files.push({ name: 'CHANGELOG.md', text: '# Changelog\n\nRelease: ' + release.bump + '\n\n' + (release.changelog || '(no accepted change types)') + '\n' });
     files.push({ name: 'manifest.json', text: JSON.stringify(man, null, 2) + '\n' });
-    files.push({ name: 'build.json', text: JSON.stringify({ brief: task.brief, changes: task.changes, decisions: r.steps.map((s, i) => ({ step: s.step, label: s.out ? s.out.label : null, p: s.out ? +s.out.p.toFixed(3) : null, gate: s.verdict, findings: s.findings, settledBy: s.by, femto: lastBuild.plan[i].out ? lastBuild.plan[i].out.label : null, entropy: Number.isFinite(lastBuild.plan[i].h) ? +lastBuild.plan[i].h.toFixed(4) : null, threshold: Number.isFinite(lastBuild.plan[i].thr) ? +lastBuild.plan[i].thr.toFixed(4) : null })), coordinator: { k: D.coord.k, W: D.coord.W, vertex7: lastBuild.v7note }, files: a ? a.files : [], release, manifest: man, complete: r.complete }, null, 2) + '\n' });
+    files.push({ name: 'build.json', text: JSON.stringify({ brief: task.brief, changes: task.changes, decisions: r.steps.map((s, i) => ({ step: s.step, label: s.out ? s.out.label : null, p: s.out ? +s.out.p.toFixed(3) : null, gate: s.verdict, findings: s.findings, settledBy: s.by, femto: lastBuild.plan[i].out ? lastBuild.plan[i].out.label : null, entropy: Number.isFinite(lastBuild.plan[i].h) ? +lastBuild.plan[i].h.toFixed(4) : null, threshold: Number.isFinite(lastBuild.plan[i].thr) ? +lastBuild.plan[i].thr.toFixed(4) : null })), coordinator: { k: D.coord.k, W: D.coord.W, vertex7: lastBuild.v7note }, correctedByYou: lastBuild.over, files: a ? a.files : [], release, manifest: man, complete: r.complete }, null, 2) + '\n' });
     return files;
   }
   const save = (blob, name) => { const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
   const said = (t) => { $('exportMsg').textContent = t; };
   const copy = async (text, what) => { try { await navigator.clipboard.writeText(text); said('Copied the ' + what + '.'); } catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); said(ok ? 'Copied the ' + what + '.' : 'Copy was refused by the browser: download the build instead.'); } };
-  $('dlZip').onclick = () => { if (!lastBuild) return; const f = exportFiles(); save(zipOf(f), 'femto-cube-build.zip'); said('Downloaded femto-cube-build.zip: ' + f.length + ' files (the scaffold layout, CHANGELOG.md, manifest.json, build.json).'); };
+  $('dlZip').onclick = () => { if (!lastBuild) return; const f = exportFiles(); save(zipOf(f), 'femto-cube-build.zip'); said('Downloaded femto-cube-build.zip: ' + f.length + ' files: the scaffold\'s file layout (README.md carries your brief, package.json your package file when it is valid; the code files are empty, ready to fill), CHANGELOG.md, manifest.json and build.json.'); };
   $('dlJson').onclick = () => { if (!lastBuild) return; const f = exportFiles().find((x) => x.name === 'build.json'); save(new Blob([f.text], { type: 'application/json' }), 'build.json'); said('Downloaded build.json.'); };
   $('cpLog').onclick = () => { if (lastBuild) copy(exportFiles().find((x) => x.name === 'CHANGELOG.md').text, 'changelog'); };
   $('cpMan').onclick = () => { if (lastBuild) copy(exportFiles().find((x) => x.name === 'manifest.json').text, 'manifest'); };
@@ -222,18 +227,26 @@
   const mode = (own) => { $('panelOwn').hidden = !own; $('panelSealed').hidden = own; $('modeOwn').setAttribute('aria-pressed', String(own)); $('modeSealed').setAttribute('aria-pressed', String(!own)); $('modeOwn').className = own ? 'btn primary' : 'btn ghost'; $('modeSealed').className = own ? 'btn ghost' : 'btn primary'; };
   $('modeOwn').onclick = () => mode(true); $('modeSealed').onclick = () => mode(false);
   $('cfgfile').onchange = async () => { const f = $('cfgfile').files[0]; if (!f) return; $('config').value = await f.text(); $('runstat').textContent = 'loaded ' + f.name; };
-  function renderRun(task, truth, ids, plan, hand, v7note) {
-    const r = runBuild(task, models, taus, hand);
+  function renderRun(task, truth, ids, plan, hand, v7note, over) {
+    over = over || {};
+    const h2 = { commit: [...(hand.commit || [])], scaffold: hand.scaffold };
+    for (const [i, lab] of Object.entries(over)) { const a = { label: lab, p: 1, margin: 1 }; if (plan[+i].lane === 'commit') h2.commit[+i] = a; else if (plan[+i].lane === 'config') h2.config = a; else h2.scaffold = a; }
+    const r = runBuild(task, models, taus, h2);
+    const own = !truth && ownFor === $('changes').value && ownTypes.length === task.changes.length ? ownTypes : null;
     const onV = new Set([0]), onE = new Set();
     r.wires.forEach((w) => { if (w.ok) { onE.add(w.edge); onV.add(EDGES[w.edge][0]); onV.add(EDGES[w.edge][1]); } });
     drawCube(onV, onE);
     const ans = (lane, i) => (lane === 'commit' ? truth && truth.types[i] : lane === 'scaffold' ? truth && truth.scaffold : truth && truth.defect);
     const fAns = (lane, i) => (!ids ? null : lane === 'commit' ? D.frontier.commit[ids.commit[i]] : lane === 'scaffold' ? D.frontier.scaffold[ids.scaffold] : D.frontier.config[ids.config]);
     const nGo = plan.filter((p) => p.go).length;
-    let html = `<div class="box"><h3>Trace: who settled each decision</h3><p class="mut">${plan.length - nGo} of ${plan.length} settled by the femtos; ${nGo} handed across the face to vertex 7 (${esc(v7note)}).</p>`;
+    const ownLine = own ? (() => { const n = own.filter(Boolean).length, k = own.filter((t, i) => t && r.answers.types[i] === t).length; return `<p><b>Against your history's own prefixes:</b> ${k} of ${n} commit types match the type your maintainers wrote (${n ? (100 * k / n).toFixed(1) : '–'}%). The prefix was removed before the cube read the record.</p>`; })() : '';
+    let html = `<div class="box"><h3>Trace: who settled each decision</h3><p class="mut">${plan.length - nGo} of ${plan.length} settled by the femtos; ${nGo} handed across the face to vertex 7 (${esc(v7note)}).${Object.keys(over).length ? ' ' + Object.keys(over).length + ' corrected by you.' : ''}</p>${ownLine}`;
     r.steps.forEach((s, i) => {
       const p = plan[i], li = s.step.startsWith('commit') ? +s.step.split('#')[1] : 0, t = truth ? ans(s.lane, li) : null, fa = fAns(s.lane, li);
-      const mark = t == null ? '' : s.out && s.out.label === t && s.verdict === 'ACCEPT' ? ' <span class="tag pass">right</span>' : ' <span class="tag fail">truth: ' + esc(t) + '</span>';
+      const mine = own && s.lane === 'commit' && own[li] ? (s.out && s.out.label === own[li] ? ' <span class="tag pass">matches your prefix</span>' : ' <span class="tag fail">your prefix: ' + esc(own[li]) + '</span>') : '';
+      const vnote = s.lane === 'config' && s.verdict !== 'ACCEPT' ? ` <span class="mut">the exact validator says <b>${esc(M.validate.validate(String(task.config)))}</b>: pick it below to accept it</span>` : '';
+      const pick = (s.lane === 'commit' || s.lane === 'scaffold' || s.lane === 'config') ? ` <label class="mut">correct it: <select data-over="${i}" aria-label="Correct decision ${esc(s.step)}"><option value="">—</option>${LANE_LABELS[s.lane].map((l) => `<option${over[i] === l ? ' selected' : ''}>${l}</option>`).join('')}</select></label>` : '';
+      const mark = t == null ? mine + vnote + pick : s.out && s.out.label === t && s.verdict === 'ACCEPT' ? ' <span class="tag pass">right</span>' : ' <span class="tag fail">truth: ' + esc(t) + '</span>';
       const hl = Number.isFinite(p.h) ? `entropy ${p.h.toFixed(2)}${Number.isFinite(p.thr) ? ' vs its stream\'s threshold ' + p.thr.toFixed(2) : ''}` : 'exact validator lane';
       const who = s.by === 'vertex7' ? `<span class="tag def">vertex 7</span> says <b>${esc(s.out ? s.out.label : '—')}</b>` : p.go ? `<span class="tag def">for vertex 7</span> (not loaded) · femto says <b>${esc(p.out ? p.out.label : '—')}</b>` : `<span class="tag pass">femto</span> says <b>${esc(s.out ? s.out.label : '—')}</b>`;
       html += `<div class="step"><div><b>${esc(s.step)}</b><br><span class="mut">${s.lane}</span></div><div><div class="in">${esc(String(s.input).replace(/\s+/g, ' ').slice(0, 160))}</div>
@@ -251,8 +264,10 @@
     }
     html += `<p class="mut">Wires that carried a payload: ${r.wires.filter((w) => w.ok).length} of 12.</p></div>`;
     $('out').innerHTML = html;
-    lastBuild = { task, r, plan, v7note, sealed: !!ids };
-    for (const id of ['dlZip', 'dlJson', 'cpLog', 'cpMan']) $(id).disabled = false;
+    lastBuild = { task, r, plan, v7note, sealed: !!ids, truth, ids, hand, over };
+    $('out').querySelectorAll('select[data-over]').forEach((el) => { el.onchange = () => { const o = { ...over }; if (el.value) o[el.dataset.over] = el.value; else delete o[el.dataset.over]; renderRun(task, truth, ids, plan, hand, v7note, o); }; });
+    for (const id of ['dlJson', 'cpLog', 'cpMan']) $(id).disabled = false;
+    $('dlZip').disabled = !r.artifacts; $('dlZip').title = r.artifacts ? '' : 'The build is incomplete: build.json still records every decision.';
   }
   async function runSealed(i) {
     const b = sheet[i], plan = planFor(b.task, b.ids), { hand, note } = await handFor(plan, true);
@@ -283,9 +298,9 @@
   M.house.reveal(document); M.house.light(document);
   document.querySelectorAll('.stat .n .now, .stat .n .bad').forEach((el) => M.house.count(el, el.textContent));
   // the first screen opens on a clean starter the stranger can overwrite: a brief, three change records, a valid package file
-  $('brief').value = 'A command line tool that renames photos by the date in their EXIF data, with a dry-run flag.';
-  $('changes').value = ['add a --dry-run flag that prints the new names without renaming \u241f files: M src/photo_rename/cli.py, M README.md \u241f body: (none) \u241f by: human \u241f labels: enhancement \u241f issue: (none) \u241f diff: [photo_rename/cli.py] + parser.add_argument("--dry-run", action="store_true") \u00a6 + if args.dry_run: \u00a6 + print(old, "->", new) (+9 -1)', 'keep going when a photo has no EXIF date instead of stopping \u241f files: M src/photo_rename/exif.py, A tests/test_exif.py \u241f body: (none) \u241f by: human \u241f labels: bug \u241f issue: Crash on photos without a DateTimeOriginal tag \u241f diff: [photo_rename/exif.py] + if tag is None: \u00a6 + return None \u00a6 - return tags["DateTimeOriginal"] (+3 -1) \u2016 [tests/test_exif.py] + def test_missing_date(): (+12 -0)', 'explain the date format options in the README \u241f files: M README.md \u241f body: (none) \u241f by: human \u241f labels: (none) \u241f issue: (none) \u241f diff: [README.md] + ## Date formats \u00a6 + Use --format to choose how the new name is written (+14 -2)'].join('\n');
-  $('config').value = JSON.stringify({ name: 'photo-rename', version: '1.2.0', description: 'Rename photos by EXIF date', license: 'MIT', scripts: { test: 'pytest' } }, null, 2);
+  $('brief').value = 'A Node.js command line tool that renames photos by the date in their EXIF data, with a dry-run flag.';
+  $('changes').value = ['add a --dry-run flag that prints the new names without renaming \u241f files: M bin/cli.js, M README.md \u241f body: (none) \u241f by: human \u241f labels: enhancement \u241f issue: (none) \u241f diff: [bin/cli.js] + .option("--dry-run", "print the new names only") \u00a6 + if (opts.dryRun) { \u00a6 + console.log(oldName, "->", newName) (+9 -1)', 'keep going when a photo has no EXIF date instead of stopping \u241f files: M src/exif.js, A test/exif.test.js \u241f body: (none) \u241f by: human \u241f labels: bug \u241f issue: Crash on photos without a DateTimeOriginal tag \u241f diff: [src/exif.js] + if (!tag) \u00a6 + return null \u00a6 - return tags.DateTimeOriginal (+3 -1) \u2016 [test/exif.test.js] + test("missing date", () => { (+12 -0)', 'explain the date format options in the README \u241f files: M README.md \u241f body: (none) \u241f by: human \u241f labels: (none) \u241f issue: (none) \u241f diff: [README.md] + ## Date formats \u00a6 + Use --format to choose how the new name is written (+14 -2)'].join('\n');
+  $('config').value = JSON.stringify({ name: 'photo-rename', version: '1.2.0', description: 'Rename photos by EXIF date', license: 'MIT', bin: { 'photo-rename': 'bin/cli.js' }, scripts: { test: 'node --test' } }, null, 2);
   mode(true); $('runc').click();
 
   // ---------- run all 80, score live ----------

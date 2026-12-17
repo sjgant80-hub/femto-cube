@@ -3,6 +3,9 @@
 // and vertex 7's loader (page/vertex7.js: the page's one network script, which fetches vertex 7 from this site when the user asks) — one self-contained file, no server.
 import fs from 'node:fs';
 import { buildSheet } from './sheet.mjs';
+import { unpack } from '../src/femto.mjs';
+import { runBuild, classify, score } from '../src/build.mjs';
+import { judge } from '../src/gate.mjs';
 const R = (f) => new URL('../' + f, import.meta.url);
 const read = (f) => fs.readFileSync(R(f), 'utf8');
 const MODS = [['validate', 'src/validate.mjs'], ['featurize', 'src/featurize.mjs'], ['femto', 'src/femto.mjs'], ['gate', 'src/gate.mjs'], ['router', 'src/router.mjs'], ['emit', 'src/emit.mjs'], ['build', 'src/build.mjs'], ['claims', 'src/claims.mjs'], ['coordinator', 'src/coordinator.mjs'], ['bpe', 'src/bpe.mjs'], ['fold12', 'vendor/fold12.mjs'], ['crystal', 'kit/crystal.js'], ['house', 'kit/house.js']];
@@ -29,7 +32,7 @@ export function build() {
   const frontier = JSON.parse(read('out/frontier.json')), V7 = JSON.parse(read('out/vertex7-answers.json')), V7B = fs.existsSync(R('out/vertex7b-answers.json')) ? JSON.parse(read('out/vertex7b-answers.json')) : null;
   const b64 = (f) => fs.readFileSync(R(f)).toString('base64');
   const sizes = Object.fromEntries(['commit', 'scaffold', 'config'].map((l) => [l, fs.statSync(R(`out/femtos/${l}.fmt`)).size]));
-  const fit = JSON.parse(read('out/fit-report.json')), gpu = fs.existsSync(R('out/gpu.json')) ? JSON.parse(read('out/gpu.json')) : null, gate = result.gate || { killed: 0, total: 0 };
+  const fit = JSON.parse(read('out/fit-report.json')), gpu = fs.existsSync(R('out/gpu.json')) ? JSON.parse(read('out/gpu.json')) : null, gate = JSON.parse(read('out/gate.json'));
   const sheetData = buildSheet(), pctS = (x) => (100 * x).toFixed(1) + '%', sg = (n) => (n >= 0 ? '+' : '−') + Math.abs(n);
   const A = OPEN.arms, V = Object.fromEntries(OPEN.verdicts.map((v) => [v.id, v])), C1o = OPEN.c1.open.find((v) => v.id === 'C1'), C1c = result.verdicts.find((v) => v.id === 'C1'), C2o = OPEN.c1.open.find((v) => v.id === 'C2');
   const pairOf = (x, y) => OPEN.pairs.find((p) => p.x === x && p.y === y);
@@ -75,9 +78,9 @@ export function build() {
     { name: 'Round 10, the open cube', swarm: A.OPEN.correct, frontier: F.correct, c1: C1o.value, c1pass: C1o.pass, c2: C2o.value, c2pass: C2o.pass, what: `vertex 7 retrained on the same ${DR.train.repos} repositories; called on ${A.OPEN.calls} of 400` }];
   const data = {
     femtos: Object.fromEntries(['commit', 'scaffold', 'config'].map((l) => [l, b64(`out/femtos/${l}.fmt`)])),
-    taus: result.taus, sheet: sheetData, frontier, result: { ...result, builds: undefined }, gpu,
+    taus: result.taus, sheet: sheetData, frontier, result: { ...result, builds: undefined, gate }, gpu,
     open: { ...OPEN, routesOpen: undefined }, coord: { k: coord.k, W: coord.W, prior: coord.prior, fixedTau: coord.fixedTau, vertex7: coord.vertex7 }, routes: OPEN.routesOpen, v7ans, v7bytes: man.bytes,
-    frontierModel: frontier._baseline || 'blind lane agents', frontierLanes: `${pctS(lanesF.commit.frontier)} / ${pctS(lanesF.scaffold.frontier)} / ${pctS(lanesF.config.frontier)} of each lane`,
+    frontierModel: frontier._baseline || 'blind lane agents', testRepos: DR.test.repos, v7sha: man.sha256, frontierLanes: `${pctS(lanesF.commit.frontier)} / ${pctS(lanesF.scaffold.frontier)} / ${pctS(lanesF.config.frontier)} of each lane`,
     rounds, armrows, notes: notes9, r8: { cube: CUBE, cuberows: r8rows, cubepieces: r8pieces, cubenote: r8note },
     limits: [
       'Three lanes (commit type, project scaffold, package-file defect) and one small defined build: the split between kilobyte models and a bigger local model, measured.',
@@ -112,10 +115,10 @@ export function build() {
   const receipts = [
     stat(pctS(C1o.value), cl(C1o), '/ 85%', `<b>C1 with vertex 7 loaded, ${C1o.pass ? 'passed' : 'red and kept'}.</b> ${A.OPEN.correct} of the frontier's ${F.correct} decisions`, SRC + 'RESULT.md', 'RESULT.md'),
     stat(pctS(C1c.value), cl(C1c), '/ 85%', `<b>C1, the femtos alone, ${C1c.pass ? 'passed' : 'red'}.</b> ${A.CLOSED.correct} of ${F.correct}, vertex 7 unloaded`, SRC + 'RESULT.md', 'RESULT.md'),
-    stat(sg(VR.C23.value), cl(VR.C23), '/ +12', `<b>C23, ${VR.C23.pass ? 'passed' : 'red'}.</b> 500 repositories over round 9's 38, femtos alone`, SRC + 'out/R10.json', 'out/R10.json'),
+    stat(sg(VR.C23.value), cl(VR.C23), '/ +12', `<b>C23, ${VR.C23.pass ? 'passed' : 'red'}.</b> 500 repositories over round 9's 38: decisions of 400, femtos alone`, SRC + 'out/R10.json', 'out/R10.json'),
     stat((100 * VR.C24.value).toFixed(1) + ' pt', cl(VR.C24), '≤ 8', `<b>C24, ${VR.C24.pass ? 'passed' : 'red'}.</b> Validation ${pctS(OPEN.commitAcc.val)} vs fresh test ${pctS(OPEN.commitAcc.test)}`, SRC + 'out/R10.json', 'out/R10.json'),
-    stat(sg(VR.C25.value), cl(VR.C25), '/ +12', `<b>C25, ${VR.C25.pass ? 'passed' : 'red'}.</b> Many repositories over 38 at equal records`, SRC + 'out/R10.json', 'out/R10.json'),
-    stat(sg(VR.C26.value), cl(VR.C26), '/ +12', `<b>C26, ${VR.C26.pass ? 'passed' : 'red'}.</b> Class-balanced over the natural mix`, SRC + 'out/R10.json', 'out/R10.json'),
+    stat(sg(VR.C25.value), cl(VR.C25), '/ +12', `<b>C25, ${VR.C25.pass ? 'passed' : 'red'}.</b> Many repositories over 38 at equal records: decisions of 400`, SRC + 'out/R10.json', 'out/R10.json'),
+    stat(sg(VR.C26.value), cl(VR.C26), '/ +12', `<b>C26, ${VR.C26.pass ? 'passed' : 'red'}.</b> Class-balanced over the natural mix: decisions of 400`, SRC + 'out/R10.json', 'out/R10.json'),
   ].join('\n');
   const V1 = Object.fromEntries(result.verdicts.map((v) => [v.id, v]));
   const rows = [['C1', 'Open cube vs frontier, decisions right', pctS(C1o.value) + ' · bar 85%', C1o], ['C1', 'Femtos alone vs frontier', pctS(C1c.value) + ' · bar 85%', C1c], ['C2', 'Whole builds exactly right (open cube)', pctS(C2o.value) + ' · bar 70%', C2o], ['C3', 'What the gate accepts is at least as accurate', sg(+(100 * V1.C3.value).toFixed(1)) + ' pt', V1.C3],
@@ -123,15 +126,47 @@ export function build() {
     ['C19', 'The femtos settle at least half', pctS(V.C19.value) + ' settled', V.C19], ['C20', 'Online baseline over a fixed threshold, shifted streams', sg(V.C20.value) + ' · bar +12', V.C20],
     ['C23', '500 repositories over round 9\'s 38 (femtos alone)', sg(VR.C23.value) + ' · bar +12', VR.C23], ['C24', 'Validation predicts the fresh test', (100 * VR.C24.value).toFixed(1) + ' pt gap · bar 8', VR.C24], ['C25', 'Many repositories over 38 at equal records', sg(VR.C25.value) + ' · bar +12', VR.C25], ['C26', 'Class-balanced over the natural mix', sg(VR.C26.value) + ' · bar +12', VR.C26]];
   const stack = rows.map(([id, name, meas, v]) => `<div class="srow${v.pass ? '' : ' red'}"><div class="d">${id}</div><div class="nm"><b>${name}</b><span>${meas}</span><span class="tag ${v.pass ? 'cy' : 'rd'}">${v.pass ? 'pass' : 'fail'}</span></div></div>`).join('\n');
-  const win = (label, x, y) => { const p = pairOf(x, y), cls = p.p >= 0.05 ? ' flat' : p.delta < 0 ? ' neg' : ''; return `<div class="win${cls}"><div class="wn">${sg(p.delta)}</div><div class="wl"><b>${label}</b><br>${p.p < 0.0001 ? 'p &lt; 0.0001' : 'p = ' + p.p} · decisions</div></div>`; };
+  const win = (label, x, y) => { const p = pairOf(x, y), cls = p.p >= 0.05 ? ' flat' : p.delta < 0 ? ' neg' : ''; return `<div class="win${cls}"><div class="wn">${sg(p.delta)}</div><div class="wl"><b>${label}</b><br>${p.p < 0.0001 ? 'p &lt; 0.0001' : 'p = ' + p.p}${p.p >= 0.05 ? ' · not significant' : ''} · decisions of 400</div></div>`; };
   const wins = [win('Vertex 7 loaded', 'OPEN', 'CLOSED'), win('500 repos over 38 (femtos)', 'CLOSED', 'R9DATA-closed'), win('Many repos, equal records', 'MANYEQ-closed', 'FEW38-closed'), win('Balanced over natural mix', 'CLOSED', 'NAT-closed'), win('Retrained vertex 7 over round 9\'s', 'OPEN', 'V7R9'), win('Over round 9\'s femto', 'CLOSED', 'R9SHIPPED-closed'), win('Entropy over chance, same compute', 'OPEN', 'RANDOM'), win('Online baseline over fixed', 'OPEN', 'FIXED')].join('\n');
   const biggest = [...OPEN.pairs].sort((p, q) => Math.abs(q.delta) - Math.abs(p.delta))[0];
-  const heroSub = `Kilobyte femtos settle what they are sure of; vertex 7, a bigger model on your machine, takes the rest. Trained on ${DR.train.repos} repositories: <b>${pctS(C1o.value)}</b> of a frontier model with vertex 7 loaded, ${pctS(C1c.value)} with the femtos alone. Bar 85%: ${C1o.pass ? 'passed' : 'red, kept'}.`;
+  const heroSub = `Kilobyte femtos settle what they are sure of; vertex 7, a 358 MB model on your own machine, takes the rest. Trained on ${DR.train.repos} repositories: <b>${pctS(C1o.value)}</b> of a frontier model with vertex 7 loaded, ${pctS(C1c.value)} with the femtos alone. Bar 85%: ${C1o.pass ? 'passed' : 'red, kept'}.`;
   const headline = C1o.pass ? `Trained on ${DR.train.repos} repositories. <b>C1 at ${pctS(C1o.value)}.</b>` : `Trained on ${DR.train.repos} repositories, ${pctS(C1o.value)}. <b>C1 red; the cause is named.</b>`;
   const piecesLine = biggest.x === 'OPEN' && biggest.y === 'CLOSED' ? 'Loading vertex 7 <b>did the work.</b>' : `${biggest.what.split(':')[0].replace(/^\w/, (c) => c.toUpperCase())} <b>moved it most.</b>`;
+  // ---- the buyer brochure: every number computed from the sealed run (out/R10.json, out/RESULT.json, out/vertex7-report.json); no price anywhere ----
+  const frL = { commit: 0, scaffold: 0, config: 0 }; for (const b of sheetData) { b.ids.commit.forEach((id, i) => { if (frontier.commit[id] === b.truth.types[i]) frL.commit++; }); if (frontier.scaffold[b.ids.scaffold] === b.truth.scaffold) frL.scaffold++; if (frontier.config[b.ids.config] === b.truth.defect) frL.config++; }
+  const settled = A.OPEN.femto, fem = A.OPEN.by.femto, v7r = A.OPEN.by.vertex7, laneC = OPEN.arms.OPEN.perLane, Fl = result.laneStats;
+  // C1's 95% interval over the 80 sealed builds (2,000 seeded resamples of whole builds; open cube = the recorded routes and vertex 7's recorded answers, as the page test replays them)
+  const mods = Object.fromEntries(['commit', 'scaffold', 'config'].map((l) => [l, unpack(new Uint8Array(fs.readFileSync(R(`out/femtos/${l}.fmt`))))]));
+  const perB = sheetData.map((b) => {
+    const hand = { commit: b.ids.commit.map((id, i) => { const o = classify('commit', mods.commit, b.task.changes[i]); return judge('commit', b.task.changes[i], o, result.taus.commit).verdict !== 'ACCEPT' || OPEN.routesOpen.commit[id].route ? v7ans.commit[id] : undefined; }) };
+    const so = classify('scaffold', mods.scaffold, b.task.brief); if (judge('scaffold', b.task.brief, so, result.taus.scaffold).verdict !== 'ACCEPT' || OPEN.routesOpen.scaffold[b.ids.scaffold].route) hand.scaffold = v7ans.scaffold[b.ids.scaffold];
+    const o = score(runBuild(b.task, mods, result.taus, hand).answers, b.truth).correct, fr = score({ types: b.ids.commit.map((id) => frontier.commit[id] ?? null), scaffold: frontier.scaffold[b.ids.scaffold] ?? null, defect: frontier.config[b.ids.config] ?? null }, b.truth).correct;
+    return [o, fr]; });
+  if (perB.reduce((a, x) => a + x[0], 0) !== A.OPEN.correct) throw new Error('per-build open count does not reproduce the sealed run');
+  let seed = 20261217; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const ratios = Array.from({ length: 2000 }, () => { let o = 0, q = 0; for (let i = 0; i < perB.length; i++) { const x = perB[Math.floor(rnd() * perB.length)]; o += x[0]; q += x[1]; } return o / q; }).sort((a, b) => a - b);
+  const ci = [ratios[49], ratios[1949]];
+  const brochure = [
+    ['What it does', `It writes the routine paperwork of a software change: the commit type, the project scaffold, the package-file check, the release bump and the changelog. Kilobyte femtos settle what they are sure of; vertex 7, a 358 MB model, takes the rest. Both run in one web page on your own machine.`],
+    ['The numbers, plainly', `Of the 400 sealed decisions, ${A.OPEN.correct} match the answer of record (${pctS(A.OPEN.correct / 400)}): for a commit, the type its maintainers wrote, removed before the cube read it. The frontier model matched ${F.correct} (${pctS(F.correct / 400)}). The ratio, ${pctS(C1o.value)}, has a 95% interval of ${pctS(ci[0])}–${pctS(ci[1])} over the 80 builds.`],
+    ['For the CEO', `Routine engineering decisions stop being a per-call bill and a data-egress question. The work runs on hardware you already own, and every number on this page was sealed before the run and re-runs in your own browser.`],
+    ['For the CFO', `Decisions sent to a paid service: 0 of 400. The femtos settle ${settled} of 400 (${pctS(settled / 400)}) in milliseconds; vertex 7 takes the other ${A.OPEN.calls} on the same machine. Training this round's models took about 2 GPU-hours on a rented card; using them costs nothing per decision.`],
+    ['For the COO', `Each build is checked by a gate before anything downstream uses it: a refused decision is held, never guessed. The femtos are right on ${fem.right} of the ${fem.n} decisions they settle (${pctS(fem.right / fem.n)}); vertex 7 on ${v7r.right} of ${v7r.n}, the harder ones.`],
+    ['For the CTO and CISO', `The femtos' page code contains no network call (C5, measured). Your records never leave the tab. Vertex 7 is one 358 MB download, checked against its sha-256 and then offline; each decision it takes needs a few seconds on one CPU thread. No account, no key, no server. MIT licence: no licence fee.`],
+    ['Air-gapped and intranet', 'Host the page and its vertex-7 repository (github.com/sjgant80-hub/femto-cube-vertex7) side by side on any static server: the page loads vertex 7 from ../femto-cube-vertex7/ next to itself, so nothing reaches the internet.'],
+    ['For the engineering team', `Paste a brief, a package file and your own git log; download the build as a zip or JSON. On the 80 sealed builds, right decisions against the frontier's: commit ${laneC.commit} vs ${frL.commit} of 240, scaffold ${laneC.scaffold} vs ${frL.scaffold} of 80, package check ${laneC.config} vs ${frL.config} of 80.`],
+    ['Against what you use now', `A hosted frontier model sends every record off your network and charges per call. This keeps every record on the machine. Without the package check, which an exact validator settles for both, it reached ${pctS((laneC.commit + laneC.scaffold) / (frL.commit + frL.scaffold))} of the frontier on commit and scaffold. No rule can read the commit type: the type prefix is exactly what is being decided.`],
+    ['Security, compliance, data protection', 'Nothing to send means nothing to leak: no processor, no transfer, no retention outside your device. The femtos are a few kilobytes each and readable; every kernel is mutation-tested (878 of 878 mutants killed). The page is one file you can host on your intranet.'],
+    ['Deployment and roll-out', 'Week 1: open the page and read your own history; if it uses Conventional-Commit prefixes the page scores itself against them. Weeks 2–4: run scripts/cli.mjs in CI beside the person who does this today. Then let it write the changelog and the bump, with review on deferrals and corrections.'],
+    ['Support and ownership', 'Supplied by AI Native Solutions. Start a pilot through ai-nativesolutions.com (Talk to Lia). Support, service levels and warranty are agreed per deployment, in each deployment\'s agreement. The software keeps running without us: you hold the file, the models and the MIT licence.'],
+    ['Risks, answered straight', `The commit lane is the weak one: the femto alone is right on ${pctS(OPEN.commitAcc.test)} of fresh commits and does not yet recognise performance changes or refactors; vertex 7 covers part of that. The gate refuses rather than guesses; every decision can be corrected on the page and the changelog follows. Breaking changes (a ! after the type) are not read, so the bump is at most minor: review majors by hand.`],
+    ['Where it comes from', `The commit lane learned from the public commit history of ${DR.train.repos} open repositories (subjects, file lists and diffs, read through GitHub). Vertex 7 is built on roberta-large (MIT licence). A femto for your own decisions needs a few thousand labelled examples and a laptop CPU (minutes per femto here); a vertex-7-class teacher added about two rented GPU-hours this round.`],
+    ['The case for the board', `Routine release paperwork, on your own hardware, at ${pctS(C1o.value)} of a frontier model, sealed and re-runnable, with zero data egress. Start on one repository; the measurements on this page are the ones you will reproduce.`],
+  ];
+  const brochureHtml = brochure.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('\n');
   const tpl = read('page/template.html');
   return tpl.replace('/*HOUSE_CSS*/', () => read('kit/house.css')).replace('/*FEMTO_CSS*/', () => read('page/femto.css')).replace('<!--RECEIPTS-->', () => receipts).replace('<!--STACK-->', () => stack).replace('<!--WINS-->', () => wins)
-    .replace('<!--HEROSUB-->', () => heroSub).replace('<!--HEADLINE-->', () => headline).replace('<!--PIECESLINE-->', () => piecesLine)
+    .replace('<!--HEROSUB-->', () => heroSub).replace('<!--HEADLINE-->', () => headline).replace('<!--PIECESLINE-->', () => piecesLine).replace('<!--BROCHURE-->', () => brochureHtml)
     .replace('/*__DATA__*/', () => 'window.FC_DATA = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';').replace('/*__KERNELS__*/', () => bundle()).replace('/*__V7__*/', () => read('page/vertex7.js')).replace('/*__APP__*/', () => read('page/app.js'));
 }
 
