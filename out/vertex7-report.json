@@ -1,22 +1,31 @@
 {
- "bytes": 358343700,
- "sha256": "7afa41ba9cbd9113caa21990b558597364322f04cdc642ccb72d2bcfdcfb69fb",
+ "bytes": 358343704,
+ "sha256": "042e3549b27d7bf32c8b11305de43624f87fb73e5a5bad5da389fc1b99ccd5d5",
  "parts": 4,
+ "trainRows": 170216,
  "int8Agree": {
   "commit": 0.96,
-  "scaffold": 0.9549492385786802
+  "scaffold": 0.9701776649746193
  },
  "fp16": {
-  "commit_val": 0.772,
-  "commit_test": 0.5875,
-  "scaffold_val": 0.7195431472081218,
-  "scaffold_test": 0.8645833333333334,
-  "r8test": 0.5958333333333333,
-  "seconds": 2055
+  "commit_val": 0.7025,
+  "commit_valnat": 0.7375,
+  "commit_test": 0.675,
+  "r9test": 0.6583333333333333,
+  "r8test": 0.6541666666666667,
+  "scaffold_val": 0.7227157360406091,
+  "scaffold_test": 0.8125,
+  "seconds": 5335
  },
- "nodiff": {
-  "val_acc": 0.743,
-  "test_acc": 0.5333333333333333,
-  "seconds": 1344
+ "int8": {
+  "commit_val": 0.6925,
+  "commit_test": 0.6666666666666666,
+  "scaffold_test": 0.8125
+ },
+ "r9vertex7": {
+  "what": "round 9's vertex 7 (trained on 38 repositories), int8, on this round's fresh test",
+  "commit_test": 0.5083333333333333,
+  "scaffold_test": 0.8541666666666666,
+  "commit_val": 0.58125
  }
 }

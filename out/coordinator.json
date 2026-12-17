@@ -3,8 +3,8 @@
  "W": 64,
  "prior": {
   "commit": {
-   "mean": 0.5293272220723081,
-   "sd": 0.22911400044257244,
+   "mean": 0.7244258701624124,
+   "sd": 0.15262976565268385,
    "n": 16
   },
   "scaffold": {
@@ -14,22 +14,94 @@
   }
  },
  "fixedTau": {
-  "commit": 0.6189122828697268,
+  "commit": 0.7633490096989332,
   "scaffold": 0.4633839849958098
  },
  "vertex7": "a",
  "validation": {
-  "handedOver": 300,
+  "handedOver": 1042,
   "right": {
-   "a": 187,
-   "b": 119,
-   "both": 175
+   "a": 632,
+   "b": 0,
+   "both": 632
   },
-  "sheetShare": 0.3556,
-  "commitRate": 0.4595,
+  "sheetShare": 0.3889,
+  "commitRate": 0.515,
   "scaffoldRate": 0.3997
  },
  "sealed": {
+  "arch": "R8",
+  "archDev": [
+   {
+    "arm": "FULL@bal",
+    "val": 0.4888,
+    "perClass": {
+     "feat": 0.55,
+     "fix": 0.67,
+     "docs": 0.81,
+     "refactor": 0.12,
+     "test": 0.67,
+     "chore": 0.42,
+     "ci-build": 0.67,
+     "perf": 0
+    },
+    "rows": 170216,
+    "repos": 500
+   },
+   {
+    "arm": "R8@bal",
+    "val": 0.5,
+    "perClass": {
+     "feat": 0.57,
+     "fix": 0.71,
+     "docs": 0.77,
+     "refactor": 0.21,
+     "test": 0.73,
+     "chore": 0.39,
+     "ci-build": 0.62,
+     "perf": 0
+    },
+    "rows": 170216,
+    "repos": 500
+   },
+   {
+    "arm": "FLAT@bal",
+    "val": 0.4825,
+    "perClass": {
+     "feat": 0.59,
+     "fix": 0.69,
+     "docs": 0.79,
+     "refactor": 0.09,
+     "test": 0.69,
+     "chore": 0.4,
+     "ci-build": 0.61,
+     "perf": 0
+    },
+    "rows": 170216,
+    "repos": 500
+   },
+   {
+    "arm": "S1@bal",
+    "val": 0.5088,
+    "perClass": {
+     "feat": 0.57,
+     "fix": 0.68,
+     "docs": 0.72,
+     "refactor": 0.39,
+     "test": 0.7,
+     "chore": 0.4,
+     "ci-build": 0.59,
+     "perf": 0.02
+    },
+    "rows": 170216,
+    "repos": 500
+   }
+  ],
+  "altArchs": [
+   "FULL",
+   "FLAT",
+   "S1"
+  ],
   "k": 0.25,
   "W": 64,
   "n0": 16,
@@ -49,64 +121,64 @@
   "devShares": [
    {
     "k": -1,
-    "share": 0.6461,
-    "commitRate": 0.7995,
+    "share": 0.6396,
+    "commitRate": 0.7887,
     "scaffoldRate": 0.8319
    },
    {
     "k": -0.75,
-    "share": 0.5814,
-    "commitRate": 0.726,
+    "share": 0.5898,
+    "commitRate": 0.74,
     "scaffoldRate": 0.7291
    },
    {
     "k": -0.5,
-    "share": 0.5273,
-    "commitRate": 0.6645,
+    "share": 0.5486,
+    "commitRate": 0.7,
     "scaffoldRate": 0.6428
    },
    {
     "k": -0.25,
-    "share": 0.4667,
-    "commitRate": 0.591,
+    "share": 0.4983,
+    "commitRate": 0.6438,
     "scaffoldRate": 0.5603
    },
    {
     "k": 0,
-    "share": 0.4084,
-    "commitRate": 0.5205,
+    "share": 0.4433,
+    "commitRate": 0.5787,
     "scaffoldRate": 0.4803
    },
    {
     "k": 0.25,
-    "share": 0.349,
-    "commitRate": 0.4485,
+    "share": 0.3784,
+    "commitRate": 0.4975,
     "scaffoldRate": 0.3997
    },
    {
     "k": 0.5,
-    "share": 0.2819,
-    "commitRate": 0.3635,
+    "share": 0.2986,
+    "commitRate": 0.3912,
     "scaffoldRate": 0.3192
    },
    {
     "k": 0.75,
-    "share": 0.2116,
-    "commitRate": 0.268,
+    "share": 0.2113,
+    "commitRate": 0.2675,
     "scaffoldRate": 0.2538
    },
    {
     "k": 1,
-    "share": 0.1422,
-    "commitRate": 0.174,
+    "share": 0.1256,
+    "commitRate": 0.1462,
     "scaffoldRate": 0.1891
    }
   ],
-  "devFemto": "hard-label FULL (pre-seal, validation only)",
+  "devFemto": "hard-label R8@bal (pre-seal, validation only)",
   "devPriors": {
    "commit": {
-    "mean": 0.4776687072992808,
-    "sd": 0.2415762412064076,
+    "mean": 0.6415690849710886,
+    "sd": 0.18423430581666808,
     "n": 16
    },
    "scaffold": {
@@ -115,7 +187,8 @@
     "n": 16
    }
   },
-  "vertex7Rule": "on the VALIDATION items the shipped coordinator hands over (BES routes + gate rejections), commit and scaffold together: (a) the int8 roberta-large, (b) the local instruct model, (both) a's probabilities + 0.5 on b's label; the most right answers wins, a tie goes to (a)",
+  "vertex7": "a",
+  "vertex7Rule": "form (a) only: one roberta-large with two heads, int8 ONNX, retrained on the round-10 substrate. Round 9 compared it with (b), a local instruct model, by a sealed rule on validation: 187 right against 119; round 10 changes the training substrate, not the hand-off slot, so (b) is not re-run",
   "fixedRule": "per lane, the constant entropy threshold that hands over the SAME number of validation items as the shipped BES coordinator does (the midpoint between the n-th and the n+1-th highest validation entropy)",
   "priorRule": "per lane, the mean and spread of the shipped femto's entropy over the first 5000 UNLABELED pool texts, counted as n0 = 16 observations"
  }

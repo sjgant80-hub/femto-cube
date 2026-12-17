@@ -28,7 +28,8 @@ test('vertex 7\'s loader is the one network script, and it only fetches from thi
   assert.ok(!/\b(XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts|postMessage)\b/.test(v7)); // it downloads; it sends nothing
   assert.ok(!/method\s*:/.test(v7)); // only GETs
 });
-test('no secret-shaped strings', () => { assert.ok(!/(BEGIN [A-Z ]*PRIVATE KEY|api[_-]?key\s*[:=]|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,})/i.test(html)); });
+// a secret is a VALUE: a key name followed by a quoted key-shaped literal. The sealed sheet carries public commit diffs that name variables such as OPENAI_API_KEY (round 10).
+test('no secret-shaped strings', () => { assert.ok(!/(BEGIN [A-Z ]*PRIVATE KEY|api[_-]?key\s*[:=]\s*['"`][A-Za-z0-9_\-]{16,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,})/i.test(html)); });
 test('every id the script uses exists in the page; every label points at a control', () => {
   const app = fs.readFileSync(new URL('../page/app.js', import.meta.url), 'utf8');
   const used = new Set([...app.matchAll(/\$\('([\w-]+)'\)/g)].map((m) => m[1]));

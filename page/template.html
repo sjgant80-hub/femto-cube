@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>femto-cube — the open cube: kilobyte models settle what they know, a sovereign model on your machine takes the rest</title>
-<meta name="description" content="A cube of kilobyte models, a verify-gate and a central coordinator that hands the uncertain decisions to a bigger model on your own machine. One HTML page. Nine sealed rounds against a frontier model, reds kept.">
+<meta name="description" content="A cube of kilobyte models, a verify-gate and a central coordinator that hands the uncertain decisions to a bigger model on your own machine. One HTML page. Ten sealed rounds against a frontier model, reds kept.">
 <meta name="theme-color" content="#02070c">
 <style>
 /*HOUSE_CSS*/
@@ -65,7 +65,7 @@
 
 <section class="pad" id="result">
   <div class="wrap">
-    <p class="kline reveal">Round 9 · fresh sealed test · vertex 7 loaded</p>
+    <p class="kline reveal">Round 10 · 16 fresh repositories · trained on 500</p>
     <h2 class="claim reveal"><!--HEADLINE--></h2>
     <div class="stats" id="receipts"><!--RECEIPTS--></div>
   </div>
@@ -90,10 +90,10 @@
 <section class="pad alt" id="cubes-live">
   <div class="wrap">
     <p class="kline reveal">The cube, live</p>
-    <h2 class="claim reveal">Eight vertices, one of them a cube. <b>Then the coordinator.</b></h2>
+    <h2 class="claim reveal">Eight vertices, eight observations. <b>Then the coordinator.</b></h2>
     <div class="glass reveal">
       <h3>Trace a commit through the open cube</h3>
-      <p class="hint">Each vertex reads one observation of the commit; the files vertex is itself a cube of eight. Each centre coasts on the plain mean or intervenes, by the entropy surface. Then the coordinator reads the answer's entropy against its stream's baseline.</p>
+      <p class="hint">Each vertex reads one observation of the commit. The centre coasts on the plain mean or intervenes, by the entropy surface. The coordinator then weighs the answer's entropy against its stream's baseline. Vertex 7 reads the whole record.</p>
       <label for="cuberec">A commit record: subject ␟ files ␟ body ␟ author ␟ labels ␟ issue ␟ diff</label>
       <textarea id="cuberec"></textarea>
       <div class="row"><button id="cuberun" class="btn primary" type="button">Trace it</button><button id="cubepick" class="btn ghost" type="button">Another sealed commit</button></div>
@@ -131,13 +131,13 @@
       </ol>
     </div></details>
 
-    <details class="honest wide reveal"><summary>The nine rounds, side by side</summary><div class="in"><div class="tw" id="rounds"></div></div></details>
+    <details class="honest wide reveal"><summary>The ten rounds, side by side</summary><div class="in"><div class="tw" id="rounds"></div></div></details>
 
-    <details class="honest wide reveal"><summary>Round 9: every arm, the claims C1 and C19–C22, and what each piece was worth</summary><div class="in">
+    <details class="honest wide reveal"><summary>Round 10: every arm, the claims C1, C19–C20 and C23–C26, and what each piece was worth</summary><div class="in">
       <div class="tw" id="armtable"></div>
       <h3>The claims</h3><div class="tw" id="openclaims"></div>
       <h3>What each piece was worth</h3><div class="tw" id="openpairs"></div>
-      <h3>The frozen round-8 check</h3><div class="tw" id="frozen"></div>
+      <h3>The frozen round-9 and round-8 checks</h3><div class="tw" id="frozen"></div>
       <h3>The notes</h3><div id="opennote"></div>
     </div></details>
 
@@ -177,7 +177,7 @@
 cd femto-cube
 node --test test/*.test.mjs        # every kernel and page test
 node scripts/run.mjs               # re-computes the sealed numbers from the shipped files
-node scripts/run-open.mjs          # the open cube: C1 with vertex 7, C19-C22, every arm of round 9
+node scripts/run-r10.mjs           # the open cube: C1 with vertex 7, C19-C20, C23-C26, every arm of round 10
 cat SEAL.json                      # the hashes frozen before any model was trained</pre>
       <p>The mutation gate re-runs with <code>node witness.mjs mutate src/&lt;file&gt;.mjs --cap 3000 --timeout 90000 --test node --test test/&lt;file&gt;.test.mjs</code>.</p>
     </div></details>

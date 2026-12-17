@@ -52,10 +52,13 @@ test('refuses what is not a vocabulary and merges', () => {
   assert.deepEqual(makeTokenizer(V, '#version: 0.2').encode('ab', 8), [0, 10, 11, 2]);
 });
 // THE PARITY CHECK: the real vocabulary and merges of vertex 7, and the ids the Hugging Face tokenizer gave 404 texts on the GPU pod (out/teacher/v7-check.json)
-const FIX = 'out/teacher/v7-check.json';
-test('id for id the same as the Hugging Face tokenizer on 404 texts', { skip: !fs.existsSync(FIX) }, () => {
-  const T = makeTokenizer(JSON.parse(fs.readFileSync('out/teacher/tok/vocab.json', 'utf8')), fs.readFileSync('out/teacher/tok/merges.txt', 'utf8'));
-  const c = JSON.parse(fs.readFileSync(FIX, 'utf8'));
-  c.texts.forEach((t, i) => assert.deepEqual(T.encode(t, c.maxlen[i]), c.ids[i], 'record ' + i));
-  assert.equal(c.texts.length, 404); // 300 commit + 100 scaffold validation records, the training record with a lone surrogate, three hard cases
-});
+// round 10's pod checked 400 texts (300 commit + 100 scaffold validation records); round 9's 404 (the same, plus its training record with a lone surrogate and three hard cases)
+// is kept at data/raw/r9/teacher-r9/ (not committed, like out/teacher/). The vocabulary and merges are byte-identical across the two rounds.
+for (const [FIX, N] of [['out/teacher/v7-check.json', 400], ['data/raw/r9/teacher-r9/v7-check.json', 404]]) {
+  test('id for id the same as the Hugging Face tokenizer on ' + N + ' texts (' + FIX + ')', { skip: !fs.existsSync(FIX) }, () => {
+    const T = makeTokenizer(JSON.parse(fs.readFileSync('out/teacher/tok/vocab.json', 'utf8')), fs.readFileSync('out/teacher/tok/merges.txt', 'utf8'));
+    const c = JSON.parse(fs.readFileSync(FIX, 'utf8'));
+    c.texts.forEach((t, i) => assert.deepEqual(T.encode(t, c.maxlen[i]), c.ids[i], 'record ' + i));
+    assert.equal(c.texts.length, N);
+  });
+}

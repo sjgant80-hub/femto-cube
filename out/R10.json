@@ -1,0 +1,2532 @@
+{
+ "at": "2026-12-17T18:52:30.903Z",
+ "seal": "2026-12-17T16:25:49.953Z",
+ "arch": "R8",
+ "coordinator": {
+  "k": 0.25,
+  "W": 64,
+  "prior": {
+   "commit": {
+    "mean": 0.7244258701624124,
+    "sd": 0.15262976565268385,
+    "n": 16
+   },
+   "scaffold": {
+    "mean": 0.43625475562156407,
+    "sd": 0.25357446152923496,
+    "n": 16
+   }
+  },
+  "fixedTau": {
+   "commit": 0.7633490096989332,
+   "scaffold": 0.4633839849958098
+  },
+  "vertex7": "a",
+  "validation": {
+   "handedOver": 1042,
+   "right": {
+    "a": 632,
+    "b": 0,
+    "both": 632
+   },
+   "sheetShare": 0.3889,
+   "commitRate": 0.515,
+   "scaffoldRate": 0.3997
+  },
+  "sealed": {
+   "arch": "R8",
+   "archDev": [
+    {
+     "arm": "FULL@bal",
+     "val": 0.4888,
+     "perClass": {
+      "feat": 0.55,
+      "fix": 0.67,
+      "docs": 0.81,
+      "refactor": 0.12,
+      "test": 0.67,
+      "chore": 0.42,
+      "ci-build": 0.67,
+      "perf": 0
+     },
+     "rows": 170216,
+     "repos": 500
+    },
+    {
+     "arm": "R8@bal",
+     "val": 0.5,
+     "perClass": {
+      "feat": 0.57,
+      "fix": 0.71,
+      "docs": 0.77,
+      "refactor": 0.21,
+      "test": 0.73,
+      "chore": 0.39,
+      "ci-build": 0.62,
+      "perf": 0
+     },
+     "rows": 170216,
+     "repos": 500
+    },
+    {
+     "arm": "FLAT@bal",
+     "val": 0.4825,
+     "perClass": {
+      "feat": 0.59,
+      "fix": 0.69,
+      "docs": 0.79,
+      "refactor": 0.09,
+      "test": 0.69,
+      "chore": 0.4,
+      "ci-build": 0.61,
+      "perf": 0
+     },
+     "rows": 170216,
+     "repos": 500
+    },
+    {
+     "arm": "S1@bal",
+     "val": 0.5088,
+     "perClass": {
+      "feat": 0.57,
+      "fix": 0.68,
+      "docs": 0.72,
+      "refactor": 0.39,
+      "test": 0.7,
+      "chore": 0.4,
+      "ci-build": 0.59,
+      "perf": 0.02
+     },
+     "rows": 170216,
+     "repos": 500
+    }
+   ],
+   "altArchs": [
+    "FULL",
+    "FLAT",
+    "S1"
+   ],
+   "k": 0.25,
+   "W": 64,
+   "n0": 16,
+   "poolForPrior": 5000,
+   "budget": 0.4,
+   "grid": [
+    -1,
+    -0.75,
+    -0.5,
+    -0.25,
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+   ],
+   "devShares": [
+    {
+     "k": -1,
+     "share": 0.6396,
+     "commitRate": 0.7887,
+     "scaffoldRate": 0.8319
+    },
+    {
+     "k": -0.75,
+     "share": 0.5898,
+     "commitRate": 0.74,
+     "scaffoldRate": 0.7291
+    },
+    {
+     "k": -0.5,
+     "share": 0.5486,
+     "commitRate": 0.7,
+     "scaffoldRate": 0.6428
+    },
+    {
+     "k": -0.25,
+     "share": 0.4983,
+     "commitRate": 0.6438,
+     "scaffoldRate": 0.5603
+    },
+    {
+     "k": 0,
+     "share": 0.4433,
+     "commitRate": 0.5787,
+     "scaffoldRate": 0.4803
+    },
+    {
+     "k": 0.25,
+     "share": 0.3784,
+     "commitRate": 0.4975,
+     "scaffoldRate": 0.3997
+    },
+    {
+     "k": 0.5,
+     "share": 0.2986,
+     "commitRate": 0.3912,
+     "scaffoldRate": 0.3192
+    },
+    {
+     "k": 0.75,
+     "share": 0.2113,
+     "commitRate": 0.2675,
+     "scaffoldRate": 0.2538
+    },
+    {
+     "k": 1,
+     "share": 0.1256,
+     "commitRate": 0.1462,
+     "scaffoldRate": 0.1891
+    }
+   ],
+   "devFemto": "hard-label R8@bal (pre-seal, validation only)",
+   "devPriors": {
+    "commit": {
+     "mean": 0.6415690849710886,
+     "sd": 0.18423430581666808,
+     "n": 16
+    },
+    "scaffold": {
+     "mean": 0.43625475562156407,
+     "sd": 0.25357446152923496,
+     "n": 16
+    }
+   },
+   "vertex7": "a",
+   "vertex7Rule": "form (a) only: one roberta-large with two heads, int8 ONNX, retrained on the round-10 substrate. Round 9 compared it with (b), a local instruct model, by a sealed rule on validation: 187 right against 119; round 10 changes the training substrate, not the hand-off slot, so (b) is not re-run",
+   "fixedRule": "per lane, the constant entropy threshold that hands over the SAME number of validation items as the shipped BES coordinator does (the midpoint between the n-th and the n+1-th highest validation entropy)",
+   "priorRule": "per lane, the mean and spread of the shipped femto's entropy over the first 5000 UNLABELED pool texts, counted as n0 = 16 observations"
+  }
+ },
+ "frontier": {
+  "correct": 317,
+  "total": 400,
+  "strict": 20,
+  "builds": 80
+ },
+ "c1": {
+  "open": [
+   {
+    "id": "C1",
+    "pass": true,
+    "value": 0.9274447949526814,
+    "bar": 0.85,
+    "claim": "the swarm gets at least 85% as many of the 400 build decisions right as the frontier model"
+   },
+   {
+    "id": "C2",
+    "pass": false,
+    "value": 0.65,
+    "bar": 0.7,
+    "claim": "the swarm finishes at least 70% as many whole builds exactly right as the frontier model"
+   }
+  ],
+  "closed": [
+   {
+    "id": "C1",
+    "pass": false,
+    "value": 0.7981072555205047,
+    "bar": 0.85,
+    "claim": "the swarm gets at least 85% as many of the 400 build decisions right as the frontier model"
+   },
+   {
+    "id": "C2",
+    "pass": false,
+    "value": 0.5,
+    "bar": 0.7,
+    "claim": "the swarm finishes at least 70% as many whole builds exactly right as the frontier model"
+   }
+  ]
+ },
+ "verdicts": [
+  {
+   "id": "C19",
+   "pass": true,
+   "value": 0.58,
+   "bar": 0.5,
+   "claim": "compute (GEP): the femtos alone settle at least 50% of all decisions, and vertex 7 is called on at most 50%"
+  },
+  {
+   "id": "C20",
+   "pass": false,
+   "value": 0,
+   "bar": 12,
+   "claim": "the regulated +1: the online BES hand-off threshold gets at least 12 more decisions right on the fresh test than a threshold fixed on validation"
+  },
+  {
+   "id": "C23",
+   "pass": true,
+   "value": 28,
+   "bar": 12,
+   "claim": "the fix: the femtos alone, trained on hundreds of repositories, get at least 12 more decisions right on the fresh test than the same recipe trained on round 9's 38 repositories"
+  },
+  {
+   "id": "C24",
+   "pass": true,
+   "value": 0.022083333333333344,
+   "bar": 0.08,
+   "claim": "validation predicts the test: the shipped commit femto's accuracy on held-out repositories scored like the test is within 8 points of its accuracy on the fresh test"
+  },
+  {
+   "id": "C25",
+   "pass": false,
+   "value": 2,
+   "bar": 12,
+   "claim": "many repositories: at the same number of training records, every repository gets at least 12 more decisions right than 38 repositories"
+  },
+  {
+   "id": "C26",
+   "pass": true,
+   "value": 13,
+   "bar": 12,
+   "claim": "balanced per class: each repository's class-balanced records get at least 12 more decisions right than its newest records in their natural class mix"
+  }
+ ],
+ "retired": [
+  "C21",
+  "C22"
+ ],
+ "commitAcc": {
+  "val": 0.4888,
+  "test": 0.4667
+ },
+ "arms": {
+  "OPEN": {
+   "correct": 294,
+   "perLane": {
+    "commit": 147,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 168,
+   "femto": 232,
+   "strict": 13,
+   "by": {
+    "femto": {
+     "n": 232,
+     "right": 192
+    },
+    "vertex7": {
+     "n": 168,
+     "right": 102
+    }
+   },
+   "bytes": 44294
+  },
+  "CLOSED": {
+   "correct": 253,
+   "perLane": {
+    "commit": 112,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 10,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 253
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "FIXED": {
+   "correct": 294,
+   "perLane": {
+    "commit": 147,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 172,
+   "femto": 228,
+   "strict": 14,
+   "by": {
+    "femto": {
+     "n": 228,
+     "right": 190
+    },
+    "vertex7": {
+     "n": 172,
+     "right": 104
+    }
+   },
+   "bytes": 44294
+  },
+  "RANDOM": {
+   "correct": 281,
+   "perLane": {
+    "commit": 137,
+    "scaffold": 64,
+    "config": 80
+   },
+   "calls": 168,
+   "femto": 232,
+   "strict": 15,
+   "by": {
+    "femto": {
+     "n": 232,
+     "right": 165
+    },
+    "vertex7": {
+     "n": 168,
+     "right": 116
+    }
+   },
+   "bytes": 44294
+  },
+  "V7ALL": {
+   "correct": 306,
+   "perLane": {
+    "commit": 160,
+    "scaffold": 66,
+    "config": 80
+   },
+   "calls": 320,
+   "femto": 80,
+   "strict": 18,
+   "by": {
+    "femto": {
+     "n": 80,
+     "right": 80
+    },
+    "vertex7": {
+     "n": 320,
+     "right": 226
+    }
+   },
+   "bytes": 44294
+  },
+  "V7R9": {
+   "correct": 278,
+   "perLane": {
+    "commit": 129,
+    "scaffold": 69,
+    "config": 80
+   },
+   "calls": 168,
+   "femto": 232,
+   "strict": 12,
+   "by": {
+    "femto": {
+     "n": 232,
+     "right": 192
+    },
+    "vertex7": {
+     "n": 168,
+     "right": 86
+    }
+   },
+   "bytes": 44294
+  },
+  "R9DATA-closed": {
+   "correct": 225,
+   "perLane": {
+    "commit": 84,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 1,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 225
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "R9DATA-open": {
+   "correct": 290,
+   "perLane": {
+    "commit": 143,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 170,
+   "femto": 230,
+   "strict": 10,
+   "by": {
+    "femto": {
+     "n": 230,
+     "right": 185
+    },
+    "vertex7": {
+     "n": 170,
+     "right": 105
+    }
+   },
+   "bytes": 44294
+  },
+  "NAT-closed": {
+   "correct": 240,
+   "perLane": {
+    "commit": 99,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 8,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 240
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "NAT-open": {
+   "correct": 289,
+   "perLane": {
+    "commit": 142,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 172,
+   "femto": 228,
+   "strict": 11,
+   "by": {
+    "femto": {
+     "n": 228,
+     "right": 185
+    },
+    "vertex7": {
+     "n": 172,
+     "right": 104
+    }
+   },
+   "bytes": 44294
+  },
+  "FEW38-closed": {
+   "correct": 248,
+   "perLane": {
+    "commit": 107,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 8,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 248
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "FEW38-open": {
+   "correct": 298,
+   "perLane": {
+    "commit": 151,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 171,
+   "femto": 229,
+   "strict": 14,
+   "by": {
+    "femto": {
+     "n": 229,
+     "right": 189
+    },
+    "vertex7": {
+     "n": 171,
+     "right": 109
+    }
+   },
+   "bytes": 44294
+  },
+  "MANYEQ-closed": {
+   "correct": 250,
+   "perLane": {
+    "commit": 109,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 6,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 250
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "MANYEQ-open": {
+   "correct": 294,
+   "perLane": {
+    "commit": 147,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 175,
+   "femto": 225,
+   "strict": 13,
+   "by": {
+    "femto": {
+     "n": 225,
+     "right": 187
+    },
+    "vertex7": {
+     "n": 175,
+     "right": 107
+    }
+   },
+   "bytes": 44294
+  },
+  "REP50-closed": {
+   "correct": 246,
+   "perLane": {
+    "commit": 105,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 9,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 246
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "REP50-open": {
+   "correct": 298,
+   "perLane": {
+    "commit": 151,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 178,
+   "femto": 222,
+   "strict": 17,
+   "by": {
+    "femto": {
+     "n": 222,
+     "right": 185
+    },
+    "vertex7": {
+     "n": 178,
+     "right": 113
+    }
+   },
+   "bytes": 44294
+  },
+  "REP150-closed": {
+   "correct": 252,
+   "perLane": {
+    "commit": 111,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 9,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 252
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "REP150-open": {
+   "correct": 298,
+   "perLane": {
+    "commit": 151,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 173,
+   "femto": 227,
+   "strict": 17,
+   "by": {
+    "femto": {
+     "n": 227,
+     "right": 193
+    },
+    "vertex7": {
+     "n": 173,
+     "right": 105
+    }
+   },
+   "bytes": 44294
+  },
+  "REP300-closed": {
+   "correct": 246,
+   "perLane": {
+    "commit": 105,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 8,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 246
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "REP300-open": {
+   "correct": 292,
+   "perLane": {
+    "commit": 145,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 173,
+   "femto": 227,
+   "strict": 13,
+   "by": {
+    "femto": {
+     "n": 227,
+     "right": 186
+    },
+    "vertex7": {
+     "n": 173,
+     "right": 106
+    }
+   },
+   "bytes": 44294
+  },
+  "R9SHIPPED-closed": {
+   "correct": 225,
+   "perLane": {
+    "commit": 84,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 2,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 225
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44399
+  },
+  "R9SHIPPED-open": {
+   "correct": 286,
+   "perLane": {
+    "commit": 139,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 168,
+   "femto": 232,
+   "strict": 7,
+   "by": {
+    "femto": {
+     "n": 232,
+     "right": 175
+    },
+    "vertex7": {
+     "n": 168,
+     "right": 111
+    }
+   },
+   "bytes": 44399
+  },
+  "FULL-closed": {
+   "correct": 244,
+   "perLane": {
+    "commit": 103,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 3,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 244
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44399
+  },
+  "FULL-open": {
+   "correct": 290,
+   "perLane": {
+    "commit": 143,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 157,
+   "femto": 243,
+   "strict": 12,
+   "by": {
+    "femto": {
+     "n": 243,
+     "right": 192
+    },
+    "vertex7": {
+     "n": 157,
+     "right": 98
+    }
+   },
+   "bytes": 44399
+  },
+  "FLAT-closed": {
+   "correct": 247,
+   "perLane": {
+    "commit": 106,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 5,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 247
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "FLAT-open": {
+   "correct": 296,
+   "perLane": {
+    "commit": 149,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 171,
+   "femto": 229,
+   "strict": 13,
+   "by": {
+    "femto": {
+     "n": 229,
+     "right": 191
+    },
+    "vertex7": {
+     "n": 171,
+     "right": 105
+    }
+   },
+   "bytes": 44294
+  },
+  "S1-closed": {
+   "correct": 249,
+   "perLane": {
+    "commit": 108,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 8,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 249
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44182
+  },
+  "S1-open": {
+   "correct": 294,
+   "perLane": {
+    "commit": 147,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 155,
+   "femto": 245,
+   "strict": 11,
+   "by": {
+    "femto": {
+     "n": 245,
+     "right": 198
+    },
+    "vertex7": {
+     "n": 155,
+     "right": 96
+    }
+   },
+   "bytes": 44182
+  }
+ },
+ "pairs": [
+  {
+   "x": "OPEN",
+   "y": "CLOSED",
+   "what": "vertex 7 loaded (the open cube vs the femtos alone)",
+   "delta": 41,
+   "xOnly": 56,
+   "yOnly": 15,
+   "p": 0
+  },
+  {
+   "x": "OPEN",
+   "y": "FIXED",
+   "what": "the regulated +1: online BES threshold vs a threshold fixed on validation (C20)",
+   "delta": 0,
+   "xOnly": 4,
+   "yOnly": 4,
+   "p": 1
+  },
+  {
+   "x": "OPEN",
+   "y": "RANDOM",
+   "what": "entropy hand-off vs the same number of hand-offs at random",
+   "delta": 13,
+   "xOnly": 26,
+   "yOnly": 13,
+   "p": 0.0533
+  },
+  {
+   "x": "V7ALL",
+   "y": "OPEN",
+   "what": "vertex 7 on everything vs the open cube (what the femtos cost)",
+   "delta": 12,
+   "xOnly": 20,
+   "yOnly": 8,
+   "p": 0.0357
+  },
+  {
+   "x": "OPEN",
+   "y": "V7R9",
+   "what": "vertex 7 trained on hundreds of repositories vs round 9's vertex 7 (38 repositories), in the open cube",
+   "delta": 16,
+   "xOnly": 28,
+   "yOnly": 12,
+   "p": 0.0166
+  },
+  {
+   "x": "CLOSED",
+   "y": "R9DATA-closed",
+   "what": "the fix: hundreds of repositories vs round 9's 38, the same recipe and teacher, femtos alone (C23)",
+   "delta": 28,
+   "xOnly": 36,
+   "yOnly": 8,
+   "p": 0
+  },
+  {
+   "x": "OPEN",
+   "y": "R9DATA-open",
+   "what": "the same, open cube",
+   "delta": 4,
+   "xOnly": 19,
+   "yOnly": 15,
+   "p": 0.6076
+  },
+  {
+   "x": "MANYEQ-closed",
+   "y": "FEW38-closed",
+   "what": "many repositories vs 38 at the same number of records, femtos alone (C25)",
+   "delta": 2,
+   "xOnly": 15,
+   "yOnly": 13,
+   "p": 0.8506
+  },
+  {
+   "x": "MANYEQ-open",
+   "y": "FEW38-open",
+   "what": "the same, open cube",
+   "delta": -4,
+   "xOnly": 6,
+   "yOnly": 10,
+   "p": 0.4545
+  },
+  {
+   "x": "CLOSED",
+   "y": "NAT-closed",
+   "what": "class-balanced vs the natural class mix, the same repositories, femtos alone (C26)",
+   "delta": 13,
+   "xOnly": 17,
+   "yOnly": 4,
+   "p": 0.0072
+  },
+  {
+   "x": "OPEN",
+   "y": "NAT-open",
+   "what": "the same, open cube",
+   "delta": 5,
+   "xOnly": 15,
+   "yOnly": 10,
+   "p": 0.4244
+  },
+  {
+   "x": "CLOSED",
+   "y": "R9SHIPPED-closed",
+   "what": "this round's femto vs round 9's shipped file",
+   "delta": 28,
+   "xOnly": 42,
+   "yOnly": 14,
+   "p": 0.0002
+  },
+  {
+   "x": "OPEN",
+   "y": "R9SHIPPED-open",
+   "what": "the same, open cube",
+   "delta": 8,
+   "xOnly": 23,
+   "yOnly": 15,
+   "p": 0.2559
+  },
+  {
+   "x": "CLOSED",
+   "y": "FULL-closed",
+   "what": "the shipped cube (R8) vs FULL, both on the round-10 substrate, femtos alone",
+   "delta": 9,
+   "xOnly": 21,
+   "yOnly": 12,
+   "p": 0.1628
+  },
+  {
+   "x": "CLOSED",
+   "y": "FLAT-closed",
+   "what": "the shipped cube (R8) vs FLAT, both on the round-10 substrate, femtos alone",
+   "delta": 6,
+   "xOnly": 15,
+   "yOnly": 9,
+   "p": 0.3075
+  },
+  {
+   "x": "CLOSED",
+   "y": "S1-closed",
+   "what": "the shipped cube (R8) vs S1, both on the round-10 substrate, femtos alone",
+   "delta": 4,
+   "xOnly": 18,
+   "yOnly": 14,
+   "p": 0.5966
+  }
+ ],
+ "perRepo": {
+  "pybind/pybind11": {
+   "n": 17,
+   "closed": 7,
+   "open": 8,
+   "frontier": 14
+  },
+  "Aethersailor/Custom_OpenClash_Rules": {
+   "n": 15,
+   "closed": 10,
+   "open": 10,
+   "frontier": 13
+  },
+  "abhigyanpatwari/GitNexus": {
+   "n": 22,
+   "closed": 12,
+   "open": 18,
+   "frontier": 19
+  },
+  "linshenkx/prompt-optimizer": {
+   "n": 15,
+   "closed": 8,
+   "open": 9,
+   "frontier": 9
+  },
+  "openclaw/openclaw": {
+   "n": 21,
+   "closed": 8,
+   "open": 10,
+   "frontier": 14
+  },
+  "FinMind/FinMind": {
+   "n": 14,
+   "closed": 8,
+   "open": 8,
+   "frontier": 7
+  },
+  "gql-dart/ferry": {
+   "n": 16,
+   "closed": 7,
+   "open": 9,
+   "frontier": 10
+  },
+  "quickemu-project/quickemu": {
+   "n": 15,
+   "closed": 9,
+   "open": 10,
+   "frontier": 13
+  },
+  "aws-ia/terraform-aws-eks-blueprints": {
+   "n": 15,
+   "closed": 6,
+   "open": 8,
+   "frontier": 9
+  },
+  "goreleaser/nfpm": {
+   "n": 15,
+   "closed": 6,
+   "open": 10,
+   "frontier": 8
+  },
+  "Tresjs/tres": {
+   "n": 17,
+   "closed": 8,
+   "open": 12,
+   "frontier": 12
+  },
+  "projen/projen": {
+   "n": 8,
+   "closed": 6,
+   "open": 8,
+   "frontier": 8
+  },
+  "papis/papis": {
+   "n": 14,
+   "closed": 3,
+   "open": 10,
+   "frontier": 10
+  },
+  "zhanghai/MaterialFiles": {
+   "n": 7,
+   "closed": 4,
+   "open": 4,
+   "frontier": 6
+  },
+  "FantasticFiasco/mvvm-dialogs": {
+   "n": 13,
+   "closed": 6,
+   "open": 7,
+   "frontier": 4
+  },
+  "una-ui/una-ui": {
+   "n": 16,
+   "closed": 4,
+   "open": 6,
+   "frontier": 6
+  }
+ },
+ "frozenR9": {
+  "closed": {
+   "correct": 259,
+   "frontier": 320,
+   "ratio": 0.8094,
+   "calls": 0
+  },
+  "open (commit lane only: no vertex-7 answers for that round's scaffold briefs)": {
+   "correct": 290,
+   "frontier": 320,
+   "ratio": 0.9063,
+   "calls": 126
+  }
+ },
+ "frozenR8": {
+  "closed": {
+   "correct": 263,
+   "frontier": 323,
+   "ratio": 0.8142,
+   "calls": 0
+  },
+  "open (commit lane only: no vertex-7 answers for that round's scaffold briefs)": {
+   "correct": 290,
+   "frontier": 323,
+   "ratio": 0.8978,
+   "calls": 138
+  }
+ },
+ "routesOpen": {
+  "commit": {
+   "c229": {
+    "h": 0.7282660475647338,
+    "route": false
+   },
+   "c1": {
+    "h": 0.6177513112559955,
+    "route": false
+   },
+   "c54": {
+    "h": 0.8744720166995354,
+    "route": true
+   },
+   "c96": {
+    "h": 0.8595341382448707,
+    "route": true
+   },
+   "c148": {
+    "h": 0.8642444802904913,
+    "route": true
+   },
+   "c146": {
+    "h": 0.9194624920918097,
+    "route": true
+   },
+   "c151": {
+    "h": 0.4425722030191512,
+    "route": false
+   },
+   "c122": {
+    "h": 0.8383258380407553,
+    "route": true
+   },
+   "c231": {
+    "h": 0.278145183559189,
+    "route": false
+   },
+   "c213": {
+    "h": 0.9278466326341971,
+    "route": true
+   },
+   "c91": {
+    "h": 0.6698274784641256,
+    "route": false
+   },
+   "c126": {
+    "h": 0.8661057828982992,
+    "route": true
+   },
+   "c113": {
+    "h": 0.8088010307835217,
+    "route": false
+   },
+   "c152": {
+    "h": 0.9067497165387036,
+    "route": true
+   },
+   "c233": {
+    "h": 0.8853371861616715,
+    "route": true
+   },
+   "c60": {
+    "h": 0.8165383007611828,
+    "route": true
+   },
+   "c202": {
+    "h": 0.8283058012656019,
+    "route": true
+   },
+   "c215": {
+    "h": 0.8099363200589351,
+    "route": true
+   },
+   "c195": {
+    "h": 0.6119372058831263,
+    "route": false
+   },
+   "c149": {
+    "h": 0.398923699622116,
+    "route": false
+   },
+   "c83": {
+    "h": 0.793354723683233,
+    "route": false
+   },
+   "c181": {
+    "h": 0.779140667346485,
+    "route": false
+   },
+   "c219": {
+    "h": 0.8619318247566458,
+    "route": true
+   },
+   "c157": {
+    "h": 0.6771185817905432,
+    "route": false
+   },
+   "c191": {
+    "h": 0.6058303120162699,
+    "route": false
+   },
+   "c86": {
+    "h": 0.8875378162435016,
+    "route": true
+   },
+   "c197": {
+    "h": 0.6291754704587078,
+    "route": false
+   },
+   "c190": {
+    "h": 0.8990188326306091,
+    "route": true
+   },
+   "c147": {
+    "h": 0.8949858360317012,
+    "route": true
+   },
+   "c235": {
+    "h": 0.692914324169641,
+    "route": false
+   },
+   "c127": {
+    "h": 0.7408004415583648,
+    "route": false
+   },
+   "c10": {
+    "h": 0.6110090378529801,
+    "route": false
+   },
+   "c51": {
+    "h": 0.7768450140115871,
+    "route": false
+   },
+   "c26": {
+    "h": 0.4443216644595623,
+    "route": false
+   },
+   "c210": {
+    "h": 0.8800031733776457,
+    "route": true
+   },
+   "c72": {
+    "h": 0.7978393731730377,
+    "route": true
+   },
+   "c6": {
+    "h": 0.4472622555597385,
+    "route": false
+   },
+   "c220": {
+    "h": 0.855873428909457,
+    "route": true
+   },
+   "c171": {
+    "h": 0.6437695857810198,
+    "route": false
+   },
+   "c105": {
+    "h": 0.7122515134880103,
+    "route": false
+   },
+   "c175": {
+    "h": 0.8752726329060911,
+    "route": true
+   },
+   "c227": {
+    "h": 0.8279544865539968,
+    "route": true
+   },
+   "c109": {
+    "h": 0.6941250752551058,
+    "route": false
+   },
+   "c21": {
+    "h": 0.8563531705188969,
+    "route": true
+   },
+   "c200": {
+    "h": 0.7493913913419086,
+    "route": false
+   },
+   "c35": {
+    "h": 0.8386753026587705,
+    "route": true
+   },
+   "c216": {
+    "h": 0.8522897893209227,
+    "route": true
+   },
+   "c23": {
+    "h": 0.849883184977735,
+    "route": true
+   },
+   "c88": {
+    "h": 0.7217271426033153,
+    "route": true
+   },
+   "c225": {
+    "h": 0.6644538981945344,
+    "route": false
+   },
+   "c41": {
+    "h": 0.8323773902376316,
+    "route": true
+   },
+   "c66": {
+    "h": 0.828129588152905,
+    "route": true
+   },
+   "c154": {
+    "h": 0.8940064848332698,
+    "route": true
+   },
+   "c43": {
+    "h": 0.41520472160488453,
+    "route": false
+   },
+   "c212": {
+    "h": 0.8403605144686327,
+    "route": true
+   },
+   "c104": {
+    "h": 0.4519410217170443,
+    "route": false
+   },
+   "c129": {
+    "h": 0.1608773114593315,
+    "route": false
+   },
+   "c156": {
+    "h": 0.7744524482555319,
+    "route": true
+   },
+   "c111": {
+    "h": 0.5488206988239769,
+    "route": false
+   },
+   "c180": {
+    "h": 0.7322941971030237,
+    "route": false
+   },
+   "c62": {
+    "h": 0.5769801400434588,
+    "route": false
+   },
+   "c205": {
+    "h": 0.5020989804059217,
+    "route": false
+   },
+   "c4": {
+    "h": 0.8937047682571575,
+    "route": true
+   },
+   "c123": {
+    "h": 0.7232330316408886,
+    "route": false
+   },
+   "c2": {
+    "h": 0.8359948365543853,
+    "route": true
+   },
+   "c179": {
+    "h": 0.8516458152096298,
+    "route": true
+   },
+   "c85": {
+    "h": 0.35933454225317596,
+    "route": false
+   },
+   "c176": {
+    "h": 0.8601304797332788,
+    "route": true
+   },
+   "c137": {
+    "h": 0.8871150317598431,
+    "route": true
+   },
+   "c155": {
+    "h": 0.7835826727593167,
+    "route": true
+   },
+   "c25": {
+    "h": 0.502994007091539,
+    "route": false
+   },
+   "c53": {
+    "h": 0.8142603888549054,
+    "route": true
+   },
+   "c98": {
+    "h": 0.8602809281756018,
+    "route": true
+   },
+   "c236": {
+    "h": 0.7541298513375269,
+    "route": false
+   },
+   "c207": {
+    "h": 0.6769094236774056,
+    "route": false
+   },
+   "c13": {
+    "h": 0.8372841252171059,
+    "route": true
+   },
+   "c76": {
+    "h": 0.30321795116692957,
+    "route": false
+   },
+   "c138": {
+    "h": 0.4933303484201731,
+    "route": false
+   },
+   "c27": {
+    "h": 0.6894382568419385,
+    "route": false
+   },
+   "c9": {
+    "h": 0.8178300078334735,
+    "route": true
+   },
+   "c124": {
+    "h": 0.7787843766183912,
+    "route": false
+   },
+   "c159": {
+    "h": 0.8561949279753861,
+    "route": true
+   },
+   "c36": {
+    "h": 0.8427928109629239,
+    "route": true
+   },
+   "c141": {
+    "h": 0.8388742118900641,
+    "route": true
+   },
+   "c199": {
+    "h": 0.8274018640104973,
+    "route": true
+   },
+   "c228": {
+    "h": 0.8096588565903521,
+    "route": false
+   },
+   "c14": {
+    "h": 0.7975633557571344,
+    "route": false
+   },
+   "c208": {
+    "h": 0.6911437728286219,
+    "route": false
+   },
+   "c162": {
+    "h": 0.33469653375954217,
+    "route": false
+   },
+   "c16": {
+    "h": 0.8632184085747109,
+    "route": true
+   },
+   "c165": {
+    "h": 0.3532663341663296,
+    "route": false
+   },
+   "c184": {
+    "h": 0.8088242211103307,
+    "route": true
+   },
+   "c144": {
+    "h": 0.7561691897577577,
+    "route": true
+   },
+   "c203": {
+    "h": 0.8110205094103162,
+    "route": true
+   },
+   "c92": {
+    "h": 0.40044625519063837,
+    "route": false
+   },
+   "c79": {
+    "h": 0.8171728047536383,
+    "route": true
+   },
+   "c239": {
+    "h": 0.8821595457976775,
+    "route": true
+   },
+   "c87": {
+    "h": 0.31697045906386245,
+    "route": false
+   },
+   "c18": {
+    "h": 0.8298334886821572,
+    "route": true
+   },
+   "c178": {
+    "h": 0.8955947335974775,
+    "route": true
+   },
+   "c24": {
+    "h": 0.5841747866383797,
+    "route": false
+   },
+   "c99": {
+    "h": 0.8782343581679556,
+    "route": true
+   },
+   "c17": {
+    "h": 0.5832215867036762,
+    "route": false
+   },
+   "c46": {
+    "h": 0.7470619526538844,
+    "route": true
+   },
+   "c140": {
+    "h": 0.8316400420777936,
+    "route": true
+   },
+   "c73": {
+    "h": 0.5248219509447514,
+    "route": false
+   },
+   "c61": {
+    "h": 0.6298398288722273,
+    "route": false
+   },
+   "c101": {
+    "h": 0.4858843796352863,
+    "route": false
+   },
+   "c74": {
+    "h": 0.8345372341997943,
+    "route": true
+   },
+   "c136": {
+    "h": 0.8428240880165123,
+    "route": true
+   },
+   "c49": {
+    "h": 0.7461629524675734,
+    "route": true
+   },
+   "c95": {
+    "h": 0.7918399507255762,
+    "route": true
+   },
+   "c209": {
+    "h": 0.7848959984571382,
+    "route": false
+   },
+   "c64": {
+    "h": 0.8430540129441816,
+    "route": true
+   },
+   "c206": {
+    "h": 0.7384316683536534,
+    "route": false
+   },
+   "c132": {
+    "h": 0.5656883956704023,
+    "route": false
+   },
+   "c160": {
+    "h": 0.8564604703569403,
+    "route": true
+   },
+   "c93": {
+    "h": 0.666170872608273,
+    "route": false
+   },
+   "c22": {
+    "h": 0.7988946168905844,
+    "route": true
+   },
+   "c11": {
+    "h": 0.6265750862050546,
+    "route": false
+   },
+   "c234": {
+    "h": 0.3503163366239017,
+    "route": false
+   },
+   "c8": {
+    "h": 0.7291721914887066,
+    "route": false
+   },
+   "c211": {
+    "h": 0.7826043125606545,
+    "route": true
+   },
+   "c142": {
+    "h": 0.8056372241414628,
+    "route": true
+   },
+   "c20": {
+    "h": 0.7762440452289336,
+    "route": true
+   },
+   "c222": {
+    "h": 0.9021044369588037,
+    "route": true
+   },
+   "c7": {
+    "h": 0.8061203336396636,
+    "route": true
+   },
+   "c193": {
+    "h": 0.7300746561657986,
+    "route": false
+   },
+   "c167": {
+    "h": 0.8453707010739908,
+    "route": true
+   },
+   "c232": {
+    "h": 0.7695154933708188,
+    "route": true
+   },
+   "c70": {
+    "h": 0.8505506154114515,
+    "route": true
+   },
+   "c42": {
+    "h": 0.8023070922098611,
+    "route": true
+   },
+   "c230": {
+    "h": 0.8160637834265722,
+    "route": true
+   },
+   "c169": {
+    "h": 0.9263607016826062,
+    "route": true
+   },
+   "c3": {
+    "h": 0.7376993142810276,
+    "route": false
+   },
+   "c48": {
+    "h": 0.36357820676978286,
+    "route": false
+   },
+   "c110": {
+    "h": 0.4016368002045866,
+    "route": false
+   },
+   "c237": {
+    "h": 0.3925632423488748,
+    "route": false
+   },
+   "c33": {
+    "h": 0.4712478087997543,
+    "route": false
+   },
+   "c173": {
+    "h": 0.9297964106966734,
+    "route": true
+   },
+   "c118": {
+    "h": 0.6786352805516198,
+    "route": false
+   },
+   "c108": {
+    "h": 0.8929019444893541,
+    "route": true
+   },
+   "c224": {
+    "h": 0.7904490899333552,
+    "route": true
+   },
+   "c38": {
+    "h": 0.627481186276163,
+    "route": false
+   },
+   "c77": {
+    "h": 0.854040386386938,
+    "route": true
+   },
+   "c31": {
+    "h": 0.8001642735094767,
+    "route": true
+   },
+   "c71": {
+    "h": 0.5424813290663066,
+    "route": false
+   },
+   "c164": {
+    "h": 0.6580563181128128,
+    "route": false
+   },
+   "c170": {
+    "h": 0.6909119555043903,
+    "route": false
+   },
+   "c5": {
+    "h": 0.8435066960548115,
+    "route": true
+   },
+   "c56": {
+    "h": 0.805837177765318,
+    "route": true
+   },
+   "c116": {
+    "h": 0.8429089206155628,
+    "route": true
+   },
+   "c158": {
+    "h": 0.8409931406329468,
+    "route": true
+   },
+   "c81": {
+    "h": 0.7326971507519077,
+    "route": false
+   },
+   "c68": {
+    "h": 0.824477608036369,
+    "route": true
+   },
+   "c97": {
+    "h": 0.7125616676603744,
+    "route": false
+   },
+   "c192": {
+    "h": 0.8820008671224989,
+    "route": true
+   },
+   "c67": {
+    "h": 0.7457699269348923,
+    "route": false
+   },
+   "c59": {
+    "h": 0.7076649473782661,
+    "route": false
+   },
+   "c134": {
+    "h": 0.9340144006190481,
+    "route": true
+   },
+   "c218": {
+    "h": 0.8126053000033057,
+    "route": true
+   },
+   "c28": {
+    "h": 0.7457449920446422,
+    "route": false
+   },
+   "c55": {
+    "h": 0.7842043489274578,
+    "route": true
+   },
+   "c50": {
+    "h": 0.8294743023477644,
+    "route": true
+   },
+   "c39": {
+    "h": 0.6781644424484865,
+    "route": false
+   },
+   "c198": {
+    "h": 0.9159363038441499,
+    "route": true
+   },
+   "c139": {
+    "h": 0.7852081476910193,
+    "route": false
+   },
+   "c174": {
+    "h": 0.3759497496905913,
+    "route": false
+   },
+   "c189": {
+    "h": 0.846262473250545,
+    "route": true
+   },
+   "c114": {
+    "h": 0.8806047763529415,
+    "route": true
+   },
+   "c37": {
+    "h": 0.8315899011527204,
+    "route": true
+   },
+   "c133": {
+    "h": 0.47985550183479003,
+    "route": false
+   },
+   "c166": {
+    "h": 0.7119631052444226,
+    "route": false
+   },
+   "c163": {
+    "h": 0.8629222580566926,
+    "route": true
+   },
+   "c238": {
+    "h": 0.8582463100953215,
+    "route": true
+   },
+   "c120": {
+    "h": 0.8314049368628897,
+    "route": true
+   },
+   "c75": {
+    "h": 0.7627806289413136,
+    "route": true
+   },
+   "c34": {
+    "h": 0.890734555806051,
+    "route": true
+   },
+   "c145": {
+    "h": 0.5944072835379446,
+    "route": false
+   },
+   "c135": {
+    "h": 0.79222363456514,
+    "route": false
+   },
+   "c153": {
+    "h": 0.8027728378601404,
+    "route": true
+   },
+   "c44": {
+    "h": 0.45660874531138884,
+    "route": false
+   },
+   "c100": {
+    "h": 0.8453429856841607,
+    "route": true
+   },
+   "c40": {
+    "h": 0.8281034414372921,
+    "route": true
+   },
+   "c177": {
+    "h": 0.4683429297670735,
+    "route": false
+   },
+   "c52": {
+    "h": 0.8000196434356327,
+    "route": true
+   },
+   "c121": {
+    "h": 0.9012838281180665,
+    "route": true
+   },
+   "c115": {
+    "h": 0.7534821831878666,
+    "route": false
+   },
+   "c106": {
+    "h": 0.7684960008364637,
+    "route": false
+   },
+   "c0": {
+    "h": 0.7876854152783173,
+    "route": false
+   },
+   "c29": {
+    "h": 0.7982111925343378,
+    "route": true
+   },
+   "c223": {
+    "h": 0.8180326775704775,
+    "route": true
+   },
+   "c65": {
+    "h": 0.7164053487179524,
+    "route": false
+   },
+   "c90": {
+    "h": 0.7853463276290452,
+    "route": true
+   },
+   "c194": {
+    "h": 0.5383679847113595,
+    "route": false
+   },
+   "c117": {
+    "h": 0.892966189606162,
+    "route": true
+   },
+   "c107": {
+    "h": 0.48903136862350444,
+    "route": false
+   },
+   "c187": {
+    "h": 0.8385057896790293,
+    "route": true
+   },
+   "c182": {
+    "h": 0.4975428930398037,
+    "route": false
+   },
+   "c47": {
+    "h": 0.7893497031376033,
+    "route": true
+   },
+   "c45": {
+    "h": 0.7251349337842053,
+    "route": false
+   },
+   "c161": {
+    "h": 0.8072980544977854,
+    "route": true
+   },
+   "c188": {
+    "h": 0.697396780309652,
+    "route": false
+   },
+   "c32": {
+    "h": 0.7823291503560653,
+    "route": false
+   },
+   "c30": {
+    "h": 0.8947043232454329,
+    "route": true
+   },
+   "c82": {
+    "h": 0.7853332263941705,
+    "route": false
+   },
+   "c217": {
+    "h": 0.7618180042044215,
+    "route": false
+   },
+   "c15": {
+    "h": 0.7933756931912193,
+    "route": false
+   },
+   "c84": {
+    "h": 0.8752825879674735,
+    "route": true
+   },
+   "c128": {
+    "h": 0.5083920917616833,
+    "route": false
+   },
+   "c201": {
+    "h": 0.8878063504223905,
+    "route": true
+   },
+   "c19": {
+    "h": 0.7733163722403741,
+    "route": false
+   },
+   "c78": {
+    "h": 0.9009860741139918,
+    "route": true
+   },
+   "c150": {
+    "h": 0.8965241934261633,
+    "route": true
+   },
+   "c69": {
+    "h": 0.6798139743868555,
+    "route": false
+   },
+   "c57": {
+    "h": 0.908036343825742,
+    "route": true
+   },
+   "c12": {
+    "h": 0.3579568273638391,
+    "route": false
+   },
+   "c63": {
+    "h": 0.8701598984920698,
+    "route": true
+   },
+   "c130": {
+    "h": 0.8056124491756622,
+    "route": true
+   },
+   "c94": {
+    "h": 0.8067946171883049,
+    "route": true
+   },
+   "c125": {
+    "h": 0.8752484623835424,
+    "route": true
+   },
+   "c183": {
+    "h": 0.8405826457346113,
+    "route": true
+   },
+   "c143": {
+    "h": 0.818821371508071,
+    "route": true
+   },
+   "c131": {
+    "h": 0.5967173676549624,
+    "route": false
+   },
+   "c226": {
+    "h": 0.8169367278264158,
+    "route": true
+   },
+   "c186": {
+    "h": 0.7887772503263604,
+    "route": true
+   },
+   "c103": {
+    "h": 0.6966836230961339,
+    "route": true
+   },
+   "c102": {
+    "h": 0.6729782859136912,
+    "route": false
+   },
+   "c185": {
+    "h": 0.7254485134137529,
+    "route": true
+   },
+   "c89": {
+    "h": 0.8155419416905363,
+    "route": true
+   },
+   "c168": {
+    "h": 0.7144942249516681,
+    "route": true
+   },
+   "c119": {
+    "h": 0.7285557795166904,
+    "route": false
+   },
+   "c80": {
+    "h": 0.7610018882666755,
+    "route": true
+   },
+   "c58": {
+    "h": 0.8832229163437975,
+    "route": true
+   },
+   "c214": {
+    "h": 0.701579103278329,
+    "route": false
+   },
+   "c204": {
+    "h": 0.7962214231345348,
+    "route": true
+   },
+   "c221": {
+    "h": 0.8542070371404905,
+    "route": true
+   },
+   "c112": {
+    "h": 0.8239819400802826,
+    "route": true
+   },
+   "c172": {
+    "h": 0.48894762249965484,
+    "route": false
+   },
+   "c196": {
+    "h": 0.7777663345650326,
+    "route": true
+   }
+  },
+  "scaffold": {
+   "s0": {
+    "h": 0.4032268245570612,
+    "route": false
+   },
+   "s1": {
+    "h": 0.4051619519302671,
+    "route": false
+   },
+   "s2": {
+    "h": 0.3660457826534824,
+    "route": false
+   },
+   "s3": {
+    "h": 0.1952068241069672,
+    "route": false
+   },
+   "s4": {
+    "h": 0.2401813610843455,
+    "route": false
+   },
+   "s5": {
+    "h": 0.1664140250247119,
+    "route": false
+   },
+   "s6": {
+    "h": 0.3890638670266252,
+    "route": false
+   },
+   "s7": {
+    "h": 0.6364116186478751,
+    "route": true
+   },
+   "s8": {
+    "h": 0.37425778468823584,
+    "route": false
+   },
+   "s9": {
+    "h": 0.045883848257646756,
+    "route": false
+   },
+   "s10": {
+    "h": 0.18195073293804842,
+    "route": false
+   },
+   "s11": {
+    "h": 0.5650800482477382,
+    "route": true
+   },
+   "s12": {
+    "h": 0.3660846112977692,
+    "route": false
+   },
+   "s13": {
+    "h": 0.4020674124920755,
+    "route": false
+   },
+   "s14": {
+    "h": 0.05896164432248909,
+    "route": false
+   },
+   "s15": {
+    "h": 0.640501549271079,
+    "route": true
+   },
+   "s16": {
+    "h": 0.3895458138702694,
+    "route": false
+   },
+   "s17": {
+    "h": 0.5433165359895548,
+    "route": true
+   },
+   "s18": {
+    "h": 0.4356501997003117,
+    "route": false
+   },
+   "s19": {
+    "h": 0.4245890900584845,
+    "route": false
+   },
+   "s20": {
+    "h": 0.08912032962923154,
+    "route": false
+   },
+   "s21": {
+    "h": 0.1870719797173417,
+    "route": false
+   },
+   "s22": {
+    "h": 0.09618343938711464,
+    "route": false
+   },
+   "s23": {
+    "h": 0.6882680675476346,
+    "route": true
+   },
+   "s24": {
+    "h": 0.024032268401098015,
+    "route": false
+   },
+   "s25": {
+    "h": 0.15802035320838329,
+    "route": false
+   },
+   "s26": {
+    "h": 0.26662120926468696,
+    "route": false
+   },
+   "s27": {
+    "h": 0.2626453308652209,
+    "route": false
+   },
+   "s28": {
+    "h": 0.6115522046936303,
+    "route": true
+   },
+   "s29": {
+    "h": 0.3552403175575391,
+    "route": false
+   },
+   "s30": {
+    "h": 0.6226895609925044,
+    "route": true
+   },
+   "s31": {
+    "h": 0.5444645771878908,
+    "route": true
+   },
+   "s32": {
+    "h": 0.34797475460145333,
+    "route": false
+   },
+   "s33": {
+    "h": 0.16646116926458634,
+    "route": false
+   },
+   "s34": {
+    "h": 0.41671974005429624,
+    "route": false
+   },
+   "s35": {
+    "h": 0.5726843394555803,
+    "route": true
+   },
+   "s36": {
+    "h": 0.7827547615519612,
+    "route": true
+   },
+   "s37": {
+    "h": 0.2314900653924004,
+    "route": false
+   },
+   "s38": {
+    "h": 0.41445349277555094,
+    "route": false
+   },
+   "s39": {
+    "h": 0.585759155614579,
+    "route": true
+   },
+   "s40": {
+    "h": 0.2816563183949505,
+    "route": false
+   },
+   "s41": {
+    "h": 0.8634266753281159,
+    "route": true
+   },
+   "s42": {
+    "h": 0.05418117607226743,
+    "route": false
+   },
+   "s43": {
+    "h": 0.4875698655621304,
+    "route": true
+   },
+   "s44": {
+    "h": 0.038347889136418484,
+    "route": false
+   },
+   "s45": {
+    "h": 0.10483927240560796,
+    "route": false
+   },
+   "s46": {
+    "h": 0.49280182625215524,
+    "route": true
+   },
+   "s47": {
+    "h": 0.5084231234989354,
+    "route": true
+   },
+   "s48": {
+    "h": 0.1097216988575216,
+    "route": false
+   },
+   "s49": {
+    "h": 0.23351649250491652,
+    "route": false
+   },
+   "s50": {
+    "h": 0.17982448027156342,
+    "route": false
+   },
+   "s51": {
+    "h": 0.5266356035127456,
+    "route": true
+   },
+   "s52": {
+    "h": 0.6241027219012418,
+    "route": true
+   },
+   "s53": {
+    "h": 0.5327545653011537,
+    "route": true
+   },
+   "s54": {
+    "h": 0.06200609428680802,
+    "route": false
+   },
+   "s55": {
+    "h": 0.4567353754281327,
+    "route": true
+   },
+   "s56": {
+    "h": 0.15788214619368035,
+    "route": false
+   },
+   "s57": {
+    "h": 0.32635520983437927,
+    "route": false
+   },
+   "s58": {
+    "h": 0.1264616665638676,
+    "route": false
+   },
+   "s59": {
+    "h": 0.5900351703047716,
+    "route": true
+   },
+   "s60": {
+    "h": 0.12995013655185922,
+    "route": false
+   },
+   "s61": {
+    "h": 0.5247801898064767,
+    "route": true
+   },
+   "s62": {
+    "h": 0.40361709507908616,
+    "route": false
+   },
+   "s63": {
+    "h": 0.23229533396672555,
+    "route": false
+   },
+   "s64": {
+    "h": 0.34810960420781084,
+    "route": false
+   },
+   "s65": {
+    "h": 0.5800676863115083,
+    "route": true
+   },
+   "s66": {
+    "h": 0.4287714502765276,
+    "route": true
+   },
+   "s67": {
+    "h": 0.1856974739868847,
+    "route": false
+   },
+   "s68": {
+    "h": 0.7948540463190117,
+    "route": true
+   },
+   "s69": {
+    "h": 0.15989186530936164,
+    "route": false
+   },
+   "s70": {
+    "h": 0.10904938484036045,
+    "route": false
+   },
+   "s71": {
+    "h": 0.4395330518111153,
+    "route": true
+   },
+   "s72": {
+    "h": 0.47981755993972075,
+    "route": true
+   },
+   "s73": {
+    "h": 0.5643693142473677,
+    "route": true
+   },
+   "s74": {
+    "h": 0.8513451096905951,
+    "route": true
+   },
+   "s75": {
+    "h": 0.5620286559940322,
+    "route": true
+   },
+   "s76": {
+    "h": 0.21956211228689762,
+    "route": false
+   },
+   "s77": {
+    "h": 0.1440200606625656,
+    "route": false
+   },
+   "s78": {
+    "h": 0.6007146335100465,
+    "route": true
+   },
+   "s79": {
+    "h": 0.07603167310228635,
+    "route": false
+   },
+   "s80": {
+    "h": 0.03675237385318769,
+    "route": false
+   },
+   "s81": {
+    "h": 0.2653461064197773,
+    "route": false
+   },
+   "s82": {
+    "h": 0.23256004625503468,
+    "route": false
+   },
+   "s83": {
+    "h": 0.46515614762830293,
+    "route": true
+   },
+   "s84": {
+    "h": 0.3141025824964188,
+    "route": false
+   },
+   "s85": {
+    "h": 0.5179439594580371,
+    "route": true
+   },
+   "s86": {
+    "h": 0.32366709498516616,
+    "route": false
+   },
+   "s87": {
+    "h": 0.6657977217701777,
+    "route": true
+   },
+   "s88": {
+    "h": 0.9533622183273964,
+    "route": true
+   },
+   "s89": {
+    "h": 0.1724872863087101,
+    "route": false
+   },
+   "s90": {
+    "h": 0.4345226902997983,
+    "route": false
+   },
+   "s91": {
+    "h": 0.2752458402998029,
+    "route": false
+   },
+   "s92": {
+    "h": 0.751638855328614,
+    "route": true
+   },
+   "s93": {
+    "h": 0.46816661837459816,
+    "route": true
+   },
+   "s94": {
+    "h": 0.5082515998739847,
+    "route": true
+   },
+   "s95": {
+    "h": 0.008892398467011295,
+    "route": false
+   }
+  }
+ }
+}
