@@ -1,0 +1,400 @@
+{
+ "instructions": "Answer every item with exactly one label from the list. Return a JSON object {id: label} for every id.",
+ "question": "Which project scaffold should this brief get?",
+ "labels": {
+  "python-cli": "python command-line tool",
+  "python-lib": "python importable library/package",
+  "python-api": "python HTTP/REST/GraphQL backend service",
+  "node-cli": "node/javascript/typescript command-line tool",
+  "node-lib": "node/javascript/typescript importable npm library",
+  "node-api": "node/javascript/typescript HTTP backend service",
+  "react-spa": "React single-page front end",
+  "static-site": "static website: plain HTML/CSS or a static site generator"
+ },
+ "items": [
+  {
+   "id": "s0",
+   "text": "Please package our crop-rotation planning logic as a Python library so the agronomy team's different tools can import it instead of copying code around."
+  },
+  {
+   "id": "s1",
+   "text": "Can you produce an executable that bulk-converts a folder of lecture slides' speaker notes to plain text files, taking the input directory as its first argument?"
+  },
+  {
+   "id": "s2",
+   "text": "Create a GraphQL server in JavaScript for a bird-watching community: queries for sightings by region, mutations for new reports, and image upload support."
+  },
+  {
+   "id": "s3",
+   "text": "We need a front-end where physiotherapy patients log their daily exercises and see progress charts, with client-side routing between the today, history and settings screens."
+  },
+  {
+   "id": "s4",
+   "text": "Produce an app-like web interface for a recipe planner: search, drag recipes onto a weekly meal grid, generate a shopping list, all with client-side state and routing."
+  },
+  {
+   "id": "s5",
+   "text": "Set up a small site that explains our beekeeping courses, with a schedule page, FAQ, and testimonials, written in handwritten HTML, CSS and a touch of vanilla JavaScript."
+  },
+  {
+   "id": "s6",
+   "text": "I need a TypeScript CLI that bootstraps new podcast episode folders with templated show notes and a metadata file, run via npx with the episode title as an argument."
+  },
+  {
+   "id": "s7",
+   "text": "A web app with a drag-and-drop kanban board for a small film crew's shot lists, built with React and TypeScript, talking to our existing API."
+  },
+  {
+   "id": "s8",
+   "text": "Build a React single-page app for tracking my allotment: a dashboard of plots, a planting calendar, and forms to log harvests, all running in the browser."
+  },
+  {
+   "id": "s9",
+   "text": "A single-page client that lets amateur astronomers log observations and view them on an interactive sky map, with route-based navigation between maps, logs and equipment."
+  },
+  {
+   "id": "s10",
+   "text": "A library other developers can import to build and diff musical chord progressions, shipping ESM and CommonJS builds along with type definitions."
+  },
+  {
+   "id": "s11",
+   "text": "Build an Express server that exposes REST endpoints for a food bank's inventory, with routes to add donations, record pickups and list items running low, stored in MongoDB."
+  },
+  {
+   "id": "s12",
+   "text": "A CLI for tabletop game masters, run with a command like roll or encounter, that generates random loot tables from a YAML file and prints them to the console. Node-based please."
+  },
+  {
+   "id": "s13",
+   "text": "Build the front end for a bike repair shop's job tracker, using React components, hooks and a router, which calls our REST backend for data."
+  },
+  {
+   "id": "s14",
+   "text": "Our sysadmins want a command they can run on a server to check which TLS certificates in a list of hostnames expire within 30 days, exiting non-zero if any do."
+  },
+  {
+   "id": "s15",
+   "text": "I'd like a tool to run in CI that reads a coverage report and fails the build with a readable terminal summary if any module drops below a configurable threshold."
+  },
+  {
+   "id": "s16",
+   "text": "Create a personal blog where I write posts in Markdown and they get built into fast, plain pages that I can host for free."
+  },
+  {
+   "id": "s17",
+   "text": "I'd like a landing page for our community choir with rehearsal times, a map to the hall, sample recordings embedded and a mailing list signup, nothing dynamic."
+  },
+  {
+   "id": "s18",
+   "text": "Need a server-side application that exposes webhooks and REST routes for a ticketing system, handling event sign-ups and sending confirmation emails in the background."
+  },
+  {
+   "id": "s19",
+   "text": "Set up a REST server for a pharmacy's stock levels: the shop tills POST sales, and the ordering system GETs low-stock alerts, all stored in a database."
+  },
+  {
+   "id": "s20",
+   "text": "I'd like a tool I run in the terminal to tidy up my dev machine: it finds stale git branches across all repos under a directory and offers to delete them interactively."
+  },
+  {
+   "id": "s21",
+   "text": "We want a conference microsite built with Astro or Gatsby in static output mode, listing the speakers, the schedule and venue details for a two-day event."
+  },
+  {
+   "id": "s22",
+   "text": "Create a Flask API that accepts uploaded audio clips and returns a transcription job id, plus an endpoint to poll for the finished text."
+  },
+  {
+   "id": "s23",
+   "text": "Please build an interactive prompt-driven generator that scaffolds a new REST endpoint file, tests and docs when you type a command in the terminal, using Commander or similar."
+  },
+  {
+   "id": "s24",
+   "text": "We want a developer tool you run in the console that compares two package.json files across repos and lists dependency version drift, with JSON output option."
+  },
+  {
+   "id": "s25",
+   "text": "Package our shared pricing-rules engine as an installable module so the checkout code and the admin tools can both require it instead of duplicating logic."
+  },
+  {
+   "id": "s26",
+   "text": "We need a TypeScript backend using Fastify that lets our mobile app register for yoga classes, with authentication and endpoints for schedules and bookings."
+  },
+  {
+   "id": "s27",
+   "text": "A portfolio website for a ceramics artist: image-heavy pages, an about page and a shop link, designed to load quickly and be hosted on any basic web space."
+  },
+  {
+   "id": "s28",
+   "text": "I need a React and Vite dashboard for a fleet manager with a map, sortable tables, saved filters and modal dialogs for editing vehicles."
+  },
+  {
+   "id": "s29",
+   "text": "I'd like a server application exposing routes for a charity's event sign-up forms, sending confirmation emails and giving organisers a protected endpoint to export attendees."
+  },
+  {
+   "id": "s30",
+   "text": "A reusable component for scheduling shift rosters: other Python programs hand it staff availability and it returns a valid assignment, with no I/O of its own."
+  },
+  {
+   "id": "s31",
+   "text": "We want an open source helper for generating deterministic avatars from a username string, with a function-based API and tree-shakeable exports."
+  },
+  {
+   "id": "s32",
+   "text": "Build a package that provides a typed, well-tested interface for converting between recipe measurement units, intended to be used as a dependency by cooking apps."
+  },
+  {
+   "id": "s33",
+   "text": "Write a script I can run from my shell that talks to my smart greenhouse's sensors and prints a colourful live dashboard of temperature and humidity right in the terminal."
+  },
+  {
+   "id": "s34",
+   "text": "Develop a chat backend with WebSocket and REST endpoints so a gaming community's clients can post messages and fetch channel history from a PostgreSQL store."
+  },
+  {
+   "id": "s35",
+   "text": "I'd like a one-page application for comparing mortgage offers: users enter their details, see side-by-side results update instantly, and can switch between views without reloading."
+  },
+  {
+   "id": "s36",
+   "text": "A Node service that receives webhook calls from a payment provider, updates order records, and offers an HTTP interface for the shop's admin dashboard to query them."
+  },
+  {
+   "id": "s37",
+   "text": "Build a simple multi-page site for a village cricket club showing fixtures, results, photos and the history, using Jekyll so volunteers can edit text files."
+  },
+  {
+   "id": "s38",
+   "text": "Create a simple site for a retirement home showing rooms, activities, visiting hours and a photo tour, written so it can just be uploaded as files to our hosting."
+  },
+  {
+   "id": "s39",
+   "text": "Something I can pipe data into from the shell: it takes lines of astronomical observation times and prints sunrise-relative offsets, with stdin and file input both supported."
+  },
+  {
+   "id": "s40",
+   "text": "Make a React app for a local theatre where visitors browse the season, pick seats on a clickable seating map, and complete a multi-step booking flow."
+  },
+  {
+   "id": "s41",
+   "text": "A small importable package for unit-aware physics calculations, so a researcher can write distances and times with units and get checked results in their own notebooks."
+  },
+  {
+   "id": "s42",
+   "text": "A dependency-free module that tokenises and scores readability of English text, offering a simple import for anyone building writing tools in JavaScript."
+  },
+  {
+   "id": "s43",
+   "text": "Create a Node command-line tool that scans a project folder for unused image assets and prints a list, with a flag to delete them after confirmation."
+  },
+  {
+   "id": "s44",
+   "text": "We'd like a drop-in package that gives any project a retrying, rate-limited HTTP client with pluggable backoff strategies, documented with type hints and tested with pytest."
+  },
+  {
+   "id": "s45",
+   "text": "Build an npm module that provides a tiny event-sourcing helper: append events, replay them to state, and snapshot, all through a documented programmatic API."
+  },
+  {
+   "id": "s46",
+   "text": "A backend service for a language-learning app serving flashcard decks over REST, with user accounts, spaced-repetition scheduling endpoints and OpenAPI documentation."
+  },
+  {
+   "id": "s47",
+   "text": "Publish an npm package that exports a small set of functions for formatting and parsing durations like '2h 15m', usable in both Node and bundlers, written in TypeScript."
+  },
+  {
+   "id": "s48",
+   "text": "A one-page site for a pop-up ramen stall with the menu, location and opening times, mobile friendly, with no database or server code."
+  },
+  {
+   "id": "s49",
+   "text": "Looking for a Click-based Python tool that batch-resizes product photos for a local bakery's online menu; it should take a directory and a target width and report what it changed."
+  },
+  {
+   "id": "s50",
+   "text": "We need a Python package, installable with pip, that parses and validates UK postcodes and lets other projects import functions to normalise and look up the outward code."
+  },
+  {
+   "id": "s51",
+   "text": "Our teachers want a web interface for building quizzes: a rich editor, a live preview pane, and a results screen, all behaving like an app rather than separate pages."
+  },
+  {
+   "id": "s52",
+   "text": "A little script I can run from the shell that renames a messy folder of scanned music sheets using their embedded metadata, with a --dry-run switch before it touches anything."
+  },
+  {
+   "id": "s53",
+   "text": "Set up a NestJS application serving the endpoints for a property-letting portal: listings, viewings, tenant applications, with Swagger docs generated."
+  },
+  {
+   "id": "s54",
+   "text": "A web service our mobile app can call to submit delivery driver GPS pings and fetch the latest position of any van, returning JSON over HTTP."
+  },
+  {
+   "id": "s55",
+   "text": "Build a typed npm package wrapping a public tide-prediction dataset, exposing functions like nextHighTide(location, date) so sailing apps can import it."
+  },
+  {
+   "id": "s56",
+   "text": "I need a Python command-line tool that scans a folder of patient lab result CSVs and prints a summary table of out-of-range values, with flags for the reference range file and output format."
+  },
+  {
+   "id": "s57",
+   "text": "A Koa-based service that other teams call over HTTP to generate invoice numbers and store invoice metadata, with API-key authentication and health checks."
+  },
+  {
+   "id": "s58",
+   "text": "Write a command-line program using argparse that converts farm sensor logs from JSON lines to a tidy CSV, taking input and output paths as arguments."
+  },
+  {
+   "id": "s59",
+   "text": "Build a FastAPI service that lets a vet clinic's booking widget create, list and cancel appointments, backed by PostgreSQL, with JSON endpoints and auto-generated docs."
+  },
+  {
+   "id": "s60",
+   "text": "A terminal program that watches a directory of raw camera files and automatically sorts them into dated subfolders, with options for the date format and a quiet mode."
+  },
+  {
+   "id": "s61",
+   "text": "Build a reusable library other developers can import to compute loan amortisation schedules, with clean classes for fixed, variable and interest-only products and full docstrings."
+  },
+  {
+   "id": "s62",
+   "text": "We want a microservice that other internal systems call over HTTP to calculate shipping quotes from parcel weight, dimensions and destination, with rate limiting and API keys."
+  },
+  {
+   "id": "s63",
+   "text": "Write an importable toolkit for reading and writing guitar tablature files, with a clean object model of bars, notes and tunings that music apps can build on."
+  },
+  {
+   "id": "s64",
+   "text": "Put together a pip-installable library of text-cleaning helpers for historical archive transcripts, exposing functions like normalise_spelling and strip_markup for data scientists to import."
+  },
+  {
+   "id": "s65",
+   "text": "Please produce an online handbook for a hiking society as a set of linked pages generated from Markdown files, ready to deploy to GitHub Pages."
+  },
+  {
+   "id": "s66",
+   "text": "I'd like a backend exposing a GraphQL endpoint in Python for a recipe-sharing platform, with queries for recipes and mutations for ratings and comments."
+  },
+  {
+   "id": "s67",
+   "text": "A Typer-powered Python command that tails a game server's log file, highlights player join and leave events in colour, and can export a session report on exit."
+  },
+  {
+   "id": "s68",
+   "text": "Create a library that other apps can call to detect the language and dialect of short text snippets, offering a single detect function and a few helper classes."
+  },
+  {
+   "id": "s69",
+   "text": "Design a snappy browser app where musicians arrange loop pads on a grid and see waveforms animate, with state management and no server-rendered pages."
+  },
+  {
+   "id": "s70",
+   "text": "A brochure site for a wedding photographer: a few pages, a portfolio grid, pricing page and a contact form that posts to an external form service, no backend of our own."
+  },
+  {
+   "id": "s71",
+   "text": "Make a small backend with a few routes that proxies requests to a third-party tide data provider, adds an API key check and rate limiting, and serves results to our front end."
+  },
+  {
+   "id": "s72",
+   "text": "Please make a small library for working with school timetables: functions to detect clashes and compute free periods, tested with Jest and published with typings."
+  },
+  {
+   "id": "s73",
+   "text": "We need a Django REST backend for a community library: endpoints for members, books and loans, with token authentication and pagination."
+  },
+  {
+   "id": "s74",
+   "text": "Need a command-line app for chess clubs: feed it a PGN file and it prints each player's opening statistics, with a --min-games option to filter out noise."
+  },
+  {
+   "id": "s75",
+   "text": "Build a command-line utility, installable globally with npm, that checks all the links in a Markdown knowledge base and reports the broken ones with exit code 1."
+  },
+  {
+   "id": "s76",
+   "text": "Write an API for a school's homework tracker with login, teacher and pupil roles, and JSON endpoints for assignments and submissions, running on a server we host."
+  },
+  {
+   "id": "s77",
+   "text": "Build a terminal utility for our warehouse team: run it with a pallet manifest file and it prints the optimal loading order, with options like --truck-size and --verbose."
+  },
+  {
+   "id": "s78",
+   "text": "We need a reusable JavaScript module our several web projects can install to validate IBANs and sort codes, with typed exports and zero dependencies."
+  },
+  {
+   "id": "s79",
+   "text": "I need a distributable Python library implementing the Elo and Glicko rating systems so tournament organisers can add ratings to their own software with a couple of imports."
+  },
+  {
+   "id": "s80",
+   "text": "Create an interactive browser dashboard in React for a wind farm operator, showing live turbine status cards and filterable charts without full page reloads."
+  },
+  {
+   "id": "s81",
+   "text": "Write a lightweight JavaScript utility package for fuzzy-matching customer names against a list, exporting a single match function plus a few options, ready to publish to the registry."
+  },
+  {
+   "id": "s82",
+   "text": "Build me an HTTP interface to our telescope booking calendar so partner observatories can query free slots and reserve time via authenticated requests, written with Starlette or similar."
+  },
+  {
+   "id": "s83",
+   "text": "A little command that takes a CSV of a club's membership fees and prints who is overdue, using flags for the due date and currency, written in JavaScript."
+  },
+  {
+   "id": "s84",
+   "text": "Develop an async Python web API for a fantasy football league where clients can register teams, post lineups and retrieve the weekly leaderboard."
+  },
+  {
+   "id": "s85",
+   "text": "I want a module published to PyPI that wraps a heart-rate monitor's binary data format and exposes a simple Python API for decoding samples into dataclasses."
+  },
+  {
+   "id": "s86",
+   "text": "I'd like a package that converts between common colour spaces and gives accessibility contrast scores, importable from any front-end or server project."
+  },
+  {
+   "id": "s87",
+   "text": "We need a documentation site for our open source tool built with a static site generator like Hugo or Eleventy, with versioned guides and a search-friendly layout."
+  },
+  {
+   "id": "s88",
+   "text": "Make a command-line app for runners: point it at a folder of GPX files and it prints weekly mileage and best splits, with a --since flag. TypeScript preferred."
+  },
+  {
+   "id": "s89",
+   "text": "Write a Python backend with a /predict endpoint that takes soil measurements as JSON and returns a crop yield estimate from a pre-trained model."
+  },
+  {
+   "id": "s90",
+   "text": "Create a TypeScript library for parsing weather station data formats into clean objects, meant to be a dependency of the meteorology team's apps."
+  },
+  {
+   "id": "s91",
+   "text": "Can you make a CLI that reads a bank statement export and categorises each transaction by keyword rules, then prints monthly totals to the terminal?"
+  },
+  {
+   "id": "s92",
+   "text": "Create a Python script with subcommands, installable as a console entry point, that lets a teacher generate randomised maths worksheets as PDFs from the command line."
+  },
+  {
+   "id": "s93",
+   "text": "Our IoT sensors need an HTTP ingestion service that accepts batched readings, validates them, writes to a time-series database and exposes a query route for the charts."
+  },
+  {
+   "id": "s94",
+   "text": "Make a simple website for my family's plant nursery with a home page, a gallery of what we grow, opening hours, and a contact page, just plain HTML and CSS."
+  },
+  {
+   "id": "s95",
+   "text": "I need a REST backend for a bike-share scheme where stations POST availability, riders GET nearby bikes, and results are cached for speed."
+  }
+ ]
+}

@@ -39,6 +39,10 @@ test('unknown pieces are UNK; truncation keeps maxlen - 2 tokens between BOS and
   assert.deepEqual(T.encode(null, 64), T.encode('null', 64));
   const twice = T.encode('abc abc', 64); assert.deepEqual(twice, T.encode('abc abc', 64)); // the cache answers the same
 });
+test('a merge only ever joins two real neighbours (never the edge of the word)', () => {
+  assert.deepEqual(makeTokenizer({ q: 5 }, 'q undefined').encode('q', 8), [0, 5, 2]);
+  assert.deepEqual(makeTokenizer({ q: 5, r: 6 }, 'r undefined\nundefined undefined').encode('qr', 8), [0, 5, 6, 2]);
+});
 test('refuses what is not a vocabulary and merges', () => {
   assert.equal(makeTokenizer(null, M), null); assert.equal(makeTokenizer('x', M), null); assert.equal(makeTokenizer(V, null), null); assert.equal(makeTokenizer(V, 5), null);
   assert.ok(makeTokenizer({}, ''));
@@ -47,11 +51,11 @@ test('refuses what is not a vocabulary and merges', () => {
   assert.deepEqual(makeTokenizer(V, '#version: 0.2\na b').encode('ab', 8), [0, 13, 2]);
   assert.deepEqual(makeTokenizer(V, '#version: 0.2').encode('ab', 8), [0, 10, 11, 2]);
 });
-// THE PARITY CHECK: the real vocabulary and merges of vertex 7, and the ids the Hugging Face tokenizer gave 400 real records on the GPU pod (out/teacher/v7-check.json)
+// THE PARITY CHECK: the real vocabulary and merges of vertex 7, and the ids the Hugging Face tokenizer gave 404 texts on the GPU pod (out/teacher/v7-check.json)
 const FIX = 'out/teacher/v7-check.json';
-test('id for id the same as the Hugging Face tokenizer on 400 real records', { skip: !fs.existsSync(FIX) }, () => {
+test('id for id the same as the Hugging Face tokenizer on 404 texts', { skip: !fs.existsSync(FIX) }, () => {
   const T = makeTokenizer(JSON.parse(fs.readFileSync('out/teacher/tok/vocab.json', 'utf8')), fs.readFileSync('out/teacher/tok/merges.txt', 'utf8'));
   const c = JSON.parse(fs.readFileSync(FIX, 'utf8'));
   c.texts.forEach((t, i) => assert.deepEqual(T.encode(t, c.maxlen[i]), c.ids[i], 'record ' + i));
-  assert.equal(c.texts.length, 400);
+  assert.equal(c.texts.length, 404); // 300 commit + 100 scaffold validation records, the training record with a lone surrogate, three hard cases
 });

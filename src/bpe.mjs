@@ -17,22 +17,22 @@ export function byteTable() {
   return t;
 }
 
-/** makeTokenizer(vocab, mergesText) → { encode(text, maxlen) → ids } | null. vocab: { token: id }; mergesText: the merges.txt lines "a b" (a "#version" line is skipped) */
+/** makeTokenizer(vocab, mergesText) → { encode(text, maxlen) → ids } | null. vocab: { token: id }; mergesText: the merges.txt lines "a b" (line i has rank i) */
 export function makeTokenizer(vocab, mergesText) {
   if (!vocab || typeof vocab !== 'object' || typeof mergesText !== 'string') return null;
-  const rank = new Map();
-  mergesText.split('\n').filter((l) => l && !l.startsWith('#version')).forEach((l, i) => rank.set(l.trimEnd(), i));
+  // the merges in rank order (line i has rank i; RoBERTa's "#version" header is a harmless rank-0 entry no pair of real tokens can equal)
+  const merges = mergesText.split('\n').map((l) => l.trimEnd().split(' ')), rank = new Map(merges.map((m, i) => [m.join(' '), i]));
   const table = byteTable(), enc = new TextEncoder(), cache = new Map();
   const bpe = (word) => {
     if (cache.has(word)) return cache.get(word);
     let parts = [...word];
     for (;;) {
-      let best = -1, bestRank = Infinity;
-      for (let i = 0; i + 1 < parts.length; i++) { const r = rank.get(parts[i] + ' ' + parts[i + 1]); if (r !== undefined && r < bestRank) { bestRank = r; best = i; } }
-      if (best < 0) break;
-      const a = parts[best], b = parts[best + 1], next = [];
+      const found = []; // the ranks of every adjacent pair that is a merge
+      for (let i = 0; i + 1 < parts.length; i++) { const r = rank.get(parts[i] + ' ' + parts[i + 1]); if (r !== undefined) found.push(r); }
+      if (found.length === 0) break;
+      const [a, b] = merges[Math.min(...found)], next = []; // the best-ranked merge, applied to every occurrence at once
       for (let i = 0; i < parts.length; i++) {
-        if (i + 1 < parts.length && parts[i] === a && parts[i + 1] === b) { next.push(a + b); i++; } else next.push(parts[i]);
+        if (parts[i] === a && parts[i + 1] === b) { next.push(a + b); i++; } else next.push(parts[i]);
       }
       parts = next;
     }

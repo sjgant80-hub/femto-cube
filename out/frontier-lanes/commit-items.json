@@ -1,0 +1,976 @@
+{
+ "instructions": "Answer every item with exactly one label from the list. Return a JSON object {id: label} for every id.",
+ "question": "What Conventional-Commit type was this change written under? Each item is ONE RECORD of everything known about the commit, in seven parts separated by the character ␟: the subject line (its type prefix was stripped), the files it touched (A added, M modified, D deleted; at most 12 are listed), the first words of the message body (any Conventional-Commit prefixes inside the body were stripped too; \"(none)\" = no body), who wrote it (bot or human), the labels of the pull request that landed it (labels that simply repeat a type name were removed; \"(none)\" = no labels or no pull request found), the titles of the issues it closes, and the diff: for at most three files, a few of the lines it added (+) and removed (-) with the counts of added and removed lines. Use all seven parts; recover the type.",
+ "labels": {
+  "feat": "a new feature",
+  "fix": "a bug fix",
+  "docs": "documentation only",
+  "refactor": "restructuring without behaviour change",
+  "test": "tests",
+  "chore": "maintenance: deps, release, style/format, revert, types, misc",
+  "ci-build": "CI config, build system, workflows",
+  "perf": "performance improvement"
+ },
+ "items": [
+  {
+   "id": "c0",
+   "text": "upgrade to electron-rebuild@^3.1.1 ␟ files: M package.json, M packages/api/core/package.json, M packages/api/core/src/util/rebuild.ts, M packages/api/core/test/slow/api_spec_slow.ts, M packages/utils/types/package.json, M packages/utils/types/src/index.ts, M yarn.lock ␟ body: * pin electron-notarize version due to TypeScript definition breaking change * more accurate test name ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [package.json] + \"electron-rebuild\": \"^3.1.1\", ¦ + \"resolutions\": { ¦ + \"electron-packager/electron-notarize\": \"<1.1.0\" ¦ - \"electron-rebuild\": \"^2.3.2\", (+3 -1) ‖ [core/package.json] + \"electron-rebuild\": \"^3.1.1\", ¦ - \"electron-rebuild\": \"^2.3.2\", (+1 -1) ‖ [util/rebuild.ts] + import { rebuild, RebuildOptions } from 'electron-rebuild'; ¦ - import rebuild from 'electron-rebuild'; ¦ - import { RebuildOptions } from 'electron-rebuild/lib/src/rebuild'; (+1 -2)"
+  },
+  {
+   "id": "c1",
+   "text": "run production builds in isolated subprocesses ␟ files: A packages/plugin/vite/spec/fixtures/subprocess-build/index.html, A packages/plugin/vite/spec/fixtures/subprocess-build/src/main-with-define.js, A packages/plugin/vite/spec/fixtures/subprocess-build/src/main.js, A packages/plugin/vite/spec/fixtures/subprocess-build/src/preload.js, A packages/plugin/vite/spec/fixtures/subprocess-build/src/secondary.js, A packages/plugin/vite/spec/fixtures/subprocess-build/vite.main.config.mjs, A packages/plugin/vite/spec/fixtures/subprocess-build/vite.preload.config.mjs, A packages/plugin/vite/spec/fixtures/subprocess-build/vite.renderer.config.mjs, A packages/plugin/vite/spec/subprocess-worker.spec.ts, M packages/plugin/vite/src/VitePlugin.ts, A packages/plugin/vite/src/subprocess-worker.ts ␟ body: run production builds in isolated subprocesses Each main/preload/renderer build target now runs in its own Node subprocess during `forge package`. This prevents ␟ by: human ␟ labels: next ␟ issue: (none) ␟ diff: [subprocess-build/index.html] + <!doctype html> ¦ + <html> ¦ + <head> ¦ + <title>test</title> (+7 -0) ‖ [src/main-with-define.js] + // eslint-disable-next-line no-undef ¦ + export const rendererName = MAIN_WINDOW_VITE_NAME; (+2 -0) ‖ [src/main.js] + export const hello = 'world'; (+1 -0)"
+  },
+  {
+   "id": "c2",
+   "text": "resolve errors with `pw.env` namespace in legacy sandbox ␟ files: M packages/hoppscotch-common/src/types/post-request.d.ts, M packages/hoppscotch-js-sandbox/src/utils/shared.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [types/post-request.d.ts] + function set(key: string, value: string): void ¦ + function unset(key: string): void ¦ + function resolve(value: string): string ¦ - function resolve(key: string): string (+3 -1) ‖ [utils/shared.ts] + * Legacy sandbox version - Methods pre-wrapped in `env` for direct `pw`  ¦ + * (Experimental sandbox powered by `faraday-cage` handles this wrapping  ¦ + env: { ¦ + env: { (+4 -1)"
+  },
+  {
+   "id": "c3",
+   "text": "correct out-of-date .shot files ␟ files: M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/abstract/snapshots/3-Babel-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/abstract/snapshots/5-AST-Alignment-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/declare/snapshots/3-Babel-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/declare/snapshots/5-AST-Alignment-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/decorator-many/snapshots/3-Babel-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/decorator-many/snapshots/5-AST-Alignment-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/decorator-one/snapshots/3-Babel-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/decorator-one/snapshots/5-AST-Alignment-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/empty/snapshots/3-Babel-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/empty/snapshots/5-AST-Alignment-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/extends-literal/snapshots/3-Babel-AST.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/extends-literal/snapshots/5-AST-Alignment-AST.shot (+1060 more) ␟ body: * correct out-of-date .shot files * Corrected type-import-type-with-import-attributes-assert for errors ␟ by: human ␟ labels: (none) ␟ issue: Repo: Failures on main for ast-spec snapshots and rule-schemas no-unused-expressions > ignoreDirecti ␟ diff: [snapshots/3-Babel-AST.shot] + declare: false, ¦ + decorators: [], ¦ + decorators: [], ¦ + optional: false, (+5 -0) ‖ [snapshots/5-AST-Alignment-AST.shot] + Compared values have no visual difference. ¦ - - TSESTree ¦ - + Babel ¦ - Program { (+1 -37) ‖ [snapshots/3-Babel-AST.shot] + abstract: false, ¦ + decorators: [], ¦ + decorators: [], ¦ + optional: false, (+5 -0)"
+  },
+  {
+   "id": "c4",
+   "text": "switch to flat config mode in `SourceCode` tests ␟ files: M tests/lib/languages/js/source-code/source-code.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [source-code/source-code.js] + const eslintrcLinter = new Linter({ configType: \"eslintrc\" }); ¦ + const linter = new Linter({ configType: \"flat\" }); ¦ + linter.verify(code, { ¦ + linter.verify(code, { (+277 -120)"
+  },
+  {
+   "id": "c5",
+   "text": "Remove `no-unused-labels` autofix before potential directives ␟ files: M docs/src/rules/no-unused-labels.md, M lib/rules/dot-notation.js, M lib/rules/no-restricted-modules.js, M lib/rules/no-unused-labels.js, M lib/rules/prefer-regex-literals.js, M lib/rules/utils/ast-utils.js, M lib/rules/valid-typeof.js, M lib/rules/yoda.js, M tests/lib/rules/no-unused-labels.js, M tests/lib/rules/utils/ast-utils.js ␟ body: (none) ␟ by: human ␟ labels: bug, rule, accepted, archived due to age, autofix ␟ issue: (none) ␟ diff: [rules/no-unused-labels.md] + Problems reported by this rule can be fixed automatically, except when t (+1 -0) ‖ [rules/dot-notation.js] + astUtils.isStaticTemplateLiteral(node.property) ¦ - node.property.type === \"TemplateLiteral\" && ¦ - node.property.expressions.length === 0 (+1 -2) ‖ [rules/no-restricted-modules.js] + // Requirements ¦ + const astUtils = require(\"./utils/ast-utils\"); ¦ + if (astUtils.isStaticTemplateLiteral(node)) { ¦ - * Function to check if a node is a static string template literal. (+3 -6)"
+  },
+  {
+   "id": "c6",
+   "text": "instance create error commenting mockFB ␟ files: M packages/hoppscotch-backend/src/team-collection/team-collection.service.spec.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [team-collection/team-collection.service.spec.ts] + // eslint-disable-next-line @typescript-eslint/ban-ts-comment ¦ + // @ts-ignore ¦ - mockFB as any, (+2 -1)"
+  },
+  {
+   "id": "c7",
+   "text": "allow admin draft orders without an email or customer_id ␟ files: A .changeset/allow-anonymous-draft-order.md, M integration-tests/http/__tests__/draft-order/admin/draft-order.spec.ts, M packages/medusa/src/api/admin/draft-orders/route.ts, M packages/medusa/src/api/admin/draft-orders/validators.ts ␟ body: * allow admin draft orders without an email or customer_id POST /admin/draft-orders required either email or customer_id via a validator refine(), but createOrd ␟ by: human ␟ labels: initial-approval ␟ issue: (none) ␟ diff: [.changeset/allow-anonymous-draft-order.md] + \"@medusajs/medusa\": patch ¦ + allow admin draft orders without an email or customer_id ¦ + `POST /admin/draft-orders` previously rejected requests missing both `em ¦ + Also fixes a related bug the relaxed validator exposed: the route's cust (+4 -0) ‖ [admin/draft-order.spec.ts] + it(\"should create a draft order without an email or customer_id\", async  ¦ + expect(response.data.draft_order.email).toBeFalsy() ¦ + expect(response.data.draft_order.customer_id).toBeFalsy() ¦ "
+  },
+  {
+   "id": "c8",
+   "text": "create security policy - skip ci ␟ files: A SECURITY.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [SECURITY.md] + # Security Policy ¦ + This document outlines security procedures and general policies for the  ¦ + 1. [Reporting a security vulnerability](#reporting-a-security-vulnerabil ¦ + 3. [Incident response process](#incident-response-process) (+15 -0)"
+  },
+  {
+   "id": "c9",
+   "text": "JSON doc-model TypeDoc theme + generator ␟ files: M www/utils/packages/typedoc-generate-references/package.json, M www/utils/packages/typedoc-generate-references/src/commands/merge.ts, M www/utils/packages/typedoc-generate-references/src/constants/merger-custom-options/core-flows.ts, A www/utils/packages/typedoc-generate-references/src/constants/merger-json-options.ts, M www/utils/packages/typedoc-generate-references/src/constants/merger-options.ts, M www/utils/packages/typedoc-generate-references/src/index.ts, D www/utils/packages/typedoc-plugin-markdown-medusa/.gitignore, D www/utils/packages/typedoc-plugin-markdown-medusa/README.md, D www/utils/packages/typedoc-plugin-markdown-medusa/package.json, D www/utils/packages/typedoc-plugin-markdown-medusa/src/groups.ts, D www/utils/packages/typedoc-plugin-markdown-medusa/src/index.ts, D www/utils/packages/typedoc-plugin-markdown-medusa/src/options-reader.ts (+264 more) ␟ body: Add the JsonTheme (typedoc-plugin-medusa-theme, renamed from typedoc-plugin-markdown-medusa) emitting the DocPage/DocBlock JSON doc-model instead of MDX, reusin ␟ by: human ␟ labels: team: medusa ␟ issue: (none) ␟ diff: [typedoc-generate-references/package.json] + \"typedoc-plugin-medusa-theme\": \"*\", ¦ - \"typedoc-plugin-markdown-medusa\": \"*\", (+1 -1) ‖ [commands/merge.ts] + import mergerJsonOptions from \"../constants/merger-json-options.js\" ¦ + * Merges the per-reference TypeDoc JSON into the references doc-model ¦ + * (`DocPage` JSON) under `www/apps/resources/references`. MDX output has ¦ + * retired — the site renders the JSON doc-model directly. (+6 -3) ‖ [merger-custom-options/core-flows.ts] + showSourceCodeLink: true, (+1 -0)"
+  },
+  {
+   "id": "c10",
+   "text": "bump github/codeql-action from 4 to 4.37.3 ␟ files: M .github/workflows/codeql-analysis.yml ␟ body: Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4 to 4.37.3. - [Release notes](https://github.com/github/codeql-action/releases) - [C ␟ by: bot ␟ labels: triage:no, dependencies, github_actions, github actions ␟ issue: (none) ␟ diff: [workflows/codeql-analysis.yml] + uses: github/codeql-action/init@v4.37.3 ¦ + uses: github/codeql-action/autobuild@v4.37.3 ¦ + uses: github/codeql-action/analyze@v4.37.3 ¦ - uses: github/codeql-action/init@v4 (+3 -3)"
+  },
+  {
+   "id": "c11",
+   "text": "Try to reproduce automatic promotion adjustments being applied twice ␟ files: M integration-tests/http/__tests__/promotions/admin/promotions.spec.ts ␟ body: **What** Check that cart update will remove adjustment before creating a new one ␟ by: human ␟ labels: automerge, team: medusa ␟ issue: (none) ␟ diff: [admin/promotions.spec.ts] + jest.setTimeout(500000) ¦ + it(\"should add an automatic promotion and after cart update, should dele ¦ + const customer = ( ¦ + \"/admin/customers\", (+86 -1)"
+  },
+  {
+   "id": "c12",
+   "text": "add error locations to `no-const-assign` ␟ files: M tests/lib/rules/no-const-assign.js ␟ body: (none) ␟ by: human ␟ labels: accepted ␟ issue: (none) ␟ diff: [rules/no-const-assign.js] + endLine: 1, ¦ + endColumn: 15, ¦ + endLine: 1, ¦ + endColumn: 25, (+62 -0)"
+  },
+  {
+   "id": "c13",
+   "text": "Included githubactions in the dependabot config ␟ files: A .github/dependabot.yml ␟ body: This should help with keeping the GitHub actions updated on new releases. This will also help with keeping it secure. Dependabot helps in keeping the supply cha ␟ by: human ␟ labels: triage, archived due to age ␟ issue: (none) ␟ diff: [.github/dependabot.yml] + version: 2 ¦ + updates: ¦ + - package-ecosystem: \"github-actions\" ¦ + directory: \"/\" (+6 -0)"
+  },
+  {
+   "id": "c14",
+   "text": "update dependency @types/lodash to v4.14.182 ␟ files: M @commitlint/load/package.json, M yarn.lock ␟ body: (none) ␟ by: bot ␟ labels: (none) ␟ issue: (none) ␟ diff: [load/package.json] + \"@types/lodash\": \"4.14.182\", ¦ - \"@types/lodash\": \"4.14.181\", (+1 -1)"
+  },
+  {
+   "id": "c15",
+   "text": "Update translations from Crowdin ␟ files: M packages/excalidraw/locales/fa-IR.json, M packages/excalidraw/locales/id-ID.json, M packages/excalidraw/locales/it-IT.json, M packages/excalidraw/locales/percentages.json, M packages/excalidraw/locales/sl-SI.json, M packages/excalidraw/locales/sv-SE.json, M packages/excalidraw/locales/th-TH.json ␟ body: * New translations en.json (Italian) [ci skip] * New translations en.json (Persian) [ci skip] * New translations en.json (Swedish) [ci skip] * New translations  ␟ by: bot ␟ labels: s-editor ␟ issue: (none) ␟ diff: [locales/fa-IR.json] + \"signUp\": \"ثبت‌نام\", ¦ + \"signIn\": \"ورود\", ¦ + \"chartType_bar\": \"نمودار میله‌ای\", ¦ + \"chartType_line\": \"نمودار خطی\", (+35 -35) ‖ [locales/id-ID.json] + \"signUp\": \"Daftar\", ¦ + \"signIn\": \"Daftar\", ¦ + \"changeBackground\": \"Ubah warna latar\", ¦ + \"topPicksTip\": \"Tip: Seret warna apa saja ke 'pilihan utama' untuk menye (+5 -5) ‖ [locales/it-IT.json] + \"signUp\": \"Registrati\", ¦ + \"signIn\": \"Accedi\", ¦ - \"signUp\": \"\", ¦ - \"signIn\": \"\", (+2 -2)"
+  },
+  {
+   "id": "c16",
+   "text": "minimize the packages scope ␟ files: A .changeset/healthy-bananas-teach.md, M packages/inferencer/src/inferencers/antd/create.tsx, M packages/inferencer/src/inferencers/antd/edit.tsx, M packages/inferencer/src/inferencers/antd/list.tsx, M packages/inferencer/src/inferencers/antd/show.tsx, M packages/inferencer/src/inferencers/chakra-ui/create.tsx, M packages/inferencer/src/inferencers/chakra-ui/edit.tsx, M packages/inferencer/src/inferencers/chakra-ui/list.tsx, M packages/inferencer/src/inferencers/chakra-ui/show.tsx, M packages/inferencer/src/inferencers/headless/create.tsx, M packages/inferencer/src/inferencers/headless/edit.tsx, M packages/inferencer/src/inferencers/headless/list.tsx (+8 more) ␟ body: * minimize package scope * minimize package scope * minimize package scope * minimize package scope * remove unused import * minimize package scope * add change ␟ by: human ␟ labels: (none) ␟ issue: [BUG] refine-nextjs template can't deploy to vercel ␟ diff: [.changeset/healthy-bananas-teach.md] + \"@refinedev/inferencer\": patch ¦ + minimized the packages scope (+2 -0) ‖ [antd/create.tsx] + import { Create, useForm, useSelect, getValueFromEvent } from \"@refinede ¦ + import { Form, Input, Select, Upload, Checkbox, DatePicker } from \"antd\" ¦ + \"@refinedev/antd\", ¦ + \"RefineAntd\", (+8 -4) ‖ [antd/edit.tsx] + import { Edit, useForm, useSelect, getValueFromEvent } from \"@refinedev/ ¦ + import { Form, Input, Select, Upload, Checkbox, DatePicker } from \"antd\" ¦ + \"@refinedev/a"
+  },
+  {
+   "id": "c17",
+   "text": "retry maestro tests ␟ files: A example/e2e/launch.yml, M example/e2e/maestro/auth-flow.yml, M example/e2e/maestro/bottom-tabs.yml, M example/e2e/maestro/drawer-view.yml, M example/e2e/maestro/dynamic-tabs.yml, M example/e2e/maestro/full-history-tabs.yml, M example/e2e/maestro/link-component.yml, M example/e2e/maestro/master-detail.yml, M example/e2e/maestro/material-top-tabs.yml, M example/e2e/maestro/mixed-header-mode.yml, M example/e2e/maestro/mixed-native-stack.yml, M example/e2e/maestro/mixed-stack.yml (+15 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [e2e/launch.yml] + appId: ${APP_ID} ¦ + - stopApp ¦ + - retry: ¦ + maxRetries: 3 (+10 -0) ‖ [maestro/auth-flow.yml] + - runFlow: ¦ + file: ../launch.yml ¦ + env: ¦ + LINK: auth-flow (+5 -6) ‖ [maestro/bottom-tabs.yml] + - runFlow: ¦ + file: ../launch.yml ¦ + env: ¦ + LINK: bottom-tabs (+5 -6)"
+  },
+  {
+   "id": "c18",
+   "text": "yoda left string fix for exceptRange (fixes #12883) ␟ files: M lib/rules/yoda.js, M tests/lib/rules/yoda.js ␟ body: * yoda left string fix for exceptRange * aded string check for isOutsideTest yoda * removed inconsistency btn never and always * fixed false negatives * fixed f ␟ by: human ␟ labels: bug, rule, accepted, archived due to age ␟ issue: yoda rule exceptRange false positives ␟ diff: [rules/yoda.js] + return /^(==|===|!=|!==|<|>|<=|>=)$/u.test(operator); ¦ + return /^(==|===)$/u.test(operator); ¦ + node.type === \"UnaryExpression\" && ¦ + astUtils.isNumericLiteral(node.argument) (+77 -46) ‖ [rules/yoda.js] + { code: 'if (value === \"red\") {}', options: [\"never\"] }, ¦ + code: \"if (value === `red`) {}\", ¦ + code: \"if (`red` === `red`) {}\", ¦ + code: \"if (`${foo}` === `red`) {}\", (+142 -34)"
+  },
+  {
+   "id": "c19",
+   "text": "skip option work on scalar-only variant updates ␟ files: A .changeset/product-variant-update-skip-options-reconcile.md, M packages/modules/product/integration-tests/__tests__/product-module-service/product-variants.spec.ts, M packages/modules/product/src/services/product-module-service.ts ␟ body: ## What `ProductModuleService.updateVariants_` (used by `updateProductVariants` / `upsertProductVariants`) unconditionally: 1. loads **every** variant of the af ␟ by: human ␟ labels: automerge ␟ issue: (none) ␟ diff: [.changeset/product-variant-update-skip-options-reconcile.md] + \"@medusajs/product\": patch ¦ + skip option resolution/validation/reconcile on scalar-only variant updat ¦ + `updateVariants_` loaded every variant of the product (with options) and ¦ + option-uniqueness validation + relation reconcile on every update, even  (+8 -0) ‖ [product-module-service/product-variants.spec.ts] + it(\"should update scalar fields without altering the variant's options\", ¦ + // A scalar-only update (no `options` in the payload) skips"
+  },
+  {
+   "id": "c20",
+   "text": "build against multiple ts versions ␟ files: A .eslintignore, M .github/workflows/ci.yml, M native/package.json, M node/package.json, M package.json, A test/typings/index.test-d.ts, M test/typings/set.test-d.ts, M test/typings/tsconfig.json ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [.eslintignore] + test/typings (+1 -0) ‖ [workflows/ci.yml] + # Builds the library and persists it as an artifact. ¦ + # Later jobs can then reuse that build artifact, skipping ¦ + # the build step. ¦ + node-version: 16 (+31 -2) ‖ [native/package.json] + \"main\": \"./lib/index.js\", ¦ - \"main\": \"lib\", (+1 -1)"
+  },
+  {
+   "id": "c21",
+   "text": "add `TypedDocumentNode` inference tests ␟ files: M package.json, M pnpm-lock.yaml, A test/typings/graphql-typed-document.test-d.ts ␟ body: (none) ␟ by: human ␟ labels: api:graphql ␟ issue: Improve GraphQL TypedDocumentNode usage in the new MSW.js version ␟ diff: [package.json] + \"@graphql-typed-document-node/core\": \"^3.2.0\", (+1 -0) ‖ [typings/graphql-typed-document.test-d.ts] + import { graphql, HttpResponse } from 'msw' ¦ + import { TypedDocumentNode } from '@graphql-typed-document-node/core' ¦ + const GetUserQuery = {} as TypedDocumentNode< ¦ + user: { (+23 -0)"
+  },
+  {
+   "id": "c22",
+   "text": "redirect the bare docs.excalidraw.com root too ␟ files: M dev-docs/vercel.json ␟ body: Vercel compiles redirect sources with strict path-to-regexp, so \"/:path*\" matches \"/foo\" but not \"/\". The root kept serving the old Docusaurus page. \"/(.*)\" mat ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [dev-docs/vercel.json] + \"source\": \"/(.*)\", ¦ - \"source\": \"/:path*\", (+1 -1)"
+  },
+  {
+   "id": "c23",
+   "text": "fix documentation issues in triage inbox ␟ files: M www/apps/cloud/app/deployments/troubleshooting/page.mdx ␟ body: * fix documentation issues from triage inbox * Revise database connection troubleshooting instructions Updated troubleshooting guidance for database connection  ␟ by: human ␟ labels: team: medusa ␟ issue: (none) ␟ diff: [troubleshooting/page.mdx] + ## Custom start Script Not Executed on Cloud ¦ + Cloud starts your Medusa application by invoking `medusa start` directly ¦ + ### Use Loaders for Custom Initialization ¦ + To run custom initialization logic when your Medusa application starts o (+17 -0)"
+  },
+  {
+   "id": "c24",
+   "text": "add unit tests for BinaryHeap ␟ files: A packages/common/tests/binary-heap.test.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [tests/binary-heap.test.ts] + import { BinaryHeap } from \"../src/binary-heap\"; ¦ + describe(\"BinaryHeap\", () => { ¦ + const numberHeap = () => new BinaryHeap<number>((n) => n); ¦ + const drain = (heap: BinaryHeap<number>) => { (+69 -0)"
+  },
+  {
+   "id": "c25",
+   "text": "perf issue when ungrouping elements within frame ␟ files: M src/actions/actionGroup.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [actions/actionGroup.tsx] + import { ExcalidrawElement, ExcalidrawTextElement } from \"../element/typ ¦ + getFrameElements, ¦ + const selectedElementFrameIds = new Set( ¦ + selectedElements (+8 -10)"
+  },
+  {
+   "id": "c26",
+   "text": "[no-unused-vars] report if var used only in typeof ␟ files: M packages/eslint-plugin/src/rules/no-shadow.ts, M packages/eslint-plugin/src/rules/no-unused-vars.ts, M packages/eslint-plugin/src/rules/no-use-before-define.ts, M packages/eslint-plugin/src/util/collectUnusedVariables.ts, A packages/eslint-plugin/src/util/isTypeImport.ts, A packages/eslint-plugin/src/util/referenceContainsTypeQuery.ts, M packages/eslint-plugin/tests/rules/no-unused-vars/no-unused-vars.test.ts, M packages/utils/src/ts-eslint/Linter.ts, M packages/utils/src/ts-eslint/RuleTester.ts, M packages/utils/src/ts-eslint/SourceCode.ts, M packages/utils/src/ts-eslint/eslint/FlatESLint.ts, M packages/utils/src/ts-eslint/eslint/LegacyESLint.ts ␟ body: (none) ␟ by: human ␟ labels: 1 approval ␟ issue: [no-unused-vars] report when runtime var is only used within a type (`type MyType = typeof varName`) ␟ diff: [rules/no-shadow.ts] + import { isTypeImport } from '../util/isTypeImport'; ¦ - import type { ¦ - Definition, ¦ - ImportBindingDefinition, (+1 -12) ‖ [rules/no-unused-vars.ts] + import { referenceContainsTypeQuery } from '../util/referenceContainsTyp ¦ + export type MessageIds = 'unusedVar' | 'usedIgnoredVar' | 'usedOnlyAsTyp ¦ + usedOnlyAsType: ¦ + \"'{{varName}}' is {{action}} but only used as a type{{additional}}.\", (+8 -2) ‖ [rules/no-use-before-define.ts] + import { referenceContainsTypeQuery } from '../util/re"
+  },
+  {
+   "id": "c27",
+   "text": "add workspace dependency build requirements to README ␟ files: M packages/hoppscotch-cli/README.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [hoppscotch-cli/README.md] + 3. Build required workspace dependencies (if needed): ¦ + # These auto-build via postinstall hooks during 'pnpm install' ¦ + # Rebuild manually only when you make changes to these packages: ¦ + pnpm --filter @hoppscotch/data run build (+17 -5)"
+  },
+  {
+   "id": "c28",
+   "text": "allow typescript playground links for repro ␟ files: M .github/ISSUE_TEMPLATE/bug-report-version-4.yml, M .github/ISSUE_TEMPLATE/bug-report.yml, M .github/workflows/check-repro.yml ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [ISSUE_TEMPLATE/bug-report-version-4.yml] + Before you proceed: ¦ + - Make sure you are on latest versions of React Navigation packages and  ¦ + - [Snack](https://snack.expo.dev) is the easiest way to share a repro. ¦ + - If you can't reproduce the bug on Snack, provide a link to a GitHub re (+6 -4) ‖ [ISSUE_TEMPLATE/bug-report.yml] + Before you proceed: ¦ + - Make sure you are on latest versions of React Navigation packages and  ¦ + - [Snack](https://snack.expo.dev) is the easiest way to share a repro. ¦ + - If yo"
+  },
+  {
+   "id": "c29",
+   "text": "simplify material symbol module ␟ files: M packages/native/android/build.gradle, D packages/native/android/gradle.properties, M packages/native/android/src/main/java/org/reactnavigation/MaterialSymbolModule.kt, M packages/native/package.json ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [android/build.gradle] + ext.ReactNavigation = [ ¦ + kotlinVersion: \"2.0.21\", ¦ + minSdkVersion: 24, ¦ + compileSdkVersion: 36, (+12 -7) ‖ [android/gradle.properties] - ReactNavigation_kotlinVersion=2.0.21 ¦ - ReactNavigation_minSdkVersion=24 ¦ - ReactNavigation_targetSdkVersion=34 ¦ - ReactNavigation_compileSdkVersion=35 (+0 -5) ‖ [reactnavigation/MaterialSymbolModule.kt] + val y = (scaledSize - (fontMetrics.descent - fontMetrics.ascent)) / 2f - ¦ + return cacheFile.toUri().toString() ¦ - import java.util.concurre"
+  },
+  {
+   "id": "c30",
+   "text": "use native Array.isArray instead of lodash/isArray ␟ files: M @commitlint/parse/src/index.ts, M @commitlint/resolve-extends/src/index.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/index.ts] + if (Array.isArray(objValue)) return srcValue; ¦ - import isArray from 'lodash/isArray'; ¦ - if (isArray(objValue)) return srcValue; (+1 -2) ‖ [src/index.ts] + if (Array.isArray(objValue)) { ¦ - import isArray from 'lodash/isArray'; ¦ - if (isArray(objValue)) { (+1 -2)"
+  },
+  {
+   "id": "c31",
+   "text": "update maestro version and runner for stability ␟ files: M .github/workflows/e2e-ios.yml, M scripts/maestro.ts ␟ body: (none) ␟ by: human ␟ labels: first pull request ␟ issue: (none) ␟ diff: [workflows/e2e-ios.yml] + runs-on: macos-26 ¦ + MAESTRO_VERSION: 2.2.0 ¦ + xcrun simctl spawn booted log stream --style syslog > ~/maestro-simulato ¦ + - name: Store device logs (+14 -2) ‖ [scripts/maestro.ts] + process.stdout.write(`Running Maestro with args: ${args.join(' ')}\\n`); (+1 -0)"
+  },
+  {
+   "id": "c32",
+   "text": "accept absolute path in extends ␟ files: M @commitlint/resolve-extends/src/index.test.ts, M @commitlint/resolve-extends/src/index.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/index.test.ts] + test('ignores prefix for absolute extends', () => { ¦ + const absolutePath = require.resolve('@commitlint/config-angular'); ¦ + const input = {extends: [absolutePath]}; ¦ + require: jest.fn(() => ({})) (+11 -0) ‖ [src/index.ts] + const absolute = path.isAbsolute(raw); ¦ + return relative || absolute ? raw : [prefix, raw].filter(String).join('- ¦ - return relative ? raw : [prefix, raw].filter(String).join('-'); (+2 -1)"
+  },
+  {
+   "id": "c33",
+   "text": "add docker-compose to run prometheus for the experimental example ␟ files: M experimental/examples/prometheus/README.md, A experimental/examples/prometheus/docker-compose.yaml, A experimental/examples/prometheus/prometheus.docker.yml ␟ body: (none) ␟ by: human ␟ labels: document, Skip Changelog ␟ issue: (none) ␟ diff: [prometheus/README.md] + If you are using the default configurations, the metrics should be avail ¦ + ## Run Prometheus ¦ + ### With docker ¦ + # from this directory (+7 -2) ‖ [prometheus/docker-compose.yaml] + version: '3.7' ¦ + services: ¦ + prometheus: ¦ + image: prom/prometheus:v2.47.2 (+11 -0) ‖ [prometheus/prometheus.docker.yml] + global: ¦ + scrape_interval: 15s # Default is every 1 minute. ¦ + scrape_configs: ¦ + - job_name: 'opentelemetry' (+8 -0)"
+  },
+  {
+   "id": "c34",
+   "text": "Update the `excalidraw-app` source-code link in README.md ␟ files: M README.md ␟ body: Update the `excalidraw-app` source-code link in README.md ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [README.md] + The app hosted at [excalidraw.com](https://excalidraw.com) is a minimal  ¦ - The app hosted at [excalidraw.com](https://excalidraw.com) is a minimal  (+1 -1)"
+  },
+  {
+   "id": "c35",
+   "text": "package.json update for eslint-config-eslint release ␟ files: M packages/eslint-config-eslint/package.json ␟ body: (none) ␟ by: bot ␟ labels: (none) ␟ issue: (none) ␟ diff: [eslint-config-eslint/package.json] + \"version\": \"6.0.0\", ¦ - \"version\": \"5.0.1\", (+1 -1)"
+  },
+  {
+   "id": "c36",
+   "text": "migrate ava tests to jest ␟ files: M @commitlint/prompt-cli/cli.test.js, M @commitlint/prompt-cli/package.json, M jest.config.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [prompt-cli/cli.test.js] + const bin = require.resolve('./cli.js'); ¦ + test('should print warning if stage is empty', async () => { ¦ + expect(actual.stdout).toContain('Nothing to commit.'); ¦ + expect(actual.stderr).toBe(''); (+4 -5) ‖ [prompt-cli/package.json] + \"pkg\": \"pkg-check --skip-main\" ¦ + \"execa\": \"0.11.0\" ¦ - \"pkg\": \"pkg-check --skip-main\", ¦ - \"test\": \"ava -c 4 --verbose\" (+2 -4) ‖ [jest.config.js] + '**/@commitlint/cli/src/*.test.js?(x)', ¦ + '**/@commitlint/prompt-cli/*.test.js?(x)' ¦ - '**/@commitli"
+  },
+  {
+   "id": "c37",
+   "text": "bump mocha from 6.0.2 to 6.1.1 ␟ files: M package.json, M yarn.lock ␟ body: Bumps [mocha](https://github.com/mochajs/mocha) from 6.0.2 to 6.1.1. - [Release notes](https://github.com/mochajs/mocha/releases) - [Changelog](https://github.c ␟ by: bot ␟ labels: (none) ␟ issue: (none) ␟ diff: [package.json] + \"mocha\": \"^6.1.1\", ¦ - \"mocha\": \"^6.0.0\", (+1 -1)"
+  },
+  {
+   "id": "c38",
+   "text": "snapshot codeframe of Babel parse error ␟ files: M packages/ast-spec/package.json, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/_error_/export-missing-name/snapshots/2-Babel-Error.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/_error_/implements-non-identifier/snapshots/2-Babel-Error.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/_error_/missing-body/snapshots/2-Babel-Error.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/_error_/missing-extends-type-param/snapshots/2-Babel-Error.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/_error_/missing-type-param/snapshots/2-Babel-Error.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/_error_/non-identifier-name/snapshots/2-Babel-Error.shot, M packages/ast-spec/src/declaration/ClassDeclaration/fixtures/_error_/non-identifier-type-param/snapshots/2-Babel-Error.shot, M packages/ast-spec/src/declaration/ExportAllDeclaration/fixtures/_error_/missing-source/snapshots/2-Babel-Error.shot, M packages/ast-spec/src/declaration/ExportAllDeclaration/fixtures/_error_/non-string-source/snapshots/2-Babel-Error.shot, M packages/ast-spec/src/declaration/ExportDefaultDeclaration/fixtures/_error_/enum/snapshots/2-Babel-Error.shot, M packages/ast-spec/src/declaration/ExportDefaultDeclaration/fixtures/_error_/namespace/snapshots/2-Babel-Error.shot (+224 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [ast-spec/package.json] + \"@babel/parser\": \"^7.24.1\", (+1 -0) ‖ [snapshots/2-Babel-Error.shot] + BabelError ¦ + > 1 | export class { } ¦ + | ^ A class name is required. (1:13) ¦ - SyntaxError: A class name is required. (1:13) (+3 -1) ‖ [snapshots/2-Babel-Error.shot] + BabelError ¦ + > 1 | class Foo implements 'thing' {} ¦ + | ^ Unexpected token (1:21) ¦ - SyntaxError: Unexpected token (1:21) (+3 -1)"
+  },
+  {
+   "id": "c39",
+   "text": "use `node:` prefix to bypass require.cache call for builtins ␟ files: M @alias/commitlint/cli.test.js, M @commitlint/cli/index.cjs, M @commitlint/cli/src/cli.test.ts, M @commitlint/cli/src/cli.ts, M @commitlint/config-conventional/src/index.test.ts, M @commitlint/config-lerna-scopes/index.js, M @commitlint/config-lerna-scopes/index.test.js, M @commitlint/config-nx-scopes/index.test.js, M @commitlint/config-patternplate/index.js, M @commitlint/config-pnpm-scopes/index.js, M @commitlint/config-pnpm-scopes/index.test.js, M @commitlint/config-rush-scopes/index.js (+28 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [commitlint/cli.test.js] + import {createRequire} from 'node:module'; ¦ + import path from 'node:path'; ¦ + import {fileURLToPath} from 'node:url'; ¦ - import {createRequire} from 'module'; (+3 -3) ‖ [cli/index.cjs] + const path = require('node:path'); ¦ - const path = require('path'); (+1 -1) ‖ [src/cli.test.ts] + import {createRequire} from 'node:module'; ¦ + import path from 'node:path'; ¦ + import {fileURLToPath} from 'node:url'; ¦ - import {createRequire} from 'module'; (+3 -3)"
+  },
+  {
+   "id": "c40",
+   "text": "remove stale workflow ␟ files: D .github/workflows/ui.yml ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/ui.yml] - name: Deploy to Netlify (ui) ¦ - push: ¦ - branches: [main] ¦ - # run this workflow only if an update is made to the ui package (+0 -34)"
+  },
+  {
+   "id": "c41",
+   "text": "add tests for `useLinkTo` ␟ files: A packages/native/src/__tests__/useLinkTo.test.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [__tests__/useLinkTo.test.tsx] + import { expect, jest, test } from '@jest/globals'; ¦ + import { ¦ + createNavigationContainerRef, ¦ + type ParamListBase, (+50 -0)"
+  },
+  {
+   "id": "c42",
+   "text": "add native container with back button integration ␟ files: M .eslintrc.json, M packages/core/src/NavigationContainer.tsx, M packages/core/src/useDescriptors.tsx, M packages/core/src/useNavigationBuilder.tsx, M packages/core/src/useNavigationHelpers.tsx, M packages/example/metro.config.js, M packages/example/package.json, M packages/example/src/index.tsx, A packages/native/package.json, A packages/native/src/index.tsx, A packages/native/src/useBackButton.tsx, A packages/native/src/useNativeIntegration.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [.eslintrc.json] + \"@navigation-ex/native\", (+1 -0) ‖ [src/NavigationContainer.tsx] + const canGoBack = () => { ¦ + const { result, handled } = listeners[0](navigation => ¦ + navigation.canGoBack() ¦ + if (handled) { (+8 -0)"
+  },
+  {
+   "id": "c43",
+   "text": "clean up extra backticks ␟ files: M packages/publisher/github/README.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: (none)"
+  },
+  {
+   "id": "c44",
+   "text": "make upsert with replace more efficient ␟ files: A .changeset/rude-camels-own.md, M package.json, M packages/core/utils/src/dal/mikro-orm/integration-tests/__tests__/mikro-orm-repository.spec.ts, M packages/core/utils/src/dal/mikro-orm/mikro-orm-create-connection.ts, M packages/core/utils/src/dal/mikro-orm/mikro-orm-repository.ts, M packages/core/utils/src/dml/integration-tests/__tests__/entity.spec.ts, M packages/deps/package.json, M packages/modules/order/src/services/order-module-service.ts, M yarn.lock ␟ body: PARTIALLY RESOLVES CORE-1156 **What** Improve upsertWithReplace to batch as much as possible what can be batched. Performance of this method will be much greate ␟ by: human ␟ labels: automerge, team: medusa ␟ issue: (none) ␟ diff: [.changeset/rude-camels-own.md] + \"@medusajs/utils\": patch ¦ + \"@medusajs/deps\": patch ¦ + \"@medusajs/order\": patch ¦ + make upsert with replace more efficient (+4 -0) ‖ [package.json] + \"integration:packages:fast\": \"turbo run integration --concurrency=2 --no ¦ - \"integration:packages:fast\": \"turbo run integration --concurrency=2 --no (+1 -1) ‖ [__tests__/mikro-orm-repository.spec.ts] + @OneToMany(() => Entity4, (entity4) => entity4.entity3) ¦ + entity4 = new Collection<Entity4>(this) ¦ + @ManyToMany(() => Entity5,"
+  },
+  {
+   "id": "c45",
+   "text": "update typescript-eslint monorepo to v5 ␟ files: M package.json ␟ body: (none) ␟ by: bot ␟ labels: dependencies ␟ issue: (none) ␟ diff: [package.json] + \"@typescript-eslint/eslint-plugin\": \"5.0.0\", ¦ + \"@typescript-eslint/parser\": \"5.0.0\", ¦ - \"@typescript-eslint/eslint-plugin\": \"4.29.3\", ¦ - \"@typescript-eslint/parser\": \"4.29.3\", (+2 -2)"
+  },
+  {
+   "id": "c46",
+   "text": "package env vars ␟ files: M packages/excalidraw/env.cjs, M packages/excalidraw/fonts/ExcalidrawFontFace.ts, M scripts/buildPackage.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [excalidraw/env.cjs] + env[key] = value; ¦ + envVars.VITE_PKG_NAME = pkg.name; ¦ + envVars.VITE_PKG_VERSION = pkg.version; ¦ + envVars.VITE_IS_EXCALIDRAW_NPM_PACKAGE = true; (+4 -4) ‖ [fonts/ExcalidrawFontFace.ts] + ? `${import.meta.env.VITE_PKG_NAME}@${import.meta.env.VITE_PKG_VERSION}` ¦ - ? `${import.meta.env.VITE_PKG_NAME}@${import.meta.env.PKG_VERSION}` // s (+1 -1) ‖ [scripts/buildPackage.js] + const { parseEnvVariables } = require(\"../packages/excalidraw/env.cjs\"); ¦ + const ENV_VARS = { ¦ + development: { ¦"
+  },
+  {
+   "id": "c47",
+   "text": "next version packages ␟ files: D .changeset/clever-flowers-approve.md, A _changeset/README.md, A _changeset/clever-flowers-approve.md, A _changeset/config.json, M examples/ably/package.json, M examples/accessControl/casbin/package.json, M examples/accessControl/cerbos/package.json, M examples/antdAuditLog/package.json, M examples/authProvider/auth0/package.json, M examples/authProvider/googleLogin/package.json, M examples/authProvider/otpLogin/package.json, M examples/authentication/antd/package.json (+73 more) ␟ body: (none) ␟ by: bot ␟ labels: (none) ␟ issue: (none) ␟ diff: [.changeset/clever-flowers-approve.md] - \"@pankod/refine-antd\": minor ¦ - Support Date Picker component when using with Filter Dropdown (+0 -2) ‖ [_changeset/README.md] + # Changesets ¦ + Hello and welcome! This folder has been automatically generated by `@cha ¦ + with multi-package repos, or single-package repos to help you version an ¦ + find the full documentation for it [in our repository](https://github.co (+6 -0) ‖ [_changeset/clever-flowers-approve.md] + \"@pankod/refine-antd\": minor ¦ + Support Date Picker c"
+  },
+  {
+   "id": "c48",
+   "text": "register the tracer provider directly ␟ files: M api/CHANGELOG.md, M api/src/api/trace.ts, M api/test/common/api/api.test.ts, M experimental/packages/opentelemetry-sdk-node/test/start.test.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: [api] consider changing setGlobalTracerProvider to register the *provider* rather than the *proxy* ␟ diff: [api/CHANGELOG.md] + * register the tracer provider directly to avoid forwarding tracer looku (+1 -0) ‖ [api/trace.ts] + const success = registerGlobal(API_NAME, provider, DiagAPI.instance()); ¦ - const success = registerGlobal( ¦ - API_NAME, ¦ - this._proxyTracerProvider, (+1 -4) ‖ [api/api.test.ts] + it('should return the registered tracer provider directly', function ()  ¦ + const provider = new TestTracerProvider(); ¦ + assert.strictEqual(api.trace.setGlobalTracerProvider(provider), true); ¦ + assert.strictEqua"
+  },
+  {
+   "id": "c49",
+   "text": "add strict mode (#3384) ␟ files: A @commitlint/cli/fixtures/warning/commitlint.config.js, M @commitlint/cli/src/cli-error.ts, M @commitlint/cli/src/cli.test.ts, M @commitlint/cli/src/cli.ts, M @commitlint/cli/src/types.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [warning/commitlint.config.js] + module.exports = { ¦ + rules: { ¦ + 'type-enum': [2, 'always', ['feat']], ¦ + 'subject-max-length': [1, 'always', 4] (+4 -0) ‖ [src/cli-error.ts] + public error_code: number; ¦ + constructor(message: string, type: string, error_code = 1) { ¦ + this.error_code = error_code; ¦ - constructor(message: string, type: string) { (+3 -1) ‖ [src/cli.test.ts] + test('strict: should exit with 3 on error', async () => { ¦ + const cwd = await gitBootstrap('fixtures/warning'); ¦ + const actual = a"
+  },
+  {
+   "id": "c50",
+   "text": "load typescript configs with jiti directly ␟ files: M @commitlint/load/package.json, A @commitlint/load/src/dependencies.test.ts, M @commitlint/load/src/utils/load-config.ts, M pnpm-lock.yaml ␟ body: * assert no dependency requires typescript as a peer Failing cosmiconfig-typescript-loader declares typescript and @types/node as required peers, so npm and pnp ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [load/package.json] + \"jiti\": \"^2.6.1\", ¦ - \"cosmiconfig-typescript-loader\": \"^6.1.0\", (+1 -1) ‖ [src/dependencies.test.ts] + import { test, expect } from \"vitest\"; ¦ + import { readFileSync } from \"node:fs\"; ¦ + import path from \"node:path\"; ¦ + import { fileURLToPath } from \"node:url\"; (+21 -0) ‖ [utils/load-config.ts] + import { createJiti, type Jiti } from \"jiti\"; ¦ + let jiti: Jiti | undefined; ¦ + const tsLoader: Loader = async (filepath) => { ¦ + jiti ??= createJiti(\"\", { interopDefault: true }); (+11 -6)"
+  },
+  {
+   "id": "c51",
+   "text": "make all process.exit and console calls respect the interactive setting ␟ files: M src/api/import.js, M src/api/install.js, M src/api/make.js, M src/publishers/github.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [api/import.js] + throw `We couldn't find a project in: ${dir}`; ¦ + if (interactive) console.warn('It looks like this project is already con ¦ + process.exit(0); ¦ + if (interactive) console.info('NOTE: You might be able to remove your `. (+5 -5) ‖ [api/install.js] + if (interactive) console.info(`Found latest release${prerelease ? ' (inc ¦ - console.info(`Found latest release${prerelease ? ' (including prerelease (+1 -1) ‖ [api/make.js] + throw 'You can not \"make\" for a platform other than your systems platfor ¦ "
+  },
+  {
+   "id": "c52",
+   "text": "add wrappers for console.info and console.warn ␟ files: M src/api/import.js, M src/api/install.js, M src/api/make.js, A src/util/messages.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [api/import.js] + import { info, warn } from '../util/messages'; ¦ + warn(interactive, 'It looks like this project is already configured for  ¦ + info(interactive, 'NOTE: You might be able to remove your `.compilerc` f ¦ + info(interactive, ` (+4 -4) ‖ [api/install.js] + import { info } from '../util/messages'; ¦ + info(interactive, `Found latest release${prerelease ? ' (including prere ¦ - if (interactive) console.info(`Found latest release${prerelease ? ' (inc (+2 -1) ‖ [api/make.js] + import { info, warn } from "
+  },
+  {
+   "id": "c53",
+   "text": "Use `node:` protocol for built-in Node.js modules ␟ files: M .eslintrc.js, M Makefile.js, M bin/eslint.js, M docs/.eleventy.js, M docs/src/_data/site.js, M docs/tools/validate-links.js, M eslint.config.js, M lib/cli-engine/cli-engine.js, M lib/cli-engine/file-enumerator.js, M lib/cli-engine/lint-result-cache.js, M lib/cli-engine/load-rules.js, M lib/cli.js (+45 more) ␟ body: (none) ␟ by: human ␟ labels: cli, core, accepted, archived due to age ␟ issue: (none) ␟ diff: [.eslintrc.js] + const path = require(\"node:path\"); ¦ - const path = require(\"path\"); (+1 -1) ‖ [Makefile.js] + fs = require(\"node:fs\"), ¦ + os = require(\"node:os\"), ¦ + path = require(\"node:path\"), ¦ + const { execFileSync } = require(\"node:child_process\"); (+4 -4) ‖ [bin/eslint.js] + const util = require(\"node:util\"); ¦ - const util = require(\"util\"); (+1 -1)"
+  },
+  {
+   "id": "c54",
+   "text": "add publishConfig.access = 'public' to rule-tester/package.json ␟ files: M packages/rule-tester/package.json ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [rule-tester/package.json] + \"publishConfig\": { ¦ + \"access\": \"public\" (+2 -0)"
+  },
+  {
+   "id": "c55",
+   "text": "add splice post ␟ files: A documentation/blog/2023-10-20-js-splice.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [blog/2023-10-20-js-splice.md] + title: How to Use JavaScript Array Splice ¦ + description: This post is about various uses of the splice() method in J ¦ + slug: javascript-splice-method ¦ + authors: abdullah_numan (+256 -0)"
+  },
+  {
+   "id": "c56",
+   "text": "improve autofix for the `prefer-const` rule ␟ files: M lib/rules/prefer-const.js, M tests/lib/rules/prefer-const.js ␟ body: * avoid incorrect autofix in the `prefer-const` rule * add more test cases * add more cases * improve autofix and add more cases ␟ by: human ␟ labels: bug, accepted, archived due to age ␟ issue: Bug: Error fixing let to const. ␟ diff: [rules/prefer-const.js] + let totalDeclarationsCount = 0; ¦ + varDeclParent.declarations.forEach(declaration => { ¦ + if (declaration.id.type === \"ObjectPattern\") { ¦ + totalDeclarationsCount += declaration.id.properties.length; (+9 -1) ‖ [rules/prefer-const.js] + // https://github.com/eslint/eslint/issues/16266 ¦ + code: ` ¦ + let { itemId, list } = {}, ¦ + obj = [], (+53 -0)"
+  },
+  {
+   "id": "c57",
+   "text": "format documentation markdown files ␟ files: M .prettierignore, M documentation/blog/2021-10-6-migrating-react-admin-application-to-refine.md, M documentation/blog/2021-11-12-issue-tracker-refine.md, M documentation/blog/2021-11-26-refine-vs-react-admin.md, M documentation/blog/2021-11-29-refine-vs-admin-bro.md, M documentation/blog/2021-12-22-base64-upload.md, M documentation/blog/2022-01-18-csv-import.md, M documentation/blog/2022-02-21-react-antd-admin.md, M documentation/blog/2022-02-22-refine-invoice-generator.md, M documentation/blog/2022-03-01-refine-invoice-generator-p2.md, M documentation/blog/2022-03-22-refine-with-react95.md, M documentation/blog/2022-03-29-react-hook-form-upload.md (+375 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [.prettierignore] + *.jsx ¦ + *.tsx (+2 -0) ‖ [blog/2021-10-6-migrating-react-admin-application-to-refine.md] + List as ReactAdminList, ¦ + Datagrid, ¦ + TextField, ¦ + } from \"react-admin\"; (+55 -9) ‖ [blog/2021-11-12-issue-tracker-refine.md] + AntdLayout, ¦ + Typography, ¦ + Form, ¦ + Input, (+107 -22)"
+  },
+  {
+   "id": "c58",
+   "text": "revamp environments ui ␟ files: M assets/scss/themes.scss, M components/button/Secondary.vue, M components/environments/Environment.vue, M components/environments/index.vue, M components/history/rest/Card.vue ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [scss/themes.scss] + --secondary-color: theme(\"colors.gray.500\"); ¦ + --secondary-dark-color: theme(\"colors.gray.600\"); ¦ - --secondary-color: theme(\"colors.gray.600\"); ¦ - --secondary-dark-color: theme(\"colors.gray.700\"); (+2 -2) ‖ [button/Secondary.vue] + : 'text-secondary hover:text-secondaryDark focus:text-secondaryDark', ¦ - : 'text-secondaryLight hover:text-secondary focus:text-secondary', (+1 -1) ‖ [environments/Environment.vue] + <div class=\"flex items-center group\"> ¦ + <span ¦ + class=\" ¦ + flex (+28 -9)"
+  },
+  {
+   "id": "c59",
+   "text": "optionally capture active context for sync instruments ␟ files: M CHANGELOG.md, M packages/sdk-metrics/src/Instruments.ts, M packages/sdk-metrics/src/state/AsyncMetricStorage.ts, M packages/sdk-metrics/src/state/DeltaMetricProcessor.ts, M packages/sdk-metrics/src/state/MeterSharedState.ts, M packages/sdk-metrics/src/state/MultiWritableMetricStorage.ts, M packages/sdk-metrics/src/state/SyncMetricStorage.ts, M packages/sdk-metrics/src/state/WritableMetricStorage.ts, M packages/sdk-metrics/test/performance/benchmark/counter-add.js, M packages/sdk-metrics/test/state/DeltaMetricProcessor.test.ts, M packages/sdk-metrics/test/state/MultiWritableMetricStorage.test.ts, M packages/sdk-metrics/test/state/SyncMetricStorage.test.ts (+1 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [CHANGELOG.md] + * optionally capture active context for sync instruments [#6848](https:/ (+1 -0) ‖ [src/Instruments.ts] + import { diag, ValueType } from '@opentelemetry/api'; ¦ + context?: Context ¦ - import { context as contextApi, diag, ValueType } from '@opentelemetry/a ¦ - context: Context = contextApi.active() (+2 -2) ‖ [state/AsyncMetricStorage.ts] + private _attributesProcessor?: IAttributesProcessor; ¦ + attributesProcessor: IAttributesProcessor | undefined, ¦ + if (this._attributesProcessor === undefined"
+  },
+  {
+   "id": "c60",
+   "text": "update start-server-and-test, update e2e tests, change build test command at ci ␟ files: M .gitignore, M .travis.yml, M package-lock.json, M package.json, M tests/e2e/integration/app.starter.spec.js, M tests/e2e/integration/feature.url-queries.spec.js, A tests/e2e/integration/proxy.spec.js, M tests/e2e/support/commands.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [.gitignore] + # Tests screenshots ¦ + tests/*/screenshots ¦ + # Tests videos ¦ + tests/*/videos (+4 -0) ‖ [.travis.yml] + - \"npm run build\" # use nuxt build and start to run tests (+1 -0) ‖ [package.json] + \"dev:e2e\": \"server-test dev :3000 e2e:open\", ¦ + \"test\": \"start-server-and-test start http-get://localhost:3000 e2e\" ¦ + \"start-server-and-test\": \"^1.10.8\" ¦ - \"dev:e2e\": \"start-server-and-test dev http://localhost:3000 e2e:open\", (+3 -3)"
+  },
+  {
+   "id": "c61",
+   "text": "remove absolute files ␟ files: D babel.config.js, D packages/hoppscotch-app/components/landing/CTA.vue, D packages/hoppscotch-app/components/landing/Features.vue, D packages/hoppscotch-app/components/landing/Footer.vue, D packages/hoppscotch-app/components/landing/Hero.vue, D packages/hoppscotch-app/components/landing/Screenshot.vue, D packages/hoppscotch-app/components/landing/Stats.vue, D packages/hoppscotch-app/components/landing/Users.vue, M packages/hoppscotch-app/newstore/settings.ts, D packages/hoppscotch-app/pages/home.vue ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [babel.config.js] - function isBabelLoader(caller) { ¦ - return caller && caller.name === \"babel-loader\" ¦ - module.exports = function (api) { ¦ - if (api.env(\"test\") && !api.caller(isBabelLoader)) { (+0 -14) ‖ [landing/CTA.vue] - <template> ¦ - <div ¦ - class=\" ¦ - bg-primaryLight (+0 -57) ‖ [landing/Features.vue] - <template> ¦ - <div class=\"flex flex-col p-4\"> ¦ - <div class=\"flex flex-col items-center\"> ¦ - <p class=\"my-4 text-center text-accent tracking-widest\">FEATURES</p> (+0 -62)"
+  },
+  {
+   "id": "c62",
+   "text": "fix introduced post-merge build break with no-useless-empty-export ␟ files: M packages/eslint-plugin/src/rules/no-useless-empty-export.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [rules/no-useless-empty-export.ts] + import { createRule, isDefinitionFile } from '../util'; ¦ + if (isDefinitionFile(context.getFilename())) { ¦ - import { createRule } from '../util'; ¦ - if (util.isDefinitionFile(context.getFilename())) { (+2 -2)"
+  },
+  {
+   "id": "c63",
+   "text": "skip Object.defineProperty when binding functions with a length of 0 or 1 ␟ files: M CHANGELOG.md, M packages/opentelemetry-context-async-hooks/src/AsyncLocalStorageContextManager.ts, M packages/opentelemetry-context-async-hooks/test/AsyncHooksContextManager.test.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [CHANGELOG.md] + * skip `Object.defineProperty` when binding functions with a length of 0 (+1 -0) ‖ [src/AsyncLocalStorageContextManager.ts] + // The wrapper must have the same `length` as `target`. Most bound ¦ + // functions have a length of 0 or 1, which the wrapper can get from its ¦ + // declared parameters, much more cheaply than from `defineProperty`. ¦ + if (target.length === 1) { (+9 -0) ‖ [test/AsyncHooksContextManager.test.ts] + it('should preserve the length of the target', () => { ¦ + for (let length ="
+  },
+  {
+   "id": "c64",
+   "text": "[no-duplicate-type-constituents] prevent unnecessary `| undefined` for optional parameters ␟ files: M packages/eslint-plugin/docs/rules/no-duplicate-type-constituents.mdx, M packages/eslint-plugin/src/rules/no-duplicate-type-constituents.ts, M packages/eslint-plugin/src/rules/prefer-find.ts, M packages/eslint-plugin/tests/docs-eslint-output-snapshots/no-duplicate-type-constituents.shot, M packages/eslint-plugin/tests/rules/no-duplicate-type-constituents.test.ts ␟ body: * make the feature * small refactor * update docs * apply lint rule * add issue comment * update snapshot * revert accidental formatting changes * handle first  ␟ by: human ␟ labels: 1 approval ␟ issue: Enhancement: [no-duplicate-type-constituents] Prevent unnecessary `| undefined` for optional paramet ␟ diff: [rules/no-duplicate-type-constituents.mdx] + This rule also disallows explicitly listing `undefined` in a type union  ¦ + Doing so is unnecessary. ¦ + const fn = (a?: string | undefined) => {}; ¦ + const fn = (a?: string) => {}; (+4 -0) ‖ [rules/no-duplicate-type-constituents.ts] + import * as ts from 'typescript'; ¦ + import { ¦ + createRule, ¦ + getParserServices, (+82 -51) ‖ [rules/prefer-find.ts] + scope?: Scope.Scope, ¦ - scope?: Scope.Scope | undefined, (+1 -1)"
+  },
+  {
+   "id": "c65",
+   "text": "add large title example ␟ files: M packages/example/src/Screens/NativeStack.tsx, M packages/native-stack/src/types.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [Screens/NativeStack.tsx] + import { View, Text, ScrollView, StyleSheet } from 'react-native'; ¦ + <ScrollView style={styles.container} contentContainerStyle={styles.conte ¦ + <Text style={styles.title}>What is Lorem Ipsum?</Text> ¦ + <Text style={styles.paragraph}> (+82 -9) ‖ [src/types.tsx] + * For large title to collapse on scroll, the content of the screen shoul ¦ + * If the scrollable area doesn't fill the screen, the large title won't  (+2 -0)"
+  },
+  {
+   "id": "c66",
+   "text": "O(n) translations batch matching via Set lookups ␟ files: A .changeset/translations-batch-set-lookup.md, M integration-tests/http/__tests__/translation/admin/translation.spec.ts, M packages/medusa/src/api/admin/translations/batch/route.ts ␟ body: * O(n) translations batch matching via Set lookups The translations batch endpoint matched fetched rows against the workflow result with translations.filter(t = ␟ by: human ␟ labels: initial-approval ␟ issue: Quadratic id matching when splitting created/updated in POST /admin/translations/batch ␟ diff: [.changeset/translations-batch-set-lookup.md] + \"@medusajs/medusa\": patch ¦ + avoid O(n²) matching in the translations batch endpoint by using Sets fo (+2 -0) ‖ [admin/translation.spec.ts] + it(\"should keep created and updated separate when both are returned in o ¦ + const seedResponse = await api.post( ¦ + create: Array.from({ length: 5 }, (_, i) => ({ ¦ + reference_id: `prod_seed_${i}`, (+38 -0) ‖ [batch/route.ts] + const createdIds = new Set(result.created.map((r) => r.id)) ¦ + const updatedIds = new Set(result."
+  },
+  {
+   "id": "c67",
+   "text": "pin github actions to commit-hash ␟ files: M .github/workflows/CI.yml, M .github/workflows/container-build.yml, M .github/workflows/docs-deploy.yml ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: Pin GitHub actions to commit-hash ␟ diff: [workflows/CI.yml] + - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2 ¦ + - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4 ¦ + - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2 ¦ + - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4 (+5 -5) ‖ [workflows/container-build.yml] + uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2 ¦ + uses: docker/setup-qemu-action@29109295f81e9208d7d86ff1c6c12d2833863392  ¦"
+  },
+  {
+   "id": "c68",
+   "text": "update minimum Node.js version from `16.0.0` to `16.4.0` ␟ files: M README.md, M package.json, M packages/api/cli/package.json, M packages/api/core/package.json, M packages/maker/appx/package.json, M packages/maker/base/package.json, M packages/maker/deb/package.json, M packages/maker/dmg/package.json, M packages/maker/flatpak/package.json, M packages/maker/pkg/package.json, M packages/maker/rpm/package.json, M packages/maker/snap/package.json (+27 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [README.md] + - Node 16.4.0 or higher ¦ - - Node 16.0.0 or higher (+1 -1) ‖ [package.json] + \"node\": \">= 16.4.0\" ¦ - \"node\": \">= 16.0.0\" (+1 -1) ‖ [cli/package.json] + \"node\": \">= 16.4.0\" ¦ - \"node\": \">= 16.0.0\" (+1 -1)"
+  },
+  {
+   "id": "c69",
+   "text": "add `graphql` to \"peerDependencies\" ␟ files: M package.json ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [package.json] + \"graphql\": \">= 16.8.x\", (+1 -0)"
+  },
+  {
+   "id": "c70",
+   "text": "disable ora updates (ESM required) ␟ files: M .github/dependabot.yml, M tools/update-dependencies.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [.github/dependabot.yml] + - dependency-name: ora (+1 -0) ‖ [tools/update-dependencies.js] + 'ora', // Requires ESM (+1 -0)"
+  },
+  {
+   "id": "c71",
+   "text": "remove duplicate and low-value tests ␟ files: M packages/common/src/colors.test.ts, M packages/excalidraw/actions/actionDuplicateSelection.test.tsx, M packages/excalidraw/actions/actionProperties.test.tsx, M packages/excalidraw/charts.test.ts, M packages/excalidraw/components/DefaultSidebar.test.tsx, M packages/excalidraw/components/FontPicker/FontPicker.test.tsx, M packages/excalidraw/components/Sidebar/Sidebar.test.tsx, M packages/excalidraw/components/Stats/stats.test.tsx, D packages/excalidraw/components/__snapshots__/App.test.tsx.snap, D packages/excalidraw/tests/__snapshots__/MobileMenu.test.tsx.snap, M packages/excalidraw/tests/__snapshots__/contextmenu.test.tsx.snap, M packages/excalidraw/tests/__snapshots__/dragCreate.test.tsx.snap (+53 more) ␟ body: * remove duplicate and low-value tests * keep the omit-all veto row and test the save UIOptions for real - onDuplicate: keep \"all, by omitting them\" instead of  ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/colors.test.ts] - it(\"handles hex with hash\", () => { ¦ - const result = applyDarkModeFilter(\"#ff0000\"); ¦ - // Fully opaque colors return 6-char hex ¦ - expect(result).toMatch(/^#[0-9a-f]{6}$/); (+0 -46) ‖ [actions/actionDuplicateSelection.test.tsx] - it(\"frame selected only\", async () => { ¦ - API.setSelectedElements([frame]); ¦ - const rectangle = API.createElement({ ¦ - API.setElements([frame, rectangle]); (+0 -42) ‖ [actions/actionProperties.test.tsx] - it(\"should highlight common stroke width of selected"
+  },
+  {
+   "id": "c72",
+   "text": "update all patch versions ␟ files: M integration-tests/propagation-validation-server/package.json, M package-lock.json, M package.json ␟ body: (none) ␟ by: bot ␟ labels: dependencies ␟ issue: (none) ␟ diff: [propagation-validation-server/package.json] + \"body-parser\": \"2.2.2\", ¦ - \"body-parser\": \"2.2.1\", (+1 -1) ‖ [package.json] + \"linkinator\": \"7.5.3\", ¦ - \"linkinator\": \"7.5.1\", (+1 -1)"
+  },
+  {
+   "id": "c73",
+   "text": "remove unnecessary `isNaN()` checks ␟ files: M experimental/CHANGELOG.md, M experimental/packages/otlp-exporter-base/src/configuration/shared-configuration.ts, M experimental/packages/otlp-exporter-base/src/configuration/shared-env-configuration.ts, M experimental/packages/otlp-exporter-base/test/common/configuration/shared-configuration.test.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [experimental/CHANGELOG.md] + * remove unnecessary isNaN() checks [#5374](https://github.com/open-tele (+1 -0) ‖ [configuration/shared-configuration.ts] + if (Number.isFinite(timeoutMillis) && timeoutMillis > 0) { ¦ - !Number.isNaN(timeoutMillis) && ¦ - Number.isFinite(timeoutMillis) && ¦ - timeoutMillis > 0 (+1 -3) ‖ [configuration/shared-env-configuration.ts] + if (Number.isFinite(definedTimeout) && definedTimeout > 0) { ¦ - !Number.isNaN(definedTimeout) && ¦ - Number.isFinite(definedTimeout) && ¦ - definedTimeou"
+  },
+  {
+   "id": "c74",
+   "text": "only check system on commands ␟ files: M packages/api/cli/src/electron-forge.ts ␟ body: only check system on commands ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/electron-forge.ts] + .on('command:*', async (commands) => { ¦ + } else if (!process.argv.includes('--help') && !process.argv.includes('- ¦ - .on('command:*', (commands) => { ¦ - (async () => { (+2 -2)"
+  },
+  {
+   "id": "c75",
+   "text": "improve getTextEditor test helper ␟ files: M packages/element/tests/binding.test.tsx, M packages/element/tests/linearElementEditor.test.tsx, M packages/excalidraw/components/Stats/stats.test.tsx, M packages/excalidraw/tests/MermaidToExcalidraw.test.tsx, M packages/excalidraw/tests/elementLocking.test.tsx, M packages/excalidraw/tests/flip.test.tsx, M packages/excalidraw/tests/helpers/ui.ts, M packages/excalidraw/tests/queries/dom.ts, M packages/excalidraw/tests/test-utils.ts, M packages/excalidraw/wysiwyg/textWysiwyg.test.tsx ␟ body: * improve getTextEditor test helper * fix test ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [tests/binding.test.tsx] + import { ¦ + getTextEditor, ¦ + TEXT_EDITOR_SELECTOR, ¦ + } from \"../../excalidraw/tests/queries/dom\"; (+8 -13) ‖ [tests/linearElementEditor.test.tsx] + import { ¦ + getTextEditor, ¦ + TEXT_EDITOR_SELECTOR, ¦ + } from \"../../excalidraw/tests/queries/dom\"; (+11 -18) ‖ [Stats/stats.test.tsx] + const editor = await getTextEditor(); ¦ + const editor = await getTextEditor(); ¦ - const textEditorSelector = \".excalidraw-textEditorContainer > textarea\"; ¦ - const editor = await getTextEditor(text"
+  },
+  {
+   "id": "c76",
+   "text": "add committier to community projects page ␟ files: M docs/reference/community-projects.md ␟ body: * add committier to community projects page * add committier to community projects page ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [reference/community-projects.md] + - [committier](https://github.com/iamyoki/committier) - fix and format c (+1 -0)"
+  },
+  {
+   "id": "c77",
+   "text": "change digial products to digital products ␟ files: M www/apps/resources/app/recipes/digital-products/page.mdx ␟ body: Small fix for typo I noticed when reading the docs. ␟ by: human ␟ labels: automerge ␟ issue: (none) ␟ diff: [digital-products/page.mdx] + Digital products are products that are stored and delivered electronical ¦ - Digial products are products that are stored and deliveerd electronicall (+1 -1)"
+  },
+  {
+   "id": "c78",
+   "text": "Binary search in token store `utils.search` ␟ files: M lib/source-code/token-store/utils.js ␟ body: * Binary search in token store `utils.search` * Use `Math.trunc` * Switch back to `| 0`, inline `getStartLocation` ␟ by: human ␟ labels: archived due to age ␟ issue: (none) ␟ diff: [token-store/utils.js] + for (let minIndex = 0, maxIndex = tokens.length - 1; minIndex <= maxInde ¦ + * Calculate the index in the middle between minIndex and maxIndex. ¦ + * `| 0` is used to round a fractional value down to the nearest integer: ¦ + * using `Math.trunc()` or `Math.floor()`, but performance tests have sho (+15 -9)"
+  },
+  {
+   "id": "c79",
+   "text": "surface skipped promo codes due to budget/promotion limits ␟ files: A .changeset/jolly-jokes-add.md, M integration-tests/http/__tests__/cart/store/cart.spec.ts, M packages/core/core-flows/src/cart/steps/prepare-adjustments-from-promotion-actions.ts, M packages/core/core-flows/src/cart/workflows/update-cart-promotions.ts, M packages/core/types/src/http/cart/store/responses.ts ␟ body: * Surface skipped promo codes due to budget/promotion limits * Rollback endpoint changes * Update changeset ␟ by: human ␟ labels: type: bug, team: medusa ␟ issue: (none) ␟ diff: [.changeset/jolly-jokes-add.md] + \"@medusajs/core-flows\": patch ¦ + \"@medusajs/types\": patch ¦ + \"@medusajs/medusa\": patch ¦ + surface skipped promo codes due to budget/promotion limits (+4 -0) ‖ [store/cart.spec.ts] + updateCartPromotionsWorkflow, ¦ + PromotionActions, ¦ + it(\"should return promotion_limit_exceeded when promotion has reached it ¦ + const promotionModuleService = appContainer.resolve(Modules.PROMOTION) (+133 -0) ‖ [steps/prepare-adjustments-from-promotion-actions.ts] + CampaignBudgetExceededAction,"
+  },
+  {
+   "id": "c80",
+   "text": "update typescript-eslint monorepo to v4.29.3 ␟ files: M yarn.lock ␟ body: (none) ␟ by: bot ␟ labels: (none) ␟ issue: (none) ␟ diff: (none)"
+  },
+  {
+   "id": "c81",
+   "text": "remove custom logic for statusbar color handling since its automatic on iOS 17 ␟ files: M example/src/Screens/BottomTabs.tsx, M example/src/index.tsx, D packages/stack/src/views/ModalStatusBarManager.tsx, M packages/stack/src/views/Stack/Card.tsx, M packages/stack/src/views/Stack/CardContainer.tsx, M packages/stack/src/views/Stack/CardStack.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [Screens/BottomTabs.tsx] + Platform, ¦ + {isFocused && Platform.OS === 'android' && ( ¦ + <StatusBar barStyle=\"light-content\" /> ¦ - {isFocused && <StatusBar barStyle=\"light-content\" />} (+3 -1) ‖ [src/index.tsx] + {Platform.OS === 'android' && ( (+1 -0) ‖ [views/ModalStatusBarManager.tsx] - import { useTheme } from '@react-navigation/native'; ¦ - import * as React from 'react'; ¦ - import { StatusBar, StyleSheet } from 'react-native'; ¦ - import type { EdgeInsets } from 'react-native-safe-area-context'; (+0 -30)"
+  },
+  {
+   "id": "c82",
+   "text": "replace lodash/omit with spread ␟ files: M @commitlint/resolve-extends/src/index.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/index.ts] + (r, {extends: _, ...c}) => ¦ + mergeWith(r, c, (objValue, srcValue) => { ¦ - import omit from 'lodash/omit'; ¦ - mergeWith(r, omit(c, 'extends'), (objValue, srcValue) => { (+2 -2)"
+  },
+  {
+   "id": "c83",
+   "text": "remove confirm change popup and add ability to overwrite request in saveas popup ␟ files: M packages/hoppscotch-app/components/collections/my/Request.vue, M packages/hoppscotch-app/components/collections/teams/Request.vue ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: [bug]: can't save as to another request ␟ diff: [my/Request.vue] + // Check if this is a save as request popup, if so we don't need to prom ¦ + if (props.saveRequest) { ¦ + } else if (isEqualHoppRESTRequest(props.request, getDefaultRESTRequest() ¦ + } else if (!active.value) { (+5 -19) ‖ [teams/Request.vue] + props.picked.pickedType === \"teams-collection\" && ¦ + // Check if this is a save as request popup, if so we don't need to prom ¦ + if (props.saveRequest) { ¦ + pickedType: \"teams-collection\", (+8 -14)"
+  },
+  {
+   "id": "c84",
+   "text": "remove ace editor ␟ files: D components/graphql/QueryEditor.vue, D components/smart/AceEditor.vue, D components/smart/CodeMirror.vue, D components/smart/JsEditor.vue, M nuxt.config.js, M package-lock.json, M package.json, M pages/documentation.vue ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [graphql/QueryEditor.vue] - <template> ¦ - <div class=\"opacity-0 show-if-initialized\" :class=\"{ initialized }\"> ¦ - <pre ref=\"editor\" :class=\"styles\"></pre> ¦ - </div> (+0 -166) ‖ [smart/AceEditor.vue] - <template> ¦ - <div class=\"show-if-initialized\" :class=\"{ initialized }\"> ¦ - <pre ref=\"editor\" :class=\"styles\"></pre> ¦ - <div (+0 -196) ‖ [smart/CodeMirror.vue] - <template> ¦ - <div ref=\"editor\" class=\"w-full block\"></div> ¦ - </template> ¦ - <script setup lang=\"ts\"> (+0 -37)"
+  },
+  {
+   "id": "c85",
+   "text": "serialize focused path branch only to reduce work ␟ files: M packages/core/src/__tests__/getPathFromState.test.tsx, M packages/core/src/getPathFromState.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [__tests__/getPathFromState.test.tsx] + test('ignores nested params in inactive routes', () => { ¦ + type: 'tab', ¦ + key: 'tab-test', ¦ + index: 1, (+19 -0) ‖ [src/getPathFromState.tsx] + configs: Record<string, ConfigItem> | undefined, ¦ + getRouteState: ( ¦ + route: State['routes'][number], ¦ + config: ConfigItem | undefined (+36 -35)"
+  },
+  {
+   "id": "c86",
+   "text": "add test deployment docker compose file ␟ files: A docker-compose.deploy.yml ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [docker-compose.deploy.yml] + # Docker Compose config used for internal test and QA deployments ¦ + # This just spins up the AIO container along with an attached DB to the  ¦ + # TODO: Add Healthcheck for the AIO container ¦ + version: \"3.7\" (+42 -0)"
+  },
+  {
+   "id": "c87",
+   "text": "drop deprecated codecov package ␟ files: M experimental/packages/opentelemetry-instrumentation/package.json, M experimental/packages/opentelemetry-instrumentation/test/node/RequireInTheMiddleSingleton.test.ts, M experimental/packages/opentelemetry-instrumentation/test/node/node_modules/test-non-core-module/lib/index.js, M package-lock.json ␟ body: (none) ␟ by: human ␟ labels: Skip Changelog ␟ issue: (none) ␟ diff: [opentelemetry-instrumentation/package.json] - \"codecov\": \"3.8.3\", (+0 -1) ‖ [node/RequireInTheMiddleSingleton.test.ts] + const onRequireNonCoreModuleStub = makeOnRequiresStub( ¦ + 'test-non-core-module' ¦ + const onRequireNonCoreModuleLibStub = makeOnRequiresStub( ¦ + 'test-non-core-module-lib' (+36 -30)"
+  },
+  {
+   "id": "c88",
+   "text": "bump electron-packager from 14.0.3 to 14.0.4 ␟ files: M package.json, M packages/api/core/package.json, M yarn.lock ␟ body: * bump electron-packager from 14.0.3 to 14.0.4 Bumps [electron-packager](https://github.com/electron/electron-packager) from 14.0.3 to 14.0.4. - [Release notes] ␟ by: bot ␟ labels: dependencies ␟ issue: (none) ␟ diff: [package.json] + \"electron-packager\": \"^14.0.4\", ¦ - \"electron-packager\": \"^14.0.3\", (+1 -1) ‖ [core/package.json] + \"electron-packager\": \"^14.0.4\", ¦ - \"electron-packager\": \"^14.0.3\", (+1 -1)"
+  },
+  {
+   "id": "c89",
+   "text": "only check for `git` on init ␟ files: M packages/api/cli/src/electron-forge.ts, M packages/api/cli/src/util/check-system.ts ␟ body: * only check for `git` on init * fallback renderer correctly * :) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/electron-forge.ts] + .hook('preSubcommand', async (_command, subcommand) => { ¦ + const runner = new Listr<{ ¦ + command: string; ¦ + task: async (ctx, task) => { (+6 -3) ‖ [util/check-system.ts] + export async function checkSystem(callerTask: ForgeListrTask<{ command:  ¦ + return callerTask.newListr<{ command: string } & SystemCheckContext>( ¦ + // We only call the `initGit` helper in the `init` and `import` commands ¦ + enabled: (ctx): boolean => ctx.command === 'init' || ctx.command === 'im (+4 -2)"
+  },
+  {
+   "id": "c90",
+   "text": "Excludes \"node-request-interceptor/interceptors/*\" CJS modules ␟ files: M rollup.config.ts ␟ body: (none) ␟ by: human ␟ labels: release candidate ␟ issue: (none) ␟ diff: [rollup.config.ts] + * Exclude NodeJS request interceptors from being compiled. ¦ + * @see https://github.com/mswjs/node-request-interceptor/issues/52 ¦ + 'node-request-interceptor/lib/interceptors/ClientRequest', ¦ + 'node-request-interceptor/lib/interceptors/XMLHttpRequest', (+13 -1)"
+  },
+  {
+   "id": "c91",
+   "text": "add `enforceInClassFields` option to no-underscore-dangle ␟ files: M docs/src/rules/no-underscore-dangle.md, M lib/rules/no-underscore-dangle.js, M tests/lib/rules/no-underscore-dangle.js ␟ body: * no-underscore-dangle support for class fields (es2022) * resolving code review suggestions * resolving code review suggestions ␟ by: human ␟ labels: enhancement, rule, accepted, archived due to age ␟ issue: Bug: `no-underscore-dangle` not working as expected in ES2022 public/private class fields ␟ diff: [rules/no-underscore-dangle.md] + * `\"enforceInClassFields\": false` (default) allows dangling underscores  ¦ + ### enforceInClassFields ¦ + Examples of **incorrect** code for this rule with the `{ \"enforceInClass ¦ + /*eslint no-underscore-dangle: [\"error\", { \"enforceInClassFields\": true  (+14 -0) ‖ [rules/no-underscore-dangle.js] + enforceInClassFields: { ¦ + type: \"boolean\", ¦ + default: false ¦ + const enforceInClassFields = typeof options.enforceInClassFields !== \"un (+21 -1) ‖ [rules/no-underscore-dangle.js] +"
+  },
+  {
+   "id": "c92",
+   "text": "make init options camelcase ␟ files: M src/api/init.js, M src/electron-forge-init.js, M test/slow/api_spec_slow.js ␟ body: BREAKING CHANGE: Change lintstyle to lintStyle ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [api/init.js] + * @property {string} [lintStyle=airbnb] The lintStyle to pass through to ¦ + * @property {boolean} [copyCIFiles=false] Whether to copy Travis and App ¦ + let { dir, interactive, lintStyle, copyCIFiles, template } = Object.assi ¦ + lintStyle: 'airbnb', (+13 -12) ‖ [src/electron-forge-init.js] + .option('-l, --lintStyle [style]', 'Linting standard to follow. For the  ¦ + lintStyle: program.lintStyle, ¦ + copyCIFiles: !!program.copyCiFiles, ¦ - .option('-l, --lintstyle [style]', 'Linting standard to fo"
+  },
+  {
+   "id": "c93",
+   "text": "Generated + Updated UI Reference (automated) ␟ files: M www/apps/api-reference/package.json, M www/apps/bloom/package.json, M www/apps/book/package.json, M www/apps/cloud/package.json, M www/apps/resources/package.json, M www/apps/ui/package.json, M www/apps/ui/specs/components/CalendarButton/CalendarButton.json, M www/apps/ui/specs/components/DataTableNonSortableHeaderCell/DataTableNonSortableHeaderCell.json, M www/apps/ui/specs/components/DataTableSortableHeaderCell/DataTableSortableHeaderCell.json, M www/apps/ui/specs/components/DatePicker/DatePicker.json, M www/apps/ui/specs/components/DatePickerButton/DatePickerButton.json, M www/apps/ui/specs/components/FocusModal/FocusModal.Content.json (+5 more) ␟ body: (none) ␟ by: bot ␟ labels: automerge ␟ issue: (none) ␟ diff: [api-reference/package.json] + \"@medusajs/icons\": \"2.13.5\", ¦ + \"@medusajs/ui\": \"4.1.5\", ¦ - \"@medusajs/icons\": \"2.13.4\", ¦ - \"@medusajs/ui\": \"4.1.4\", (+2 -2) ‖ [bloom/package.json] + \"@medusajs/icons\": \"2.13.5\", ¦ - \"@medusajs/icons\": \"2.13.4\", (+1 -1) ‖ [book/package.json] + \"@medusajs/icons\": \"2.13.5\", ¦ - \"@medusajs/icons\": \"2.13.4\", (+1 -1)"
+  },
+  {
+   "id": "c94",
+   "text": "add changeset section ␟ files: M documentation/docs/contributing.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [docs/contributing.md] + ## Changeset ¦ + [Changesets](https://github.com/changesets/changesets) are designed to m ¦ + Follow the steps below to create a changeset: ¦ + npm run changeset (+9 -0)"
+  },
+  {
+   "id": "c95",
+   "text": "assume invalid semver package manager versions are incompatible ␟ files: M src/util/check-system.js, M test/fast/system_spec.js ␟ body: ISSUES CLOSED: #376 ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [util/check-system.js] + import debug from 'debug'; ¦ + const d = debug('electron-forge:check-system'); ¦ + export function validPackageManagerVersion(packageManager, version, whit ¦ + try { (+10 -3) ‖ [fast/system_spec.js] + import checkSystem, { validPackageManagerVersion } from '../../src/util/ ¦ + describe('validPackageManagerVersion', () => { ¦ + it('should consider whitelisted versions to be valid', () => { ¦ + expect(validPackageManagerVersion('NPM', '3.10.1', '^3.0.0', fakeOra())) (+8 -8)"
+  },
+  {
+   "id": "c96",
+   "text": "improve rendering performance for Library ␟ files: M src/components/LibraryMenu.tsx, M src/components/LibraryMenuItems.tsx, A src/components/LibraryMenuSection.tsx, M src/components/LibraryUnit.tsx, M src/components/Spinner.scss, M src/components/Spinner.tsx, A src/hooks/useLibraryItemSvg.ts ␟ body: * improve rendering performance for Library * return onDrag and onToggle functionality to Library Items * cache exportToSvg output * lint warning * add onClick  ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [components/LibraryMenu.tsx] + import React, { useCallback } from \"react\"; ¦ + const onAddToLibrary = useCallback(() => { ¦ + // deselect canvas elements ¦ + onAddToLibrary={onAddToLibrary} (+4 -12) ‖ [components/LibraryMenuItems.tsx] + import React, { useCallback, useState } from \"react\"; ¦ + import { arrayToMap } from \"../utils\"; ¦ + import LibraryMenuSection from \"./LibraryMenuSection\"; ¦ + export default function LibraryMenuItems({ (+41 -79) ‖ [components/LibraryMenuSection.tsx] + import React, { useEffect, use"
+  },
+  {
+   "id": "c97",
+   "text": "link to specific sponsors ␟ files: M README.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [README.md] + ## Supporting Excalidraw ¦ + [<img src=\"https://opencollective.com/excalidraw/tiers/sponsors/0/avatar ¦ - ## We accept donations ¦ - <a href=\"https://opencollective.com/excalidraw#category-CONTRIBUTE\" targ (+2 -2)"
+  },
+  {
+   "id": "c98",
+   "text": "add enterprise page ␟ files: M documentation/redirects.json, A documentation/src/assets/integration-icons/atlassian.tsx, A documentation/src/assets/integration-icons/auth-js.tsx, A documentation/src/assets/integration-icons/auth0.tsx, A documentation/src/assets/integration-icons/aws-cognito.tsx, A documentation/src/assets/integration-icons/azure-active-directory.tsx, A documentation/src/assets/integration-icons/clerk.tsx, A documentation/src/assets/integration-icons/expo.tsx, A documentation/src/assets/integration-icons/google.tsx, M documentation/src/assets/integration-icons/index.ts, A documentation/src/assets/integration-icons/mongodb.tsx, A documentation/src/assets/integration-icons/ms-sql-server.tsx (+33 more) ␟ body: * add enterprise page * add hero * add supported by experts * add security section * add enterprise security features * enterprise hero typo * add unmatched fle ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [documentation/redirects.json] - \"from\": \"/enterprise/\", (+0 -1) ‖ [integration-icons/atlassian.tsx] + import * as React from \"react\"; ¦ + import { SVGProps } from \"react\"; ¦ + const SvgAtlassian = (props: SVGProps<SVGSVGElement>) => ( ¦ + <svg (+30 -0) ‖ [integration-icons/auth-js.tsx] + import * as React from \"react\"; ¦ + import { SVGProps } from \"react\"; ¦ + const SvgAuthJs = (props: SVGProps<SVGSVGElement>) => ( ¦ + <svg (+28 -0)"
+  },
+  {
+   "id": "c99",
+   "text": "Update the coverage report for i18n PRs ␟ files: M .github/workflows/locales-coverage.yml, M package.json, D scripts/locales-coverage-comment.js, A scripts/locales-coverage-description.js, M src/locales/el-GR.json, M src/locales/fr-FR.json, M src/locales/percentages.json, M src/locales/ru-RU.json, M src/locales/sk-SK.json ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/locales-coverage.yml] + body=$(npm run locales-coverage:description | grep '^[^>]') ¦ + body=\"${body//'%'/'%25'}\" ¦ + body=\"${body//$'\\n'/'%0A'}\" ¦ + body=\"${body//$'\\r'/'%0D'}\" (+10 -32) ‖ [package.json] + \"locales-coverage:description\": \"node scripts/locales-coverage-descripti ¦ - \"locales-coverage:comment\": \"node scripts/locales-coverage-comment.js\", (+1 -1) ‖ [scripts/locales-coverage-comment.js] - const fs = require(\"fs\"); ¦ - const THRESSHOLD = 85; ¦ - const crowdinMap = { ¦ - \"ar-SA\": \"en-ar\", (+0"
+  },
+  {
+   "id": "c100",
+   "text": "separate resizing logic from pointer ␟ files: M packages/excalidraw/actions/actionFlip.ts, M packages/excalidraw/components/App.tsx, M packages/excalidraw/components/Stats/Dimension.tsx, M packages/excalidraw/components/Stats/MultiDimension.tsx, M packages/excalidraw/components/Stats/utils.ts, M packages/excalidraw/element/resizeElements.ts, M packages/excalidraw/tests/resize.test.tsx ␟ body: * separate resizing logic for a single element * replace resize logic in stats * do not recompute width and height from points when they're already given * corr ␟ by: human ␟ labels: (none) ␟ issue: bug: incorrect offset when dragging the first point of a resized linear element ␟ diff: [actions/actionFlip.ts] + const { midX, midY } = getCommonBoundingBox(selectedElements); ¦ + resizeMultipleElements(selectedElements, elementsMap, \"nw\", app.scene, { ¦ + flipByX: flipDirection === \"horizontal\", ¦ + flipByY: flipDirection === \"vertical\", (+6 -10) ‖ [components/App.tsx] + this.scene, (+1 -0) ‖ [Stats/Dimension.tsx] + import { getStepSizedValue, isPropertyEditable } from \"./utils\"; ¦ + import { resizeSingleElement } from \"../../element/resizeElements\"; ¦ + originalElementsMap, ¦ + const latestElement "
+  },
+  {
+   "id": "c101",
+   "text": "fix publisher tests for new syntax ␟ files: M test/fast/install-dependencies_spec.js, M test/fast/publish_spec.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [fast/install-dependencies_spec.js] + describe('Install dependencies', () => { ¦ - describe('GitHub', () => { (+1 -1) ‖ [fast/publish_spec.js] + process.platform, ¦ + process.arch, (+2 -0)"
+  },
+  {
+   "id": "c102",
+   "text": "add list locales store method to JS SDK ␟ files: A .changeset/happy-jobs-hear.md, M packages/core/js-sdk/src/store/index.ts, M packages/core/types/src/http/locale/index.ts, A packages/core/types/src/http/locale/store/entities.ts, A packages/core/types/src/http/locale/store/index.ts, A packages/core/types/src/http/locale/store/responses.ts, M packages/core/types/src/http/order/admin/payload.ts, M packages/medusa/src/api/store/locales/route.ts ␟ body: * add list locales store method to JS SDK * add missing locale parameter ␟ by: human ␟ labels: team: medusa ␟ issue: (none) ␟ diff: [.changeset/happy-jobs-hear.md] + \"@medusajs/js-sdk\": patch ¦ + \"@medusajs/types\": patch ¦ + \"@medusajs/medusa\": patch ¦ + add list locales store method to JS SDK (+4 -0) ‖ [store/index.ts] + * @tags locale ¦ + public locale = { ¦ + * This method retrieves the list of supported locales in the store. It s ¦ + * [List Locales](https://docs.medusajs.com/api/store#locales_getlocales) (+15 -0) ‖ [locale/index.ts] + export * from \"./store\" (+1 -0)"
+  },
+  {
+   "id": "c103",
+   "text": "update to security-patched dependency versions ␟ files: M @commitlint/cli/package.json, M @commitlint/cli/src/cli.js, M @commitlint/cli/src/cli.test.js, M @commitlint/config-patternplate/index.js, M @commitlint/config-patternplate/package.json, M @commitlint/ensure/package.json, M @commitlint/ensure/src/case.js, M @commitlint/ensure/src/index.test.js, M @commitlint/format/package.json, M @commitlint/format/src/index.test.js, M @commitlint/lint/package.json, M @commitlint/lint/src/index.js (+16 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [cli/package.json] + \"lodash\": \"4.17.11\", ¦ - \"lodash.merge\": \"4.6.1\", ¦ - \"lodash.pick\": \"4.4.0\", (+1 -2) ‖ [src/cli.js] + const {merge, pick} = require('lodash'); ¦ - const merge = require('lodash.merge'); ¦ - const pick = require('lodash.pick'); (+1 -2) ‖ [src/cli.test.js] + import {merge} from 'lodash'; ¦ - import merge from 'lodash.merge'; (+1 -1)"
+  },
+  {
+   "id": "c104",
+   "text": "refactor Markdown linting to use markdownlint-cli2 ␟ files: M .github/repository-settings.md, M .github/workflows/lint.yml, A .markdownlint-cli2.jsonc, D .markdownlint.json, M CHANGELOG.md, M CONTRIBUTING.md, M README.md, M api/CHANGELOG.md, M api/README.md, M doc/contributing/dependencies.md, M doc/sdk-registration.md, M doc/upgrade-guide.md (+28 more) ␟ body: * refactor Markdown linting to use markdownlint-cli2 - first commit is just config changes; lint updates will follow * lint fixes * fix markdownlint for rule MD ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [.github/repository-settings.md] + - There is currently no `javascript-triagers` role ¦ + - `javascript-maintainers` has `Admin` permission ¦ + - Uncheck \"Restrict who can push to matching branches\" ¦ + - Check \"Require merge queue\" (+12 -12) ‖ [workflows/lint.yml] + npm run lint:markdown ¦ - - name: Lint changelog file ¦ - uses: avto-dev/markdown-lint@v1 ¦ - with: (+1 -14) ‖ [.markdownlint-cli2.jsonc] + // https://github.com/DavidAnson/markdownlint-cli2#markdownlint-cli2json ¦ + \"config\": { ¦ + // https://github.c"
+  },
+  {
+   "id": "c105",
+   "text": "bump CLI version ␟ files: M packages/hoppscotch-cli/package.json ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [hoppscotch-cli/package.json] + \"version\": \"0.30.2\", ¦ - \"version\": \"0.30.1\", (+1 -1)"
+  },
+  {
+   "id": "c106",
+   "text": "made review changes for resolvers and introduced stringToJson from user-settings ␟ files: M packages/hoppscotch-backend/src/user-environment/user-environments.resolver.ts, M packages/hoppscotch-backend/src/user-environment/user-environments.service.spec.ts, M packages/hoppscotch-backend/src/user-environment/user-environments.service.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [user-environment/user-environments.resolver.ts] + null, ¦ + description: 'Deletes all of users personal environments', ¦ + userEnvironmentCreated(@GqlUser() user: User) { ¦ + return this.pubsub.asyncIterator(`user_environment/${user.uid}/created`) (+11 -10) ‖ [user-environment/user-environments.service.spec.ts] + import { SubscriptionType } from '../types/subscription-types'; ¦ + mockPrisma.userEnvironment.update.mockRejectedValueOnce( ¦ + 'RejectOnNotFound', ¦ + test('Should update a users personal environment an"
+  },
+  {
+   "id": "c107",
+   "text": "add docs for ScrollPager ␟ files: M packages/react-native-tab-view/README.md ␟ body: Follow up with PR adding ScrollPager ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [react-native-tab-view/README.md] + import { TabView, ScrollPager } from 'react-native-tab-view'; ¦ + renderPager={props => <ScrollPager { ...props }/>} ¦ + Also, you can use `ViewPager`-based pager with [`React Native Tab View V ¦ + `](https://github.com/software-mansion/react-native-tab-view-viewpager-a (+16 -0)"
+  },
+  {
+   "id": "c108",
+   "text": "avoid rebuilding id sets on every resize ␟ files: M packages/element/src/binding.ts ␟ body: avoid rebuilding simultaneously-updated id set per element on multi-element resize updateBoundElements() rebuilt a Set of all simultaneouslyUpdated ids on every ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/binding.ts] + // callers updating many elements invoke `updateBoundElements()` for eac ¦ + // of them with the same `simultaneouslyUpdated` array, so cache the id  ¦ + // per array to avoid rebuilding it on every call (O(n^2) on multi-eleme ¦ + // transforms) (+15 -2)"
+  },
+  {
+   "id": "c109",
+   "text": "update jwks-rsa to v4 ␟ files: A .changeset/deps-m6-jwks-rsa.md, M define_jest_config.js, M packages/modules/auth/package.json, M packages/modules/auth/src/providers/medusa-cloud-auth.ts, M packages/modules/providers/auth-google/package.json, M packages/modules/providers/auth-google/src/services/google.ts, M yarn.lock ␟ body: (none) ␟ by: human ␟ labels: team: medusa, initial-approval ␟ issue: (none) ␟ diff: [.changeset/deps-m6-jwks-rsa.md] + \"@medusajs/auth\": patch ¦ + \"@medusajs/auth-google\": patch ¦ + update jwks-rsa to v4 (+3 -0) ‖ [define_jest_config.js] + transformIgnorePatterns: [\"node_modules/(?!(until-async|msw|rettime|@ope ¦ - transformIgnorePatterns: [\"node_modules/(?!(until-async|msw|rettime|@ope (+1 -1) ‖ [auth/package.json] + \"jwks-rsa\": \"^4.1.0\", ¦ - \"jwks-rsa\": \"^3.1.0\", (+1 -1)"
+  },
+  {
+   "id": "c110",
+   "text": "changelog update for 10.0.0 ␟ files: M CHANGELOG.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: (none)"
+  },
+  {
+   "id": "c111",
+   "text": "update dependency commitizen to v3.0.5 ␟ files: M @commitlint/prompt/package.json, M yarn.lock ␟ body: (none) ␟ by: bot ␟ labels: (none) ␟ issue: (none) ␟ diff: [prompt/package.json] + \"commitizen\": \"3.0.5\", ¦ - \"commitizen\": \"3.0.4\", (+1 -1)"
+  },
+  {
+   "id": "c112",
+   "text": "supabase auth provider checkAuth method ␟ files: M documentation/docs/advanced-tutorials/data-provider/supabase.md, M examples/blog-hackathonize/src/authProvider.ts, M examples/blog-issue-tracker/src/authProvider.ts, M examples/blog-refine-supabase-auth/src/authProvider.ts, M examples/blog-refineflix/src/authProvider.ts, M examples/blog-win95/src/authProvider.ts, M examples/data-provider-supabase/src/App.tsx, M examples/pixels-admin/src/providers/authProvider.ts, M examples/pixels/src/providers/authProvider.ts ␟ body: * fix checkAuth method * checkAuth method promise ␟ by: human ␟ labels: build examples ␟ issue: (none) ␟ diff: [data-provider/supabase.md] + const { data } = await supabaseClient.auth.getSession(); ¦ + const { session } = data; ¦ + if (!session) { ¦ + return Promise.reject(); (+4 -1) ‖ [src/authProvider.ts] + const { data } = await supabaseClient.auth.getSession(); ¦ + const { session } = data; ¦ + if (!session) { ¦ + return Promise.reject(); (+4 -1) ‖ [src/authProvider.ts] + const { data } = await supabaseClient.auth.getSession(); ¦ + const { session } = data; ¦ + if (!session) { ¦ + return Promise.reject(); (+4 -1)"
+  },
+  {
+   "id": "c113",
+   "text": "introduce graphql mode for codemirror ␟ files: M components/graphql/RequestOptions.vue, A helpers/editor/modes/graphql.ts, M package-lock.json, M package.json ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [graphql/RequestOptions.vue] + import \"~/helpers/editor/modes/graphql\" ¦ + mode: \"graphql\", ¦ - mode: \"application/ld+json\", (+2 -1) ‖ [modes/graphql.ts] + * Copyright (c) 2021 GraphQL Contributors ¦ + * All rights reserved. ¦ + * This source code is licensed under the BSD-style license found in the ¦ + * LICENSE file in the root directory of this source tree. An additional  (+60 -0) ‖ [package.json] + \"graphql-language-service-parser\": \"^1.9.2\", (+1 -0)"
+  },
+  {
+   "id": "c114",
+   "text": "[no-unnecessary-type-assertion] treat returned values of block-bodied functions as generic context ␟ files: M packages/eslint-plugin/src/rules/no-unnecessary-type-assertion.ts, M packages/eslint-plugin/tests/rules/no-unnecessary-type-assertion.test.ts ␟ body: (none) ␟ by: human ␟ labels: bug, package: eslint-plugin, 1 approval ␟ issue: Bug: [no-unnecessary-type-assertion] autofix changes inferred return type when removing a double ass ␟ diff: [rules/no-unnecessary-type-assertion.ts] + // Whether the value is returned from the function we're currently in ¦ + let seenReturn = false; ¦ + // Tells whether we came up through a call's arguments or its callee ¦ + let previous: TSESTree.Node = node; (+19 -9) ‖ [rules/no-unnecessary-type-assertion.test.ts] + declare function mapDefined<T>(fn: () => T): T; ¦ + declare function fn<T>(x: T): T; ¦ + declare const b: B; ¦ + mapDefined(() => fn(b as A)); (+349 -0)"
+  },
+  {
+   "id": "c115",
+   "text": "document the assertion options ␟ files: M docs/packages/Rule_Tester.mdx ␟ body: * document the assertion options * disable ts loader so that ?raw works --------- ␟ by: human ␟ labels: 1 approval ␟ issue: Add RuleTester's assertion options to the docs ␟ diff: [packages/Rule_Tester.mdx] + import DependencyConstraint from '!!../../packages/rule-tester/src/types ¦ + import RuleTesterConfig from '!!../../packages/rule-tester/src/types/Rul ¦ + import ValidTestCase from '!!../../packages/rule-tester/src/types/ValidT ¦ + import InvalidTestCase from '!!../../packages/rule-tester/src/types/Inva (+14 -4)"
+  },
+  {
+   "id": "c116",
+   "text": "refine registry version packages ␟ files: D .changeset/green-goats-fail.md, D .changeset/itchy-peas-pump.md, D .changeset/lucky-yaks-jog.md, A _changeset/README.md, A _changeset/config.json, A _changeset/format.js, A _changeset/green-goats-fail.md, A _changeset/itchy-peas-pump.md, A _changeset/lucky-yaks-jog.md, M examples/access-control-casbin/package.json, M examples/access-control-cerbos/package.json, M examples/access-control-permify/package.json (+182 more) ␟ body: (none) ␟ by: bot ␟ labels: (none) ␟ issue: (none) ␟ diff: [.changeset/green-goats-fail.md] - \"@refinedev/core\": patch ¦ - Move invalidation in `useRegister` to be called only on success. ¦ - [Resolves #6639](https://github.com/refinedev/refine/issues/6639) (+0 -3) ‖ [.changeset/itchy-peas-pump.md] - \"@refinedev/mantine\": patch ¦ - \"@refinedev/antd\": patch ¦ - \"@refinedev/core\": patch ¦ - \"@refinedev/kbar\": patch (+0 -9) ‖ [.changeset/lucky-yaks-jog.md] - \"@refinedev/graphql\": patch ¦ - issue with custom mutation #6665 ¦ - We missed passing param values for custom mutation"
+  },
+  {
+   "id": "c117",
+   "text": "avoid redundant canvas transforms for cached elements ␟ files: M packages/element/src/renderElement.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/renderElement.ts] + const transform = canSnapElement(element, appState) ¦ + ? context.getTransform() ¦ + if (transform) { ¦ + // undo the snap so the overlay is drawn in the element's frame. The (+7 -2)"
+  },
+  {
+   "id": "c118",
+   "text": "Refactoring of Team Request with Reordering (HBE-151) ␟ files: M packages/hoppscotch-backend/src/errors.ts, M packages/hoppscotch-backend/src/pubsub/topicsDefs.ts, M packages/hoppscotch-backend/src/team-request/guards/gql-request-team-member.guard.ts, A packages/hoppscotch-backend/src/team-request/input-type.args.ts, M packages/hoppscotch-backend/src/team-request/team-request.model.ts, M packages/hoppscotch-backend/src/team-request/team-request.resolver.ts, M packages/hoppscotch-backend/src/team-request/team-request.service.spec.ts, M packages/hoppscotch-backend/src/team-request/team-request.service.ts ␟ body: * createdOn, updatedOn added in team-request schema and updateTeamReq resolver refactored * resolver name changed for updateTeamRequest * searchForTeamRequest r ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/errors.ts] + * Tried to reorder team request but failed ¦ + * (TeamRequestService) ¦ + export const TEAM_REQ_REORDERING_FAILED = ¦ + 'team_req/reordering_failed' as const; (+4 -0) ‖ [pubsub/topicsDefs.ts] + import { ¦ + RequestReorderData, ¦ + TeamRequest, ¦ + } from 'src/team-request/team-request.model'; (+7 -2) ‖ [guards/gql-request-team-member.guard.ts] + TEAM_REQ_NOT_FOUND, ¦ + import * as O from 'fp-ts/Option'; ¦ + if (O.isNone(team)) throw new Error(TEAM_REQ_NOT_FOUND); ¦ + const member = await this.team"
+  },
+  {
+   "id": "c119",
+   "text": "dont stringify worker-client messages ␟ files: M src/mockServiceWorker.js, M src/setupWorker/setupWorker.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: Send the event data directly to and from the service worker without stringifying ␟ diff: [src/mockServiceWorker.js] + client.postMessage(message, [channel.port2]) ¦ - client.postMessage(JSON.stringify(message), [channel.port2]) (+1 -1) ‖ [setupWorker/setupWorker.ts] + const message = event.data as ServiceWorkerMessage< ¦ + any ¦ + typeof eventType, ¦ + const message = event.data (+4 -5)"
+  },
+  {
+   "id": "c120",
+   "text": "use invalid instead of missing for unknown rules ␟ files: M @commitlint/lint/src/index.js, M @commitlint/lint/src/index.test.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: Change the word 'missing' to 'invalid' ␟ diff: [src/index.js] + `Found invalid rule names: ${missing.join( ¦ - `Found missing rule names: ${missing.join( (+1 -1) ‖ [src/index.test.js] + t.is(error.message.indexOf('Found invalid rule names: foo, bar'), 0); ¦ - t.is(error.message.indexOf('Found missing rule names: foo, bar'), 0); (+1 -1)"
+  },
+  {
+   "id": "c121",
+   "text": "record freedraw tool selection to history ␟ files: M packages/excalidraw/components/App.tsx, M packages/excalidraw/tests/__snapshots__/history.test.tsx.snap, M packages/excalidraw/tests/__snapshots__/regressionTests.test.tsx.snap, M packages/excalidraw/tests/history.test.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: Undo selecting last shape after freedraw breaks the workflow ␟ diff: [components/App.tsx] + if (nextActiveTool.type === \"freedraw\") { ¦ + this.store.shouldCaptureIncrement(); (+2 -0) ‖ [tests/history.test.tsx] + COLOR_PALETTE, ¦ + DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX, ¦ + DEFAULT_ELEMENT_STROKE_COLOR_INDEX, ¦ + } from \"../colors\"; (+56 -5)"
+  },
+  {
+   "id": "c122",
+   "text": "updated Getting Started and related docs for flat config ␟ files: M docs/Getting_Started.mdx, M docs/linting/Configurations.mdx, A docs/linting/Legacy_ESLint_Setup.mdx, M docs/linting/Typed_Linting.mdx, M docs/linting/typed-linting/Monorepos.mdx, M packages/website/sidebars/sidebar.base.js ␟ body: * updated Getting Started and related docs for flat config * Consistency and import.meta.dirname * Added note for CJS/old-Node ␟ by: human ␟ labels: (none) ␟ issue: Add flat config information to Getting Started ␟ diff: [docs/Getting_Started.mdx] + :::note ¦ + This page is for [ESLint's new \"flat\" config format](https://eslint.org/ ¦ + See [Legacy ESLint Setup](./linting/Legacy_ESLint_Setup.mdx) for [ESLint ¦ + npm install --save-dev eslint typescript typescript-eslint (+17 -19) ‖ [linting/Configurations.mdx] + import Tabs from '@theme/Tabs'; ¦ + import TabItem from '@theme/TabItem'; ¦ + <Tabs groupId=\"eslint-config\"> ¦ + <TabItem value=\"Flat Config\"> (+108 -1) ‖ [linting/Legacy_ESLint_Setup.mdx] + id: legacy-eslint-setup ¦ + titl"
+  },
+  {
+   "id": "c123",
+   "text": "implements otlp-grpc exporters for logs ␟ files: M CHANGELOG.md, M experimental/CHANGELOG.md, A experimental/packages/exporter-logs-otlp-grpc/.eslintignore, A experimental/packages/exporter-logs-otlp-grpc/.eslintrc.js, A experimental/packages/exporter-logs-otlp-grpc/.npmignore, A experimental/packages/exporter-logs-otlp-grpc/LICENSE, A experimental/packages/exporter-logs-otlp-grpc/README.md, A experimental/packages/exporter-logs-otlp-grpc/package.json, A experimental/packages/exporter-logs-otlp-grpc/src/OTLPLogsExporter.ts, A experimental/packages/exporter-logs-otlp-grpc/src/index.ts, A experimental/packages/exporter-logs-otlp-grpc/test/OTLPLogsExporter.test.ts, A experimental/packages/exporter-logs-otlp-grpc/test/certs/ca.crt (+26 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [CHANGELOG.md] + * add environment variables for OTLP log exporters. [#3712](https://gith (+1 -0) ‖ [experimental/CHANGELOG.md] + * support log records. [#3712](https://github.com/open-telemetry/opentel ¦ + * support log records. [#3712](https://github.com/open-telemetry/opentel ¦ + * otlp-grpc exporter for logs. [#3712](https://github.com/open-telemetry (+3 -0) ‖ [exporter-logs-otlp-grpc/.eslintignore] + build (+1 -0)"
+  },
+  {
+   "id": "c124",
+   "text": "run e2e tests nightly with nightly version of screens ␟ files: M .github/workflows/e2e-android.yml, M .github/workflows/e2e-ios.yml, M .github/workflows/e2e-web.yml ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/e2e-android.yml] + schedule: ¦ + - cron: '0 4 * * *' ¦ + - name: Install nightly react-native-screens ¦ + if: github.event_name == 'schedule' (+5 -0) ‖ [workflows/e2e-ios.yml] + schedule: ¦ + - cron: '0 4 * * *' ¦ + - name: Install nightly react-native-screens ¦ + if: github.event_name == 'schedule' (+5 -0) ‖ [workflows/e2e-web.yml] + schedule: ¦ + - cron: '0 4 * * *' ¦ + - name: Install nightly react-native-screens ¦ + if: github.event_name == 'schedule' (+5 -0)"
+  },
+  {
+   "id": "c125",
+   "text": "stabilize Windows CI by raising Vitest default timeout ␟ files: M vitest.config.ts ␟ body: * Initial plan * increase vitest timeout for slower CI environments --------- ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [vitest.config.ts] + testTimeout: 15_000, (+1 -0)"
+  },
+  {
+   "id": "c126",
+   "text": "don't use `grapheme-splitter` on ASCII strings in key-spacing rule ␟ files: M lib/rules/id-length.js, M lib/rules/key-spacing.js, M lib/shared/string-utils.js, M tests/lib/shared/string-utils.js ␟ body: * don't use `grapheme-splitter` on ASCII strings in key-spacing rule * extract to string-utils * remove extra blank line ␟ by: human ␟ labels: rule, accepted, archived due to age ␟ issue: (none) ␟ diff: [rules/id-length.js] + const { getGraphemeCount } = require(\"../shared/string-utils\"); ¦ + const nameLength = getGraphemeCount(name); ¦ - const GraphemeSplitter = require(\"grapheme-splitter\"); ¦ - // Helpers (+2 -21) ‖ [rules/key-spacing.js] + const { getGraphemeCount } = require(\"../shared/string-utils\"); ¦ + return getGraphemeCount(sourceCode.getText().slice(startToken.range[0],  ¦ - const GraphemeSplitter = require(\"grapheme-splitter\"); ¦ - const splitter = new GraphemeSplitter(); (+2 -4) ‖ [shared/string-utils."
+  },
+  {
+   "id": "c127",
+   "text": "add additional git log args ␟ files: M @commitlint/cli/src/cli.test.ts, M @commitlint/cli/src/cli.ts, M @commitlint/cli/src/types.ts, M @commitlint/read/package.json, M @commitlint/read/src/get-history-commits.ts, M @commitlint/read/src/read.test.ts, M @commitlint/read/src/read.ts, M yarn.lock ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: add ability to pass arbitrary git log arguments ␟ diff: [src/cli.test.ts] + --git-log-args addditional git log arguments as space separated string, ¦ + example \\'--first-parent --cherry-pick\\' [string] (+2 -0) ‖ [src/cli.ts] + 'git-log-args': { ¦ + \"addditional git log arguments as space separated string, example '--fir ¦ + description: ¦ + type: 'string', (+5 -0) ‖ [src/types.ts] + 'git-log-args'?: string; (+1 -0)"
+  },
+  {
+   "id": "c128",
+   "text": "correct spelling of intented ␟ files: M @commitlint/travis-cli/src/cli.js, M @commitlint/travis-cli/src/cli.test.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/cli.js] + `@commitlint/travis-cli is intended to be used on Travis CI` ¦ - `@commitlint/travis-cli is inteded to be used on Travis CI` (+1 -1) ‖ [src/cli.test.js] + /@commitlint\\/travis-cli is intended to be used on Travis CI/ ¦ - /@commitlint\\/travis-cli is inteded to be used on Travis CI/ (+1 -1)"
+  },
+  {
+   "id": "c129",
+   "text": "improve time complexity of `getLocFromIndex` ␟ files: M lib/languages/js/source-code/source-code.js, M tests/lib/languages/js/source-code/source-code.js ␟ body: * improve `getLocFromIndex` and `getIndexFromLoc` * binary search * caching * use bitwise OR * remove cache ␟ by: human ␟ labels: accepted ␟ issue: (none) ␟ diff: [source-code/source-code.js] + * Performs binary search to find the line number containing a given char ¦ + * Returns the lower bound - the index of the first element greater than  ¦ + * **Please note that the `lineStartIndices` should be sorted in ascendin ¦ + * - Time Complexity: O(log n) - Significantly faster than linear search  (+21 -3) ‖ [source-code/source-code.js] + assert.deepStrictEqual(sourceCode.getLocFromIndex(0), { ¦ + assert.deepStrictEqual(sourceCode.getLocFromIndex(15), { ¦ + line: 4, ¦ + column: 2"
+  },
+  {
+   "id": "c130",
+   "text": "add ITreeMenu to TreeMenuItem transformation ␟ files: M packages/codemod/src/index.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/index.ts] + await require(transformerPath)?.postTransform?.(filesExpanded, cli.flags ¦ - await require(transformerPath).postTransform(filesExpanded, cli.flags); (+1 -1)"
+  },
+  {
+   "id": "c131",
+   "text": "do not allocate arrays if resource has no pending async attributes ␟ files: M CHANGELOG.md, M packages/opentelemetry-sdk-trace-base/src/export/BatchSpanProcessorBase.ts ␟ body: * do not allocate arrays if resource has no pending async attributes * do not use splice if fit in one batch * Update CHANGELOG.md --------- ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [CHANGELOG.md] + * do not allocate arrays if resource has no pending async attributes (+1 -0) ‖ [export/BatchSpanProcessorBase.ts] + let spans: ReadableSpan[]; ¦ + if (this._finishedSpans.length <= this._maxExportBatchSize) { ¦ + spans = this._finishedSpans; ¦ + this._finishedSpans = []; (+15 -9)"
+  },
+  {
+   "id": "c132",
+   "text": "show an error toast when updating product attributes fails ␟ files: A .changeset/product-attributes-form-error-toast.md, A packages/admin/dashboard/src/routes/products/product-attributes/components/product-attributes-form/product-attributes-form.spec.tsx, M packages/admin/dashboard/src/routes/products/product-attributes/components/product-attributes-form/product-attributes-form.tsx ␟ body: (none) ␟ by: bot ␟ labels: type: bug ␟ issue: Admin: product attributes edit form fails silently when the update request errors (no error toast) ␟ diff: [.changeset/product-attributes-form-error-toast.md] + \"@medusajs/dashboard\": patch ¦ + show an error toast when updating product attributes fails (+2 -0) ‖ [product-attributes-form/product-attributes-form.spec.tsx] + // @vitest-environment jsdom ¦ + import React from \"react\" ¦ + import { ¦ + cleanup, (+97 -0) ‖ [product-attributes-form/product-attributes-form.tsx] + import { Button, Input, toast } from \"@medusajs/ui\" ¦ + onError: (error) => { ¦ + toast.error(error.message) ¦ - import { Button, Input } from \"@medusa"
+  },
+  {
+   "id": "c133",
+   "text": "use Text import from elements ␟ files: M .eslintrc.json, M example/src/Screens/CustomLayout.tsx, M example/src/Screens/Layouts.tsx, M example/src/Screens/LinkingScreen.tsx, M example/src/Screens/NotFound.tsx, M example/src/Screens/StackPreloadFlow.tsx, M example/src/Screens/TabPreloadFlow.tsx, M example/src/Screens/TabView/Coverflow.tsx, M example/src/Screens/TabView/CustomIndicator.tsx, M example/src/Screens/TabView/CustomTabBar.tsx, M example/src/Shared/Article.tsx, M example/src/Shared/Chat.tsx (+12 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [.eslintrc.json] + \"no-restricted-imports\": [ ¦ + \"error\", ¦ + \"paths\": [ ¦ + \"name\": \"react-native\", (+10 -4) ‖ [Screens/Layouts.tsx] + import { Button, Text } from '@react-navigation/elements'; ¦ + import { ScrollView, StyleSheet, View } from 'react-native'; ¦ - import { Button } from '@react-navigation/elements'; ¦ - import { ScrollView, StyleSheet, Text, View } from 'react-native'; (+2 -2)"
+  },
+  {
+   "id": "c134",
+   "text": "add a test to ensure / path is same as empty string ␟ files: M packages/core/src/__tests__/getStateFromPath.test.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [__tests__/getStateFromPath.test.tsx] + it('parses / same as empty string', () => { ¦ + const config = { ¦ + screens: { ¦ + Foo: { (+9 -0)"
+  },
+  {
+   "id": "c135",
+   "text": "key the version target defaults by the version target ␟ files: M CHANGELOG.md, M nx.json ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [CHANGELOG.md] + * key the `version` target defaults by the target name, so a cache hit r (+1 -0) ‖ [nx.json] + \"version\": { ¦ - \"version:update\": { (+1 -1)"
+  },
+  {
+   "id": "c136",
+   "text": "updated example build script ␟ files: M .github/workflows/build-example-chunks.js, M .github/workflows/e2e-examples.js, M .github/workflows/examples-build.yml ␟ body: * updated example build script * check modified examples * run all by flag and schedule * dummy commit * add npm ci * use fetch-depth 0 * update target ref * fe ␟ by: human ␟ labels: build examples ␟ issue: (none) ␟ diff: [workflows/build-example-chunks.js] + const { execSync } = require(\"child_process\"); ¦ + const CHUNK_COUNT = Number(process.env.CHUNKS ? process.env.CHUNKS : 1); ¦ + const BASE_REF = process.env.BASE_REF ? process.env.BASE_REF : \"master\"; ¦ + const BUILD_ALL_EXAMPLES = process.env.BUILD_ALL_EXAMPLES === \"true\"; (+61 -11) ‖ [workflows/e2e-examples.js] + const runner = `npm run lerna run cypress:run -- --scope ${path} ${param ¦ - const runner = `npm run lerna run cypress:run -- --since=origin/${BASE_R (+1 -1) ‖ [work"
+  },
+  {
+   "id": "c137",
+   "text": "update cosmiconfig to safe >=5 #599 ␟ files: M @commitlint/load/package.json, M @commitlint/load/src/index.js, M yarn.lock ␟ body: * add @lerna/project to repository dependencies * update cosmiconfig #599 * adapt to new cosmiconfig api ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [load/package.json] + \"alva\": \"^1.0.17\", ¦ + \"cosmiconfig\": \"^5.2.0\", ¦ - \"cosmiconfig\": \"^4.0.0\", (+2 -1) ‖ [src/index.js] + const explorer = cosmiconfig('commitlint'); ¦ + const explicitPath = configPath ? path.join(cwd, configPath) : undefined ¦ + const explore = explicitPath ? explorer.load : explorer.search; ¦ + const searchPath = explicitPath ? explicitPath : cwd; (+5 -4)"
+  },
+  {
+   "id": "c138",
+   "text": "test dynamic max workers and improve CI ␟ files: A .changeset/lucky-shrimps-hang.md, M .github/actions/cache-deps/action.yml, M .github/workflows/action.yml, M .github/workflows/test-cli-with-database.yml, M integration-tests/api/package.json, M integration-tests/http/package.json, M integration-tests/modules/__tests__/index/query-index.spec.ts, M integration-tests/modules/__tests__/index/search.spec.ts, M integration-tests/modules/package.json, M packages/core/core-flows/package.json, M packages/core/framework/package.json, M packages/core/js-sdk/package.json (+35 more) ␟ body: * test dynamic max workers * test dynamic max workers * test dynamic max workers * test dynamic max workers * test dynamic max workers * test dynamic max worker ␟ by: human ␟ labels: team: medusa ␟ issue: (none) ␟ diff: [.changeset/lucky-shrimps-hang.md] + \"@medusajs/medusa\": patch ¦ + \"@medusajs/analytics\": patch ¦ + \"@medusajs/api-key\": patch ¦ + \"@medusajs/auth\": patch (+22 -0) ‖ [cache-deps/action.yml] + - uses: actions/cache@v4 ¦ + - run: yarn install --immutable --inline-builds ¦ - - uses: actions/cache@v3 ¦ - - run: yarn install --immutable (+2 -2) ‖ [workflows/action.yml] + uses: actions/checkout@v4 ¦ + uses: actions/checkout@v4 ¦ + fetch-depth: 100 ¦ + - name: Get number of CPU cores (+25 -16)"
+  },
+  {
+   "id": "c139",
+   "text": "replace fs-promise with fs-extra ␟ files: M package.json, M src/api/import.js, M src/api/install.js, M src/api/make.js, M src/api/package.js, M src/electron-forge-make.js, M src/electron-forge-package.js, M src/electron-forge-publish.js, M src/electron-forge-start.js, M src/init/init-custom.js, M src/init/init-directory.js, M src/init/init-git.js (+17 more) ␟ body: As of fs-extra 3.0.0, it comes with builtin Promise support, so a wrapper module is no longer necessary. Also comes with a non-deprecated fs.exists method. ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [package.json] + \"fs-extra\": \"^3.0.0\", ¦ - \"fs-promise\": \"^2.0.0\", (+1 -1) ‖ [api/import.js] + import fs from 'fs-extra'; ¦ + if (!await fs.pathExists(dir) || !await fs.pathExists(path.resolve(dir,  ¦ + if (await fs.pathExists(path.resolve(dir, '.gitignore'))) { ¦ + if (!babelConfig && await fs.pathExists(babelPath)) { (+5 -5) ‖ [api/install.js] + import fs from 'fs-extra'; ¦ + if (!await fs.pathExists(fullFilePath) || (await fs.stat(fullFilePath)). ¦ - import fs from 'fs-promise'; ¦ - if (!await fs.exists(fullFile"
+  },
+  {
+   "id": "c140",
+   "text": "re-enable forgotpassword test case ␟ files: M packages/ui-tests/src/tests/pages/auth/forgotPassword.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [auth/forgotPassword.tsx] + it(\"should run forgotPassword mutation when form is submitted\", async () ¦ - xit(\"should run forgotPassword mutation when form is submitted\", async ( (+1 -1)"
+  },
+  {
+   "id": "c141",
+   "text": "derive route configs once per navigator children ␟ files: M packages/core/src/useNavigationBuilder.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/useNavigationBuilder.tsx] + routeConfigs, ¦ + routeKeyList, ¦ + } = React.useMemo(() => { ¦ + routeConfigs, (+16 -1)"
+  },
+  {
+   "id": "c142",
+   "text": "merge make results when arch/platform/version are all the same to speed up ␟ files: M packages/publisher/nucleus/src/PublisherNucleus.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/PublisherNucleus.ts] + private collapseMakeResults = (makeResults: PublisherOptions['makeResult ¦ + const newMakeResults: typeof makeResults = []; ¦ + for (const result of makeResults) { ¦ + const existingResult = newMakeResults.find((nResult) => { (+15 -2)"
+  },
+  {
+   "id": "c143",
+   "text": "Switch to Yarn ␟ files: M .github/workflows/build-docker.yml, M .github/workflows/build-packages.yml, M .github/workflows/cancel.yml, M .github/workflows/lint.yml, M .github/workflows/locales-coverage.yml, M .github/workflows/semantic-pr-title.yml, M .github/workflows/sentry-production.yml, M .github/workflows/test.yml, M .gitignore, M Dockerfile, M README.md, D package-lock.json (+5 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/build-packages.yml] + yarn --frozen-lockfile ¦ + yarn --cwd src/packages/excalidraw ¦ + yarn --cwd src/packages/utils ¦ + yarn --cwd src/packages/excalidraw run pack (+5 -5)"
+  },
+  {
+   "id": "c144",
+   "text": "add removeClippedSubviews to improve memory usage ␟ files: M packages/react-native-tab-view/src/Pager.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/Pager.js] + import { StyleSheet, Platform } from 'react-native'; ¦ + removeClippedSubviews={ ¦ + // Clip unfocused views to improve meory usage ¦ + // Don't enable this on iOS where this is buggy and views don't re-appea (+5 -1)"
+  },
+  {
+   "id": "c145",
+   "text": "Add suggestions to no-console ␟ files: M lib/rules/no-console.js, M tests/lib/rules/no-console.js ␟ body: * Add suggestions to no-console * Fix method of when to show safe suggestions and fix tests. * improved formatting of tests with suggestions by breaking them in ␟ by: human ␟ labels: rule, accepted, archived due to age ␟ issue: Rule Change: no-console could be fixable ␟ diff: [rules/no-console.js] + hasSuggestions: true, ¦ + unexpected: \"Unexpected console statement.\", ¦ + removeConsole: \"Remove the console.{{ propertyName }}().\" ¦ + * Checks if removing the ExpressionStatement node will cause ASI to (+51 -2) ‖ [rules/no-console.js] + code: \"if (a) console.warn(foo)\", ¦ + errors: [{ ¦ + messageId: \"unexpected\", ¦ + type: \"MemberExpression\", (+257 -13)"
+  },
+  {
+   "id": "c146",
+   "text": "bump @babel/preset-typescript in /src/packages/utils ␟ files: M src/packages/utils/package.json, M src/packages/utils/yarn.lock ␟ body: Bumps [@babel/preset-typescript](https://github.com/babel/babel/tree/HEAD/packages/babel-preset-typescript) from 7.14.5 to 7.15.0. - [Release notes](https://git ␟ by: bot ␟ labels: dependencies ␟ issue: (none) ␟ diff: [utils/package.json] + \"@babel/preset-typescript\": \"7.15.0\", ¦ - \"@babel/preset-typescript\": \"7.14.5\", (+1 -1)"
+  },
+  {
+   "id": "c147",
+   "text": "upgrade electron-rebuild to 1.8.3 ␟ files: M yarn.lock ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: (none)"
+  },
+  {
+   "id": "c148",
+   "text": "opt for build over run time ␟ files: M devenv.lock, M devenv.nix, M packages/hoppscotch-selfhost-web/.gitignore, M packages/hoppscotch-selfhost-web/webapp-server/.gitignore, D packages/hoppscotch-selfhost-web/webapp-server/Cargo.lock, D packages/hoppscotch-selfhost-web/webapp-server/Cargo.toml, M packages/hoppscotch-selfhost-web/webapp-server/README.md, A packages/hoppscotch-selfhost-web/webapp-server/go.mod, A packages/hoppscotch-selfhost-web/webapp-server/go.sum, A packages/hoppscotch-selfhost-web/webapp-server/internal/bundle/builder.go, A packages/hoppscotch-selfhost-web/webapp-server/internal/bundle/manager.go, A packages/hoppscotch-selfhost-web/webapp-server/internal/bundle/types.go (+21 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: [bug]: Cannot connect Hoppscotch Desktop App to self-hosted instance (Verification error: Invalid si ␟ diff: [devenv.nix] + colima-start.exec = \"colima start --cpu 8 --memory 50\"; ¦ - colima-start.exec = \"colima start --cpu 4 --memory 50\"; (+1 -1) ‖ [hoppscotch-selfhost-web/.gitignore] + # webapp-server ¦ + webapp-server/webapp-server ¦ + webapp-server/.webapp-server (+3 -0) ‖ [webapp-server/.gitignore] + # compiled binary ¦ + webapp-server ¦ + # dev mode key directory ¦ + .webapp-server/ (+4 -13)"
+  },
+  {
+   "id": "c149",
+   "text": "remove ignored resources from references ␟ files: M www/apps/resources/generated/edit-dates.mjs, M www/apps/resources/generated/files-map.mjs, M www/apps/resources/generated/generated-references-sidebar.mjs, M www/apps/resources/generated/slug-changes.mjs, M www/apps/resources/references/core_flows/Api_Key/Workflows_Api_Key/functions/core_flows.Api_Key.Workflows_Api_Key.createApiKeysWorkflow/page.mdx, M www/apps/resources/references/core_flows/Api_Key/Workflows_Api_Key/functions/core_flows.Api_Key.Workflows_Api_Key.deleteApiKeysWorkflow/page.mdx, M www/apps/resources/references/core_flows/Api_Key/Workflows_Api_Key/functions/core_flows.Api_Key.Workflows_Api_Key.linkSalesChannelsToApiKeyWorkflow/page.mdx, M www/apps/resources/references/core_flows/Api_Key/Workflows_Api_Key/functions/core_flows.Api_Key.Workflows_Api_Key.revokeApiKeysWorkflow/page.mdx, M www/apps/resources/references/core_flows/Api_Key/Workflows_Api_Key/functions/core_flows.Api_Key.Workflows_Api_Key.updateApiKeysWorkflow/page.mdx, M www/apps/resources/references/core_flows/Auth/Workflows_Auth/functions/core_flows.Auth.Workflows_Auth.generateResetPasswordTokenWorkflow/page.mdx, M www/apps/resources/references/core_flows/Auth/Workflows_Auth/functions/core_flows.Auth.Workflows_Auth.setAuthAppMetadataWorkflow/page.mdx, M www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.createCartsStep/page.mdx (+373 more) ␟ body: (none) ␟ by: human ␟ labels: team: medusa ␟ issue: (none) ␟ diff: [generated/generated-references-sidebar.mjs] - \"path\": \"/references/medusa-workflows/steps/getInviteRolesStep\", ¦ - \"title\": \"getInviteRolesStep\", ¦ - \"path\": \"/references/medusa-workflows/steps/validateRolesExistStep\", ¦ - \"title\": \"validateRolesExistStep\", (+0 -183)"
+  },
+  {
+   "id": "c150",
+   "text": "revert test isolation in \"ci\" job ␟ files: M .github/workflows/ci.yml ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/ci.yml] + run: yarn integration ¦ - run: yarn integration test/rest-api/basic.test.ts (+1 -1)"
+  },
+  {
+   "id": "c151",
+   "text": "run response patching tests agains httpbin ␟ files: M test/msw-api/setup-server/response-patching.test.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [setup-server/response-patching.test.ts] + const originalResponse = await ctx.fetch('https://httpbin.org/get') ¦ + url: originalResponse.url, ¦ + url: 'https://httpbin.org/get', ¦ - const originalResponse = await ctx.fetch( (+3 -6)"
+  },
+  {
+   "id": "c152",
+   "text": "rewrite collabWrapper to remove TDZs and simplify ␟ files: M src/components/App.tsx, M src/components/Dialog.tsx, A src/createInverseContext.tsx, M src/excalidraw-app/collab/CollabWrapper.tsx, M src/excalidraw-app/collab/Portal.tsx, M src/excalidraw-app/index.tsx, A src/hooks/useCallbackRefState.ts, M src/packages/excalidraw/CHANGELOG.md, M src/packages/excalidraw/README.md, M src/tests/__snapshots__/regressionTests.test.tsx.snap, M src/tests/dragCreate.test.tsx, M src/tests/move.test.tsx (+4 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [components/App.tsx] + getAppState: () => InstanceType<typeof App>[\"state\"]; ¦ + getAppState: () => this.state, (+2 -0) ‖ [components/Dialog.tsx] + import React, { useEffect } from \"react\"; ¦ + import { useCallbackRefState } from \"../hooks/useCallbackRefState\"; ¦ + const [islandNode, setIslandNode] = useCallbackRefState<HTMLDivElement>( ¦ - import React, { useCallback, useEffect, useState } from \"react\"; (+3 -7) ‖ [src/createInverseContext.tsx] + import React from \"react\"; ¦ + export const createInverseContext = <T"
+  },
+  {
+   "id": "c153",
+   "text": "nightly rc check for typescript ␟ files: A .github/workflows/typescript-nightly.yml ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/typescript-nightly.yml] + name: typescript-nightly ¦ + schedule: ¦ + # Schedule to run nightly at midnight ¦ + - cron: '0 0 * * *' (+53 -0)"
+  },
+  {
+   "id": "c154",
+   "text": "wrong initial current value on useTable jsDoc ␟ files: A .changeset/wicked-queens-move.md, M packages/core/src/hooks/useTable/index.ts, M packages/react-table/src/useTable/index.spec.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [.changeset/wicked-queens-move.md] + \"@pankod/refine-core\": patch ¦ + fixed: wrong `initialCurrent` value on `useTable` jsDoc ¦ + ````diff ¦ + - * @default 10 (+5 -0) ‖ [useTable/index.ts] + * @default 1 ¦ - * @default 10 (+1 -1) ‖ [useTable/index.spec.ts] + titleColumn?.setFilterValue(\"Hello\"); ¦ + titleColumn?.setFilterValue(undefined); ¦ + titleColumn?.setFilterValue(\"Test\"); ¦ + titleColumn?.setFilterValue(undefined); (+5 -5)"
+  },
+  {
+   "id": "c155",
+   "text": "migrate tests from ava to jest ␟ files: M @commitlint/cli/src/cli.test.js, M @commitlint/travis-cli/fixtures/commitlint.js, M @commitlint/travis-cli/fixtures/git.js, M @commitlint/travis-cli/package.json, M @commitlint/travis-cli/src/cli.js, M @commitlint/travis-cli/src/cli.test.js, M @packages/test/src/git.ts, M jest.config.js, M yarn.lock ␟ body: * migrate tests from ava to jest * remove redundant tests * fix and enable mocked tests * restore some original code ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/cli.test.js] + const bin = require.resolve('../lib/cli.js'); ¦ - const bin = path.normalize(path.join(__dirname, '../lib/cli.js')); (+1 -1) ‖ [fixtures/commitlint.js] + const args = process.argv; ¦ + args.shift(); // remove node ¦ + console.log( ¦ + args.map((item, index) => { (+5 -1) ‖ [fixtures/git.js] + const args = process.argv; ¦ + args.shift(); // remove node ¦ + console.log( ¦ + args.map((item, index) => { (+5 -1)"
+  },
+  {
+   "id": "c156",
+   "text": "add service worker scope and worker script URL to \"Mocking enabled\" message ␟ files: M src/setupWorker/start/utils/enableMocking.ts, M src/setupWorker/start/utils/printStartMessage.test.ts, M src/setupWorker/start/utils/printStartMessage.ts, M test/msw-api/setup-worker/start/start.test.ts ␟ body: * add service worker scope and worker script url to \"Mocking enabled\" message * remove context from the function ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [utils/enableMocking.ts] + printStartMessage({ ¦ + quiet: options.quiet, ¦ + workerScope: context.registration?.scope, ¦ + workerUrl: context.worker?.scriptURL, (+4 -1) ‖ [utils/printStartMessage.test.ts] + printStartMessage({ ¦ + workerScope: 'http://localhost:3000/', ¦ + workerUrl: 'http://localhost:3000/worker.js', ¦ + // Includes service worker scope. (+23 -1) ‖ [utils/printStartMessage.ts] + export interface PrintStartMessageArgs { ¦ + workerUrl?: string ¦ + workerScope?: string ¦ + if (args.workerUrl) { (+7 -"
+  },
+  {
+   "id": "c157",
+   "text": "Adding optional metadata config to gcs publisher ␟ files: M packages/publisher/gcs/src/Config.ts, M packages/publisher/gcs/src/PublisherGCS.ts ␟ body: * Update PublisherGCS.ts Adding optional metadata config This will allow setting GCS metadata such as cacheControl * Update Config.ts * running lint * Convert m ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/Config.ts] + import { ConfigMetadata } from '@google-cloud/storage/build/cjs/src/resu ¦ + import { GCSArtifact } from './PublisherGCS'; ¦ + * Generate optional Metadata for GCS Objects ¦ + * See https://cloud.google.com/storage/docs/metadata for more info. (+6 -0) ‖ [src/PublisherGCS.ts] + export type GCSArtifact = { ¦ + metadata: this.config.metadataGenerator ? this.config.metadataGenerator( ¦ - type GCSArtifact = { (+2 -1)"
+  },
+  {
+   "id": "c158",
+   "text": "support theming in NavigationContainer fallback ␟ files: M packages/native/src/NavigationContainer.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/NavigationContainer.tsx] + ThemeProvider, ¦ + return <ThemeProvider value={theme}>{fallback}</ThemeProvider>; ¦ - return fallback as React.ReactElement; (+2 -1)"
+  },
+  {
+   "id": "c159",
+   "text": "add `allowRegexCharacters` to `no-useless-escape` ␟ files: M docs/src/rules/no-useless-escape.md, M lib/rules/no-useless-escape.js, M lib/types/rules.d.ts, M tests/lib/rules/no-useless-escape.js ␟ body: * add allowedCharacters to no-useless-escape * rename option * fix examples ␟ by: human ␟ labels: rule, accepted, contributor pool ␟ issue: Rule Change: [no-useless-escape] Should not warn about \\- in RegExp character sets: `/[0\\-]/` ␟ diff: [rules/no-useless-escape.md] + ## Options ¦ + This rule has an object option: ¦ + * `allowRegexCharacters` - An array of characters that should be allowed ¦ + ### allowRegexCharacters (+10 -0) ‖ [rules/no-useless-escape.js] + defaultOptions: [ ¦ + allowRegexCharacters: [], ¦ + schema: [ ¦ + type: \"object\", (+14 -2) ‖ [types/rules.d.ts] + \"no-useless-escape\": Linter.RuleEntry< ¦ + allowRegexCharacters: string[]; ¦ + Partial<{ ¦ - \"no-useless-escape\": Linter.RuleEntry<[]>; (+3 -1)"
+  },
+  {
+   "id": "c160",
+   "text": "await assertJSONBody in measureRequestSize tests ␟ files: M experimental/CHANGELOG.md, M experimental/packages/opentelemetry-instrumentation-fetch/test/fetch.test.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [experimental/CHANGELOG.md] + * await `assertJSONBody` in `measureRequestSize` tests [#7427](https://g (+1 -0) ‖ [test/fetch.test.ts] + await assertJSONBody(response); ¦ + await assertJSONBody(response); ¦ + await assertJSONBody(response); ¦ + await assertJSONBody(response); (+7 -7)"
+  },
+  {
+   "id": "c161",
+   "text": "extract no unmodified loop condition ␟ files: M lib/rules/no-unmodified-loop-condition.js ␟ body: * extract complex loop condition logic to helper function Addresses a FIXME comment in `lib/rules/no-unmodified-loop-condition.js` by extracting the complex log ␟ by: human ␟ labels: rule, accepted ␟ issue: (none) ␟ diff: [rules/no-unmodified-loop-condition.js] + * Checks whether a given modifier is in a loop. ¦ + * Besides checking for the condition being in the loop, this also checks ¦ + * whether the function that this modifier is belonging to is called ¦ + * @param {LoopConditionInfo} condition The condition to check. (+15 -11)"
+  },
+  {
+   "id": "c162",
+   "text": "upgrade `markdownlint` to 0.31.1 ␟ files: M Makefile.js, M docs/src/library/link-card.md, M docs/src/rules/prefer-destructuring.md, M docs/src/rules/template-tag-spacing.md, M package.json ␟ body: * upgrade markdownlint to 0.31.0 * upgrade markdownlint to 0.31.1 * upgrade markdownlint to 0.31.1 ␟ by: human ␟ labels: accepted, archived due to age ␟ issue: (none) ␟ diff: [Makefile.js] + const markdownlint = require(\"markdownlint\"); ¦ - markdownlint = require(\"markdownlint\"), (+1 -1) ‖ [library/link-card.md] + <!-- markdownlint-disable-next-line MD034 --> ¦ + <!-- markdownlint-disable-next-line MD034 --> (+2 -0) ‖ [rules/prefer-destructuring.md] + <!-- markdownlint-disable-next-line MD051 --> (+1 -0)"
+  },
+  {
+   "id": "c163",
+   "text": "Adds rounded icons, joins and caps. ␟ files: M src/components/icons.tsx, M src/locales/en.json, M src/renderer/renderElement.ts, M src/tests/scene/__snapshots__/export.test.ts.snap ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [components/icons.tsx] + <rect x=\"2.5\" y=\"2.5\" width=\"30\" height=\"30\" /> ¦ + <rect x=\"2.5\" y=\"149.5\" width=\"30\" height=\"30\" /> ¦ + <rect x=\"147.5\" y=\"149.5\" width=\"30\" height=\"30\" /> ¦ + <rect x=\"147.5\" y=\"2.5\" width=\"30\" height=\"30\" /> (+24 -80) ‖ [locales/en.json] + \"freedraw\": \"Draw\", (+1 -0) ‖ [renderer/renderElement.ts] + const getDashArrayDashed = (strokeWidth: number) => [8, 8 + strokeWidth] ¦ + const getDashArrayDotted = (strokeWidth: number) => [1.5, 6 + strokeWidt ¦ + context.lineJoin = \"round\"; ¦ + conte"
+  },
+  {
+   "id": "c164",
+   "text": "skip configs whose static segments don't match the path ␟ files: M packages/core/src/__tests__/getStateFromPath.test.tsx, M packages/core/src/getStateFromPath.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [__tests__/getStateFromPath.test.tsx] + Baz: 'foo/café', ¦ + expect(getStateFromPath<object>('/foo/caf%C3%A9', config)).toEqual({ ¦ + routes: [{ name: 'Baz', path: '/foo/caf%C3%A9' }], ¦ + test('parses paths with a literal percent sign in a static segment', ()  (+17 -0) ‖ [src/getStateFromPath.tsx] + parts: RoutePatternPart[]; ¦ + // We decode the segments once here instead of once per config ¦ + // A malformed segment becomes `null`, since it can't match a static seg ¦ + const decodedSegments = remaining (+30 -23)"
+  },
+  {
+   "id": "c165",
+   "text": "bump @dwelle/browser-fs-access to 0.21.2 ␟ files: M package.json, M yarn.lock ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [package.json] + \"@dwelle/browser-fs-access\": \"0.21.3\", ¦ - \"@dwelle/browser-fs-access\": \"0.21.1\", (+1 -1)"
+  },
+  {
+   "id": "c166",
+   "text": "add React Native Environment test ␟ files: A src/utils/isNodeProcess.react-native.test.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [utils/isNodeProcess.react-native.test.ts] + // @ts-nocheck ¦ + * Test in React Native Environment ¦ + import { isNodeProcess } from './isNodeProcess' ¦ + test('returns true when run in a react native environment', () => { (+15 -0)"
+  },
+  {
+   "id": "c167",
+   "text": "change default interceptor from extension to browser ␟ files: M packages/hoppscotch-app/newstore/settings.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [newstore/settings.ts] + EXTENSIONS_ENABLED: false, ¦ - EXTENSIONS_ENABLED: true, (+1 -1)"
+  },
+  {
+   "id": "c168",
+   "text": "Simplify normalizeRadians function ␟ files: M packages/math/src/angle.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/angle.ts] + export const normalizeRadians = (angle: Radians): Radians => ¦ + angle < 0 ¦ + ? (((angle % (2 * Math.PI)) + 2 * Math.PI) as Radians) ¦ + : ((angle % (2 * Math.PI)) as Radians); (+4 -7)"
+  },
+  {
+   "id": "c169",
+   "text": "add egghead banner to readme ␟ files: M README.md, A media/egghead-banner.png ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [README.md] + > We've also recorded the most comprehensive introduction to MSW ever. L ¦ + <a href=\"https://egghead.io/courses/mock-rest-and-graphql-apis-with-mock ¦ + <img src=\"media/egghead-banner.png\" alt=\"Mock REST and GraphQL APIs with ¦ - > [!IMPORTANT]\\ (+3 -1)"
+  },
+  {
+   "id": "c170",
+   "text": "include possible body offset in footer leading blank ␟ files: M @commitlint/rules/src/footer-leading-blank.js, M @commitlint/rules/src/footer-leading-blank.test.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: footer-leading-blank complains about missing line ␟ diff: [src/footer-leading-blank.js] + const rawLines = toLines(parsed.raw); ¦ + const bodyLines = toLines(parsed.body); ¦ + const bodyOffset = bodyLines.length > 0 ? rawLines.indexOf(bodyLines[0]) ¦ + const [leading] = rawLines.slice(bodyLines.length + bodyOffset); (+4 -1) ‖ [src/footer-leading-blank.test.js] + 'subject\\nmulti\\nline\\nbody\\n\\nBREAKING CHANGE: something important', ¦ + withDoubleNewLine: 'some issue\\n\\ndetailed explanation\\n\\ncloses #123' ¦ + withMulitLine: parse(messages.withMulitLine), ¦ + withDoubleNewL"
+  },
+  {
+   "id": "c171",
+   "text": "resolve flaky CLI tests ␟ files: M packages/hoppscotch-cli/src/__tests__/e2e/fixtures/collections/multiple-child-collections-auth-headers-coll.json ␟ body: Move to the in-house echo service for reliability. ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [collections/multiple-child-collections-auth-headers-coll.json] + \"id\": \"cm9wmuzj46s3imbs891pdamv4\", ¦ + \"id\": \"cm9wmuzjp6s3lmbs878f67qr9\", ¦ + \"id\": \"cm9wmuzln6s3umbs8j8lasa3u\", ¦ + \"v\": \"11\", (+188 -137)"
+  },
+  {
+   "id": "c172",
+   "text": "upgrade actions/checkout and actions/setup-node to v3 ␟ files: M .github/workflows/ci.yml, M .github/workflows/smoke.yml ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/ci.yml] + uses: actions/checkout@v3 ¦ + uses: actions/setup-node@v3 ¦ - uses: actions/checkout@v2 ¦ - uses: actions/setup-node@v2 (+2 -2) ‖ [workflows/smoke.yml] + uses: actions/checkout@v3 ¦ + uses: actions/setup-node@v3 ¦ - uses: actions/checkout@v2 ¦ - uses: actions/setup-node@v2 (+2 -2)"
+  },
+  {
+   "id": "c173",
+   "text": "add e2e test to `with-nextjs` ␟ files: A cypress/fixtures/demo-auth-credentials.json, A examples/with-nextjs/cypress.config.ts, A examples/with-nextjs/cypress/e2e/all.cy.ts, A examples/with-nextjs/cypress/fixtures/example.json, M examples/with-nextjs/package.json, M examples/with-nextjs/pages/posts/create/index.tsx, M examples/with-nextjs/pages/posts/edit/[id].tsx, M examples/with-nextjs/src/authProvider.ts ␟ body: * add demo auth fixtures * add missing methods for auth provider * add base auth e2e * add form validation * finished e2e tests ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [fixtures/demo-auth-credentials.json] + \"email\": \"demo@refine.dev\", ¦ + \"password\": \"demodemo\" (+2 -0) ‖ [with-nextjs/cypress.config.ts] + import { defineConfig } from \"cypress\"; ¦ + export default defineConfig({ ¦ + projectId: \"sq5j3e\", ¦ + e2e: { (+11 -0) ‖ [e2e/all.cy.ts] + /// <reference types=\"cypress\" /> ¦ + /// <reference types=\"../../cypress/support\" /> ¦ + describe(\"with-nextjs\", () => { ¦ + const BASE_URL = \"http://localhost:3000\"; (+210 -0)"
+  },
+  {
+   "id": "c174",
+   "text": "teams modal wrapper ␟ files: M packages/hoppscotch-app/components/app/Header.vue, A packages/hoppscotch-app/components/teams/Modal.vue, M packages/hoppscotch-app/components/teams/index.vue, M packages/hoppscotch-app/locales/en.json, M packages/hoppscotch-app/pages/profile.vue ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [app/Header.vue] + <div v-else class=\"space-x-2 inline-flex items-center\"> ¦ + <ButtonPrimary ¦ + :title=\"$t('team.invite_tooltip')\" ¦ + :label=\"$t('team.invite')\" (+16 -1) ‖ [teams/Modal.vue] + <template> ¦ + <SmartModal ¦ + v-if=\"show\" ¦ + :title=\"$t('app.invite_your_friends')\" (+19 -0) ‖ [teams/index.vue] + class=\"grid gap-4\" ¦ + :class=\"modal ? 'grid-cols-1' : 'sm:grid-cols-3 md:grid-cols-4'\" ¦ + defineProps<{ ¦ + modal: boolean (+4 -1)"
+  },
+  {
+   "id": "c175",
+   "text": "support multiple module definitions with different versions ␟ files: M packages/opentelemetry-instrumentation/src/platform/node/instrumentation.ts ␟ body: (none) ␟ by: human ␟ labels: bug ␟ issue: instrumentation: respect multiple instrumentation module definitions with different supported versio ␟ diff: [node/instrumentation.ts] + typeof version === 'string' && ¦ + isSupported(module.supportedVersions, version) ¦ + if (file && isSupported(file.supportedVersions, version)) { ¦ + function isSupported(supportedVersions: string[], version: string): bool (+5 -11)"
+  },
+  {
+   "id": "c176",
+   "text": "code clean up ␟ files: M src/components/App.tsx, M src/data/library.ts, M src/element/dragElements.ts, M src/element/resizeElements.ts, M src/excalidraw-app/collab/CollabWrapper.tsx, M src/excalidraw-app/index.tsx, D src/tests/__snapshots__/excalidrawPackage.test.tsx.snap, D src/tests/excalidrawPackage.test.tsx, A src/tests/packages/__snapshots__/excalidraw.test.tsx.snap, A src/tests/packages/excalidraw.test.tsx, M src/types.ts ␟ body: * code clean up Move types from App.tsx to types.ts Move excalidrawPackage.test.tsx inside src/tests/package * import type ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [components/App.tsx] + ExcalidrawImperativeAPI, ¦ + PointerDownState, ¦ - import { MaybeTransformHandleType } from \"../element/transformHandles\"; ¦ - ResolvablePromise, (+2 -70) ‖ [data/library.ts] + import type App from \"../components/App\"; ¦ - import App from \"../components/App\"; (+1 -1) ‖ [element/dragElements.ts] + import { PointerDownState } from \"../types\"; ¦ - import { PointerDownState } from \"../components/App\"; (+1 -1)"
+  },
+  {
+   "id": "c177",
+   "text": "remove cross-fetch and just use node-fetch ␟ files: M package.json, M src/context/fetch.ts, M yarn.lock ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [package.json] - \"cross-fetch\": \"^3.0.5\", (+0 -1) ‖ [context/fetch.ts] + import nodeFetch from 'node-fetch' ¦ + import { isNodeProcess } from '../utils/isNodeProcess' ¦ + isNodeProcess() ¦ + ? // TODO: Figure out cross typing of request and response. (+13 -3)"
+  },
+  {
+   "id": "c178",
+   "text": "Consolidate Config helpers ␟ files: M lib/config/config.js, D lib/config/flat-config-helpers.js, D lib/config/rule-validator.js, M lib/eslint/eslint.js, M lib/linter/linter.js, M lib/rule-tester/rule-tester.js, A tests/lib/config/config.js, D tests/lib/config/flat-config-helpers.js ␟ body: * Consolidate Config helpers * Update lib/config/config.js * Remove unneeded methods * Update lib/config/config.js * Move validators cache to module level * Mov ␟ by: human ␟ labels: cli, core, accepted ␟ issue: (none) ␟ diff: [config/config.js] + const ajvImport = require(\"../shared/ajv\"); ¦ + const ajv = ajvImport(); ¦ + const ruleReplacements = require(\"../../conf/replacements.json\"); ¦ + // Typedefs (+199 -4) ‖ [config/flat-config-helpers.js] - * @fileoverview Shared functions to work with configs. ¦ - * @author Nicholas C. Zakas ¦ - \"use strict\"; ¦ - // Typedefs (+0 -73) ‖ [config/rule-validator.js] - * @fileoverview Rule Validator ¦ - * @author Nicholas C. Zakas ¦ - \"use strict\"; ¦ - // Requirements (+0 -115)"
+  },
+  {
+   "id": "c179",
+   "text": "update CONTRIBUTING to include build ␟ files: M CONTRIBUTING.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [CONTRIBUTING.md] + - Build packages with `yarn build`. (+1 -0)"
+  },
+  {
+   "id": "c180",
+   "text": "pin to npm@11.6.0 ␟ files: M .github/workflows/benchmark.yml, M .github/workflows/bundler-tests.yml, M .github/workflows/create-or-update-release-pr.yml, M .github/workflows/e2e.yml, M .github/workflows/sbom.yml, M .github/workflows/unit-test.yml, M renovate.json ␟ body: (none) ␟ by: human ␟ labels: Skip Changelog ␟ issue: (none) ␟ diff: [workflows/benchmark.yml] + - run: npm install -g npm@11.6.0 ¦ - - run: npm install -g npm@latest (+1 -1) ‖ [workflows/bundler-tests.yml] + - run: npm install -g npm@11.6.0 ¦ - - run: npm install -g npm@latest (+1 -1) ‖ [workflows/create-or-update-release-pr.yml] + - run: npm install -g npm@11.6.0 ¦ - - run: npm install -g npm@latest (+1 -1)"
+  },
+  {
+   "id": "c181",
+   "text": "extend requireSearch to export a raw search fn ␟ files: M src/util/require-search.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [util/require-search.js] + export function requireSearchRaw(relativeTo, paths) { ¦ + return require(testPath); ¦ + const result = requireSearchRaw(relativeTo, paths); ¦ - let result; (+3 -2)"
+  },
+  {
+   "id": "c182",
+   "text": "async instruments spec compliance ␟ files: M examples/metrics/metrics/observer.js, M experimental/packages/opentelemetry-api-metrics/src/NoopMeter.ts, M experimental/packages/opentelemetry-api-metrics/src/index.ts, M experimental/packages/opentelemetry-api-metrics/src/types/Meter.ts, M experimental/packages/opentelemetry-api-metrics/src/types/Metric.ts, M experimental/packages/opentelemetry-api-metrics/src/types/ObservableResult.ts, D experimental/packages/opentelemetry-api-metrics/src/types/Observation.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: [api-metrics]: Create or verify compliance of Async Counter / [api-metrics]: Create or verify compliance of Async UpDownCounter ␟ diff: [metrics/observer.js] + meter.createObservableGauge('cpu_core_usage', async (observableResult) = ¦ - meter.createObservableGauge('cpu_core_usage', { ¦ - }, async (observableResult) => { // this callback is called once per eac (+1 -2) ‖ [src/NoopMeter.ts] + * @param callback the observable gauge callback ¦ + _callback: (observableResult: ObservableResult) => void, ¦ + * @param callback the observable counter callback ¦ + _callback: (observableResult: ObservableResult) => void, (+7 -12) ‖ [src/index.ts] - export * fr"
+  },
+  {
+   "id": "c183",
+   "text": "make GraphQL a peer dependency, support GraphQL v15.0 ␟ files: M package.json, M src/context/errors.ts, M src/graphql.ts, M src/handlers/GraphQLHandler.ts, M src/utils/internal/parseGraphQLRequest.ts ␟ body: * move 'graphql' to peerDependencies. Add support for v15 of 'graphql' * marking 'graphql' as an optional peer dependency The 'graphql' code that is needed at r ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [package.json] + \"graphql\": \"^15.0.0 || ^16.0.0\", ¦ + \"graphql\": { ¦ + \"optional\": true (+3 -0) ‖ [context/errors.ts] + import type { GraphQLError } from 'graphql' ¦ - import { GraphQLError } from 'graphql' (+1 -1) ‖ [src/graphql.ts] + import type { DocumentNode, OperationTypeNode } from 'graphql' ¦ + query: createScopedGraphQLHandler('query' as OperationTypeNode, '*'), ¦ + mutation: createScopedGraphQLHandler('mutation' as OperationTypeNode, '* ¦ + query: createScopedGraphQLHandler('query' as OperationTypeNode, ur"
+  },
+  {
+   "id": "c184",
+   "text": "Refactor to use messageId in a number of rules ␟ files: M lib/rules/no-func-assign.js, M lib/rules/no-global-assign.js, M lib/rules/no-implicit-coercion.js, M lib/rules/no-implied-eval.js, M lib/rules/no-inline-comments.js, M lib/rules/no-inner-declarations.js, M lib/rules/no-invalid-regexp.js, M lib/rules/no-invalid-this.js, M lib/rules/no-irregular-whitespace.js, M lib/rules/no-iterator.js, M lib/rules/no-label-var.js, M lib/rules/no-labels.js (+67 more) ␟ body: * Refactor to use messageId in a number of rules * use variable for customMessage in no-restricted-global test ␟ by: human ␟ labels: archived due to age ␟ issue: (none) ␟ diff: [rules/no-func-assign.js] + schema: [], ¦ + messages: { ¦ + isAFunction: \"'{{name}}' is a function.\" ¦ + context.report({ (+8 -2) ‖ [rules/no-global-assign.js] + messages: { ¦ + globalShouldNotBeModified: \"Read-only global '{{name}}' should not be mo ¦ + messageId: \"globalShouldNotBeModified\", ¦ + data: { (+5 -2) ‖ [rules/no-implicit-coercion.js] + messages: { ¦ + useRecommendation: \"use `{{recommendation}}` instead.\" ¦ + messageId: \"useRecommendation\", ¦ - message: \"use `{{recommendation}}` instead.\", (+3 -1)"
+  },
+  {
+   "id": "c185",
+   "text": "add `no-invalid-regexp` tests with RegExp Modifiers ␟ files: M tests/lib/rules/no-invalid-regexp.js ␟ body: (none) ␟ by: human ␟ labels: accepted, new syntax ␟ issue: (none) ␟ diff: [rules/no-invalid-regexp.js] + \"new RegExp('(?ims:foo)')\", ¦ + \"new RegExp('(?ims-:foo)')\", ¦ + \"new RegExp('(?-ims:foo)')\", ¦ + \"new RegExp('(?s-i:foo)')\", (+34 -0)"
+  },
+  {
+   "id": "c186",
+   "text": "prevent re-renders if state didn't change ␟ files: M src/NavigationContainer.tsx, M src/SceneView.tsx, A src/StaticContainer.tsx, M src/types.tsx, M src/useNavigationBuilder.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/NavigationContainer.tsx] + setState: React.Dispatch<React.SetStateAction<NavigationState | undefine ¦ - setState: (state: NavigationState) => void; (+1 -1) ‖ [src/SceneView.tsx] + import StaticContainer from './StaticContainer'; ¦ + import { Props as ScreenProps } from './Screen'; ¦ + import { Route, NavigationState, NavigationHelpers } from './types'; ¦ + screen: ScreenProps; (+24 -17) ‖ [src/StaticContainer.tsx] + import * as React from 'react'; ¦ + function StaticContainer(props: any) { ¦ + return props.chi"
+  },
+  {
+   "id": "c187",
+   "text": "use enum instead of hardcoding ␟ files: M @commitlint/config-nx-scopes/index.js, M @commitlint/config-validator/src/validate.test.ts, M @commitlint/cz-commitlint/src/Process.test.ts, M @commitlint/cz-commitlint/src/store/rules.test.ts, M @commitlint/cz-commitlint/src/utils/rules.test.ts, M @commitlint/lint/src/lint.test.ts, M @commitlint/load/src/load.test.ts, M @commitlint/prompt/src/library/utils.test.ts, M @commitlint/resolve-extends/src/index.test.ts ␟ body: Same energy as b3007ee37e26722a5f468ed24ca0012628149ea0. ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [config-nx-scopes/index.js] + import {RuleConfigSeverity} from '@commitlint/types'; ¦ + 'scope-enum': (ctx) => Promise.resolve([RuleConfigSeverity.Error, 'alway ¦ - 'scope-enum': (ctx) => Promise.resolve([2, 'always', getProjects(ctx)]), (+2 -1) ‖ [src/validate.test.ts] + import {RuleConfigSeverity, UserConfig} from '@commitlint/types'; ¦ + withRules: {rules: {a: [RuleConfigSeverity.Disabled], b: [RuleConfigSeve ¦ - import {UserConfig} from '@commitlint/types'; ¦ - withRules: {rules: {a: [0], b: [1, 'never'], c: [2"
+  },
+  {
+   "id": "c188",
+   "text": "add black logo variant ␟ files: A media/msw-logo-black.svg, M media/msw-logo.svg ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: (none)"
+  },
+  {
+   "id": "c189",
+   "text": "fix slow tests on `next` branch ␟ files: M packages/api/core/spec/fixture/custom_init/index.js, M packages/template/vite-typescript/spec/fixtures/test-yarn.lock, M packages/template/webpack-typescript/spec/fixtures/test-yarn.lock, M tools/regenerate-lockfile-fixtures.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [custom_init/index.js] + requiredForgeVersion: '>= 8.0.0-alpha.0', ¦ - requiredForgeVersion: '>= 6.0.0-beta.1', (+1 -1) ‖ [tools/regenerate-lockfile-fixtures.ts] + const ELECTRON_VERSION = '38.2.2'; ¦ + const child = spawn( ¦ + 'node', ¦ + cliPath, (+8 -1)"
+  },
+  {
+   "id": "c190",
+   "text": "disable sourcemaps on build ␟ files: M examples/data-provider-airtable/package.json ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [data-provider-airtable/package.json] + \"start\": \"cross-env GENERATE_SOURCEMAP=false DISABLE_ESLINT_PLUGIN=true  ¦ + \"build\": \"cross-env GENERATE_SOURCEMAP=false DISABLE_ESLINT_PLUGIN=true  ¦ - \"start\": \"cross-env DISABLE_ESLINT_PLUGIN=true refine start\", ¦ - \"build\": \"cross-env DISABLE_ESLINT_PLUGIN=true refine build\", (+2 -2)"
+  },
+  {
+   "id": "c191",
+   "text": "normalize windows version with build part correctly ␟ files: M packages/maker/appx/src/MakerAppX.ts, M packages/maker/base/src/Maker.ts, M packages/maker/base/test/version_spec.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/MakerAppX.ts] + if (/[-+]/.test(opts.packageVersion)) { ¦ - if (opts.packageVersion.includes('-')) { (+1 -1) ‖ [src/Maker.ts] + const noPrerelease = version.replace(/[-+].*/, ''); ¦ - const noPrerelease = version.replace(/-.*/, ''); (+1 -1) ‖ [test/version_spec.ts] + it('removes everything after the plus sign', () => { ¦ + for (const version of ['1.0.0-alpha+001', '1.0.0+20130313144700', '1.0.0 ¦ + expect(maker.normalizeWindowsVersion(version)).to.equal('1.0.0.0'); (+3 -0)"
+  },
+  {
+   "id": "c192",
+   "text": "Store indent descriptors in a plain array ␟ files: M lib/rules/indent.js, M package.json ␟ body: * Store indent descriptors in a plain array * Fix return type JSDoc --------- ␟ by: human ␟ labels: rule, accepted, archived due to age ␟ issue: (none) ␟ diff: [rules/indent.js] + * A mutable map that stores (key, value) pairs. The keys are numeric ind ¦ + * This is intended to be a generic wrapper around a map with non-negativ ¦ + class IndexMap { ¦ + * Creates an empty map (+35 -44) ‖ [package.json] - \"js-sdsl\": \"^4.1.4\", (+0 -1)"
+  },
+  {
+   "id": "c193",
+   "text": "stop spawning schedule jobs on contributors' forks ␟ files: M .github/workflows/CI.yml ␟ body: * stop spawning schedule jobs on contributors' forks * split `if` statements to shorter lines This way they are more readable. ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/CI.yml] + github.event_name != 'pull_request' ¦ + || github.event.pull_request.head.repo.full_name != github.repository ¦ + github.event_name != 'schedule' ¦ + || github.repository_owner == 'conventional-changelog' (+12 -3)"
+  },
+  {
+   "id": "c194",
+   "text": "fix url in message ␟ files: M test/msw-api/setup-worker/start/error.test.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [start/error.test.ts] + \"[MSW] Failed to register a ServiceWorker for scope ('${runtime.page.url ¦ - \"[MSW] Failed to register a ServiceWorker for scope ('http://localhost:6 (+1 -1)"
+  },
+  {
+   "id": "c195",
+   "text": "updated authentication flow ␟ files: A .changeset/cuddly-wasps-boil.md, A .changeset/curly-peas-swim.md, A .changeset/cyan-paws-press.md, A .changeset/funny-schools-draw.md, A .changeset/short-rabbits-flash.md, A .changeset/small-mangos-matter.md, A .changeset/spotty-turkeys-grab.md, M examples/data-provider-strapi-v4/package.json, M examples/data-provider-strapi/package.json, M examples/store/package.json, M packages/cli/package.json, M packages/cli/src/cli.ts (+21 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [.changeset/cuddly-wasps-boil.md] + \"@refinedev/devtools-server\": patch ¦ + \"@refinedev/devtools-ui\": patch ¦ + updated flow for login callbacks ¦ + Previously, when the login flow had an error, the Devtools UI was displa (+4 -0) ‖ [.changeset/curly-peas-swim.md] + \"@refinedev/devtools-ui\": patch ¦ + fix slider image loader ¦ + In the welcome page of the Devtools UI, feature slider was re-mounting e (+3 -0) ‖ [.changeset/cyan-paws-press.md] + \"@refinedev/cli\": patch ¦ + remove unused command ¦ + Previously `@refine"
+  },
+  {
+   "id": "c196",
+   "text": "added contributors welcome badge + updated sponsors list ␟ files: M README.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [README.md] + ![contributions welcome](https://img.shields.io/badge/contributions-welc ¦ - [![Website](https://img.shields.io/website?url=https%3A%2F%2Fhoppscotch. ¦ - <a href=\"https://github.com/kcomain\" target=\"_blank\" rel=\"noopener\"> ¦ - src=\"https://github.com/kcomain.png?size=64\" (+1 -16)"
+  },
+  {
+   "id": "c197",
+   "text": "add missing header to `prefer-spread` ␟ files: M docs/src/rules/prefer-spread.md ␟ body: (none) ␟ by: human ␟ labels: documentation ␟ issue: (none) ␟ diff: [rules/prefer-spread.md] + ## Known Limitations ¦ - Known limitations: (+1 -1)"
+  },
+  {
+   "id": "c198",
+   "text": "remove unnecessary code in `flat-eslint.js` ␟ files: M lib/eslint/flat-eslint.js ␟ body: (none) ␟ by: human ␟ labels: accepted, archived due to age ␟ issue: (none) ␟ diff: [eslint/flat-eslint.js] + results: finalResults ¦ + results ¦ - * It will calculate the error and warning count for collection of result ¦ - * @param {LintResult[]} results Collection of messages from all the file (+2 -68)"
+  },
+  {
+   "id": "c199",
+   "text": "add `sideEffects` to `package.json` ␟ files: A .changeset/hungry-tables-count.md, A .changeset/shy-stingrays-retire.md, A .changeset/wicked-plants-beg.md, M packages/antd/package.json, M packages/antd/src/components/fields/date/index.tsx, M packages/chakra-ui/package.json, M packages/core/package.json, M packages/inferencer/package.json, M packages/kbar/package.json, M packages/mantine/package.json, M packages/mui/package.json, M packages/nextjs-router/package.json (+4 more) ␟ body: * move `dayjs` configuration to component * add `sideEffects` to `package.json` * add `sideEffects` to `package.json` ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [.changeset/hungry-tables-count.md] + \"@refinedev/chakra-ui\": minor ¦ + \"@refinedev/core\": minor ¦ + \"@refinedev/inferencer\": minor ¦ + \"@refinedev/kbar\": minor (+12 -0) ‖ [.changeset/shy-stingrays-retire.md] + \"@refinedev/antd\": minor ¦ + Added `sideEffects` to `package.json` to help bundlers tree-shake unused (+2 -0) ‖ [.changeset/wicked-plants-beg.md] + \"@refinedev/antd\": patch ¦ + Updated `DateField` to set `dayjs` extension in component instead of a g (+2 -0)"
+  },
+  {
+   "id": "c200",
+   "text": "improperly disabling UI pointer-events on canvas interaction ␟ files: M src/components/App.tsx, M src/components/FixedSideContainer.scss, M src/components/LayerUI.scss, M src/components/LayerUI.tsx, M src/components/Sidebar/Sidebar.scss, M src/components/Stats.scss, M src/components/UserList.scss, M src/components/footer/Footer.tsx, M src/components/footer/FooterCenter.scss, M src/components/welcome-screen/WelcomeScreen.scss, M src/constants.ts, M src/css/styles.scss (+1 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [components/App.tsx] + POINTER_EVENTS, ¦ + pointerEvents: isActive ¦ + ? POINTER_EVENTS.enabled ¦ + : POINTER_EVENTS.disabled, (+16 -4) ‖ [components/FixedSideContainer.scss] + pointer-events: var(--ui-pointerEvents); ¦ - pointer-events: all; (+1 -1) ‖ [components/LayerUI.scss] + pointer-events: var(--ui-pointerEvents); ¦ + .footer-center, ¦ + pointer-events: var(--ui-pointerEvents); ¦ + .layer-ui__wrapper__footer-right { (+4 -3)"
+  },
+  {
+   "id": "c201",
+   "text": "add case for signed-off-by with --amend ␟ files: A @commitlint/cli/fixtures/signoff/commitlint.config.js, A @commitlint/cli/fixtures/signoff/package.json, M @commitlint/cli/src/cli.test.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [signoff/commitlint.config.js] + module.exports = { ¦ + rules: { ¦ + 'signed-off-by': [2, 'always', 'Signed-off-by'] (+3 -0) ‖ [signoff/package.json] + \"scripts\": {}, ¦ + \"devDependencies\": { ¦ + \"husky\": \"0.14.3\" (+3 -0) ‖ [src/cli.test.js] + test('should handle --amend with signoff', async () => { ¦ + const cwd = await git.bootstrap('fixtures/signoff'); ¦ + await writePkg({scripts: {commitmsg: `${bin} -e`}}, {cwd}); ¦ + await execa('npm', ['install'], {cwd}); (+10 -0)"
+  },
+  {
+   "id": "c202",
+   "text": "ship `semver` as a runtime dependency ␟ files: M packages/hoppscotch-cli/package.json, M pnpm-lock.yaml ␟ body: (none) ␟ by: human ␟ labels: cli ␟ issue: [bug]: CLI: latest npm version fails with missing `@hoppscotch/data` dependency ␟ diff: [hoppscotch-cli/package.json] + \"version\": \"0.31.1\", ¦ - \"version\": \"0.31.0\", (+1 -1)"
+  },
+  {
+   "id": "c203",
+   "text": "change request cookie type to be Record<string, string> ␟ files: M src/core/handlers/GraphQLHandler.ts, M src/core/handlers/HttpHandler.ts ␟ body: (none) ␟ by: human ␟ labels: release candidate ␟ issue: (none) ␟ diff: [handlers/GraphQLHandler.ts] + cookies: Record<string, string> ¦ - cookies: Record<string, string | Array<string>> (+1 -1) ‖ [handlers/HttpHandler.ts] + cookies: Record<string, string> ¦ - cookies: Record<string, string | Array<string>> (+1 -1)"
+  },
+  {
+   "id": "c204",
+   "text": "distinguish different aggregator types ␟ files: M packages/opentelemetry-exporter-prometheus/test/prometheus.test.ts, M packages/opentelemetry-metrics/src/export/aggregators/Histogram.ts, M packages/opentelemetry-metrics/src/export/aggregators/MinMaxLastSumCount.ts, M packages/opentelemetry-metrics/src/export/aggregators/Sum.ts, M packages/opentelemetry-metrics/src/export/types.ts ␟ body: (none) ␟ by: human ␟ labels: enhancement ␟ issue: (none) ␟ diff: [test/prometheus.test.ts] + Sum, ¦ + let toPoint: () => Point<Sum>; ¦ + SumAggregator.prototype.toPoint = function (): Point<Sum> { ¦ - let toPoint: () => Point; (+3 -2) ‖ [aggregators/Histogram.ts] + import { ¦ + HistogramAggregatorType, ¦ + Point, ¦ + Histogram, (+9 -3) ‖ [aggregators/MinMaxLastSumCount.ts] + import { Point, AggregatorKind, DistributionAggregatorType } from '../ty ¦ + export class MinMaxLastSumCountAggregator ¦ + implements DistributionAggregatorType { ¦ + public kind: AggregatorKind.DISTRIBUTION"
+  },
+  {
+   "id": "c205",
+   "text": "Document the HrTime format ␟ files: M packages/opentelemetry-core/src/common/time.ts ␟ body: (none) ␟ by: human ␟ labels: document ␟ issue: Document the HrTime format ␟ diff: [common/time.ts] + * Converts a number to HrTime, HrTime = [number, number]. ¦ + * The first number is UNIX Epoch time in seconds since 00:00:00 UTC on 1 ¦ + * The second number represents the partial second elapsed since Unix Epo ¦ + * For example, 2021-01-01T12:30:10.150Z in UNIX Epoch time in millisecon (+9 -1)"
+  },
+  {
+   "id": "c206",
+   "text": "index variants by id in cart line item preparation ␟ files: A .changeset/cart-variant-lookup-index.md, M packages/core/core-flows/src/cart/workflows/get-variants-and-items-with-prices.ts ␟ body: ## Summary **What** — `prepareVariantsAndItemsWithPricesStep` maps over the cart's line items and scans `variantsData` with `.find()` for every one of them: ``` ␟ by: human ␟ labels: automerge, initial-approval ␟ issue: Quadratic variant lookup in prepareVariantsAndItemsWithPricesStep (cart refresh path) ␟ diff: [.changeset/cart-variant-lookup-index.md] + \"@medusajs/core-flows\": patch ¦ + index variants by id in prepareVariantsAndItemsWithPricesStep so the per (+2 -0) ‖ [workflows/get-variants-and-items-with-prices.ts] + // Index the variants by id so the per-item lookup below is O(1) instead ¦ + // `variantsData.find` scan. A cart refresh runs this for every line ite ¦ + // scan made the step O(items x variants) on carts with many lines. Firs ¦ + // wins, mirroring `find`. (+9 -1)"
+  },
+  {
+   "id": "c207",
+   "text": "add unit coverage for maker-appx and maker-msix make() ␟ files: M packages/maker/appx/spec/MakerAppX.spec.ts, M packages/maker/msix/spec/MakerMSIX.spec.ts ␟ body: add unit coverage for make() config handling and library args Add platform-independent unit tests for MakerAppX.make() (defaults derived from package.json, conf ␟ by: bot ␟ labels: next ␟ issue: (none) ␟ diff: [spec/MakerAppX.spec.ts] + import { MakerOptions } from '@electron-forge/maker-base'; ¦ + import { ForgeArch } from '@electron-forge/shared-types'; ¦ + import windowsStore from 'electron-windows-store'; ¦ + import { makeCert } from 'electron-windows-store/lib/sign.js'; (+218 -4) ‖ [spec/MakerMSIX.spec.ts] + import { afterEach, describe, expect, it, vi } from 'vitest'; ¦ + const packageJSON = { ¦ + name: 'my-test-app', ¦ + version: '1.2.3', (+99 -2)"
+  },
+  {
+   "id": "c208",
+   "text": "add version support page in the side navbar ␟ files: M docs/src/use/troubleshooting/index.md, A docs/src/use/version-support.md ␟ body: (none) ␟ by: human ␟ labels: documentation ␟ issue: (none) ␟ diff: [troubleshooting/index.md] + order: 11 ¦ - order: 10 (+1 -1) ‖ [use/version-support.md] + eleventyNavigation: ¦ + key: Version Support ¦ + url: https://eslint.org/version-support/ ¦ + parent: use eslint (+6 -0)"
+  },
+  {
+   "id": "c209",
+   "text": "replace MetricAttributes to Attributes ␟ files: M experimental/CHANGELOG.md, M experimental/packages/opentelemetry-exporter-prometheus/src/PrometheusSerializer.ts, M experimental/packages/opentelemetry-exporter-prometheus/test/PrometheusSerializer.test.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [experimental/CHANGELOG.md] + * replace `MetricAttributes` and `MetricAttributeValues` with `Attribute (+1 -0) ‖ [src/PrometheusSerializer.ts] + import { diag, Attributes, AttributeValue } from '@opentelemetry/api'; ¦ + function escapeAttributeValue(str: AttributeValue = '') { ¦ + attributes: Attributes, ¦ + additionalAttributes?: Attributes (+4 -8) ‖ [test/PrometheusSerializer.test.ts] + import { Attributes, UpDownCounter } from '@opentelemetry/api'; ¦ + } as unknown as Attributes); ¦ + } as unknown as Attributes)"
+  },
+  {
+   "id": "c210",
+   "text": "add note to readme about debugging on the command line ␟ files: M README.md ␟ body: ISSUES CLOSED: #402 [ci skip] ␟ by: human ␟ labels: documentation ␟ issue: (none) ␟ diff: [README.md] + ## Debugging your application on the command line ¦ + If you're using Electron 1.7 or later, you can specify the `--inspect-el ¦ + set the [Electron `--inspect` flag](http://electronjs.org/docs/tutorial/ ¦ + with the default debugger port. (+7 -0)"
+  },
+  {
+   "id": "c211",
+   "text": "add IsRemote field to SpanContext, set by propagators ␟ files: M packages/opentelemetry-core/src/context/propagation/B3Format.ts, M packages/opentelemetry-core/src/context/propagation/BinaryTraceContext.ts, M packages/opentelemetry-core/src/context/propagation/HttpTraceContext.ts, M packages/opentelemetry-core/test/context/B3Format.test.ts, M packages/opentelemetry-core/test/context/BinaryTraceContext.test.ts, M packages/opentelemetry-core/test/context/HttpTraceContext.test.ts, M packages/opentelemetry-types/src/trace/span_context.ts ␟ body: * add isRemote field * set isRemote true when extracting * set isRemote on BinaryTraceContext * adjust isRemote comment Makes it more obvious when the flag chan ␟ by: human ␟ labels: feature-request ␟ issue: Add IsRemote field to SpanContext, set by propagators ␟ diff: [propagation/B3Format.ts] + isRemote: true, (+1 -0) ‖ [propagation/BinaryTraceContext.ts] + result.isRemote = true; (+1 -0) ‖ [propagation/HttpTraceContext.ts] + spanContext.isRemote = true; (+1 -0)"
+  },
+  {
+   "id": "c212",
+   "text": "use otlp_http_json_* component type values for JSON exporters ␟ files: M experimental/CHANGELOG.md, M experimental/packages/exporter-logs-otlp-http/src/platform/browser/OTLPLogExporter.ts, M experimental/packages/exporter-logs-otlp-http/src/platform/node/OTLPLogExporter.ts, M experimental/packages/exporter-logs-otlp-http/src/semconv.ts, M experimental/packages/exporter-logs-otlp-http/test/node/OTLPLogExporter.test.ts, M experimental/packages/exporter-trace-otlp-http/src/platform/browser/OTLPTraceExporter.ts, M experimental/packages/exporter-trace-otlp-http/src/platform/node/OTLPTraceExporter.ts, M experimental/packages/exporter-trace-otlp-http/src/semconv.ts, M experimental/packages/exporter-trace-otlp-http/test/node/OTLPTraceExporter.test.ts, M experimental/packages/opentelemetry-exporter-metrics-otlp-http/src/platform/browser/OTLPMetricExporter.ts, M experimental/packages/opentelemetry-exporter-metrics-otlp-http/src/platform/node/OTLPMetricExporter.ts, M experimental/packages/opentelemetry-exporter-metrics-otlp-http/src/semconv.ts (+1 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: [exporter-*-otlp-http] JSON OTLP HTTP exporters emit otlp_http_*_exporter instead of otlp_http_json_ ␟ diff: [experimental/CHANGELOG.md] + * use the `otlp_http_json_*_exporter` `otel.component.type` values for J (+1 -0) ‖ [browser/OTLPLogExporter.ts] + import { OTEL_COMPONENT_TYPE_VALUE_OTLP_HTTP_JSON_LOG_EXPORTER } from '. ¦ + OTEL_COMPONENT_TYPE_VALUE_OTLP_HTTP_JSON_LOG_EXPORTER, ¦ - import { OTEL_COMPONENT_TYPE_VALUE_OTLP_HTTP_LOG_EXPORTER } from '../../ ¦ - OTEL_COMPONENT_TYPE_VALUE_OTLP_HTTP_LOG_EXPORTER, (+2 -2) ‖ [node/OTLPLogExporter.ts] + import { OTEL_COMPONENT_TYPE_VALUE_OTLP_HTTP_JSON_LOG_EXPORTER } from '. ¦ "
+  },
+  {
+   "id": "c213",
+   "text": "fix maestro tests ␟ files: M example/e2e/maestro/stack-retain.yml, M example/src/Screens/NativeStackPreventRemove.tsx, M example/src/Screens/StackRetain.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [maestro/stack-retain.yml] + text: '0' ¦ + text: '3' ¦ + id: 'Go back' ¦ + - assertVisible: (+12 -8) ‖ [Screens/NativeStackPreventRemove.tsx] + keyboardShouldPersistTaps=\"handled\" (+1 -0) ‖ [Screens/StackRetain.tsx] + <Button ¦ + onPress={() => { ¦ + setCount(3); ¦ + navigation.retain(isRetained ? false : true); (+5 -6)"
+  },
+  {
+   "id": "c214",
+   "text": "add missing use-at-your-own-risk getCanonicalFileName export ␟ files: M packages/typescript-estree/src/use-at-your-own-risk.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/use-at-your-own-risk.ts] + // required by packages/type-utils ¦ + export { getCanonicalFileName } from './create-program/shared'; (+2 -0)"
+  },
+  {
+   "id": "c215",
+   "text": "added launch.json debug config for eslint-plugin-tslint ␟ files: M .vscode/launch.json ␟ body: (none) ␟ by: human ␟ labels: repo maintenance ␟ issue: Repo: Add launch.json debug config for eslint-plugin-tslint ␟ diff: [.vscode/launch.json] + \"name\": \"Jest Test Current eslint-plugin-tslint Rule\", ¦ + \"cwd\": \"${workspaceFolder}/packages/eslint-plugin-tslint/\", ¦ + \"${fileBasenameNoExtension}\" ¦ + \"${workspaceFolder}/packages/utils/src/index.ts\", (+30 -0)"
+  },
+  {
+   "id": "c216",
+   "text": "default testing types to projectService, only ␟ files: M .github/workflows/ci.yml, M packages/eslint-plugin/tests/RuleTester.ts ␟ body: * default testing types to projectService, only * yarn format ␟ by: human ␟ labels: 1 approval ␟ issue: Repo: Stop testing eslint-plugin with both project and projectService? ␟ diff: [workflows/ci.yml] + package: ['eslint-plugin-internal', 'typescript-estree'] ¦ - package: ¦ - ['eslint-plugin', 'eslint-plugin-internal', 'typescript-estree'] (+1 -2) ‖ [tests/RuleTester.ts] + // If the test has requested a specific project, disable projectService. ¦ + // Otherwise, default to using projectService for types ¦ + parserOptions.projectService ??= !parserOptions.project; ¦ - // If the test has requested a specific project, disable projectService (+3 -10)"
+  },
+  {
+   "id": "c217",
+   "text": "update `node-fetch` to 2.6.7 to fix a security vulnerability ␟ files: M package.json, M yarn.lock ␟ body: * fix a security vulnerability in `node-fetch` prior to 2.6.7 A security issue was found in `node-fetch` versions up to 2.6.6 A fix was patched in 2.6.7: More a ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [package.json] + \"node-fetch\": \"^2.6.7\", ¦ - \"node-fetch\": \"^2.6.1\", (+1 -1)"
+  },
+  {
+   "id": "c218",
+   "text": "fix @opentelemetry/instrumentation-http link ␟ files: M README.md ␟ body: (none) ␟ by: human ␟ labels: document ␟ issue: (none) ␟ diff: [README.md] + - [@opentelemetry/instrumentation-http][otel-instrumentation-http] previ ¦ - - [@opentelemetry/instrumentation-http][otel-plugin-http] previous [@ope ¦ - [otel-instrumentation-https]: https://github.com/open-telemetry/opentele (+1 -2)"
+  },
+  {
+   "id": "c219",
+   "text": "adjust line-confirm-threshold based on zoom ␟ files: M src/actions/actionFinalize.tsx, M src/components/App.tsx, M src/constants.ts, M src/element/linearElementEditor.ts, M src/math.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [actions/actionFinalize.tsx] + const isLoop = isPathALoop(multiPointElement.points, appState.zoom.value ¦ - const isLoop = isPathALoop(multiPointElement.points); (+1 -1) ‖ [components/App.tsx] + if (isPathALoop(points, this.state.zoom.value)) { ¦ + multiElement.type === \"line\" && ¦ + isPathALoop(multiElement.points, this.state.zoom.value) ¦ - if (isPathALoop(points)) { (+3 -2) ‖ [src/constants.ts] + export const DRAGGING_THRESHOLD = 10; // px ¦ + export const LINE_CONFIRM_THRESHOLD = 8; // px ¦ - export const DRAGG"
+  },
+  {
+   "id": "c220",
+   "text": "deploy to prod from actions ␟ files: A .github/workflows/deploy-netlify.yml ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/deploy-netlify.yml] + name: Deploy to Netlify ¦ + push: ¦ + branches: [main] ¦ + jobs: (+26 -0)"
+  },
+  {
+   "id": "c221",
+   "text": "update dependency superagent to v6 ␟ files: M packages/opentelemetry-plugin-http/package.json, M packages/opentelemetry-plugin-https/package.json ␟ body: (none) ␟ by: bot ␟ labels: dependencies ␟ issue: (none) ␟ diff: [opentelemetry-plugin-http/package.json] + \"superagent\": \"6.0.0\", ¦ - \"superagent\": \"5.3.1\", (+1 -1) ‖ [opentelemetry-plugin-https/package.json] + \"superagent\": \"6.0.0\", ¦ - \"superagent\": \"5.3.1\", (+1 -1)"
+  },
+  {
+   "id": "c222",
+   "text": "split rest page into components ␟ files: A packages/hoppscotch-app/components/http/RequestOptions.vue, A packages/hoppscotch-app/components/http/Sidebar.vue, M packages/hoppscotch-app/pages/index.vue ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [http/RequestOptions.vue] + <template> ¦ + <SmartTabs styles=\"sticky bg-primary top-upperPrimaryStickyFold z-10\"> ¦ + <SmartTab ¦ + :id=\"'params'\" (+60 -0) ‖ [http/Sidebar.vue] + <template> ¦ + <SmartTabs styles=\"sticky bg-primary z-10 top-0\" vertical> ¦ + <SmartTab ¦ + :id=\"'history'\" (+20 -0) ‖ [pages/index.vue] + <HttpRequestOptions /> ¦ + <HttpSidebar /> ¦ - <SmartTabs styles=\"sticky bg-primary top-upperPrimaryStickyFold z-10\"> ¦ - <SmartTab (+2 -77)"
+  },
+  {
+   "id": "c223",
+   "text": "upgrade @typescript-eslint/{eslint-plugin,parser} to 3.6.0 ␟ files: M yarn.lock ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: (none)"
+  },
+  {
+   "id": "c224",
+   "text": "[no-duplicate-type-constituents] handle nested types ␟ files: M packages/eslint-plugin/src/rules/no-duplicate-type-constituents.ts, M packages/eslint-plugin/tests/rules/no-duplicate-type-constituents.test.ts ␟ body: * [no-duplicate-type-constituents] handle nested types * fix * Update no-duplicate-type-constituents.ts * fix naming ␟ by: human ␟ labels: 1 approval ␟ issue: Bug: [no-duplicate-type-constituents] does not handle nested unions/intersections ␟ diff: [rules/no-duplicate-type-constituents.ts] + type UnionOrIntersection = 'Intersection' | 'Union'; ¦ + function report( ¦ + constituentNode: TSESTree.TypeNode, ¦ + filter: token => (+61 -29) ‖ [rules/no-duplicate-type-constituents.test.ts] + type B = 'B'; ¦ + type C = (A | B) | A | B | (A | B); ¦ + previous: 'B', ¦ + previous: 'A | B', (+65 -0)"
+  },
+  {
+   "id": "c225",
+   "text": "clarify files property ␟ files: M docs/src/user-guide/configuring/configuration-files-new.md ␟ body: (none) ␟ by: human ␟ labels: documentation, accepted, archived due to age ␟ issue: (none) ␟ diff: [configuring/configuration-files-new.md] + * `files` - An array of glob patterns indicating the files that the conf ¦ - * `files` - An array of glob patterns indicating the files that the conf (+1 -1)"
+  },
+  {
+   "id": "c226",
+   "text": "add support for bottom accessory to native tabs ␟ files: M example/src/Screens/NativeBottomTabs.tsx, M packages/bottom-tabs/src/types.tsx, M packages/bottom-tabs/src/views/BottomTabViewNativeImpl.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [Screens/NativeBottomTabs.tsx] + import { Ionicons } from '@expo/vector-icons'; ¦ + Text, ¦ + import { ¦ + Alert, (+53 -1) ‖ [src/types.tsx] + * Function which returns a React element to display as an accessory view ¦ + * Accepts a `type` parameter which can be one of the following values: ¦ + * - `regular` - at bottom of the screen, above the tab bar if tab bar is ¦ + * - `inline` - inline with the collapsed bottom tab bar (e.g. when minim (+12 -0) ‖ [views/BottomTabViewNativeImpl.tsx] + const tabBarBottomAccessor"
+  },
+  {
+   "id": "c227",
+   "text": "pre-filter matching price lists in calculatePrices (x10 perf in B2B scenario) ␟ files: A .changeset/wild-rocks-follow.md, M packages/modules/pricing/integration-tests/__tests__/services/pricing-module/calculate-price.spec.ts, M packages/modules/pricing/src/repositories/pricing.ts ␟ body: ## Summary **What** — What changes are introduced in this PR? A query-shape rewrite of `PricingRepository.calculatePrices` (`packages/modules/pricing/src/reposi ␟ by: human ␟ labels: automerge, initial-approval ␟ issue: (none) ␟ diff: [.changeset/wild-rocks-follow.md] + \"@medusajs/pricing\": patch ¦ + pre-filter matching price lists in calculatePrices (+2 -0) ‖ [pricing-module/calculate-price.spec.ts] + it(\"should only return the matching price list price when many price lis ¦ + // B2B pattern: one price list per customer group, one price per ¦ + // variant. Non-matching lists are cheaper on purpose: if any of ¦ + // them leaked into the results, the cheapest-first ordering would (+166 -0) ‖ [repositories/pricing.ts] + // Pre-resolve the active p"
+  },
+  {
+   "id": "c228",
+   "text": "update readme description ␟ files: M README.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [README.md] + <p align=\"center\">Industry standard API mocking for JavaScript.</p> ¦ - <p align=\"center\">Mock Service Worker (MSW) is a seamless REST/GraphQL A (+1 -1)"
+  },
+  {
+   "id": "c229",
+   "text": "adjust svg path ␟ files: M README.md ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [README.md] + <img width=\"600\" src=\"docs/public/assets/commitlint.svg\"> ¦ + > `cat docs/assets/commitlint.json | svg-term --out docs/public/assets/c ¦ - <img width=\"600\" src=\"docs/assets/commitlint.svg\"> ¦ - > `cat docs/assets/commitlint.json | svg-term --out docs/assets/commitli (+2 -2)"
+  },
+  {
+   "id": "c230",
+   "text": "run loaders for newly focused nested routes ␟ files: M packages/core/src/BaseNavigationContainer.tsx, M packages/core/src/ConsumedParamsContext.tsx, M packages/core/src/DataLoading.tsx, M packages/core/src/SceneView.tsx, M packages/core/src/__tests__/DataLoading.test.tsx, M packages/core/src/__tests__/useOnActionLoader.test.tsx, M packages/core/src/useNavigationBuilder.tsx, M packages/core/src/useOnAction.tsx ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [src/BaseNavigationContainer.tsx] + import { ConsumedParamsContext } from './ConsumedParamsContext'; ¦ + import { useLazyValue } from './useLazyValue'; ¦ + const consumedParams = useLazyValue(() => new WeakMap<object, true>()); ¦ + <ConsumedParamsContext.Provider value={consumedParams}> (+5 -0) ‖ [src/ConsumedParamsContext.tsx] + WeakMap<object, true> | undefined ¦ - type ConsumedParamsContextValue = { ¦ - isConsumed: (params: object) => boolean; ¦ - setConsumed: (params: object) => void; (+1 -4) ‖ [src/DataLoading"
+  },
+  {
+   "id": "c231",
+   "text": "add `rm:build`, `rm:node_modules` & `clean-install` scripts ␟ files: M package.json ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [package.json] + \"excalidraw\": \"node scripts/release.js\", ¦ + \"rm:build\": \"rm -rf excalidraw-app/{build,dist,dev-dist} && rm -rf packa ¦ + \"rm:node_modules\": \"rm -rf node_modules && rm -rf excalidraw-app/node_mo ¦ + \"clean-install\": \"yarn rm:node_modules && yarn install\" (+4 -1)"
+  },
+  {
+   "id": "c232",
+   "text": "pin Node.js to `v22` to avoid `isolated-vm` incompatibility ␟ files: M .github/workflows/tests.yml ␟ body: Node.js `v24` became LTS recently, causing CI failures due to `V8` API incompatibilities with isolated-vm `v5.x`. Pinning to `v22` aligns with our production en ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/tests.yml] + # Pinned to Node.js 22 to maintain compatibility with isolated-vm v5.x ¦ + # Node.js 24 requires isolated-vm v6+ due to V8 API changes ¦ + # TODO: Upgrade to isolated-vm v6 and support Node.js 24 in future depen ¦ + node-version: [\"22\"] (+4 -1)"
+  },
+  {
+   "id": "c233",
+   "text": "switch the default Babel preset to use babel-preset-env ␟ files: M src/electron-forge-init.js, M src/init/init-npm.js, M src/init/init-starter-files.js, A tmpl/_compilerc ␟ body: This PR switches the default Babel preset to use babel-preset-env - this preset adjusts based on the current Electron version which Babel plugins to use. This P ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [init/init-npm.js] + export const devDeps = ['babel-preset-env', 'babel-preset-react', 'babel ¦ + // NB: For babel-preset-env to work correctly, it needs to know the ¦ + // actual version of Electron that we installed ¦ + const content = JSON.parse(await fs.readFile(path.join(dir, '.compilerc' (+10 -1) ‖ [init/init-starter-files.js] + const rootFiles = ['_gitignore', '_compilerc']; ¦ - const rootFiles = ['_gitignore']; (+1 -1)"
+  },
+  {
+   "id": "c234",
+   "text": "refactor tests to allow use of mocha context ␟ files: M packages/opentelemetry-sdk-trace-web/test/NodeGlobalsFoolProofing.test.ts, M packages/opentelemetry-sdk-trace-web/test/StackContextManager.test.ts, M packages/opentelemetry-sdk-trace-web/test/WebTracerProvider.test.ts, M packages/opentelemetry-sdk-trace-web/test/registration.test.ts, M packages/opentelemetry-sdk-trace-web/test/utils.test.ts, M packages/opentelemetry-sdk-trace-web/test/window/utils.test.ts ␟ body: (none) ␟ by: human ␟ labels: Skip Changelog ␟ issue: [`@opentelemetry/sdk-trace-web`] refactor tests to allow use of mocha context ␟ diff: [test/NodeGlobalsFoolProofing.test.ts] + describe('Node Globals Foolproofing', function () { ¦ + it('Can get TraceProvider without node globals such as process', functio ¦ + it('Can get TraceProvider with custom id generator and without node glob ¦ - describe('Node Globals Foolproofing', () => { (+3 -3) ‖ [test/StackContextManager.test.ts] + describe('StackContextManager', function () { ¦ + describe('.enable()', function () { ¦ + it('should work', function () { ¦ + describe('.disable()', function () { (+11 -11) ‖ ["
+  },
+  {
+   "id": "c235",
+   "text": "trigger ci on any pull requests ␟ files: M .github/workflows/ci.yml ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [workflows/ci.yml] + workflow_dispatch: ¦ - branches: [main] (+1 -1)"
+  },
+  {
+   "id": "c236",
+   "text": "install libatomic for benchmark jobs ␟ files: M .github/workflows/benchmark.yml ␟ body: (none) ␟ by: human ␟ labels: Skip Changelog ␟ issue: [ci] benchmarks not running (libatomic missing) ␟ diff: [workflows/benchmark.yml] + # - libatomic1: Needed by Node.js 26 ¦ + apt-get update && apt-get install --fix-missing -y git libatomic1 ¦ - apt-get update && apt-get install --fix-missing -y git (+2 -1)"
+  },
+  {
+   "id": "c237",
+   "text": "improve native image tags ␟ files: M packages/hoppscotch-app/components/collections/graphql/Collection.vue, M packages/hoppscotch-app/components/collections/graphql/Folder.vue, M packages/hoppscotch-app/components/collections/graphql/index.vue, M packages/hoppscotch-app/components/collections/index.vue, M packages/hoppscotch-app/components/collections/my/Collection.vue, M packages/hoppscotch-app/components/collections/my/Folder.vue, M packages/hoppscotch-app/components/collections/teams/Collection.vue, M packages/hoppscotch-app/components/collections/teams/Folder.vue, M packages/hoppscotch-app/components/environments/Edit.vue, M packages/hoppscotch-app/components/environments/index.vue, M packages/hoppscotch-app/components/graphql/RequestOptions.vue, M packages/hoppscotch-app/components/graphql/Sidebar.vue (+16 more) ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [graphql/Collection.vue] + :alt=\"$t('empty.collection')\" (+1 -0) ‖ [graphql/Folder.vue] + :alt=\"$t('empty.folder')\" (+1 -0) ‖ [graphql/index.vue] + :alt=\"$t('empty.collections')\" (+1 -0)"
+  },
+  {
+   "id": "c238",
+   "text": "invalidate list caches on entity update events ␟ files: A .changeset/caching-list-cache-update-invalidation.md, M packages/modules/caching/src/utils/__tests__/parser.test.ts, M packages/modules/caching/src/utils/parser.ts ␟ body: **What** `buildAffectedCacheKeys` in `@medusajs/caching` now also emits the `${EntityType}:list:*` invalidation tag for `updated` operations, not just `created` ␟ by: human ␟ labels: type: bug, automerge, initial-approval ␟ issue: [Bug]: Stale cache served for list responses with caching feature flag enabled ␟ diff: [.changeset/caching-list-cache-update-invalidation.md] + \"@medusajs/caching\": patch ¦ + invalidate list caches on entity update events (+2 -0) ‖ [__tests__/parser.test.ts] + expect(events[0].cacheKeys).toEqual([\"Product:prod_123\", \"Product:list:* ¦ + expect(productEvent!.cacheKeys).toEqual([ ¦ + \"Product:prod_123\", ¦ + \"Product:list:*\", (+24 -10) ‖ [utils/parser.ts] + // Add the list key when the entity was found in an array context or for ¦ + // created/updated/deleted operations. Updates are included because a ¦ "
+  },
+  {
+   "id": "c239",
+   "text": "to pass down the value ␟ files: M src/context/errors.ts, M src/context/json.test.ts, M src/response.ts ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ diff: [context/errors.ts] + export const errors = ( ¦ + errorsList: Partial<GraphQLError>[], ¦ + ): ResponseTransformer<{ errors: typeof errorsList }> => { ¦ - export const errors = (errorsList: Partial<GraphQLError>[]) => { (+3 -1) ‖ [context/json.test.ts] + response(firstNonNestedObject, secondNonNestedObject), ¦ + ).toHaveProperty('body', '{\"firstName\":\"John\",\"lastName\":\"Santa\"}') ¦ - const thirdNonNestedObject = json({ lastName: 'Doe' }, { merge: true }) ¦ - response( (+2 -6) ‖ [src/response.ts] + const JSONBodyRespo"
+  }
+ ]
+}

@@ -1,141 +1,52 @@
 {
  "commit": {
   "bestHard": {
-   "bytes": 16755,
-   "val": 0.676,
-   "test": 0.4792
+   "file": "out/arms9-hard/S1.fmt",
+   "test": 0.2875
   },
   "bestDistill": {
-   "bytes": 16755,
-   "val": 0.687,
-   "test": 0.4708,
-   "tau": 0,
-   "mode": "distill"
+   "file": "out/arms9/S1.fmt",
+   "test": 0.3292
   },
   "teacher": {
-   "base": "roberta-large",
-   "val_acc": 0.7075,
-   "test_acc": 0.6,
-   "seconds": 1514
-  },
-  "shipped": {
-   "bytes": 16860,
-   "val": 0.685,
-   "test": 0.4458,
-   "tau": 0,
-   "gep": {
-    "beta": 4,
-    "gamma": 2,
-    "coast": 0.05
-   }
+   "base": "vertex 7: roberta-large, two heads (int8 ONNX ships)",
+   "val_acc": 0.772,
+   "test_acc": 0.5875,
+   "seconds": 2055
   }
  },
  "scaffold": {
   "bestHard": {
-   "bytes": 11891,
-   "val": 0.6834,
-   "test": 0.7292
+   "file": "out/arms9/scaffold-S0-hard.fmt",
+   "test": 0.7188
   },
   "bestDistill": {
-   "bytes": 11891,
-   "val": 0.7214,
-   "test": 0.7292,
-   "tau": 0,
-   "mode": "distill"
+   "file": "out/femtos/scaffold.fmt",
+   "test": 0.7292
   },
   "teacher": {
-   "base": "roberta-large",
-   "val_acc": 0.7093908629441624,
-   "test_acc": 0.8645833333333334,
-   "seconds": 98
-  },
-  "shipped": {
-   "bytes": 11891,
-   "val": 0.7214,
-   "test": 0.7292,
-   "tau": 0,
-   "mode": "distill"
+   "base": "vertex 7: roberta-large, two heads (int8 ONNX ships)",
+   "val_acc": 0.7195431472081218,
+   "test_acc": 0.8645833333333334
   }
  },
  "config": {
-  "candidates": [
-   {
-    "structure": "monolith",
-    "bytes": 15536,
-    "val": 0.9951,
-    "test": 0.9762,
-    "mode": "hard",
-    "D": 1024,
-    "H": 15
-   },
-   {
-    "structure": "monolith",
-    "bytes": 15536,
-    "val": 0.9918,
-    "test": 0.9841,
-    "mode": "distill",
-    "D": 1024,
-    "H": 15
-   },
-   {
-    "structure": "single femto (as rounds 4-5)",
-    "bytes": 15536,
-    "val": 0.9951,
-    "test": 0.9762,
-    "mode": "hard",
-    "D": 1024,
-    "H": 15
-   },
-   {
-    "structure": "vote: three seeds, plain words",
-    "bytes": 15607,
-    "val": 0.9837,
-    "test": 0.9762,
-    "mode": "hard",
-    "D": 1024,
-    "H": 5
-   }
-  ],
-  "teacher": {
-   "base": "roberta-base",
-   "val_acc": 0.9297385620915033,
-   "test_acc": 0.9126984126984127,
-   "seconds": 136
-  },
   "bestHard": {
-   "structure": "monolith",
-   "bytes": 15536,
-   "val": 0.9951,
-   "test": 0.9762,
-   "mode": "hard",
-   "D": 1024,
-   "H": 15
+   "file": "out/femtos/config.fmt",
+   "test": 0.9921
   },
   "bestDistill": {
-   "structure": "monolith",
-   "bytes": 15536,
-   "val": 0.9918,
-   "test": 0.9841,
-   "mode": "distill",
-   "D": 1024,
-   "H": 15
+   "file": "out/arms9/config-distill.fmt",
+   "test": 0.9921
   },
-  "shipped": {
-   "structure": "single femto (as rounds 4-5)",
-   "bytes": 15536,
-   "val": 0.9951,
-   "test": 0.9762,
-   "mode": "hard",
-   "D": 1024,
-   "H": 15
-  },
-  "vote": {
-   "D": 1024,
-   "H": 5,
-   "members": 3,
-   "bytes": 15607,
-   "val": 0.9837,
-   "test": 0.9762
+  "teacher": {
+   "base": "roberta-base (round 8's config teacher; the config lane is decided by an exact validator and never goes to vertex 7)",
+   "val_acc": 0.9264705882352942,
+   "test_acc": null
   }
+ },
+ "reproduced": {
+  "scaffoldHardVal": 0.6834,
+  "configDistillVal": 0.9902
  }
 }

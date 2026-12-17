@@ -20,7 +20,10 @@ BASE, LR, BS, MAXC, MAXS, EPC, EPS = 'roberta-large', 1.5e-5, 32, 288, 64, 2, 4
 dev = 'cuda'
 torch.manual_seed(9); np.random.seed(9)
 SEP = ' ␟ '
-load = lambda n: json.load(open(f'{D}/{n}.json'))
+# FIXED AFTER THE SEAL (disclosed in RESULT.md): the miner's 72-character cut can split an emoji's UTF-16 surrogate pair, and the Rust tokenizer throws on a lone surrogate
+# (2 records of 78,000: one train, one pool; none in validation or test). Every lone surrogate becomes U+FFFD, exactly what the browser's TextEncoder (src/bpe.mjs) does.
+fix = lambda t: t.encode('utf-16', 'surrogatepass').decode('utf-16', 'replace')
+load = lambda n: [{**r, 'text': fix(r['text'])} if isinstance(r, dict) and 'text' in r else r for r in json.load(open(f'{D}/{n}.json'))]
 def strip_new(t):  # the round-8 view of a round-9 record: subject, files, body, author only
     return SEP.join(p for p in t.split(SEP) if not re.match(r'^(labels|issue|diff): ', p))
 
@@ -54,7 +57,7 @@ def train(lanes, data, maxlen, tag):
         with torch.autocast('cuda', dtype=torch.float16):
             loss = nn.functional.cross_entropy(model(**enc)[li].float(), torch.tensor(y[idx]).to(dev))
         opt.zero_grad(); scaler.scale(loss).backward(); scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); scaler.step(opt); scaler.update(); sch.step()
-        if s % 500 == 0: print(tag, 'step', s, '/', steps, 'loss', round(float(loss), 4), 'elapsed', round(time.time() - t0), flush=True)
+        if s % 100 == 0: print(tag, 'step', s, '/', steps, 'loss', round(float(loss), 4), 'elapsed', round(time.time() - t0), 'lane', l, 'maxchars', max(len(X[j]) for j in idx), flush=True)
     model.eval(); return model, tok, round(time.time() - t0)
 
 def logits(model, tok, li, texts, maxlen, bs=128):

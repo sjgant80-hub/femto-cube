@@ -1,0 +1,22 @@
+{
+ "bytes": 358343700,
+ "sha256": "7afa41ba9cbd9113caa21990b558597364322f04cdc642ccb72d2bcfdcfb69fb",
+ "parts": 4,
+ "int8Agree": {
+  "commit": 0.96,
+  "scaffold": 0.9549492385786802
+ },
+ "fp16": {
+  "commit_val": 0.772,
+  "commit_test": 0.5875,
+  "scaffold_val": 0.7195431472081218,
+  "scaffold_test": 0.8645833333333334,
+  "r8test": 0.5958333333333333,
+  "seconds": 2055
+ },
+ "nodiff": {
+  "val_acc": 0.743,
+  "test_acc": 0.5333333333333333,
+  "seconds": 1344
+ }
+}

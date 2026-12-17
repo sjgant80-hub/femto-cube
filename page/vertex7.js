@@ -41,7 +41,7 @@
     if (st.status !== 'ready') return null;
     const L = window.FC_M.gate.LANE_LABELS[lane], ids = st.tok.encode(String(text), st.man.maxlen[lane]);
     const t = (a) => new st.ort.Tensor('int64', BigInt64Array.from(a, (v) => BigInt(v)), [1, a.length]);
-    const out = await st.session.run({ input_ids: t(ids), attention_mask: t(ids.map(() => 1)) }, [lane]);
+    const out = await st.session.run({ input_ids: t(ids), attention_mask: t(ids.map(() => 1)) }); // both heads; the lane's by name
     const z = Array.from(out[lane].data), mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), s = e.reduce((a, b) => a + b, 0), p = e.map((v) => v / s);
     const top = p.indexOf(Math.max(...p)), second = Math.max(...p.filter((_, k) => k !== top));
     return { label: L[top], p: p[top], margin: p[top] - second, probs: p };

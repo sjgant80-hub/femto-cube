@@ -1,10 +1,11 @@
-// make-page.mjs — builds index.html: the gated kernels (bundled verbatim, only import/export keywords rewritten), the three femto files,
-// the 80 sealed builds, the frontier model's recorded answers and the sealed RESULT — one self-contained file, no server.
+// make-page.mjs — builds index.html: the gated kernels (bundled verbatim, only import/export keywords rewritten), the three femto files, the 80 sealed builds, the frontier
+// model's recorded answers, the sealed RESULT (the femtos alone) and OPEN (the open cube), the coordinator's sealed numbers, vertex 7's recorded answers on the sealed sheet,
+// and vertex 7's loader (page/vertex7.js: the page's one network script, which fetches vertex 7 from this site when the user asks) — one self-contained file, no server.
 import fs from 'node:fs';
 import { buildSheet } from './sheet.mjs';
 const R = (f) => new URL('../' + f, import.meta.url);
 const read = (f) => fs.readFileSync(R(f), 'utf8');
-const MODS = [['validate', 'src/validate.mjs'], ['featurize', 'src/featurize.mjs'], ['femto', 'src/femto.mjs'], ['gate', 'src/gate.mjs'], ['router', 'src/router.mjs'], ['emit', 'src/emit.mjs'], ['build', 'src/build.mjs'], ['claims', 'src/claims.mjs'], ['fold12', 'vendor/fold12.mjs'], ['crystal', 'kit/crystal.js'], ['house', 'kit/house.js']];
+const MODS = [['validate', 'src/validate.mjs'], ['featurize', 'src/featurize.mjs'], ['femto', 'src/femto.mjs'], ['gate', 'src/gate.mjs'], ['router', 'src/router.mjs'], ['emit', 'src/emit.mjs'], ['build', 'src/build.mjs'], ['claims', 'src/claims.mjs'], ['coordinator', 'src/coordinator.mjs'], ['bpe', 'src/bpe.mjs'], ['fold12', 'vendor/fold12.mjs'], ['crystal', 'kit/crystal.js'], ['house', 'kit/house.js']];
 
 export function bundle() {
   let out = 'window.FC_M = (function(){ const __m = {};\n';
@@ -20,113 +21,109 @@ export function bundle() {
   return out + 'return __m; })();\n';
 }
 
+const LABELS = { commit: ['feat', 'fix', 'docs', 'refactor', 'test', 'chore', 'ci-build', 'perf'], scaffold: ['python-cli', 'python-lib', 'python-api', 'node-cli', 'node-lib', 'node-api', 'react-spa', 'static-site'] };
+const soft = (z) => { const m = Math.max(...z), e = z.map((v) => Math.exp(v - m)), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); };
+
 export function build() {
-  const result = JSON.parse(read('out/RESULT.json'));
-  const frontier = JSON.parse(read('out/frontier.json'));
+  const result = JSON.parse(read('out/RESULT.json')), OPEN = JSON.parse(read('out/OPEN.json')), coord = JSON.parse(read('out/coordinator.json'));
+  const frontier = JSON.parse(read('out/frontier.json')), V7 = JSON.parse(read('out/vertex7-answers.json')), V7B = fs.existsSync(R('out/vertex7b-answers.json')) ? JSON.parse(read('out/vertex7b-answers.json')) : null;
   const b64 = (f) => fs.readFileSync(R(f)).toString('base64');
   const sizes = Object.fromEntries(['commit', 'scaffold', 'config'].map((l) => [l, fs.statSync(R(`out/femtos/${l}.fmt`)).size]));
-  const fit = JSON.parse(read('out/fit-report.json'));
-  const gpu = fs.existsSync(R('out/gpu.json')) ? JSON.parse(read('out/gpu.json')) : null;
-  const gate = result.gate || { killed: 0, total: 0 };
-  const sheetData = buildSheet();
-  const rr = (n) => JSON.parse(read(`rounds/r${n}/out/RESULT.json`)), prevs = [1, 2, 3, 4, 5, 6, 7].map(rr), CUBE = JSON.parse(read('out/CUBE.json')), DG = JSON.parse(read('out/DIAGNOSTICS.json'));
-  const pctS = (x) => (100 * x).toFixed(1) + '%';
-  const c1 = result.verdicts.find((v) => v.id === 'C1').value, c2 = result.verdicts.find((v) => v.id === 'C2').value;
-  const dg = (k) => DG[Object.keys(DG).find((x) => x.startsWith(k))];
-  const A = CUBE.arms, P = CUBE.pairs, sgn = (n) => (n >= 0 ? '+' : '') + n;
-  const piece = (name, how, x, y) => [name, how, A[x].correct - A[y].correct, A[x].raw.commit - A[y].raw.commit, P[x + ' vs ' + y].commit.p]; // every arm swarm differs from FULL in the commit lane only (r7 excepted), so the swarm difference is the commit lane's
-  const pieces = [
-    piece('Good views', 'FULL vs BFULL: the same recipe, but the 8 vertices read the SAME STRING three or four ways instead of independent observations', 'FULL', 'BFULL'),
-    piece('Joint JEPA-style training', 'FULL vs A3: the same nodes trained separately and joined afterwards by Procrustes (round 7\'s mechanism)', 'FULL', 'A3'),
-    piece('Joint training alone', 'J0 vs A2: trained together into one shared head, against trained separately and voted', 'J0', 'A2'),
-    piece('The JEPA alignment (predictors on the cube edges)', 'J2 vs J0: the same joint training with and without the edge predictors', 'J2', 'J0'),
-    piece('The cube topology', 'FULL vs J4: gradient and predictors on the cube\'s 12 edges against on all pairs', 'FULL', 'J4'),
-    piece('The GEP combine', 'FULL vs J2: the same trained weights, entropy-surface combine against the plain mean', 'FULL', 'J2'),
-    piece('Everything, against the best single femto', 'FULL vs ' + CUBE.bestSingle + ': one femto per lane at the same bytes', 'FULL', CUBE.bestSingle),
-    piece('Everything, against round 7 as shipped', 'FULL vs r7: round 7\'s stitch files on the same fresh test (they read the subject only)', 'FULL', 'r7'),
+  const fit = JSON.parse(read('out/fit-report.json')), gpu = fs.existsSync(R('out/gpu.json')) ? JSON.parse(read('out/gpu.json')) : null, gate = result.gate || { killed: 0, total: 0 };
+  const sheetData = buildSheet(), pctS = (x) => (100 * x).toFixed(1) + '%', sg = (n) => (n >= 0 ? '+' : '−') + Math.abs(n);
+  const A = OPEN.arms, V = Object.fromEntries(OPEN.verdicts.map((v) => [v.id, v])), C1o = OPEN.c1.open.find((v) => v.id === 'C1'), C1c = result.verdicts.find((v) => v.id === 'C1'), C2o = OPEN.c1.open.find((v) => v.id === 'C2');
+  const pairOf = (x, y) => OPEN.pairs.find((p) => p.x === x && p.y === y);
+  const F = result.metrics.frontier, bar = Math.ceil(0.85 * F.correct);
+  // vertex 7's recorded answers on the sealed sheet, in the form the coordinator chose (as scripts/run-open.mjs computes them)
+  const v7a = (lane, id) => { let p = soft(V7[`${lane}-test`][id]); const b = V7B && V7B[`${lane}-test`] ? V7B[`${lane}-test`][id] : undefined, bi = LABELS[lane].indexOf(b);
+    if (coord.vertex7 === 'b') p = p.map((_, k) => (k === bi ? 1 : 0)); if (coord.vertex7 === 'both' && bi >= 0) { p = p.map((v, k) => v + (k === bi ? 0.5 : 0)); const t = p.reduce((a, c) => a + c, 0); p = p.map((v) => v / t); }
+    const top = p.indexOf(Math.max(...p)), second = Math.max(...p.filter((_, k) => k !== top)); return { label: LABELS[lane][top], p: p[top], margin: p[top] - second }; };
+  const v7ans = { commit: Object.fromEntries(sheetData.flatMap((b) => b.ids.commit).map((id) => [id, v7a('commit', id)])), scaffold: Object.fromEntries(sheetData.map((b) => [b.ids.scaffold, v7a('scaffold', b.ids.scaffold)])) };
+  const man = JSON.parse(read('out/vertex7-report.json')); // tools/v7-report.mjs: size, sha-256, parts, int8 agreement, the ablation teacher (out/teacher/ is not committed)
+  // ---- round 8, kept: its arms and pieces from rounds/r8 ----
+  const r8res = JSON.parse(read('rounds/r8/out/RESULT.json')), CUBE = JSON.parse(read('rounds/r8/out/CUBE.json')), A8 = CUBE.arms, P8 = CUBE.pairs;
+  const piece = (name, how, x, y) => [name, how, A8[x].correct - A8[y].correct, A8[x].raw.commit - A8[y].raw.commit, P8[x + ' vs ' + y].commit.p];
+  const r8pieces = [piece('Good views', 'FULL vs BFULL: the same recipe on re-readings of one string', 'FULL', 'BFULL'), piece('Joint JEPA-style training', 'FULL vs A3 (round 7\'s mechanism)', 'FULL', 'A3'), piece('Joint training alone', 'J0 vs A2', 'J0', 'A2'), piece('The JEPA alignment', 'J2 vs J0', 'J2', 'J0'), piece('The cube topology', 'FULL vs J4', 'FULL', 'J4'), piece('The GEP combine', 'FULL vs J2', 'FULL', 'J2'), piece('Against the best single femto', 'FULL vs ' + CUBE.bestSingle, 'FULL', CUBE.bestSingle)];
+  const r8rows = [['FULL', 'the cube, shipped in round 8', 'joint JEPA-style training on the cube edges + GEP combine'], ['J2', 'joint training with edge predictors, plain mean', ''], ['J0', 'joint training, plain mean', ''], ['J4', 'J1 + GEP on all pairs', ''], ['A2', 'separately trained, plain vote', ''], ['A3', 'separately trained, Procrustes + mean', 'round 7\'s mechanism'], ['S1', 'one femto, every observation in one bag', ''], ['S0', 'one femto, the subject alone', ''], ['BFULL', 'FULL on same-string views', 'the bad-views control'], ['r7', 'round 7 as shipped', '']];
+  const r8note = [`Round 8 (kept): the full cube on a fresh test scored ${A8.FULL.correct} of 400 against the frontier's ${CUBE.frontier.correct} (C1 ${pctS(r8res.verdicts.find((v) => v.id === 'C1').value)}, red). Independent observations were the whole effect (good views ${sg(r8pieces[0][2])}, p < 0.0001); the cube, the GEP combine and the alignment were within noise; the unshrunk teachers reading the same records got ${CUBE.teachers.correct}. Its named cause, carried into round 9: the 16 KB femto does not generalise across repositories, and the cube was closed (vertex 7 unloaded).`];
+  // ---- round 9 ----
+  const D9 = OPEN.coordinator, lanesF = result.laneStats;
+  const armrows = [['OPEN', `what ships: the femtos + the coordinator (online BES baseline, k = ${D9.k}) + vertex 7`], ['CLOSED', 'the femtos alone, vertex 7 unloaded: rounds 1-8\'s build path (C1 femtos alone)'], ['FIXED', 'vertex 7 with a threshold fixed on validation instead of the online baseline (C20)'], ['RANDOM', 'vertex 7 on the same number of decisions per lane, picked at random instead of by entropy'], ['V7ALL', 'vertex 7 on every commit and scaffold decision'],
+    ['FLAT-closed', 'one flat files vertex instead of the sub-cube, femtos alone (C21)'], ['FLAT-open', 'the same, open'], ['NODIFF-closed', 'the diff vertex reads the subject\'s surface instead, femtos alone (C22)'], ['NODIFF-open', 'the same, open'], ['NOFORGE-closed', 'the forge vertex reads round 8\'s shape view instead, femtos alone'], ['NOFORGE-open', 'the same, open'],
+    ['R8-closed', 'round 8\'s cube recipe refitted on round 9\'s data, femtos alone'], ['R8-open', 'the same, open'], ['S1-closed', 'one femto reading every observation in one bag, at the same bytes'], ['S1-open', 'the same, open'], ['R8SHIPPED-closed', 'round 8\'s shipped commit femto, on this test']];
+  const vs = (x, y) => A[x].correct - A[y].correct;
+  const nv7 = (x) => `${A[x].calls} of 400`;
+  const notes9 = [
+    `The open cube, plainly. With vertex 7 loaded the swarm got ${A.OPEN.correct} of the 400 sealed decisions right, against the frontier's ${F.correct}: ${pctS(C1o.value)} (C1, bar 85% = ${bar}: ${C1o.pass ? 'PASSES' : 'FAILS'}). The femtos alone got ${A.CLOSED.correct} (${pctS(C1c.value)}). Vertex 7 was called on ${nv7('OPEN')}; the femtos settled the other ${A.OPEN.femto} (C19 ${V.C19.pass ? 'passes' : 'fails'}). Of the decisions vertex 7 took, ${A.OPEN.by.vertex7.right} of ${A.OPEN.by.vertex7.n} came back right; of those the femtos kept, ${A.OPEN.by.femto.right} of ${A.OPEN.by.femto.n}. Vertex 7 on every commit and scaffold decision scores ${A.V7ALL.correct}.`,
+    `The regulated +1 (C20). The online baseline (each repository's own rolling entropy) got ${A.OPEN.correct} with ${A.OPEN.calls} calls; the threshold fixed on validation got ${A.FIXED.correct} with ${A.FIXED.calls} calls (${sg(V.C20.value)}; C20 ${V.C20.pass ? 'PASSES' : 'FAILS'}). The same number of hand-offs as the open cube, picked at random, scores ${A.RANDOM.correct}: entropy is worth ${sg(vs('OPEN', 'RANDOM'))} over chance at equal compute.`,
+    `Recursion (C21): the files sub-cube against one flat files vertex at equal bytes, femtos alone, ${A.CLOSED.correct} against ${A['FLAT-closed'].correct} (${sg(V.C21.value)}; ${V.C21.pass ? 'PASSES' : 'FAILS'}); open, ${sg(vs('OPEN', 'FLAT-open'))}. The diff view (C22): with and without the diff observation, femtos alone, ${sg(V.C22.value)} (${V.C22.pass ? 'PASSES' : 'FAILS'}); open, ${sg(vs('OPEN', 'NODIFF-open'))}. The forge view (labels and issues): femtos alone ${sg(vs('CLOSED', 'NOFORGE-closed'))}, open ${sg(vs('OPEN', 'NOFORGE-open'))}. Everything new in the femto at once, against round 8's recipe on the same data: ${sg(vs('CLOSED', 'R8-closed'))}; against one femto reading every observation in one bag: ${sg(vs('CLOSED', 'S1-closed'))}.`,
+    `Vertex 7 itself. One roberta-large with two heads, trained on the rented GPU and run as int8 ONNX: commit ${pctS(fit.commit.teacher.test_acc)} and scaffold ${pctS(fit.scaffold.teacher.test_acc)} on the full fresh test sets in fp16 on the GPU (validation ${pctS(fit.commit.teacher.val_acc)} / ${pctS(fit.scaffold.teacher.val_acc)}). The same recipe trained without the labels, issue and diff segments: commit ${pctS(man.nodiff.test_acc)} (validation ${pctS(man.nodiff.val_acc)}). The int8 file agrees with the fp16 model on ${pctS(man.int8Agree.commit)} / ${pctS(man.int8Agree.scaffold)} of the validation items. Which form shipped was fixed by the sealed rule on validation: ${coord.vertex7 === 'a' ? '(a), the int8 roberta-large' : coord.vertex7 === 'b' ? '(b), the local instruct model' : 'both'} (right on the sampled handed-over validation items: a ${coord.validation.right.a}, b ${coord.validation.right.b}, both ${coord.validation.right.both}).`,
+    `The frozen round-8 check (secondary): round 8's 400 decisions byte for byte, its frontier's ${OPEN.frozenR8.closed.frontier}. The round-9 femtos alone ${OPEN.frozenR8.closed.correct} (${pctS(OPEN.frozenR8.closed.ratio)}); open on the commit lane ${Object.values(OPEN.frozenR8)[1].correct} (${pctS(Object.values(OPEN.frozenR8)[1].ratio)}). Round 8's own swarm scored 247.`,
+    'Credit. Powered by the Konomi architecture, created by Thomas Frumkin. DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.',
   ];
-  const mover = [...pieces.slice(0, 6)].sort((p, q) => Math.abs(q[2]) - Math.abs(p[2]))[0];
-  const ind = CUBE.independence, good = ind['good views, trained jointly (FULL)'], sepI = ind['good views, trained separately (A2 nodes)'], badI = ind['same-string views, trained jointly (BFULL)'];
-  const V = Object.fromEntries(CUBE.verdicts.map((v) => [v.id, v]));
-  const cubenote = [
-    `Round 8's answer, plainly. On the 400 fresh sealed decisions the cube (FULL) got ${A.FULL.correct} right (${pctS(c1)} of the frontier's ${CUBE.frontier.correct}, bar 85%: C1 ${result.verdicts.find((v) => v.id === 'C1').pass ? 'PASSES' : 'FAILS'}). A plain vote of the same members got ${A.A2.correct} (${sgn(A.FULL.correct - A.A2.correct)}; C14 needs +12: ${V.C14.pass ? 'PASSES' : 'FAILS'}); the best single femto at equal bytes got ${CUBE.arms[CUBE.bestSingle].correct} (${sgn(A.FULL.correct - CUBE.arms[CUBE.bestSingle].correct)}; C15: ${V.C15.pass ? 'PASSES' : 'FAILS'}); round 7's rotation-average of the same members ${A.A3.correct} (${sgn(A.FULL.correct - A.A3.correct)}; C16: ${V.C16.pass ? 'PASSES' : 'FAILS'}); the unshrunk teachers reading the same records ${CUBE.teachers.correct} (${sgn(A.FULL.correct - CUBE.teachers.correct)}; C17: ${V.C17.pass ? 'PASSES' : 'FAILS'}); fairness C18 ${V.C18.pass ? 'passes' : 'fails'} (${A.FULL.bytes} B). Round 7's shipped files on this same fresh test: ${A.r7.correct}.`,
-    `What each piece was worth (the table above): good views ${sgn(pieces[0][2])} decisions; joint JEPA-style training against round 7's mechanism ${sgn(pieces[1][2])}; the alignment predictors ${sgn(pieces[3][2])}; the cube topology ${sgn(pieces[4][2])}; the GEP combine ${sgn(pieces[5][2])}. The biggest mover of the five was ${mover[0].toLowerCase()} (${sgn(mover[2])}). Differences under about 10 of the 240 commit items are noise; the sign-test column marks them.`,
-    `Why C14 passed, and what it does not mean. The plain vote averages the answers of eight separately trained nodes with equal weight, and several of those nodes see very little (the author alone has three possible states), so the vote is dragged down (${A.A2.correct}). Combining the same separately trained nodes in a shared latent instead (round 7's mechanism) scores ${A.A3.correct}, ${sgn(A.A3.correct - A.A2.correct)} over the vote (sign test p = ${P['A3 vs A2'].commit.p}): on genuinely independent views a latent combine beats an output-lane vote by a wide margin, which is what the paper predicts and what round 7 could not show with views that were not independent. Joint training adds only ${sgn(A.FULL.correct - A.A3.correct)} on top (not significant), and the one femto that reads every observation in a single bag (S1) is ${A.S1.correct - A.FULL.correct >= 0 ? 'at least as good as' : 'worse than'} the cube (${A.S1.correct} against ${A.FULL.correct}). The independent observations are the whole effect; how they are combined matters little at this size.`,
-    `Validation against the fresh test, plainly. On validation (five held-out repositories from the same ecosystems the training data came from) the cube scored ${pctS(CUBE.fit.commit.arms.FULL.val)} on commit; on the fresh test (eight large monorepos with other conventions) ${pctS(CUBE.fit.commit.arms.FULL.test)}. Every arm lost about twenty points. The frontier model reading the same records got ${pctS(result.laneStats.commit.frontier)}, the unshrunk teacher ${pctS(CUBE.teachers.perLane.commit / 240)}. The teacher fell from ${pctS(CUBE.fit.commit.teacher.val_acc)} on validation, the femtos by about 23 points: the gap to the teacher and the frontier is cross-repository generalisation and model size, and the views do not close it.`,
-    `How independent the views are, measured on the fresh commit test with no labels: after the best rotations, ${(100 * good.unsharedAfterRotation).toFixed(0)}% of the cube's latent energy is NOT common between its nodes (the same nodes trained separately: ${(100 * sepI.unsharedAfterRotation).toFixed(0)}%; a cube whose vertices all read one string: ${(100 * badI.unsharedAfterRotation).toFixed(0)}%); mean absolute correlation of the carried latents across the cube's edges ${good.meanAbsEdgeCorrelation} (separate ${sepI.meanAbsEdgeCorrelation}, same-string ${badI.meanAbsEdgeCorrelation}). Round 7's views were the last number: re-readings of one string.`,
-    `What was shrunk, exactly. (1) The scaffold lane has no independent second observation — a project brief is one text — so its cube arms read the four text views twice and get joint training, the GEP combine and the cube topology but NOT good views; its structure was therefore selected on validation by a rule fixed before the seal, and validation chose ${CUBE.fit.scaffold.shippedArm === 'S0' ? 'the single femto' : CUBE.fit.scaffold.shippedArm} (scaffold validation / fresh test, raw: ${['S0', 'A2', 'A3', 'J0', 'J2', 'FULL'].map((k) => k + ' ' + pctS(CUBE.fit.scaffold.arms[k].val) + ' / ' + pctS(CUBE.fit.scaffold.arms[k].test)).join('; ')}). The good-views result is a result about the commit lane (240 of the 400 decisions); every arm swarm differs from the shipped one in the commit lane only. (2) The commit teacher reads the same record as the cube so the ceiling is like for like. (3) The frontier baseline for the commit lane also reads the record (subject, files, body, author); it was produced by three lane agents running on Sonnet 5.5, not by the Opus agents of earlier rounds, so its counts are not comparable with earlier rounds\' (310, 336, 318, 318, 328, 316, 316). (4) Only 8 vertices, no recursion: a cube whose vertices are themselves cubes is not tested. (5) C8-C13 of rounds 5-7 are retired for this round, not passed or failed: their baselines do not exist on a new substrate; C14-C18 are their successors. (6) The diff itself (file contents) was not an observation: the clones are blobless.`,
-    'Credit. Powered by the Konomi architecture, created by Thomas Frumkin. DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC. The rotation / JEPA mechanism is Balestriero & LeCun (arXiv 2610.39302).',
-  ];
-  const cuberows = [['FULL', 'the cube, shipped for the commit lane: joint JEPA-style training on the cube edges + GEP combine', 'one FMT6 file; the scaffold lane ships the single femto its validation chose, in every row'], ['J2', 'joint training with edge predictors, plain mean', 'FULL without the GEP combine'], ['J0', 'joint training, no alignment, plain mean', 'one shared head, no predictors'], ['J4', 'J1 + GEP on all pairs', 'predictors and gradient on all pairs, not the cube'], ['J5', 'J0 + GEP on all pairs', 'no alignment, GEP combine'], ['A2', 'the same nodes trained separately, plain vote', 'each with its own head, answers averaged in the output lane'], ['A3', 'the same nodes, Procrustes + mean (round 7\'s mechanism)', 'separately trained, one orthogonal map each'], ['S1', 'single femto reading every observation in one bag', 'the best single femto at equal bytes (commit)'], ['S0', 'single femto reading the subject alone', 'the single femto of rounds 4-7, at the cube\'s bytes'], ['BFULL', 'FULL on same-string views', 'the bad-views control'], ['B0', 'J0 on same-string views', 'the bad-views control'], ['r7', 'round 7 as shipped', 'subject-only stitch files from round 7']];
+  const rr = (n) => JSON.parse(read(`rounds/r${n}/out/RESULT.json`)), prevs = [1, 2, 3, 4, 5, 6, 7, 8].map(rr);
+  const WHAT = ['roberta-base teachers; template-written scaffold briefs', 'roberta-large teachers; model-written scaffold briefs; frontier re-run blind', 'a natural description pool for the scaffold femto', 'the femto changes: a hidden layer and character grams', 'composition: femtos folded by product, against a vote', 'members read different views; an entropy-gated router (GEP)', 'a shared latent by rotation (Balestriero & LeCun); test re-used', 'the full closed cube on independent observations; every piece ablated'];
+  const rounds = [...prevs.map((x, i) => ({ name: `Round ${i + 1} (kept)`, swarm: x.metrics.swarm.correct, frontier: x.metrics.frontier.correct, c1: x.verdicts.find((v) => v.id === 'C1').value, c1pass: x.verdicts.find((v) => v.id === 'C1').pass, c2: x.verdicts.find((v) => v.id === 'C2').value, c2pass: x.verdicts.find((v) => v.id === 'C2').pass, what: WHAT[i] })),
+    { name: 'Round 9, femtos alone', swarm: A.CLOSED.correct, frontier: F.correct, c1: C1c.value, c1pass: C1c.pass, c2: result.verdicts.find((v) => v.id === 'C2').value, c2pass: result.verdicts.find((v) => v.id === 'C2').pass, what: 'the open cube\'s femtos with vertex 7 unloaded: diff + forge views, a files sub-cube' },
+    { name: 'Round 9, the open cube', swarm: A.OPEN.correct, frontier: F.correct, c1: C1o.value, c1pass: C1o.pass, c2: C2o.value, c2pass: C2o.pass, what: `vertex 7 loaded; the coordinator hands it ${A.OPEN.calls} of 400 by each stream's own entropy baseline` }];
   const data = {
     femtos: Object.fromEntries(['commit', 'scaffold', 'config'].map((l) => [l, b64(`out/femtos/${l}.fmt`)])),
-    taus: result.taus, sheet: sheetData, frontier, result: { ...result, builds: undefined }, gpu, diag: DG,
-    rounds: [...prevs, result].map((x, i) => ({
-      name: [...[1, 2, 3, 4, 5, 6, 7].map((n) => `Round ${n} (kept)`), 'Round 8 (this page)'][i], swarm: x.metrics.swarm.correct, frontier: x.metrics.frontier.correct,
-      c1: x.verdicts.find((v) => v.id === 'C1').value, c1pass: x.verdicts.find((v) => v.id === 'C1').pass,
-      c2: x.verdicts.find((v) => v.id === 'C2').value, c2pass: x.verdicts.find((v) => v.id === 'C2').pass,
-      what: ['roberta-base teachers; template-written scaffold briefs; confidence floor at 35%; test from 3 repos / 126 manifests / 96 hand-written briefs',
-        'roberta-large teachers (config: base); scaffold briefs written by an open-weight model on the GPU; floor only where a guess is almost surely wrong; every test item fresh; frontier baseline re-run blind',
-        'a NATURAL pool for the scaffold femto (real PyPI / npm / GitHub descriptions) + a natural validation set; every test item fresh again',
-        'the FEMTO changes: a hidden layer (FMT2) and character 3/4-grams, re-gated from scratch; same data, teachers and bars; every test item fresh again',
-        'the COMPOSITION changes: femtos folded through each other by product, against a vote baseline, under four new sealed bars (C8-C11); every test item fresh again',
-        'MEMBERS READ DIFFERENT VIEWS of one string (order, characters, surface) and an entropy-gated router replaces the vote (Gary W. Floyd\'s GEP: coast while the entropy surface is flat, act when it steepens); every test item fresh again',
-        'a mechanism from OUTSIDE the estate (Balestriero & LeCun, 2026): the same three members carried by one orthogonal map each into a shared latent; tied a plain vote (245 vs 245); named its own cause: the views were not independent; the test was NOT fresh (round 6\'s, re-used on purpose)',
-        'the FULL design on a new substrate and a FRESH test: independent observations of each commit (subject, files, shape, body, author), 8 vertices trained jointly JEPA-style into one latent, GEP combine, Konomi cube topology; the teachers read the same records; the frontier baseline reads them too; every piece ablated'][i],
-    })),
-    cube: CUBE, cuberows, cubepieces: pieces, cubenote,
-    gapnote: [
-      `Round 8 ${result.verdicts.find((v) => v.id === 'C1').pass ? 'cleared' : 'missed'} C1: ${pctS(c1)} of the frontier model's decisions (${result.metrics.swarm.correct} against ${result.metrics.frontier.correct}) against a bar of 85%. The eight rounds read ${[...prevs, result].map((x) => pctS(x.verdicts.find((v) => v.id === 'C1').value)).join(', ')} — rounds 1-6 on six different fresh tests, round 7 on round 6's, round 8 on a new one with a frontier baseline that reads the same records, so the steps are partly the test. Whole builds exactly right (C2): ${pctS(c2)}. The bar was not moved and no earlier round was erased.`,
-      `Where the gap is (after the fact; same 400 decisions): swapping only the commit femto for its GPU teacher would give ${dg('commit').correct} (${pctS(dg('commit').ratio)}); the scaffold femto gives ${dg('scaffold').correct}; the config femto ${dg('config').correct}. All three teachers answering directly, with no size limit and no gate, would score ${dg('all three').correct} of 400 — ${pctS(dg('all three').ratio)}. Vertex 7, the open-ended generator slot, is still not loaded and was not used to buy the number.`,
-    ],
+    taus: result.taus, sheet: sheetData, frontier, result: { ...result, builds: undefined }, gpu,
+    open: { ...OPEN, routesOpen: undefined }, coord: { k: coord.k, W: coord.W, prior: coord.prior, fixedTau: coord.fixedTau, vertex7: coord.vertex7 }, routes: OPEN.routesOpen, v7ans, v7bytes: man.bytes,
+    frontierModel: frontier._baseline || 'blind lane agents', frontierLanes: `${pctS(lanesF.commit.frontier)} / ${pctS(lanesF.scaffold.frontier)} / ${pctS(lanesF.config.frontier)} of each lane`,
+    rounds, armrows, notes9, r8: { cube: CUBE, cuberows: r8rows, cubepieces: r8pieces, cubenote: r8note },
     limits: [
-      'Three lanes only (commit type, scaffold, config shape) and one small defined build. This is a proof of the split, not a dev-shop.',
-      'The open-ended generator slot (vertex 7, the 10%) is not loaded. Anything the gate refuses is deferred and scored as a miss — conservative, not hidden.',
-      'The commit labels are real maintainer-chosen types and many are genuinely ambiguous; a squash-merge, a bot or a release commit can honestly carry several types. Round 8 reads files, body and author to disambiguate — which only helps where they are informative.',
-      'The scaffold lane has no independent second observation (a brief is one text), so the good-views claim is about the commit lane only. Scaffold training text is a mix of model-written briefs and real project descriptions; the test briefs are written by the frontier model. Real customer briefs will be stranger.',
-      'The config lane is decidable by an exact validator; the femto only has to agree with it, and the gate re-runs the validator, so it can only refuse, never mis-pass.',
-      'The frontier baseline is one model family answering blind, once per round; round 8\'s was three lane agents on Sonnet 5.5 reading the same records, earlier rounds\' were Opus agents reading the subject alone. The ratio, not the count, is the claim, and it is not comparable across the two baselines.',
-      `The mutation gate covers the kernels (${gate.killed} of ${gate.total} mutants killed, including the cube kernel, the new views and the bars). The page layout and the training scripts are tested by use, not by mutation.`,
+      'Three lanes (commit type, project scaffold, package-file defect) and one small defined build. A proof of the split between kilobyte models and a bigger local model, not a dev shop.',
+      `Vertex 7 is ${(man.bytes / 1e6).toFixed(0)} MB. It downloads once from this site, is kept by the browser for offline use, and runs on one CPU thread here (GitHub Pages cannot enable threads), so a handful of decisions take seconds each. The femtos answer instantly.`,
+      'The commit labels are the types real maintainers chose. Many changes honestly carry more than one type, so even the frontier model is far from 100% on this lane.',
+      'The forge observations (pull-request labels, issue titles) exist only where the repository lands changes through pull requests; elsewhere the record says "(none)". Labels that merely repeat a type name are removed before anything reads them.',
+      'The scaffold lane has no second observation of a brief; its femto is round 8\'s. Vertex 7 answers the briefs the coordinator hands it. The config lane is decided by an exact validator, so the gate only refuses there, and it never goes to vertex 7.',
+      `The frontier baseline is three blind lane agents (${frontier._baseline ? 'Claude Sonnet 5.5' : 'one model family'}) reading the same records, once. The ratio is the claim.`,
+      `C5 (no network) is measured, as sealed, on the femto cube's page code. Vertex 7's loader is the page's one network script: it downloads vertex 7 from this site when you press the button. Your records stay in this tab.`,
+      `The mutation gate covers the kernels (${gate.killed} of ${gate.total} mutants killed). The page layout and the training scripts are tested by use.`,
     ],
     blueprint: [
-      ['0', 'featurize', 'hashed views of a record: subject words / order / characters / surface, files touched, shape of the change, body, author', 'src/featurize.mjs'],
-      ['1', 'femto-commit', 'commit-type cube: 8 vertex nodes (independent observations), joint JEPA-style training, GEP combine', sizes.commit],
-      ['2', 'femto-scaffold', 'project-scaffold cube: 8 vertex nodes (the four text views twice), the same training and combine', sizes.scaffold],
+      ['0', 'featurize', 'hashed views of a record: subject words / characters / order, files and its eight sub-views, body, author, forge, diff', 'src/featurize.mjs'],
+      ['1', 'femto-commit', 'the open cube\'s commit femto: 8 vertices, the files vertex a cube of 8, GEP combine at both levels', sizes.commit],
+      ['2', 'femto-scaffold', 'project-scaffold femto (round 8\'s)', sizes.scaffold],
       ['3', 'template', 'scaffold + types → file list + changelog (rules)', 'src/emit.mjs'],
-      ['4', 'femto-config', 'config-shape expert, 9 classes, one hidden layer', sizes.config],
+      ['4', 'femto-config', 'package-file defect femto, one hidden layer', sizes.config],
       ['5', 'semver', 'commit types + config verdict → release bump (rules)', 'src/emit.mjs'],
       ['6', 'manifest', 'scaffold + config verdict → manifest record (rules)', 'src/emit.mjs'],
-      ['7', 'assemble', 'the finished record; the slot where an open-ended generator would sit', 'src/build.mjs'],
-      ['★', 'gate (centre)', 'closed labels, confidence floor, exact validator, language-contradiction scan', 'src/gate.mjs'],
+      ['7', 'VERTEX 7', 'across the face: one roberta-large, two heads, int8 ONNX, on your machine; takes what the coordinator hands it', (man.bytes / 1e6).toFixed(0) + ' MB'],
+      ['★', 'coordinator (centre)', `entropy against each stream's own rolling baseline + ${D9.k} × spread (W = ${D9.W}); no training, no labels`, 'src/coordinator.mjs'],
+      ['★', 'gate (centre)', 'closed labels, confidence floor, exact validator, language-contradiction scan; checks vertex 7 too', 'src/gate.mjs'],
+      ['—', 'tokenizer', 'vertex 7\'s byte-level BPE, id for id the same as the one it was trained with', 'src/bpe.mjs'],
       ['—', '12 edges', 'deterministic typed router: a payload travels only an edge of its kind', 'src/router.mjs'],
     ],
-    fit: {},
   };
-  // ---- the house page's static parts: receipts, the claim stack and the wins are baked into the HTML (a reader with scripts off sees them) ----
+  // ---- static parts (a reader with scripts off sees them) ----
   const SRC = 'https://github.com/sjgant80-hub/femto-cube/blob/main/';
-  const V1 = Object.fromEntries(result.verdicts.map((v) => [v.id, v])), V8 = Object.fromEntries(CUBE.verdicts.map((v) => [v.id, v]));
-  const sg = (n) => (n >= 0 ? '+' : '\u2212') + Math.abs(n);
   const stat = (num, cls, was, lab, href, srcText) => `<div class="stat"><div class="n"><span class="${cls}">${num}</span>${was ? ` <span class="was">${was}</span>` : ''}</div><div class="lab">${lab}</div><a class="src" href="${href}">${srcText}</a></div>`;
+  const cl = (v) => (v.pass ? 'now' : 'bad');
   const receipts = [
-    stat(pctS(c1), 'bad', '/ 85%', `<b>C1, red and kept.</b> ${result.metrics.swarm.correct} of the frontier's ${result.metrics.frontier.correct} decisions`, SRC + 'RESULT.md', 'RESULT.md'),
-    stat(sg(V8.C14.value), 'now', '', '<b>C14, passed.</b> The cube over a plain vote of the same members', SRC + 'RESULT.md', 'RESULT.md'),
-    stat(sg(A.FULL.correct - A.BFULL.correct), 'now', '', '<b>Independent views.</b> Over re-reads of one string, p &lt; 0.0001', SRC + 'out/CUBE.json', 'out/CUBE.json'),
-    stat(sg(V8.C15.value), 'bad', '', '<b>C15, red.</b> The cube against one femto reading every observation', SRC + 'RESULT.md', 'RESULT.md'),
-    stat(sg(V8.C17.value), 'bad', '', '<b>C17, red.</b> The cube against the unshrunk teachers', SRC + 'RESULT.md', 'RESULT.md'),
-    stat(gate.killed + '/' + gate.total, 'now', '', '<b>Planted bugs caught</b> in the kernels, nothing excused', SRC + 'out/gate.json', 'out/gate.json'),
+    stat(pctS(C1o.value), cl(C1o), '/ 85%', `<b>C1 with vertex 7 loaded, ${C1o.pass ? 'passed' : 'red and kept'}.</b> ${A.OPEN.correct} of the frontier's ${F.correct} decisions`, SRC + 'RESULT.md', 'RESULT.md'),
+    stat(pctS(C1c.value), cl(C1c), '/ 85%', `<b>C1, the femtos alone.</b> ${A.CLOSED.correct} of ${F.correct}, vertex 7 unloaded`, SRC + 'RESULT.md', 'RESULT.md'),
+    stat(pctS(V.C19.value), cl(V.C19), '≥ 50%', `<b>C19, ${V.C19.pass ? 'passed' : 'red'}.</b> Decisions the femtos settled alone; vertex 7 took ${A.OPEN.calls}`, SRC + 'out/OPEN.json', 'out/OPEN.json'),
+    stat(sg(V.C20.value), cl(V.C20), '/ +12', `<b>C20, ${V.C20.pass ? 'passed' : 'red'}.</b> Online baseline over a validation-fixed threshold`, SRC + 'out/OPEN.json', 'out/OPEN.json'),
+    stat(sg(V.C21.value), cl(V.C21), '/ +12', `<b>C21, ${V.C21.pass ? 'passed' : 'red'}.</b> The files sub-cube over one flat vertex`, SRC + 'out/OPEN.json', 'out/OPEN.json'),
+    stat(sg(V.C22.value), cl(V.C22), '/ +12', `<b>C22, ${V.C22.pass ? 'passed' : 'red'}.</b> The diff observation`, SRC + 'out/OPEN.json', 'out/OPEN.json'),
   ].join('\n');
-  const rows = [
-    ['C1', 'Swarm vs frontier, decisions right', pctS(c1) + ' · bar 85%', V1.C1], ['C2', 'Whole builds exactly right', pctS(c2) + ' · bar 70%', V1.C2], ['C3', 'What the gate accepts is at least as accurate', sg(+(100 * V1.C3.value).toFixed(1)) + ' pt', V1.C3],
-    ['C4', 'Femto size', V1.C4.value.toLocaleString('en-US') + ' B · limit 48,000', V1.C4], ['C5', 'No network, same answer twice', 'yes', V1.C5], ['C6', 'Distilled at least as good as hard labels', sg(+(100 * V1.C6.value).toFixed(2)) + ' pt', V1.C6], ['C7', 'The cube is retained by its verifier', 'yes', V1.C7],
-    ['C14', 'Cube over a plain vote of the same members', sg(V8.C14.value) + ' · bar +12', V8.C14], ['C15', 'Cube over the best single femto', sg(V8.C15.value) + ' · bar +12', V8.C15], ['C16', 'Cube over round 7\'s rotation-average', sg(V8.C16.value) + ' · bar +12', V8.C16],
-    ['C17', 'Cube over the unshrunk teachers', sg(V8.C17.value) + ' · bar +1', V8.C17], ['C18', 'Equal bytes, fair comparison', V8.C18.value.toLocaleString('en-US') + ' B', V8.C18],
-  ];
+  const V1 = Object.fromEntries(result.verdicts.map((v) => [v.id, v]));
+  const rows = [['C1', 'Open cube vs frontier, decisions right', pctS(C1o.value) + ' · bar 85%', C1o], ['C1', 'Femtos alone vs frontier', pctS(C1c.value) + ' · bar 85%', C1c], ['C2', 'Whole builds exactly right (open cube)', pctS(C2o.value) + ' · bar 70%', C2o], ['C3', 'What the gate accepts is at least as accurate', sg(+(100 * V1.C3.value).toFixed(1)) + ' pt', V1.C3],
+    ['C4', 'Femto size', V1.C4.value.toLocaleString('en-US') + ' B · limit 48,000', V1.C4], ['C5', 'No network in the femto cube\'s code, same answer twice', V1.C5.pass ? 'yes' : 'no', V1.C5], ['C6', 'Distilled at least as good as hard labels', sg(+(100 * V1.C6.value).toFixed(2)) + ' pt', V1.C6], ['C7', 'The cube is retained by its verifier', V1.C7.pass ? 'yes' : 'no', V1.C7],
+    ['C19', 'The femtos settle at least half', pctS(V.C19.value) + ' settled', V.C19], ['C20', 'Online baseline over a fixed threshold', sg(V.C20.value) + ' · bar +12', V.C20], ['C21', 'Files sub-cube over one flat vertex', sg(V.C21.value) + ' · bar +12', V.C21], ['C22', 'The diff observation', sg(V.C22.value) + ' · bar +12', V.C22]];
   const stack = rows.map(([id, name, meas, v]) => `<div class="srow${v.pass ? '' : ' red'}"><div class="d">${id}</div><div class="nm"><b>${name}</b><span>${meas}</span><span class="tag ${v.pass ? 'cy' : 'rd'}">${v.pass ? 'pass' : 'fail'}</span></div></div>`).join('\n');
-  const win = (label, x, y) => { const d = A[x].correct - A[y].correct, p = P[x + ' vs ' + y].commit.p, cls = p >= 0.05 ? ' flat' : d < 0 ? ' neg' : ''; return `<div class="win${cls}"><div class="wn">${sg(d)}</div><div class="wl"><b>${label}</b><br>${p < 0.0001 ? 'p &lt; 0.0001' : 'p = ' + p} · decisions</div></div>`; };
-  const wins = [win('Independent views', 'FULL', 'BFULL'), win('Latent combine over a vote', 'A3', 'A2'), win('Joint training over round 7', 'FULL', 'A3'), win('JEPA alignment', 'J2', 'J0'), win('Cube topology', 'FULL', 'J4'), win('GEP combine', 'FULL', 'J2'), win('Cube over one femto', 'FULL', CUBE.bestSingle), win('Cube over round 7', 'FULL', 'r7')].join('\n');
+  const win = (label, x, y) => { const p = pairOf(x, y), cls = p.p >= 0.05 ? ' flat' : p.delta < 0 ? ' neg' : ''; return `<div class="win${cls}"><div class="wn">${sg(p.delta)}</div><div class="wl"><b>${label}</b><br>${p.p < 0.0001 ? 'p &lt; 0.0001' : 'p = ' + p.p} · decisions</div></div>`; };
+  const wins = [win('Vertex 7 loaded', 'OPEN', 'CLOSED'), win('Entropy over chance, same compute', 'OPEN', 'RANDOM'), win('Online baseline over fixed', 'OPEN', 'FIXED'), win('Files sub-cube (femtos)', 'CLOSED', 'FLAT-closed'), win('The diff (femtos)', 'CLOSED', 'NODIFF-closed'), win('The forge (femtos)', 'CLOSED', 'NOFORGE-closed'), win('New femto over round 8\'s recipe', 'CLOSED', 'R8-closed'), win('Cube over one femto, one bag', 'CLOSED', 'S1-closed')].join('\n');
+  const biggest = [...OPEN.pairs].sort((p, q) => Math.abs(q.delta) - Math.abs(p.delta))[0];
+  const heroSub = `Kilobyte femtos settle what they are sure of. The coordinator hands the rest across a face to vertex 7, a bigger model on your machine. Round 9: <b>${pctS(C1o.value)}</b> of a frontier model with vertex 7 loaded, ${pctS(C1c.value)} with the femtos alone. Bar 85%: ${C1o.pass ? 'passed' : 'red, kept'}.`;
+  const headline = C1o.pass ? `Vertex 7 loaded. <b>C1 cleared at ${pctS(C1o.value)}.</b>` : `Vertex 7 loaded, ${pctS(C1o.value)}. <b>C1 still red; the cause is named.</b>`;
+  const piecesLine = biggest.x === 'OPEN' && biggest.y === 'CLOSED' ? 'Loading vertex 7 <b>did the work.</b>' : `${biggest.what.split(':')[0].replace(/^\w/, (c) => c.toUpperCase())} <b>moved it most.</b>`;
   const tpl = read('page/template.html');
-  const html = tpl.replace('/*HOUSE_CSS*/', () => read('kit/house.css')).replace('/*FEMTO_CSS*/', () => read('page/femto.css')).replace('<!--RECEIPTS-->', () => receipts).replace('<!--STACK-->', () => stack).replace('<!--WINS-->', () => wins).replace('/*__DATA__*/', () => 'window.FC_DATA = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';').replace('/*__KERNELS__*/', () => bundle()).replace('/*__APP__*/', () => read('page/app.js'));
-  return html;
+  return tpl.replace('/*HOUSE_CSS*/', () => read('kit/house.css')).replace('/*FEMTO_CSS*/', () => read('page/femto.css')).replace('<!--RECEIPTS-->', () => receipts).replace('<!--STACK-->', () => stack).replace('<!--WINS-->', () => wins)
+    .replace('<!--HEROSUB-->', () => heroSub).replace('<!--HEADLINE-->', () => headline).replace('<!--PIECESLINE-->', () => piecesLine)
+    .replace('/*__DATA__*/', () => 'window.FC_DATA = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';').replace('/*__KERNELS__*/', () => bundle()).replace('/*__V7__*/', () => read('page/vertex7.js')).replace('/*__APP__*/', () => read('page/app.js'));
 }
 
 if (process.argv[1] && process.argv[1].endsWith('make-page.mjs')) {

@@ -11,14 +11,22 @@ const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m
 
 test('fixpoint: index.html is exactly what make-page builds', () => { assert.equal(build(), html); });
 test('every script block parses; no placeholder is left', () => {
-  assert.equal(scripts.length, 3);
+  assert.equal(scripts.length, 4); // data, kernels, vertex 7's loader, the page
   for (const s of scripts) new vm.Script(s);
   assert.ok(!/\/\*__[A-Z]+__\*\//.test(html));
 });
-test('no network API and no external load in the page code (the data block is data: a test brief may say "fetch")', () => {
-  const code = html.replace(scripts[0], '');
+test('no network API and no external load in the page code (the data block is data: a test brief may say "fetch"; vertex 7\'s loader is checked on its own below)', () => {
+  const code = html.replace(scripts[0], '').replace(scripts[2], '');
   assert.ok(!/\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b|\bimport\s*\(/.test(code));
   assert.ok(!/<script[^>]+\bsrc=|<link[^>]+\bhref=|\bsrc=["']?https?:/.test(code));
+});
+test('vertex 7\'s loader is the one network script, and it only fetches from this site', () => {
+  const v7 = scripts[2];
+  assert.ok(v7.includes('window.FC_V7'));
+  assert.ok(!/https?:\/\//.test(v7)); // no absolute address: everything is relative to the page, under ../femto-cube-vertex7/
+  assert.ok(/new URL\('\.\.\/femto-cube-vertex7\/', location\.href\)/.test(v7));
+  assert.ok(!/\b(XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts|postMessage)\b/.test(v7)); // it downloads; it sends nothing
+  assert.ok(!/method\s*:/.test(v7)); // only GETs
 });
 test('no secret-shaped strings', () => { assert.ok(!/(BEGIN [A-Z ]*PRIVATE KEY|api[_-]?key\s*[:=]|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,})/i.test(html)); });
 test('every id the script uses exists in the page; every label points at a control', () => {
@@ -44,6 +52,17 @@ test('headless: the page code reproduces the sealed numbers', () => {
   assert.equal(strict, D.result.metrics.swarm.strict);
   assert.equal(D.sheet.length, 80);
   assert.ok(M.router.topology().ok);
+  // the open cube: the recorded routes and vertex 7's recorded answers reproduce the sealed open count and its calls
+  let oc = 0, calls = 0;
+  for (const b of D.sheet) {
+    const hand = { commit: b.ids.commit.map((id, i) => { const o = M.build.classify('commit', models.commit, b.task.changes[i]); const go = M.gate.judge('commit', b.task.changes[i], o, D.taus.commit).verdict !== 'ACCEPT' || D.routes.commit[id].route; return go ? D.v7ans.commit[id] : undefined; }) };
+    const so = M.build.classify('scaffold', models.scaffold, b.task.brief);
+    if (M.gate.judge('scaffold', b.task.brief, so, D.taus.scaffold).verdict !== 'ACCEPT' || D.routes.scaffold[b.ids.scaffold].route) hand.scaffold = D.v7ans.scaffold[b.ids.scaffold];
+    const r = M.build.runBuild(b.task, models, D.taus, hand);
+    oc += M.build.score(r.answers, b.truth).correct; calls += r.steps.filter((x) => x.by === 'vertex7').length;
+  }
+  assert.equal(oc, D.open.arms.OPEN.correct);
+  assert.equal(calls, D.open.arms.OPEN.calls);
 });
 test('the house standard ship gate passes: crystal hero, receipts with sources, a stack, a glass, honest expanders, both credits, no price', async () => {
   const { check } = await import('../vendor/house/standard.mjs');
