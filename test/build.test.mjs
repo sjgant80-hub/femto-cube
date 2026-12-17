@@ -131,3 +131,40 @@ test('classify passes the text to a router whose members read the order view', (
   const out = runBuild({ brief: 'A python tool', config: GOOD, changes: ['fix crash', 'the crash fix', 'add thing'] }, { ...models, commit: router }, {});
   assert.equal(out.answers.types[0], 'fix'); assert.notEqual(out.answers.types[1], 'fix');
 });
+
+// ---------------- round 9: vertex 7 answers the decisions handed across the face ----------------
+const v7 = (label, p = 0.9, margin = 0.8) => ({ label, p, margin });
+test('a decision handed to vertex 7 takes its answer through the same gate; the femto raw answer is kept', () => {
+  const r = runBuild({ ...task, changes: ['fix crash', 'weak thing', 'add thing'] }, models, { commit: 0.5 }, { commit: [undefined, v7('refactor')] });
+  assert.deepEqual(r.answers.types, ['fix', 'refactor', 'feat']); // the femto's low-margin 'chore' was rejected; vertex 7's answer is accepted
+  assert.equal(r.raw.types[1], 'chore');
+  assert.deepEqual(r.steps.map((s) => s.by), ['femto', 'vertex7', 'femto', 'femto', 'femto']);
+  assert.equal(r.steps[1].verdict, 'ACCEPT'); assert.deepEqual(r.steps[1].out, v7('refactor'));
+  assert.equal(r.complete, true);
+  const low = runBuild(task, models, { commit: 0.85 }, { commit: [v7('perf', 0.9, 0.8)] }); // vertex 7's own margin under the floor: the gate still refuses it
+  assert.equal(low.answers.types[0], null); assert.deepEqual(low.steps[0].findings, ['low-margin']);
+});
+test('vertex 7 can overrule an accepted femto answer (an entropy hand-off), and a malformed or missing answer is deferred', () => {
+  const r = runBuild(task, models, {}, { commit: [v7('perf'), null, { label: 'nope', p: 1, margin: 1 }] });
+  assert.deepEqual(r.answers.types, ['perf', null, null]);
+  assert.deepEqual(r.raw.types, ['fix', 'feat', 'docs']);
+  assert.deepEqual(r.steps.slice(0, 3).map((s) => s.findings), [[], ['malformed-output'], ['malformed-output']]);
+  assert.deepEqual(r.steps.slice(0, 3).map((s) => s.by), ['vertex7', 'vertex7', 'vertex7']);
+});
+test('the scaffold and config hand-offs go through their own checks', () => {
+  const s = runBuild({ ...task, brief: 'A static python page' }, models, {}, { scaffold: v7('python-cli') });
+  assert.equal(s.answers.scaffold, 'python-cli'); assert.equal(s.steps[3].by, 'vertex7');
+  const bad = runBuild({ ...task, brief: 'A python tool' }, models, {}, { scaffold: v7('react-spa') });
+  assert.equal(bad.answers.scaffold, null); assert.deepEqual(bad.steps[3].findings, ['language-contradiction']);
+  const c = runBuild({ ...task, config: '{' }, models, {}, { config: v7('ok') });
+  assert.equal(c.answers.defect, null); assert.deepEqual(c.steps[4].findings, ['oracle-disagrees']); assert.equal(c.steps[4].by, 'vertex7');
+  assert.equal(runBuild({ ...task, config: '{' }, models, {}, { config: v7('bad-json') }).answers.defect, 'bad-json');
+});
+test('no hand-off, or a hand-off that is not an object, is exactly the closed build', () => {
+  const closed = runBuild(task, models, {});
+  for (const h of [undefined, null, 5, 'x', { commit: 'fix' }, { commit: [] }, {}]) {
+    const r = runBuild(task, models, {}, h);
+    assert.deepEqual(r.answers, closed.answers); assert.deepEqual(r.artifacts, closed.artifacts);
+    assert.ok(r.steps.every((x) => x.by === 'femto'));
+  }
+});

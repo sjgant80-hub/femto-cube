@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { viewFeatures } from '../src/featurize.mjs';
-import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2, MAGIC3, FOLD_PRODUCT, FOLD_VOTE, MAGIC4, MAGIC5, STITCH_ROTATE, STITCH_VOTE, ORTHO_TOL, MAGIC6, CUBE_MEAN, CUBE_GEP, CUBE_VOTE } from '../src/femto.mjs';
+import { quantize, pack, unpack, predict, HEADER, MAGIC, quantizeHidden, HEADER2, MAGIC2, MAGIC3, FOLD_PRODUCT, FOLD_VOTE, MAGIC4, MAGIC5, STITCH_ROTATE, STITCH_VOTE, ORTHO_TOL, MAGIC6, CUBE_MEAN, CUBE_GEP, CUBE_VOTE, MAGIC7 } from '../src/femto.mjs';
 
 // consistent model of any shape, so a test can break exactly one thing at a time
 const mdl = (K, D, over = {}) => ({ K, D, scale: 1, bias: new Int8Array(K), w: new Int8Array(K * D), ...over });
@@ -1012,4 +1012,164 @@ test('a VOTE cube is refused on its own bad shapes too (no shared head to catch 
   assert.equal(pack(vote(3, 256)), null); // the header's one byte cannot say it
   assert.ok(pack(vote(3, 255))); assert.ok(pack(vote(2, 1)));
   assert.equal(pack(vote(256, 2)), null);
+});
+
+// ---------------- FMT7: the OPEN cube — a vertex may itself be a cube (round 9) ----------------
+const op = ({ nodes, head, K = 3, mode = CUBE_MEAN, topo = 0, beta = 0, gamma = 0, coast = 0, H = 2 }) => ({ open: 1, mode, K, H, topo, beta, gamma, coast, nodes, head: head || flat(K, H, 1, new Array(K).fill(0), new Array(K * H).fill(0)) });
+const sc = (...leaves) => ({ nodes: leaves });
+// an independent reference: loops, no shared code with the kernel
+function refOpen(m, text) {
+  const H = m.H, K = m.K;
+  const dec = (h) => smaxOf(Array.from({ length: K }, (_, k) => { let z = m.head.bias[k]; for (let q = 0; q < H; q++) z += m.head.w[k * H + q] * h[q]; return z * m.head.scale; }));
+  const lat = (n) => { const idx = viewFeatures(n.view, text, n.D), a = []; for (let j = 0; j < H; j++) { let z = n.b1[j]; for (const i of idx) z += n.w1[i * H + j]; a.push(z * n.s1); } return a; };
+  const comb = (ls) => {
+    const M = ls.length; let w = new Array(M).fill(1 / M);
+    if (m.mode === CUBE_GEP) {
+      const E = ls.map((a) => ent(dec(relu(a))));
+      const g = []; for (let j = 0; j < M; j++) { const nb = []; for (let n = 0; n < M; n++) if (m.topo === 1 && M === 8 ? [1, 2, 4].some((b) => (j ^ b) === n) : n !== j) nb.push(n); let t = 0; for (const n of nb) t += Math.abs(E[j] - E[n]); g.push(nb.length ? t / nb.length : NaN); }
+      if (Math.max(...g) >= m.coast) w = smaxOf(E.map((e, j) => -m.beta * e - m.gamma * g[j]));
+    }
+    const out = new Array(H).fill(0); for (let j = 0; j < M; j++) for (let k = 0; k < H; k++) out[k] += w[j] * ls[j][k]; return out;
+  };
+  return dec(relu(comb(m.nodes.map((v) => (v.nodes ? comb(v.nodes.map(lat)) : lat(v))))));
+}
+const openHand = () => op({ nodes: [nd(0, 4, 2, [8, -16], 0.125), sc(nd(11, 4, 2, [24, 32], 0.125), nd(12, 4, 2, [-8, 0], 0.125))], head: flat(3, 2, 0.5, [2, 0, -2], [4, 2, 0, 1, -2, 6]) });
+test('open cube MEAN: a sub-cube vertex is the mean of its leaves, then the top mean, a ReLU, one head — worked by hand', () => {
+  // leaf a = [1, -2]; sub-cube leaves [3, 4] and [-1, 0] -> [1, 2]; top mean = [1, 0]; z = 0.5 * ([2, 0, -2] + [4, 0, -2]) = [3, 0, -2]
+  const r = predict(openHand(), [], 'anything');
+  assert.ok(near(r.probs, smaxOf([3, 0, -2])));
+  assert.equal(r.top, 0); assert.ok(near(predict(openHand(), [7], 'other').probs, r.probs));
+  // the same leaves as three FLAT vertices give another answer: [1, -2], [3, 4], [-1, 0] -> mean [1, 2/3]
+  const flat3 = op({ nodes: [nd(0, 4, 2, [8, -16], 0.125), nd(11, 4, 2, [24, 32], 0.125), nd(12, 4, 2, [-8, 0], 0.125)], head: openHand().head });
+  assert.ok(near(predict(flat3, [], 'x').probs, smaxOf([0.5 * (6 + 4 / 3), 0.5 * (2 / 3), 0])));
+  const one = op({ nodes: [sc(nd(0, 4, 2, [8, -16], 0.125))], head: openHand().head }); // a sub-cube of one leaf is that leaf
+  assert.ok(near(predict(one, [], 'x').probs, smaxOf([0.5 * (2 + 4), 0, 0.5 * (-2 - 2)])));
+  const S = openHand(); S.nodes[1].nodes[0].s1 = 0.25; assert.ok(!near(predict(S, [], 'x').probs, r.probs)); // a leaf's own scale counts
+});
+test('open cube matches an independent reference on random models: MEAN and GEP, both topologies, sub-cubes of 8 and of 3, round-9 views, and survives pack/unpack', () => {
+  let seed = 91; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const R9 = (s, f, l, i, d) => [s, 'files: ' + f, 'body: (none)', 'by: human', 'labels: ' + l, 'issue: ' + i, 'diff: ' + d].join(' \u241f ');
+  const texts = [R9('fix the parser crash', 'M src/parser.ts, A test/parser.test.ts', 'bug', 'Crash on empty input', '[src/parser.ts] + if (!x) return null (+1 -0)'), R9('update x to v2', 'M package.json, M pnpm-lock.yaml', 'dependencies', '(none)', '[package.json] + "x": "2.0.0" \u00a6 - "x": "1.0.0" (+1 -1)'), 'a plain subject', ''];
+  let trial = 0;
+  for (const [mode, topo, shape] of [[CUBE_MEAN, 0, [0, 3, 0]], [CUBE_GEP, 0, [0, 3, 0, 2]], [CUBE_GEP, 1, [0, 8, 0, 0, 0, 0, 0, 0]], [CUBE_GEP, 1, [0, 3, 0, 0, 0, 0, 0, 0]], [CUBE_GEP, 1, [0, 0, 8]], [CUBE_MEAN, 1, [8, 0, 0, 0, 0, 0, 0, 0]], [CUBE_GEP, 0, [1]]]) for (let rep = 0; rep < 3; rep++) {
+    trial++;
+    const K = 2 + Math.floor(rnd() * 5), H = 2 + Math.floor(rnd() * 5), rv = (n) => Int8Array.from({ length: n }, () => Math.floor(rnd() * 256) - 128);
+    const leaf = () => { const D = 8 + Math.floor(rnd() * 40); return { view: Math.floor(rnd() * 21), D, s1: Math.fround(0.005 + rnd() * 0.04), b1: rv(H), w1: rv(D * H) }; };
+    const nodes = shape.map((S) => (S === 0 ? leaf() : sc(...Array.from({ length: S }, leaf))));
+    const m = op({ mode, K, H, topo, beta: Math.floor(rnd() * 30) / 8, gamma: Math.floor(rnd() * 30) / 8, coast: Math.floor(rnd() * 30) / 100, nodes, head: flat(K, H, Math.fround(0.01 + rnd() * 0.05), Array.from({ length: K }, () => Math.floor(rnd() * 20) - 10), Array.from({ length: K * H }, () => Math.floor(rnd() * 255) - 127)) });
+    const u = unpack(pack(m));
+    assert.ok(u, 'unpack ' + trial);
+    for (const tx of texts) { const want = refOpen(m, tx); for (const mm of [m, u]) predict(mm, [], tx).probs.forEach((v, k) => assert.ok(Math.abs(v - want[k]) < 1e-9, 'trial ' + trial + ' ' + tx)); }
+  }
+});
+test('open cube GEP inside a sub-cube: coasts while its surface is flat, intervenes when it steepens', () => {
+  const head = flat(2, 2, 1, [0, 0], [1, 0, 0, 1]);
+  const m = (coast, beta) => op({ K: 2, nodes: [sc(nd(0, 4, 2, [24, 0], 0.125), nd(0, 4, 2, [2, 0], 0.125))], head, mode: CUBE_GEP, beta, coast });
+  const Ea = ent(smaxOf([3, 0])), Eb = ent(smaxOf([0.25, 0])), g = Math.abs(Ea - Eb);
+  const mean = smaxOf([1.625, 0]);
+  assert.ok(near(predict(m(Math.round(g * 100) / 100 + 0.01, 8), [], 'x').probs, mean));
+  const w = smaxOf([-4 * Ea, -4 * Eb]);
+  assert.ok(near(predict(m(Math.floor(g * 100) / 100, 4), [], 'x').probs, smaxOf([w[0] * 3 + w[1] * 0.25, 0])));
+  // the sub-cube on the cube topology: eight leaves, neighbours v^1, v^2, v^4 (and the same eight as top vertices on the cube topology agree with the reference)
+  let seed = 5; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const rv = (n) => Int8Array.from({ length: n }, () => Math.floor(rnd() * 100) - 50);
+  const leaves = Array.from({ length: 8 }, () => ({ view: 0, D: 16, s1: 0.05, b1: rv(2), w1: rv(32) }));
+  const mk = (topo) => op({ K: 3, nodes: [sc(...leaves)], head: flat(3, 2, 0.1, [1, 0, -1], [30, -20, 5, 10, -15, 25]), mode: CUBE_GEP, topo, beta: 6, gamma: 5, coast: 0 });
+  assert.ok(!near(predict(mk(1), [], 'x').probs, predict(mk(0), [], 'x').probs));
+  assert.ok(near(predict(mk(1), [], 'x').probs, refOpen(mk(1), 'x'))); assert.ok(near(predict(mk(0), [], 'x').probs, refOpen(mk(0), 'x')));
+  const seven = op({ K: 3, nodes: [sc(...leaves.slice(0, 7))], head: mk(1).head, mode: CUBE_GEP, topo: 1, beta: 6, gamma: 5, coast: 0 }); // seven leaves on topo 1: every other leaf is a neighbour
+  const sevenAll = { ...seven, topo: 0 };
+  assert.ok(near(predict(seven, [], 'x').probs, predict(sevenAll, [], 'x').probs));
+  // exactly on the coasting threshold already intervenes (three leaves: entropies 1, 0.5, 0 -> gradients 0.75, 0.5, 0.75)
+  const id4 = flat(4, 4, 1, [0, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const tri = (coast, mode = CUBE_GEP) => op({ K: 4, H: 4, nodes: [sc(nd(0, 4, 4, [0, 0, 0, 0], 8), nd(0, 4, 4, [127, 127, 0, 0], 8), nd(0, 4, 4, [0, 0, 127, 0], 8))], head: id4, mode, beta: 3, coast });
+  const tmean = predict(tri(0, CUBE_MEAN), [], 'x').probs;
+  assert.ok(!near(predict(tri(0.75), [], 'x').probs, tmean)); assert.ok(near(predict(tri(0.76), [], 'x').probs, tmean));
+});
+test('pack/unpack an open cube: layout, round trip', () => {
+  const m = openHand(); m.mode = CUBE_GEP; m.beta = 2.5; m.gamma = 0.125; m.coast = 0.07; m.nodes[0].view = 20;
+  const b = pack(m), leafLen = 7 + 2 + 4 * 2, hn = pack(m.head).length;
+  assert.equal(b.length, 12 + 1 + leafLen + 1 + 2 * leafLen + 4 + hn);
+  assert.deepEqual([...b.slice(0, 12)], [...MAGIC7, CUBE_GEP, 3, 2, 0, 20, 1, 7, 2]);
+  const dv = new DataView(b.buffer);
+  assert.equal(b[12], 0); assert.equal(b[13], 20); assert.equal(dv.getUint16(14, true), 4); assert.equal(dv.getFloat32(16, true), 0.125); assert.deepEqual([...b.slice(20, 22)], [8, 240]);
+  assert.equal(b[12 + 1 + leafLen], 2); assert.equal(b[12 + 1 + leafLen + 1], 11); assert.equal(b[12 + 1 + 2 * leafLen + 1], 12);
+  assert.equal(dv.getUint32(b.length - 4 - hn, true), hn);
+  const u = unpack(b);
+  assert.equal(u.open, 1); assert.equal(u.mode, CUBE_GEP); assert.equal(u.K, 3); assert.equal(u.H, 2); assert.equal(u.topo, 0); assert.equal(u.beta, 2.5); assert.equal(u.gamma, 0.125); assert.equal(u.coast, 0.07);
+  assert.equal(u.nodes.length, 2); assert.equal(u.nodes[0].view, 20); assert.equal(u.nodes[0].nodes, undefined); assert.equal(u.nodes[1].nodes.length, 2); assert.equal(u.nodes[1].nodes[1].view, 12); assert.deepEqual([...u.nodes[1].nodes[0].b1], [24, 32]);
+  assert.deepEqual([...pack(u)], [...b]);
+  for (const t of ['fix it', rec('a', 'M b.ts')]) assert.ok(near(predict(u, [], t).probs, predict(m, [], t).probs));
+  const sub = new Uint8Array(b.length + 3); sub.set(b, 3); assert.ok(unpack(sub.subarray(3)));
+  const wide = op({ K: 2, nodes: Array.from({ length: 255 }, () => sc(...Array.from({ length: 255 }, () => nd(0, 1, 1, [0])))), H: 1, head: flat(2, 1, 1, [0, 0], [0, 0]) });
+  const wu = unpack(pack(wide)); assert.equal(wu.nodes.length, 255); assert.equal(wu.nodes[254].nodes.length, 255);
+  assert.ok(pack(op({ K: 3, H: 255, nodes: [nd(0, 1, 255, new Array(255).fill(0))], head: flat(3, 255, 1, [0, 0, 0], new Array(765).fill(0)) })));
+  assert.equal(pack(op({ K: 3, H: 256, nodes: [nd(0, 1, 256, new Array(256).fill(0))], head: flat(3, 256, 1, [0, 0, 0], new Array(768).fill(0)) })), null); // a consistent model whose H the header's one byte cannot say
+  assert.equal(pack(op({ K: 1, H: 2, nodes: [nd(0, 4, 2, [0, 0])], head: flat(1, 2, 1, [0], [0, 0]) })), null); // one label is not a choice
+  assert.equal(pack(op({ K: 3, H: 0, nodes: [nd(0, 4, 0, [])], head: flat(3, 0, 1, [0, 0, 0], []) })), null); // no latent at all
+});
+test('pack refuses each bad open cube on its own', () => {
+  const ok = () => openHand();
+  assert.ok(pack(ok()));
+  const m = (over) => ({ ...ok(), ...over });
+  const L = () => nd(0, 4, 2, [0, 0]);
+  const bad = [
+    m({ open: 2 }), m({ open: true }), m({ mode: CUBE_VOTE }), m({ mode: 3 }), m({ mode: '0' }), m({ K: 1 }), m({ K: 256 }), m({ H: 3 }), m({ H: 0 }), m({ H: 256 }), m({ H: 1.5 }),
+    m({ topo: 2 }), m({ topo: undefined }),
+    m({ beta: -0.125 }), m({ beta: 0.1 }), m({ beta: 32 }), m({ gamma: 0.3 }), m({ gamma: -1 }), m({ coast: -0.01 }), m({ coast: 1.01 }), m({ coast: 0.155 }), m({ coast: NaN }), m({ coast: '0.1' }),
+    m({ nodes: [] }), m({ nodes: null }), m({ nodes: [L(), null] }), m({ nodes: Array.from({ length: 256 }, L) }),
+    m({ nodes: [L(), sc()] }), m({ nodes: [L(), sc(...Array.from({ length: 256 }, L))] }), m({ nodes: [L(), sc(L(), sc(L()))] }), m({ nodes: [L(), { nodes: null }] }), m({ nodes: [L(), sc(L(), null)] }),
+    m({ nodes: [L(), nd(21, 4, 2, [0, 0])] }), m({ nodes: [L(), nd(-1, 4, 2, [0, 0])] }), m({ nodes: [L(), nd(1.5, 4, 2, [0, 0])] }), m({ nodes: [L(), sc(nd(21, 4, 2, [0, 0]))] }),
+    m({ nodes: [L(), nd(0, 0, 2, [0, 0])] }), m({ nodes: [L(), nd(0, 65536, 2, [0, 0], 1, { w1: new Int8Array(0) })] }), m({ nodes: [L(), nd(0, 2.5, 2, [0, 0])] }),
+    m({ nodes: [L(), nd(0, 4, 2, [0, 0], 0)] }), m({ nodes: [L(), nd(0, 4, 2, [0, 0], NaN)] }), m({ nodes: [L(), nd(0, 4, 2, [0, 0, 0])] }), m({ nodes: [L(), nd(0, 4, 2, [0, 0], 1, { w1: new Int8Array(7) })] }),
+    m({ nodes: [L(), nd(0, 4, 2, [0, 0], 1, { b1: null })] }), m({ nodes: [L(), nd(0, 4, 2, [0, 0], 1, { w1: null })] }), m({ nodes: [L(), sc(nd(0, 4, 2, [0, 0], 1, { w1: new Int8Array(9) }))] }),
+    m({ head: null }), m({ head: flat(2, 2, 1, [0, 0], [0, 0, 0, 0]) }), m({ head: flat(3, 3, 1, [0, 0, 0], new Array(9).fill(0)) }), m({ head: flat(3, 2, 0, [0, 0, 0], new Array(6).fill(0)) }), m({ head: hm(3, 2, 2) }),
+    m({ head: { ...flat(3, 2, 1, [0, 0, 0], new Array(6).fill(0)), bias: null } }), m({ head: flat(3, 2, 1, [0, 0], new Array(6).fill(0)) }), m({ head: flat(3, 2, 1, [0, 0, 0], new Array(5).fill(0)) }), m({ head: { ...flat(3, 2, 1, [0, 0, 0], new Array(6).fill(0)), w: null } }),
+    m({ head: { ...flat(3, 2, 1, [0, 0, 0], new Array(6).fill(0)), members: [] } }),
+  ];
+  bad.forEach((b, i) => assert.equal(pack(b), null, 'bad #' + i));
+  for (const v of [0, 0.125, 31.875, 1]) assert.ok(pack(m({ beta: v })) && pack(m({ gamma: v })), 'eighth ' + v);
+  for (const c of [0, 0.01, 0.07, 1]) assert.ok(pack(m({ coast: c })));
+  assert.ok(pack(m({ nodes: [L(), nd(20, 4, 2, [0, 0])] }))); assert.ok(pack(m({ nodes: [L(), nd(0, 65535, 2, [0, 0])] }))); assert.ok(pack(m({ topo: 1 }))); // topo 1 with any count: the cube rule applies where there are eight
+  assert.ok(pack(m({ nodes: [sc(L())] }))); assert.ok(pack(m({ nodes: [L(), sc(...Array.from({ length: 255 }, L))] })));
+});
+test('unpack refuses each bad open-cube byte string on its own', () => {
+  const m = openHand(); m.mode = CUBE_GEP; m.beta = 2; m.gamma = 1; m.coast = 0.1;
+  const b = pack(m), leafLen = 7 + 2 + 4 * 2, hn = pack(m.head).length;
+  assert.ok(unpack(b));
+  for (let n = 0; n < b.length; n++) assert.equal(unpack(b.slice(0, n)), null, 'len ' + n);
+  const plus = new Uint8Array(b.length + 1); plus.set(b); assert.equal(unpack(plus), null);
+  for (let i = 0; i < 4; i++) { const c = b.slice(); c[i] ^= 1; assert.equal(unpack(c), null, 'magic ' + i); }
+  const at = (i, v) => { const c = b.slice(); c[i] = v; return c; };
+  assert.equal(unpack(at(4, 2)), null); assert.ok(unpack(at(4, CUBE_MEAN))); // mode
+  assert.equal(unpack(at(5, 4)), null); assert.equal(unpack(at(5, 1)), null); // K must agree with the head
+  assert.equal(unpack(at(6, 1)), null); assert.equal(unpack(at(6, 3)), null); assert.equal(unpack(at(6, 0)), null); // H
+  assert.equal(unpack(at(7, 2)), null); assert.ok(unpack(at(7, 1))); // topo
+  assert.equal(unpack(at(8, 255)).beta, 31.875); assert.equal(unpack(at(9, 3)).gamma, 0.375); // any byte is a number of eighths
+  assert.equal(unpack(at(10, 101)), null); assert.ok(unpack(at(10, 100))); // coast
+  assert.equal(unpack(at(11, 0)), null); assert.equal(unpack(at(11, 1)), null); assert.equal(unpack(at(11, 3)), null); // M
+  assert.equal(unpack(at(12, 2)), null); // the first vertex claims to be a sub-cube of two: the bytes no longer add up
+  const one = unpack(at(12, 1)); assert.equal(one.nodes[0].nodes.length, 1); assert.ok(near(predict(one, [], 'x').probs, predict(m, [], 'x').probs)); // a sub-cube of one leaf is that leaf
+  assert.equal(unpack(at(13, 21)), null); assert.ok(unpack(at(13, 20))); // a view
+  assert.equal(unpack(at(12 + 1 + leafLen, 1)), null); assert.equal(unpack(at(12 + 1 + leafLen, 3)), null); assert.equal(unpack(at(12 + 1 + leafLen, 0)), null); // the sub-cube's leaf count
+  const D = (n) => { const c = b.slice(); new DataView(c.buffer).setUint16(14, n, true); return c; };
+  assert.equal(unpack(D(3)), null); assert.equal(unpack(D(5)), null); assert.equal(unpack(D(0)), null);
+  const f32 = (i, v) => { const c = b.slice(); new DataView(c.buffer).setFloat32(i, v, true); return c; };
+  assert.equal(unpack(f32(16, 0)), null); assert.equal(unpack(f32(16, NaN)), null); assert.equal(unpack(f32(12 + 1 + leafLen + 1 + 3, -1)), null); // a leaf's scale, also inside the sub-cube
+  const hl = b.length - 4 - hn;
+  const len = (n) => { const c = b.slice(); new DataView(c.buffer).setUint32(hl, n, true); return c; };
+  assert.equal(unpack(len(hn + 1)), null); assert.equal(unpack(len(hn - 1)), null); assert.equal(unpack(len(0)), null); assert.equal(unpack(len(0xffffffff)), null);
+  const hm0 = b.slice(); hm0[hl + 4] ^= 1; assert.equal(unpack(hm0), null);
+  assert.equal(unpack(new Uint8Array([...MAGIC7])), null); assert.equal(unpack(new Uint8Array(12)), null);
+  const junk = new Uint8Array(3000).fill(255); junk.set(MAGIC7); assert.equal(unpack(junk), null); // every vertex a 255-leaf sub-cube that runs off the end: refused, quickly
+});
+test('predict a broken open cube: null, never a throw; it is one door', () => {
+  const ok = openHand();
+  assert.ok(predict(ok, [], 'x'));
+  assert.equal(predict(ok, [], 42), null); assert.equal(predict(ok, [], undefined), null); assert.equal(predict(ok, null, 'x'), null);
+  assert.equal(predict({ ...ok, mode: 9 }, [], 'x'), null); assert.equal(predict({ ...ok, nodes: [] }, [], 'x'), null); assert.equal(predict({ ...ok, open: 0 }, [], 'x'), null);
+  assert.equal(predict({ ...ok, nodes: [ok.nodes[0], sc({ ...ok.nodes[1].nodes[0], s1: 0 })] }, [], 'x'), null);
+  assert.deepEqual([...pack(ok).slice(0, 4)], [...MAGIC7]);
+  assert.equal(unpack(pack(ok)).open, 1); assert.equal(unpack(pack(cubeHand())).open, undefined); assert.equal(unpack(pack(hand())).open, undefined);
+  assert.deepEqual([...pack({ ...cubeHand(), open: 1 }).slice(0, 4)], [...MAGIC7]); // the open flag makes an FMT7 file
 });

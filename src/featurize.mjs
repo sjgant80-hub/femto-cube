@@ -138,9 +138,92 @@ export function unionFeatures(text, D) {
   return [textFeatures, pathFeatures, shapeFeatures, bodyFeatures, authorFeatures].flatMap((fn, j) => fn(text, d).map((i) => i + j * d));
 }
 
-/** the views a member can read: 0 subject words, 1 subject order, 2 subject characters, 3 subject surface, 4 files touched, 5 shape of the change, 6 body, 7 author, 8 all of them in one bag */
+// ---------------- ROUND 9: the observations round 8 could not have, and the FILES observation split into its own sub-cube ----------------
+// A round-9 record adds three segments: "labels: a, b" (the pull request's labels), "issue: ..." (the titles of the issues it closes) and "diff: [path] + line ¦ - line (+n -m) ‖ ..."
+// (the changed lines of at most three files). Views 11-18 are the eight sub-views of the files a change touched — the vertices of the files sub-cube (a vertex that is itself a cube).
+const DIFFPART = /^\[([^\]]*)\] (.*?) \(\+(\d+) -(\d+)\)$/;
+/** diffOf(text) → [{ path, lines: ['+ x', '- y'], add, del }] from a record's "diff:" segment ([] when absent or "(none)") */
+export function diffOf(text) {
+  return seg(text, 'diff').split(' \u2016 ').map((p) => DIFFPART.exec(p.trim())).filter(Boolean).slice(0, 3).map((m) => ({ path: m[1], lines: m[2].split(' \u00a6 ').filter((l) => /^[+-] /.test(l)), add: +m[3], del: +m[4] }));
+}
+const lg = (n) => Math.min(Math.floor(Math.log2(n + 1)), 6);
+/** diffFeatures(text, D) → buckets of the DIFF CONTENT: the words of the added lines and of the removed lines (marked apart), what kind of line changed (a comment, a test call,
+ *  an import or export, a version number, a string), how many lines each way (log2 steps) and the extension of each diffed file; a marker when there is no diff */
+export function diffFeatures(text, D) {
+  const parts = diffOf(text), f = [];
+  if (parts.length === 0) f.push('nodiff');
+  for (const p of parts) {
+    const base = p.path.toLowerCase().split('/').pop();
+    f.push('x:' + (base.includes('.') ? base.slice(base.lastIndexOf('.') + 1) : ''), 'na:' + lg(p.add), 'nd:' + lg(p.del), 'nb:' + (p.add > 0) + (p.del > 0));
+    for (const l of p.lines) {
+      const sg = l[0], body = l.slice(2);
+      for (const w of words(body).slice(0, 12)) f.push(sg + w);
+      if (/^(\/\/|#|\*|\/\*|<!--)/.test(body)) f.push(sg + 'K:comment');
+      if (/\b(it|test|describe|expect|assert)\s*[.(]/.test(body)) f.push(sg + 'K:testcall');
+      if (/^(import|export|require|from)\b/.test(body)) f.push(sg + 'K:module');
+      if (/\d+\.\d+\.\d+/.test(body)) f.push(sg + 'K:version');
+      if (/^["'`]/.test(body) || /:\s*["'`]/.test(body)) f.push(sg + 'K:string');
+    }
+  }
+  return buckets(f, D);
+}
+
+/** forgeFeatures(text, D) → buckets of what the FORGE says: the pull request's label names and their words, and the words of the closed issues' titles; markers when there are none */
+export function forgeFeatures(text, D) {
+  const lab = seg(text, 'labels'), iss = seg(text, 'issue'), f = [];
+  const ls = lab === '' || lab === '(none)' ? [] : lab.split(', ').filter(Boolean).slice(0, 8);
+  if (ls.length === 0) f.push('nolabel');
+  for (const l of ls) { f.push('L:' + l.toLowerCase()); for (const w of words(l)) f.push('l:' + w); }
+  const iw = iss === '' || iss === '(none)' ? [] : words(iss).slice(0, 24);
+  if (iw.length === 0) f.push('noissue');
+  for (const w of iw) f.push('i:' + w);
+  return buckets(f, D);
+}
+
+// the eight sub-views of the files observation (the files sub-cube). Each reads the same "files:" segment and sees one independent aspect of it. They read the paths without the
+// " (+N more)" note a long list ends with (round 8's views read it as part of the last path; they are left as they were).
+const files9 = (text) => filesOf(text).map(([st, p]) => [st, p.replace(/ \(\+\d+ more\)$/, '')]);
+const parts1 = (p) => p.toLowerCase().split('/');
+const extOf = (p) => { const b = parts1(p).pop(); return b.includes('.') ? b.slice(b.lastIndexOf('.') + 1) : ''; };
+const kindsOf = (fl) => { const k = { doc: 0, test: 0, ci: 0, lock: 0, pkg: 0, typ: 0, cfg: 0, ex: 0 }; for (const [, p] of fl) { if (DOC.test(p)) k.doc++; if (TST.test(p)) k.test++; if (CI.test(p)) k.ci++; if (LOCK.test(p)) k.lock++; if (PKG.test(p)) k.pkg++; if (TYP.test(p)) k.typ++; if (CFG.test(p)) k.cfg++; if (EXM.test(p)) k.ex++; } return k; };
+const CFG = /(^|\/)(tsconfig[^/]*\.json|\.?eslint[^/]*|\.prettier[^/]*|biome\.json|[^/]*\.config\.[cm]?[jt]s|\.editorconfig|\.npmrc|\.nvmrc|renovate\.json|turbo\.json|nx\.json|lerna\.json|pnpm-workspace\.yaml)$/i;
+const EXM = /(^|\/)(examples?|playground|demos?|benchmarks?|bench|sandbox|apps\/docs?)\//i;
+const share = (v, n) => (v === 0 ? 'none' : v === n ? 'all' : 'some');
+/** filesPathFeatures — the words of every directory and file name (no status, no extension) */
+export function filesPathFeatures(text, D) { const fl = files9(text), f = fl.length ? [] : ['nofiles']; for (const [, p] of fl) for (const d of parts1(p)) for (const t of d.match(/[a-z0-9]+/g) || []) f.push('w:' + t); return buckets(f, D); }
+/** filesExtFeatures — the extensions, alone and with the status */
+export function filesExtFeatures(text, D) { const fl = files9(text), f = fl.length ? [] : ['nofiles']; for (const [st, p] of fl) f.push('x:' + extOf(p), 'sx:' + st + extOf(p)); return buckets(f, D); }
+/** filesTopFeatures — the top-level directory and the first two levels (in a monorepo: the package) */
+export function filesTopFeatures(text, D) { const fl = files9(text), f = fl.length ? [] : ['nofiles']; for (const [, p] of fl) { const q = parts1(p); f.push('t:' + (q.length > 1 ? q[0] : '.'), 't2:' + q.slice(0, Math.min(2, q.length - 1)).join('/')); } return buckets(f, D); }
+/** filesCountFeatures — how many files were added, modified and deleted (log2 steps), which statuses occur, and whether the list was cut */
+export function filesCountFeatures(text, D) { const fl = files9(text), c = { A: 0, M: 0, D: 0 }; for (const [st] of fl) c[st]++; return buckets(['n:' + lg(fl.length), 'nA:' + lg(c.A), 'nM:' + lg(c.M), 'nD:' + lg(c.D), 'only:' + Object.keys(c).filter((k) => c[k]).join(''), 'more:' + /\(\+\d+ more\)/.test(seg(text, 'files'))], D); }
+/** filesTestFeatures — the split between test files and the rest: none / some / all, and the test share in quarters */
+export function filesTestFeatures(text, D) { const fl = files9(text), n = fl.length, k = kindsOf(fl); return buckets(['test:' + share(k.test, n), 'src:' + share(n - k.test - k.doc, n), 'tq:' + (n ? Math.floor((4 * k.test) / n) : -1)], D); }
+/** filesMaintFeatures — lock files, package.json, CI, tool configuration and type declarations touched: none / some / all */
+export function filesMaintFeatures(text, D) { const fl = files9(text), n = fl.length, k = kindsOf(fl); return buckets(['lock', 'pkg', 'ci', 'cfg', 'typ'].map((x) => x + ':' + share(k[x], n)), D); }
+/** filesDocFeatures — documentation and example/playground/benchmark files touched: none / some / all, and the docs share in quarters */
+export function filesDocFeatures(text, D) { const fl = files9(text), n = fl.length, k = kindsOf(fl); return buckets(['doc:' + share(k.doc, n), 'ex:' + share(k.ex, n), 'dq:' + (n ? Math.floor((4 * k.doc) / n) : -1)], D); }
+/** filesNameFeatures — the file names themselves (with and without the status) and how deep they sit */
+export function filesNameFeatures(text, D) { const fl = files9(text), f = fl.length ? [] : ['nofiles']; for (const [st, p] of fl) { const q = parts1(p); f.push('b:' + q[q.length - 1], 'sb:' + st + q[q.length - 1], 'dp:' + Math.min(q.length, 6)); } return buckets(f, D); }
+export const FILES_SUBVIEWS = Object.freeze([11, 12, 13, 14, 15, 16, 17, 18]);
+/** filesFlatFeatures(text, D) → the eight files sub-views in ONE bag, each in its own eighth of the buckets (the flat files vertex the sub-cube is measured against) */
+export function filesFlatFeatures(text, D) {
+  const d = Math.floor(D / 8);
+  return [filesPathFeatures, filesExtFeatures, filesTopFeatures, filesCountFeatures, filesTestFeatures, filesMaintFeatures, filesDocFeatures, filesNameFeatures].flatMap((fn, j) => fn(text, d).map((i) => i + j * d));
+}
+/** allFeatures(text, D) → EVERY observation of a round-9 record in one bag, each in its own sixth: subject words, the flat files view, body, author, forge, diff (the single femto) */
+export function allFeatures(text, D) {
+  const d = Math.floor(D / 6);
+  return [textFeatures, filesFlatFeatures, bodyFeatures, authorFeatures, forgeFeatures, diffFeatures].flatMap((fn, j) => fn(text, d).map((i) => i + j * d));
+}
+
+const VIEWS = [textFeatures, orderFeatures, charFeatures, surfaceFeatures, pathFeatures, shapeFeatures, bodyFeatures, authorFeatures, unionFeatures, diffFeatures, forgeFeatures,
+  filesPathFeatures, filesExtFeatures, filesTopFeatures, filesCountFeatures, filesTestFeatures, filesMaintFeatures, filesDocFeatures, filesNameFeatures, filesFlatFeatures, allFeatures];
+export const N_VIEWS = VIEWS.length;
+/** the views a member can read: 0 subject words, 1 subject order, 2 subject characters, 3 subject surface, 4 files touched, 5 shape of the change, 6 body, 7 author, 8 all of round 8's in one bag,
+ *  9 diff content, 10 forge (labels + issues), 11-18 the files sub-views (paths, extensions, top dirs, counts, test split, maintenance, docs, names), 19 the files sub-views in one bag, 20 every round-9 observation in one bag */
 export function viewFeatures(view, text, D) {
-  return view === 0 ? textFeatures(text, D) : view === 1 ? orderFeatures(text, D) : view === 2 ? charFeatures(text, D) : view === 3 ? surfaceFeatures(text, D) : view === 4 ? pathFeatures(text, D) : view === 5 ? shapeFeatures(text, D) : view === 6 ? bodyFeatures(text, D) : view === 7 ? authorFeatures(text, D) : view === 8 ? unionFeatures(text, D) : [];
+  return Number.isInteger(view) && view >= 0 && view < VIEWS.length ? VIEWS[view](text, D) : [];
 }
 
 /** shape(s) → a character-class skeleton: upper→A, lower→a, digit→9 (a zero that opens a number stays 0), runs of A/a/9 collapse, other chars stay */

@@ -3,6 +3,8 @@
 // defect), and the type of every change — then emits the file list, the release bump + changelog and the manifest verdict.
 // A femto output the gate rejects is DEFERRED (it would go to the open-ended generator slot, vertex 7; v0 does not load one):
 // nothing downstream ever consumes a rejected label. Pure and total (models, taus are passed in); never throws.
+// ROUND 9: vertex 7 is loaded. runBuild takes the answers vertex 7 gave for the decisions the coordinator (src/coordinator.mjs) handed across the face — the ones the gate
+// rejected and the ones whose entropy sat above their stream's own baseline — and those answers go through the same gate. With no hand-off the build is exactly round 1-8's.
 import { textFeatures, configFeatures } from './featurize.mjs';
 import { predict } from './femto.mjs';
 import { judge, LANE_LABELS } from './gate.mjs';
@@ -19,23 +21,25 @@ export function classify(lane, model, text) {
   return { label: labels[r.top], p: r.p, margin: r.margin };
 }
 
-function decide(lane, model, tau, text, steps, tag) {
-  const out = classify(lane, model, text);
+function decide(lane, model, tau, text, steps, tag, hand) {
+  const own = classify(lane, model, text), out = hand === undefined ? own : hand; // a decision handed across the face is answered by vertex 7, and checked by the same gate
   const j = judge(lane, text, out, tau);
-  steps.push({ step: tag, lane, input: text, out, verdict: j.verdict, findings: j.findings });
-  return { raw: out ? out.label : null, accepted: j.verdict === 'ACCEPT' ? out.label : null };
+  steps.push({ step: tag, lane, input: text, out, verdict: j.verdict, findings: j.findings, by: hand === undefined ? 'femto' : 'vertex7' });
+  return { raw: own ? own.label : null, accepted: j.verdict === 'ACCEPT' ? out.label : null };
 }
 
-/** runBuild(task, models, taus) → { steps, answers, raw, artifacts, complete, wires } */
-export function runBuild(task, models, tausIn) {
+/** runBuild(task, models, taus, hand) → { steps, answers, raw, artifacts, complete, wires }; hand = { commit: [answer per change], scaffold, config } — vertex 7's answers
+ *  ({ label, p, margin }) for the decisions handed to it (undefined: not handed) */
+export function runBuild(task, models, tausIn, handIn) {
   const taus = tausIn && typeof tausIn === 'object' ? tausIn : {};
   const t = task && typeof task === 'object' ? task : {};
   const changes = Array.isArray(t.changes) ? t.changes : [];
+  const hand = handIn && typeof handIn === 'object' ? handIn : {}, handC = Array.isArray(hand.commit) ? hand.commit : [];
   const steps = [], wires = [];
   const wire = (e, payload) => { const c = carry(e, payload); wires.push({ edge: e, ok: c.ok, name: c.ok ? c.edge : c.why }); return c.ok; };
-  const commits = changes.map((c, i) => decide('commit', models && models.commit, taus.commit, c, steps, 'commit#' + i));
-  const sc = decide('scaffold', models && models.scaffold, taus.scaffold, t.brief, steps, 'scaffold');
-  const cf = decide('config', models && models.config, taus.config, t.config, steps, 'config');
+  const commits = changes.map((c, i) => decide('commit', models && models.commit, taus.commit, c, steps, 'commit#' + i, handC[i]));
+  const sc = decide('scaffold', models && models.scaffold, taus.scaffold, t.brief, steps, 'scaffold', hand.scaffold);
+  const cf = decide('config', models && models.config, taus.config, t.config, steps, 'config', hand.config);
   if (changes.length) wire(0, changes);
   if (typeof t.brief === 'string') wire(1, t.brief);
   if (typeof t.config === 'string') wire(2, t.config);

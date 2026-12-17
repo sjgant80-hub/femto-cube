@@ -1,6 +1,7 @@
-import { viewFeatures } from './featurize.mjs';
+import { viewFeatures, N_VIEWS } from './featurize.mjs';
 // femto.mjs — a FEMTO: a kilobyte expert. Two formats, one door (pack / unpack / predict dispatch on the model):
 //   FMT1  an int8 softmax regression over hashed features.           Size = 11 + K + K*D bytes (K labels, D buckets).
+//   FMT7  (ROUND 9) the OPEN cube: an FMT6-style cube in which a vertex may itself be a CUBE of nodes (Thomas Frumkin's hypercube fold); see below.
 //   FMT6  (ROUND 8) a CUBE of members that each read an INDEPENDENT observation, trained jointly into one shared latent and combined there by an entropy-surface rule; see below.
 //   FMT5  (ROUND 7) a STITCH: members that read different views are carried by ONE orthogonal map each into a shared latent, combined THERE, then decoded; see below.
 //   FMT4  (ROUND 6) an entropy-gated ROUTER over members that read different views of the text; see below.
@@ -27,6 +28,7 @@ export function quantize(wf, bf, K, D) {
 
 /** pack(model) → Uint8Array | null   (a model with an H is a hidden-layer FMT2 model) */
 export function pack(m) {
+  if (m && m.open !== undefined) return packOpen(m);
   if (m && m.nodes !== undefined) return packCube(m);
   if (m && m.faces !== undefined) return packStitch(m);
   if (m && m.views !== undefined) return packRouter(m);
@@ -46,6 +48,7 @@ export function pack(m) {
 
 /** unpack(bytes) → model | null (wrong magic, wrong length, bad scale all refuse) */
 export function unpack(bytes) {
+  if (bytes instanceof Uint8Array && bytes[3] === MAGIC7[3]) return unpackOpen(bytes); // "FMT7": an open cube
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC6[3]) return unpackCube(bytes); // "FMT6": a cube
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC5[3]) return unpackStitch(bytes); // "FMT5": a stitch
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC4[3]) return unpackRouter(bytes); // "FMT4": a router
@@ -65,7 +68,7 @@ export function unpack(bytes) {
 /** predict(model, idxs) → { probs, top, p, margin } | null.  idxs = active feature buckets; out-of-range buckets are ignored. */
 export function predict(m, idxs, text) {
   if (!m || !Array.isArray(idxs)) return null;
-  const probs = m.nodes !== undefined ? cubeProbs(m, text) : m.faces !== undefined ? stitchProbs(m, text) : m.views !== undefined ? routerProbs(m, text) : m.members !== undefined ? foldProbs(m, idxs) : memberProbs(m, idxs);
+  const probs = m.open !== undefined ? openProbs(m, text) : m.nodes !== undefined ? cubeProbs(m, text) : m.faces !== undefined ? stitchProbs(m, text) : m.views !== undefined ? routerProbs(m, text) : m.members !== undefined ? foldProbs(m, idxs) : memberProbs(m, idxs);
   if (!probs) return null;
   const top = probs.indexOf(Math.max(...probs));
   const second = Math.max(...probs.filter((_, k) => k !== top));
@@ -532,4 +535,75 @@ function cubeProbs(m, text) {
     if (Math.max(...g) >= m.coast) w = soft(E.map((e, j) => -m.beta * e - m.gamma * g[j])); // the surface is steep: the centre intervenes; flat: it coasts on the plain mean
   }
   return decode(relu(Array.from({ length: H }, (_, k) => car.reduce((s, a, j) => s + w[j] * a[k], 0))));
+}
+
+// ---------------- FMT7: the OPEN cube — a vertex may itself be a cube (round 9) ----------------
+// Round 8's cube had eight vertices that were each one node. Thomas Frumkin's Konomi design folds further: every vertex is itself a cube. FMT7 is an FMT6-style cube (one shared head,
+// MEAN or GEP combine, cube or all-pairs topology) whose vertices are either a LEAF (a node reading one view, as in FMT6) or a SUB-CUBE of leaves. A sub-cube's latent is the combine of
+// its leaves' latents by the same rule as the top (its own entropy surface; the cube topology when it has 8 leaves and topo = 1), and the top combines the vertices' latents. One level of
+// the fold: a sub-cube's nodes are leaves. (The estate's reading of Gary W. Floyd's Guided Entropy Principle for the combine, as in FMT6; not an implementation of his work.)
+// The cube is OPEN because the model does not have to answer everything: src/coordinator.mjs reads the entropy of its answer and hands a decision across the face to vertex 7 when it is high.
+// Layout: "FMT7", mode u8 (0 MEAN, 1 GEP), K u8, H u8, topo u8, beta u8 (x1/8), gamma u8 (x1/8), coast u8 (percent), M u8, then M vertices, each: S u8 (0 = one leaf follows; S > 0 = a
+// sub-cube of S leaves follows); a leaf = view u8, D u16 LE, s1 f32, b1 int8 x H, w1 int8 x D*H; then len u32 LE and the head (FMT1, K labels over D = H).
+export const MAGIC7 = Object.freeze([0x46, 0x4d, 0x54, 0x37]); // "FMT7"
+const leaf7Ok = (n, H) => !!n && n.nodes === undefined && Number.isInteger(n.view) && n.view >= 0 && n.view < N_VIEWS && Number.isInteger(n.D) && n.D >= 1 && n.D <= 65535 && finitePos(n.s1) && !!n.b1 && !!n.w1 && n.b1.length === H && n.w1.length === n.D * H;
+const vert7Ok = (v, H) => leaf7Ok(v, H) || (!!v && Array.isArray(v.nodes) && v.nodes.length >= 1 && v.nodes.length <= 255 && v.nodes.every((n) => leaf7Ok(n, H)));
+function openOk(m) {
+  // K and H are pinned by the head (an FMT1 head over K labels and D = H units, with K >= 2 and D >= 1) and by every leaf (H biases); only the header's one byte needs H <= 255 here
+  if (m.open !== 1 || (m.mode !== CUBE_MEAN && m.mode !== CUBE_GEP) || m.H > 255 || (m.topo !== 0 && m.topo !== 1)) return false;
+  if (!eighths(m.beta) || !eighths(m.gamma) || !(typeof m.coast === 'number' && m.coast >= 0 && m.coast <= 1 && Math.round(m.coast * 100) / 100 === m.coast)) return false;
+  if (!Array.isArray(m.nodes) || m.nodes.length < 1 || m.nodes.length > 255 || !m.nodes.every((v) => vert7Ok(v, m.H))) return false;
+  const h = m.head;
+  return isMember(h) && h.H === undefined && h.K === m.K && h.D === m.H && finitePos(h.scale) && !!h.bias && !!h.w && h.bias.length === h.K && h.w.length === h.K * h.D;
+}
+
+function packOpen(m) {
+  if (!openOk(m)) return null;
+  const parts = [Uint8Array.from([...MAGIC7, m.mode, m.K, m.H, m.topo, m.beta * 8, m.gamma * 8, Math.round(m.coast * 100), m.nodes.length])];
+  const leaf = (n) => { const hd = new Uint8Array(7), dv = new DataView(hd.buffer); hd[0] = n.view; dv.setUint16(1, n.D, true); dv.setFloat32(3, n.s1, true); parts.push(hd, Uint8Array.from(n.b1, (v) => v & 0xff), Uint8Array.from(n.w1, (v) => v & 0xff)); };
+  for (const v of m.nodes) {
+    if (v.nodes === undefined) { parts.push(Uint8Array.of(0)); leaf(v); } else { parts.push(Uint8Array.of(v.nodes.length)); v.nodes.forEach(leaf); }
+  }
+  const hb = pack(m.head), len = new Uint8Array(4); // openOk has checked the head: it packs
+  new DataView(len.buffer).setUint32(0, hb.length, true);
+  parts.push(len, hb);
+  const out = new Uint8Array(parts.reduce((a, p) => a + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+function unpackOpen(bytes) {
+  const hd = new Uint8Array(12); // a zero-padded copy: a short input reads as zeros and is refused below, it never throws
+  hd.set(bytes.subarray(0, 12));
+  for (let i = 0; i < 4; i++) if (hd[i] !== MAGIC7[i]) return null;
+  const H = hd[6];
+  let o = 12;
+  const pad = (n) => { const a = new Uint8Array(n); a.set(bytes.subarray(o, o + n)); o += n; return a; }; // n bytes from here on, zero-padded when the file ends early
+  const take = (n) => { const a = Int8Array.from(bytes.subarray(o, o + n)); o += n; return a; }; // a short array when the file ends early: refused by openOk
+  const leaf = () => { const h = pad(7), dv = new DataView(h.buffer), D = dv.getUint16(1, true); return { view: h[0], D, s1: dv.getFloat32(3, true), b1: take(H), w1: take(D * H) }; };
+  const nodes = Array.from({ length: hd[11] }, () => { const S = pad(1)[0]; return S === 0 ? leaf() : { nodes: Array.from({ length: S }, leaf) }; });
+  const hlen = new DataView(pad(4).buffer).getUint32(0, true), head = unpack(bytes.subarray(o, o + hlen));
+  o += hlen;
+  const m = { open: 1, mode: hd[4], K: hd[5], H, topo: hd[7], beta: hd[8] / 8, gamma: hd[9] / 8, coast: hd[10] / 100, nodes, head };
+  return o === bytes.length && openOk(m) ? m : null;
+}
+
+// the open cube's answer: probabilities over the K labels, or null (a broken model, a text that is not a string)
+function openProbs(m, text) {
+  if (!openOk(m) || typeof text !== 'string') return null;
+  const H = m.H, K = m.K, hd = m.head, soft = (z) => { const mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); };
+  const relu = (a) => a.map((v) => Math.max(0, v));
+  const decode = (h) => soft(Array.from({ length: K }, (_, k) => h.reduce((s, v, q) => s + hd.w[k * H + q] * v, hd.bias[k]) * hd.scale));
+  const lat = (n) => { const idx = viewFeatures(n.view, text, n.D); return Array.from(n.b1, (b, j) => idx.reduce((s, i) => s + n.w1[i * H + j], b) * n.s1); };
+  const combine = (ls) => { // the centre of a (sub-)cube: the plain mean while the entropy surface is flat, the GEP weights when it steepens
+    let w = ls.map(() => 1 / ls.length);
+    if (m.mode === CUBE_GEP) {
+      const E = ls.map((a) => entropyOf(decode(relu(a))));
+      const g = E.map((e, j) => { const nb = m.topo === 1 && ls.length === 8 ? [j ^ 1, j ^ 2, j ^ 4] : E.map((_, n) => n).filter((n) => n !== j); return nb.reduce((s, n) => s + Math.abs(e - E[n]), 0) / nb.length; }); // one node alone: 0/0, and a NaN gradient never steepens, so it coasts
+      if (Math.max(...g) >= m.coast) w = soft(E.map((e, j) => -m.beta * e - m.gamma * g[j]));
+    }
+    return Array.from({ length: H }, (_, k) => ls.reduce((s, a, j) => s + w[j] * a[k], 0));
+  };
+  return decode(relu(combine(m.nodes.map((v) => (v.nodes === undefined ? lat(v) : combine(v.nodes.map(lat)))))));
 }
