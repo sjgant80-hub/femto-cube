@@ -1,0 +1,11 @@
+# Prospective-client walkthrough, round 11
+
+Three cold readers, each given the live page's complete visible text with every expander open (6,327 words) and a buyer's role, nothing else. Each reported what it understood, what lost it, what it did not believe and what it could not find. The controls were pressed by the headless Chrome walk (`scripts/walk-r11.mjs`, 23 of 23 on the live page with vertex 7 loaded).
+
+| reader | verdict | gaps found that the page could fix | fixed |
+|---|---|---|---|
+| CEO and acting CFO of a 40-person software company | no: no price, no measured result on their own repository | "open cube" and "swarm" undefined; "violations of what?"; "−36 decisions" reads as a win; three different accuracies for one femto; the 87.1 % is a ratio, not an accuracy; "then let it act" next to a red C2; no commit-lane figure | all fixed |
+| CTO and CISO of a regulated company | no: value unproven, no independent evaluation | round-10 refactor "2" against the table's "8"; "only the refusals go to vertex 7" against the scaffold hand-offs; C5 "no network" against the vertex 7 loader; 400 decisions against 240/96/126; "proves" resting on C-ABS alone; the 87.1 % pooling easy lanes; "sealed before the run" against a frontier read after the seal; C2 absent from the risks; no word on signing; a `gate REJECT malformed-output` label on refusals | all fixed |
+| release engineer with a Conventional-Commits monorepo | yes to ten minutes in the tab, no to CI | a refusal shown as a gate error; "oldest first" against git's order; the sample rows carry forge labels a pasted log does not; no CI notes (Node, exit codes, outputs, deferral); undefined terms at first use (arm, lane, swarm, teacher, open cube) | all fixed |
+
+What stays as it is, by design and by the page law: no price (the house rule forbids pricing), no customer references or SOC 2 report, no liability terms (support and warranty are agreed per deployment), and the open question every reader raised, a measured result on the reader's own history. The page now tells a reader how to get that number in one paste (the score against your own prefixes) and says in its limits that the model was trained on repositories that write Conventional-Commit subjects.
