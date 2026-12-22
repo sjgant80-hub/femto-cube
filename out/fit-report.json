@@ -1,43 +1,43 @@
 {
  "commit": {
   "bestHard": {
-   "file": "out/arms11-hard/FULL.fmt",
-   "test": 0.2708
+   "file": "out/arms12-hard/FULL.fmt",
+   "test": 0.3542
   },
   "bestDistill": {
    "file": "out/femtos/commit.fmt",
-   "test": 0.2542
+   "test": 0.3208
   },
   "teacher": {
    "base": "vertex 7: roberta-large, two heads, retrained on hundreds of repositories in round 10 (int8 ONNX ships; unchanged this round)",
    "val_acc": 0.7025,
-   "test_acc": 0.675,
+   "test_acc": 0.7167,
    "seconds": 5335
   }
  },
  "scaffold": {
   "bestHard": {
    "file": "out/arms10/scaffold-S0-hard.fmt",
-   "test": 0.7188
+   "test": 0.6771
   },
   "bestDistill": {
    "file": "out/femtos/scaffold.fmt",
-   "test": 0.75
+   "test": 0.7188
   },
   "teacher": {
    "base": "vertex 7: roberta-large, two heads, retrained on hundreds of repositories (int8 ONNX ships)",
    "val_acc": 0.7227157360406091,
-   "test_acc": 0.9271
+   "test_acc": 0.9167
   }
  },
  "config": {
   "bestHard": {
    "file": "out/femtos/config.fmt",
-   "test": 0.9921
+   "test": 0.9762
   },
   "bestDistill": {
    "file": "out/arms10/config-distill.fmt",
-   "test": 0.9921
+   "test": 0.9841
   },
   "teacher": {
    "base": "roberta-base (round 8's config teacher; the config lane is decided by an exact validator and never goes to vertex 7)",

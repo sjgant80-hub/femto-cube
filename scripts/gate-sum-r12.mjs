@@ -1,0 +1,11 @@
+// gate-sum-r12.mjs — ROUND 12. Writes out/gate.json (what the page and the cube law read) from this round's gate run (out/gate-r12.json: src/sedenion.mjs and src/claims-r12.mjs) and round 11's counts for every other kernel (byte-identical to its gated round-11 copy,
+// checked by scripts/seal.mjs). The total is the sum over every kernel the swarm runs; a reviewed-equivalent mutant of the vendored fifth-number kernels is excused and counted on its own line (as round 11 did).
+import fs from 'node:fs';
+const g12 = JSON.parse(fs.readFileSync('out/gate-r12.json', 'utf8')), g11 = JSON.parse(fs.readFileSync('rounds/r11/out/gate.json', 'utf8'));
+const parse = (s) => { const m = /^(\d+)\/(\d+)/.exec(String(s)); return { killed: +m[1], total: +m[2] }; };
+const files = { ...g11.files };
+for (const k of ['sedenion', 'claims-r12']) files[k] = `${g12.files[k].killed}/${g12.files[k].total}`;
+let killed = 0, total = 0; for (const v of Object.values(files)) { const p = parse(v); killed += p.killed; total += p.total; }
+const note = `Round 12. Changed: src/sedenion.mjs ${files.sedenion} (the leaf dimension, the lift, the LIGHT-coded body, the doubt head). New: src/claims-r12.mjs ${files['claims-r12']}. The vendored LIGHT codec (vendor/light/codec.mjs, Thomas Frumkin's) is byte-identical to its upstream pin and is exercised by the sedenion tests on every coded shape. Every other kernel (validate, gate, router, emit, build, claims, claims-fold, claims-stitch, claims-cube, coordinator, claims-open, bpe, claims-r10, claims-r11, dshape, featurize, femto, and the vendored fifth-number kernels) is byte-identical to its gated round-11 copy, checked by scripts/seal.mjs. ${killed} of ${total} mutants killed across the kernels; ${g11.excused} more mutants of the vendored fifth-number kernels are equivalent to the original (no test can tell them apart) and are excused, each with its written reason in vendor/fifth-number/src/witness.baseline.json. The gate run itself (out/gate-r12.json) is clean: ${g12.killed} of ${g12.total}, nothing excused, no survivor.`;
+fs.writeFileSync('out/gate.json', JSON.stringify({ killed, total, excused: g11.excused, at: new Date().toISOString(), files, note }));
+console.log(killed, 'of', total, JSON.stringify(files));

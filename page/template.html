@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>femto-cube — a kilobyte model that proves when it cannot answer, and hands only those decisions to a bigger model on your machine</title>
-<meta name="description" content="A 17 KB model classifies your own commits on your own machine, or refuses at the level of the maths and shows its doubt. Only the refusals go to a bigger model on the same machine. One HTML page. Eleven sealed rounds against a frontier model, reds kept.">
+<meta name="description" content="A 17 KB model classifies your own commits on your own machine, or refuses at the level of the maths and shows its doubt. Only the refusals go to a bigger model on the same machine. One HTML page. Twelve sealed rounds against a frontier model, reds kept.">
 <meta name="theme-color" content="#02070c">
 <style>
 /*HOUSE_CSS*/
@@ -82,7 +82,7 @@
 
 <section class="pad" id="result">
   <div class="wrap">
-    <p class="kline reveal">Round 11 · 16 fresh repositories · the seam</p>
+    <p class="kline reveal">Round 12 · 16 fresh repositories · the bytes</p>
     <h2 class="claim reveal"><!--HEADLINE--></h2>
     <div class="stats" id="receipts"><!--RECEIPTS--></div>
   </div>
@@ -93,15 +93,23 @@
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">Passes in cyan. <b>Fails in red.</b></h2>
     <div class="stack reveal" id="claimStack"><!--STACK--></div>
-    <p class="hint reveal">C1–C7 have been the same since round 1. C-SED, C-ABS, C-CAUSE, C-SHADOW and C-FOLD are this round's, sealed in <a href="https://github.com/sjgant80-hub/femto-cube/blob/main/SEAL.json">SEAL.json</a> before any round-11 model was fitted for the run. A +N is decisions out of the 400 sealed ones.</p>
+    <p class="hint reveal">C1–C7: unchanged since round 1. The six C- claims are round 12's, sealed in <a href="https://github.com/sjgant80-hub/femto-cube/blob/main/SEAL.json">SEAL.json</a> before any model was fitted. +N is decisions of 400.</p>
   </div>
 </section>
 
 <section class="pad" id="cause">
   <div class="wrap">
-    <p class="kline reveal">The cause round 10 named</p>
+    <p class="kline reveal">Round 10's cause, kept</p>
     <h2 class="claim reveal"><!--CAUSELINE--></h2>
     <div class="tw reveal" id="causetable"><!--CAUSE--></div>
+  </div>
+</section>
+
+<section class="pad" id="bytes">
+  <div class="wrap">
+    <p class="kline reveal">The cause round 11 named</p>
+    <h2 class="claim reveal"><!--BYTESLINE--></h2>
+    <details class="honest wide reveal"><summary>Every arm: buckets, bytes, and what the packing alone is worth</summary><div class="in tw" id="bytetable"><!--BYTES--></div></details>
   </div>
 </section>
 
@@ -146,12 +154,16 @@
         <li><b>The seam.</b> If the lit share is at most the tolerance, <code>a · X = 0</code> within tolerance and the femto refuses: no class is emitted. The test is an exact comparison of integers, checked against an independent reference on every record of the 56 fresh and validation repositories.</li>
         <li><b>Vertex 7.</b> Only the refusals go across the face to vertex 7: one roberta-large with two heads, int8 ONNX, 358 MB, on your machine, in this tab. Its answer goes through the same gate.</li>
       </ol>
-      <p>No GPU was rented for round 11. Vertex 7 and the targets the femto learned from are round 10's; every femto was fitted on a laptop CPU. At run time there is no GPU, no server and no per-use cost.</p>
+      <ol start="7">
+        <li><b>The file.</b> After training, every leaf weight is snapped to a grid of a few levels and the whole model is written as one LIGHT stream, a lossless coder that returns the exact bytes. The grid is set by the bytes alone: the one whose file is closest to round 10's 16,867 bytes. The page decodes the stream when it loads, and refuses any file whose stream is not the canonical one.</li>
+        <li><b>The doubt.</b> A small head reads nine statistics of the pass: the answer's own confidence, and seven the softmax does not read (how much of the state is in the shadow, how far the eight views disagree, how spread out they are), plus how often an answer of that class is wrong. It was fitted on repositories the femto never trained on. It ranks the femto's errors; only the seam refuses.</li>
+      </ol>
+      <p>No GPU was rented for round 12. Vertex 7 and the targets the femto learned from are round 10's; every femto was fitted on a laptop CPU. At run time there is no GPU, no server and no per-use cost.</p>
     </div></details>
 
     <details class="honest wide reveal"><summary>Start here</summary><div class="in">
       <ol>
-        <li><b>Press “Classify my commits”.</b> A sample is loaded. Each decision shows its answer or its refusal, the doubt (the shadow's share of the state), and who settled it.</li>
+        <li><b>Press “Classify my commits”.</b> A sample is loaded. Each decision shows its answer or its refusal, the doubt (the head's estimate that the answer is wrong), and who settled it.</li>
         <li><b>Load vertex 7.</b> It downloads once, is kept for offline use, and answers the commits the femto refused.</li>
         <li><b>Use your own history.</b> Open “Read my repository's history”, run the command shown, paste its output and press “Read it and classify”.</li>
         <li><b>Take it away.</b> “Download everything” is one JSON file: the build, the receipt and the changelog. “The receipt” alone re-runs: press “Re-run a receipt” and the page recomputes every femto answer and every refusal from the records inside it.</li>
@@ -160,14 +172,14 @@
       </ol>
     </div></details>
 
-    <details class="honest wide reveal"><summary>The eleven rounds, side by side</summary><div class="in"><div class="tw" id="rounds"></div></div></details>
+    <details class="honest wide reveal"><summary>The twelve rounds, side by side</summary><div class="in"><div class="tw" id="rounds"></div></div></details>
 
-    <details class="honest wide reveal"><summary>Round 11: every arm, the claims, and what each piece was worth</summary><div class="in">
+    <details class="honest wide reveal"><summary>Round 12: every arm, the claims, and what each piece was worth</summary><div class="in">
       <div class="tw" id="armtable"></div>
       <h3>The claims</h3><div class="tw" id="openclaims"></div>
       <h3>What each piece was worth</h3><div class="tw" id="openpairs"></div>
-      <h3>The seam against plain entropy</h3><div class="tw" id="seamtable"></div>
-      <h3>The frozen round-10, round-9 and round-8 checks</h3><div class="tw" id="frozen"></div>
+      <h3>The doubt and the seam against the softmax</h3><div class="tw" id="seamtable"></div>
+      <h3>The frozen round-11 and round-10 checks</h3><div class="tw" id="frozen"></div>
       <h3>Per test repository</h3><div class="tw" id="repotable"></div>
       <h3>The notes</h3><div id="opennote"></div>
     </div></details>
@@ -179,10 +191,10 @@
     <details class="honest wide reveal"><summary>Blueprint — organ by organ</summary><div class="in">
       <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
       <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
-      <p>The number system is the estate's own <b>fifth-number</b>: <code>cd.mjs</code> the Cayley–Dickson tower, <code>zerodiv.mjs</code>, <code>seam.mjs</code> and <code>rat.mjs</code> the annihilator and its exact projector, <code>value.mjs</code> the lit and shadow channels, <code>quasi.mjs</code> the golden cut-and-project, vendored byte for byte and pinned by SHA-256 (<code id="pinline"></code>). Vertex 7 is built on roberta-large (open weights) and runs on onnxruntime-web (MIT).</p>
+      <p>The number system is the estate's own <b>fifth-number</b>: <code>cd.mjs</code> the Cayley–Dickson tower, <code>zerodiv.mjs</code>, <code>seam.mjs</code> and <code>rat.mjs</code> the annihilator and its exact projector, <code>value.mjs</code> the lit and shadow channels, <code>quasi.mjs</code> the golden cut-and-project, vendored byte for byte and pinned by SHA-256 (<code id="pinline"></code>). <b>LIGHT</b>, Thomas Frumkin's lossless codec (<code>vendor/light/codec.mjs</code>, integer-only, the same bits in Node and in a browser), stores the femto. Vertex 7 is built on roberta-large (open weights) and runs on onnxruntime-web (MIT).</p>
       <div class="tw" id="bp"></div>
       <h3>The gate</h3>
-      <p>Every kernel is mutation-tested: <span id="gatecount"></span> mutants killed across the kernels, nothing excused that is not upstream's own reviewed-equivalent with its written reason. The vertex-is-a-cube fold, the seam and the independent reference are in <code>src/sedenion.mjs</code>, <code>tools/ref8.mjs</code> and <code>test/sedenion.test.mjs</code>.</p>
+      <p>Every kernel is mutation-tested: <span id="gatecount"></span> mutants killed across the kernels, nothing excused that is not upstream's own reviewed-equivalent with its written reason. The vertex-is-a-cube fold, the seam, the coded body, the doubt head and the independent reference are in <code>src/sedenion.mjs</code>, <code>tools/ref8.mjs</code> and <code>test/sedenion.test.mjs</code>.</p>
     </div></details>
 
     <details class="honest wide reveal" id="brochure"><summary>For your business: the brochure</summary><div class="in">
@@ -197,7 +209,7 @@
 
     <details class="honest wide reveal"><summary>Glossary</summary><div class="in">
       <p><b>Femto</b>: a model of a few kilobytes that answers one kind of question. <b>Vertex</b>: one part of the cube; in the femto, one reader of one observation. <b>Vertex 7</b>: the bigger model (358 MB) that takes the decisions the femto hands over. <b>Face</b>: the hand-off between the femto and vertex 7.</p>
-      <p><b>Sedenion</b>: a number with 16 coordinates, the fifth rung of the Cayley–Dickson tower (real, complex, quaternion, octonion, sedenion); the first rung where two non-zero numbers can multiply to zero. <b>Zero-divisor</b>: such a number; <code>a = e1 + e10</code> is one. <b>Annihilator</b>: everything <code>a</code> multiplies to zero (four dimensions here). <b>Lit</b>: the part of the state the reader sees. <b>Shadow</b>: the part it cannot see; its share of the state is the doubt. <b>Seam</b>: the rule that refuses when the lit share is within tolerance. <b>Golden role</b>: the basis unit that packs one leaf of a cube, chosen from the golden sequence so that no two leaves collide.</p>
+      <p><b>Sedenion</b>: a number with 16 coordinates, the fifth rung of the Cayley–Dickson tower (real, complex, quaternion, octonion, sedenion); the first rung where two non-zero numbers can multiply to zero. <b>Zero-divisor</b>: such a number; <code>a = e1 + e10</code> is one. <b>Annihilator</b>: everything <code>a</code> multiplies to zero (four dimensions here). <b>Lit</b>: the part of the state the reader sees. <b>Shadow</b>: the part it cannot see; how much of the state sits there is one of the statistics the doubt reads.<b>Seam</b>: the rule that refuses when the lit share is within tolerance. <b>Grid</b>: the few levels a weight may take; <b>LIGHT</b>: the lossless coder that stores the grid-bound weights in a fraction of the bytes. <b>Doubt</b>: the head's estimate that an answer is wrong. <b>Bucket</b>: one slot of a hashed table a view writes into; the byte-cheap leaf holds more of them. <b>Golden role</b>: the basis unit that packs one leaf of a cube, chosen from the golden sequence so that no two leaves collide.</p>
       <p><b>Open cube</b>: the femto plus vertex 7 as one system; the claims score it. <b>Decision</b>: one answer the system must give; the sheet has 400, from 80 builds of five (three commit types, a scaffold, a package-file verdict). <b>Lane</b>: one of the three kinds of decision (commit type, project scaffold, package-file defect). <b>Arm</b>: one variant of the experiment (R10, +SED, +ABS, +FOLD, FULL), each differing from its neighbour in one piece. <b>Swarm</b>: the whole system answering the sheet. <b>Teacher</b>: vertex 7's answers, which the femto is trained to imitate. <b>Refusal</b>: the femto emits no class; a <b>rejection</b> is the gate turning an answer down. <b>Violation</b>: a record where the femto's refuse-or-answer decision differs from the exact reference.</p>
       <p><b>Entropy</b>: how unsure an answer is, 0 certain to 1 no idea. <b>Gate</b>: the checks every answer must pass before anything uses it. <b>Frontier model</b>: a large hosted model, the yardstick. <b>C1, C2…</b>: claims written down and sealed before the run. <b>GEP</b>: Gary W. Floyd's principle that entropy is both the measurement and the control signal. <b>Release bump</b>: minor when any change is a feat, patch for a fix or perf, none otherwise, hold when the package file has a defect.</p>
     </div></details>
@@ -209,9 +221,9 @@
 cd femto-cube
 node --test test/*.test.mjs        # every kernel and page test
 node scripts/run.mjs               # re-computes the sealed numbers of the shipped femtos
-node scripts/run-r11.mjs           # every arm, C1, C-SED, C-ABS, C-CAUSE, C-SHADOW, C-FOLD, the soundness sweep
-cat SEAL.json                      # the hashes frozen before any round-11 model was fitted</pre>
-      <p>The mutation gate re-runs with <code>node scripts/gate-r11.mjs</code> (witness-v0.6, in a throwaway copy of the kernels).</p>
+node scripts/run-r12.mjs           # every arm, C1, C-SED, C-FOLD, C-SHADOW, C-ABS, C-CAUSE, C-LEAF, the soundness sweep
+cat SEAL.json                      # the hashes frozen before any round-12 model was fitted</pre>
+      <p>The mutation gate re-runs with <code>node scripts/gate-r12.mjs</code> (witness-v0.6, in a throwaway copy of the kernels).</p>
     </div></details>
   </div>
 </section>
