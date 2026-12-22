@@ -38,7 +38,7 @@
             <div class="row"><button id="gitparse" class="btn ghost" type="button">Read it and classify</button></div>
           </div></details>
           <label for="changes">Commit records, one per line, oldest first</label>
-          <p class="hint" style="margin:0 0 6px">A plain subject works. It reads more when you give it more: “subject ␟ files: M path ␟ body: … ␟ diff: [path] + line ␟ dshape: a=14 d=9 …”. Reading your history fills all of it and puts the commits oldest first.</p>
+          <p class="hint" style="margin:0 0 6px">A plain subject works; more detail reads better: “subject ␟ files: M path ␟ body: … ␟ diff: [path] + line ␟ dshape: a=14 d=9 …”. Reading your history fills all of it, oldest first.</p>
           <p class="hint" style="margin:0 0 6px">The starter rows carry forge labels and issue titles; a pasted git log carries the subject, files, body, author and diff only.</p>
           <textarea id="changes" rows="5" spellcheck="false"></textarea>
           <details class="honest"><summary>Also build the project around it (brief and package file)</summary><div class="in">
@@ -85,6 +85,7 @@
     <p class="kline reveal">Round 12 · 16 fresh repositories · the bytes</p>
     <h2 class="claim reveal"><!--HEADLINE--></h2>
     <div class="stats" id="receipts"><!--RECEIPTS--></div>
+    <p class="hint reveal">Big number: measured; small: the bar sealed first. Red: a bar missed, not a worse result. Open cube: the 17 KB model plus vertex 7 (358 MB), one machine.</p>
   </div>
 </section>
 
@@ -93,7 +94,7 @@
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">Passes in cyan. <b>Fails in red.</b></h2>
     <div class="stack reveal" id="claimStack"><!--STACK--></div>
-    <p class="hint reveal">C1–C7: unchanged since round 1. The six C- claims are round 12's, sealed in <a href="https://github.com/sjgant80-hub/femto-cube/blob/main/SEAL.json">SEAL.json</a> before any model was fitted. +N is decisions of 400.</p>
+    <p class="hint reveal">C1–C7: unchanged since round 1. The six C- claims are round 12's, sealed in <a href="https://github.com/sjgant80-hub/femto-cube/blob/main/SEAL.json">SEAL.json</a> before the scored femtos were fitted. +N is decisions of 400.</p>
   </div>
 </section>
 
@@ -127,7 +128,7 @@
     <h2 class="claim reveal">The state is a sedenion. <b>The reader is a zero-divisor.</b></h2>
     <div class="glass reveal">
       <h3>Trace one commit through the femto</h3>
-      <p class="hint">Eight vertices read the commit and combine into 16 numbers, the state X, an exact integer sedenion. The head reads <code>a · X</code> with <code>a = e1 + e10</code>; the part of X that <code>a</code> cannot see is the shadow.</p>
+      <p class="hint">Eight vertices combine into 16 numbers, the state X, an exact integer sedenion. The head reads only <code>a · X</code>, <code>a = e1 + e10</code>; what <code>a</code> cannot see is the shadow.</p>
       <p class="hint">When the lit share of X is at most the tolerance, the femto refuses: an integer comparison, no probability.</p>
       <label for="cuberec">A commit record</label>
       <textarea id="cuberec" spellcheck="false"></textarea>
@@ -142,7 +143,7 @@
 <section class="pad proof" id="more">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust the page.</span><br><span class="b">Open the proof.</span></h2>
-    <div class="links reveal"><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/RESULT.md">RESULT.md</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/CLAIMS.md">CLAIMS.md</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/SEAL.json">SEAL.json</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/out/R11.json">out/R11.json</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/tree/main/vendor/fifth-number">the vendored number kernels</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube">the repository</a></div>
+    <div class="links reveal"><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/RESULT.md">RESULT.md</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/CLAIMS.md">CLAIMS.md</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/SEAL.json">SEAL.json</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/blob/main/out/R12.json">out/R12.json</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube/tree/main/vendor/fifth-number">the vendored number kernels</a><a class="plink" href="https://github.com/sjgant80-hub/femto-cube">the repository</a></div>
 
     <details class="honest wide reveal"><summary>How it works, step by step</summary><div class="in">
       <h3>One commit through the sedenion femto</h3>
@@ -155,7 +156,7 @@
         <li><b>Vertex 7.</b> Only the refusals go across the face to vertex 7: one roberta-large with two heads, int8 ONNX, 358 MB, on your machine, in this tab. Its answer goes through the same gate.</li>
       </ol>
       <ol start="7">
-        <li><b>The file.</b> After training, every leaf weight is snapped to a grid of a few levels and the whole model is written as one LIGHT stream, a lossless coder that returns the exact bytes. The grid is set by the bytes alone: the one whose file is closest to round 10's 16,867 bytes. The page decodes the stream when it loads, and refuses any file whose stream is not the canonical one.</li>
+        <li><b>The file.</b> After training, every leaf weight is snapped to a grid of a few levels and the whole model is written as one LIGHT stream, a lossless coder that returns the exact bytes. The grid is set by the bytes alone: the one whose file is closest to round 10's 16,867 bytes. The page decodes the stream when it loads and refuses any file that is not exactly what LIGHT writes for its body: nothing appended, no other encoding of it. The shipped files, by sha-256: <!--FILESHA-->.</li>
         <li><b>The doubt.</b> A small head reads nine statistics of the pass: the answer's own confidence, and seven the softmax does not read (how much of the state is in the shadow, how far the eight views disagree, how spread out they are), plus how often an answer of that class is wrong. It was fitted on repositories the femto never trained on. It ranks the femto's errors; only the seam refuses.</li>
       </ol>
       <p>No GPU was rented for round 12. Vertex 7 and the targets the femto learned from are round 10's; every femto was fitted on a laptop CPU. At run time there is no GPU, no server and no per-use cost.</p>
@@ -163,12 +164,12 @@
 
     <details class="honest wide reveal"><summary>Start here</summary><div class="in">
       <ol>
-        <li><b>Press “Classify my commits”.</b> A sample is loaded. Each decision shows its answer or its refusal, the doubt (the head's estimate that the answer is wrong), and who settled it.</li>
+        <li><b>Press “Classify my commits”.</b> A sample is loaded. Each decision shows its answer or its refusal, the doubt (a score for how likely the answer is wrong), and who settled it.</li>
         <li><b>Load vertex 7.</b> It downloads once, is kept for offline use, and answers the commits the femto refused.</li>
         <li><b>Use your own history.</b> Open “Read my repository's history”, run the command shown, paste its output and press “Read it and classify”.</li>
         <li><b>Take it away.</b> “Download everything” is one JSON file: the build, the receipt and the changelog. “The receipt” alone re-runs: press “Re-run a receipt” and the page recomputes every femto answer and every refusal from the records inside it.</li>
         <li><b>Check the seal.</b> Under “Sealed builds”, “Score all 80” re-scores the sealed sheet in this tab and checks it reproduces the sealed numbers.</li>
-        <li><b>Run it in CI.</b> <code>node scripts/cli.mjs --log git.log --brief "…" --config package.json</code> writes build.json, receipt.json and CHANGELOG.md with the same kernels; <code>--verify receipt.json</code> re-runs a receipt.</li>
+        <li><b>Run it in CI.</b> <code>node scripts/cli.mjs --log git.log [--brief "…"] [--config package.json] [--v7 &lt;folder&gt;]</code> writes build.json, receipt.json and CHANGELOG.md with the same kernels (the brief and the package file are optional; <code>--v7</code> adds vertex 7); <code>--verify receipt.json</code> re-runs a receipt.</li>
       </ol>
     </div></details>
 
@@ -209,9 +210,9 @@
 
     <details class="honest wide reveal"><summary>Glossary</summary><div class="in">
       <p><b>Femto</b>: a model of a few kilobytes that answers one kind of question. <b>Vertex</b>: one part of the cube; in the femto, one reader of one observation. <b>Vertex 7</b>: the bigger model (358 MB) that takes the decisions the femto hands over. <b>Face</b>: the hand-off between the femto and vertex 7.</p>
-      <p><b>Sedenion</b>: a number with 16 coordinates, the fifth rung of the Cayley–Dickson tower (real, complex, quaternion, octonion, sedenion); the first rung where two non-zero numbers can multiply to zero. <b>Zero-divisor</b>: such a number; <code>a = e1 + e10</code> is one. <b>Annihilator</b>: everything <code>a</code> multiplies to zero (four dimensions here). <b>Lit</b>: the part of the state the reader sees. <b>Shadow</b>: the part it cannot see; how much of the state sits there is one of the statistics the doubt reads.<b>Seam</b>: the rule that refuses when the lit share is within tolerance. <b>Grid</b>: the few levels a weight may take; <b>LIGHT</b>: the lossless coder that stores the grid-bound weights in a fraction of the bytes. <b>Doubt</b>: the head's estimate that an answer is wrong. <b>Bucket</b>: one slot of a hashed table a view writes into; the byte-cheap leaf holds more of them. <b>Golden role</b>: the basis unit that packs one leaf of a cube, chosen from the golden sequence so that no two leaves collide.</p>
+      <p><b>Sedenion</b>: a number with 16 coordinates, the fifth rung of the Cayley–Dickson tower (real, complex, quaternion, octonion, sedenion); the first rung where two non-zero numbers can multiply to zero. <b>Zero-divisor</b>: such a number; <code>a = e1 + e10</code> is one. <b>Annihilator</b>: everything <code>a</code> multiplies to zero (four dimensions here). <b>Lit</b>: the part of the state the reader sees. <b>Shadow</b>: the part it cannot see; how much of the state sits there is one of the statistics the doubt reads.<b>Lit share</b>: the fraction of the state's squared length that lies where the reader looks, 0 to 1; below the tolerance the femto says no. <b>State scale</b>: the state's integers are 32 times the real numbers, so the arithmetic is exact. <b>Seam</b>: the rule that refuses when the lit share is within tolerance. <b>Grid</b>: the few levels a weight may take; <b>LIGHT</b>: the lossless coder that stores the grid-bound weights in a fraction of the bytes. <b>Doubt</b>: a score from 0 to 1 that ranks answers by how likely they are to be wrong, fitted as a logistic regression; only the ranking is claimed, and it is not what refuses. <b>AUC</b>: the chance that a wrong answer carries a higher doubt than a right one; 0.5 is chance, 1 is perfect. <b>Bucket</b>: one slot of a hashed table a view writes into; the byte-cheap leaf holds more of them. <b>Golden role</b>: the basis unit that packs one leaf of a cube, chosen from the golden sequence so that no two leaves collide.</p>
       <p><b>Open cube</b>: the femto plus vertex 7 as one system; the claims score it. <b>Decision</b>: one answer the system must give; the sheet has 400, from 80 builds of five (three commit types, a scaffold, a package-file verdict). <b>Lane</b>: one of the three kinds of decision (commit type, project scaffold, package-file defect). <b>Arm</b>: one variant of the experiment (R10, +SED, +ABS, +FOLD, FULL), each differing from its neighbour in one piece. <b>Swarm</b>: the whole system answering the sheet. <b>Teacher</b>: vertex 7's answers, which the femto is trained to imitate. <b>Refusal</b>: the femto emits no class; a <b>rejection</b> is the gate turning an answer down. <b>Violation</b>: a record where the femto's refuse-or-answer decision differs from the exact reference.</p>
-      <p><b>Entropy</b>: how unsure an answer is, 0 certain to 1 no idea. <b>Gate</b>: the checks every answer must pass before anything uses it. <b>Frontier model</b>: a large hosted model, the yardstick. <b>C1, C2…</b>: claims written down and sealed before the run. <b>GEP</b>: Gary W. Floyd's principle that entropy is both the measurement and the control signal. <b>Release bump</b>: minor when any change is a feat, patch for a fix or perf, none otherwise, hold when the package file has a defect.</p>
+      <p><b>Entropy</b>: how unsure an answer is, 0 certain to 1 no idea. <b>Gate</b>: the checks every answer must pass before anything uses it; an accepted answer is not necessarily right. <b>Frontier model</b>: a large hosted model, the yardstick. <b>C1, C2…</b>: claims written down and sealed before the run. <b>GEP</b>: Gary W. Floyd's principle that entropy is both the measurement and the control signal. <b>Release bump</b>: minor when any change is a feat, patch for a fix or perf, none otherwise, hold when the package file has a defect.</p>
     </div></details>
 
     <details class="honest wide reveal"><summary>Limits — what this is not</summary><div class="in" id="limitbox"></div></details>

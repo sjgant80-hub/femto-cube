@@ -25,7 +25,7 @@
   const L = R.laneStats, T = R.teacher;
   $('lanes').innerHTML = '<table><thead><tr><th>Lane</th><th class="num">Test items</th><th class="num">Femto (raw)</th><th class="num">Gate accepts</th><th class="num">Right when accepted</th><th class="num">Frontier</th><th class="num">Teacher</th><th class="num">Femto size</th></tr></thead><tbody>' +
     ['commit', 'scaffold', 'config'].map((l, i) => `<tr><td>${l}</td><td class="num">${L[l].n}</td><td class="num">${pct(L[l].femtoRaw)}</td><td class="num">${pct(L[l].gateAccepted)}</td><td class="num">${pct(L[l].acceptedAcc)}</td><td class="num">${pct(L[l].frontier)}</td><td class="num">${T[l] && T[l].test_acc != null ? pct(T[l].test_acc) : '–'}</td><td class="num">${R.metrics.sizes[i]} B</td></tr>`).join('') +
-    '</tbody></table><p class="mut">Commit lane: real maintainer-chosen types from ' + D.testRepos + ' public repositories no model ever saw; many are genuinely ambiguous, so even a frontier model is far from 100%. The commit femto\'s gate accepts a decision unless it refuses: a refused decision is held and goes to vertex 7.</p>';
+    '</tbody></table><p class="mut">Commit lane: real maintainer-chosen types from ' + D.testRepos + ' public repositories no model ever saw; many are genuinely ambiguous, so even a frontier model is far from 100%. The commit femto\'s gate accepts a decision unless it refuses: a refused decision is held and goes to vertex 7. Three numbers for it: raw (a refusal counts as a miss), the share it settles (gate accepts), and how often it is right on those.</p>';
   $('rounds').innerHTML = '<table><thead><tr><th>Round</th><th class="num">Swarm / frontier (400 decisions)</th><th class="num">C1 (bar 85%)</th><th class="num">C2 (bar 70%)</th><th>What changed</th></tr></thead><tbody>' + D.rounds.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${x.swarm} / ${x.frontier}</td><td class="num">${pct(x.c1)} <span class="tag ${x.c1pass ? 'pass' : 'fail'}">${x.c1pass ? 'PASS' : 'FAIL'}</span></td><td class="num">${pct(x.c2)} <span class="tag ${x.c2pass ? 'pass' : 'fail'}">${x.c2pass ? 'PASS' : 'FAIL'}</span></td><td>${esc(x.what)}</td></tr>`).join('') + '</tbody></table>';
   $('armtable').innerHTML = '<table><thead><tr><th>Arm</th><th class="num">Right / 400</th><th class="num">commit / scaffold / config</th><th class="num">vertex 7 called</th><th class="num">femto settled</th><th class="num">Bytes</th><th>What it is</th></tr></thead><tbody>' +
     D.armrows.filter(([k]) => A[k]).map(([k, note]) => { const x = A[k]; return `<tr><td><b>${esc(k)}</b></td><td class="num"><b>${x.correct}</b></td><td class="num">${x.perLane.commit} / ${x.perLane.scaffold} / ${x.perLane.config}</td><td class="num">${x.calls}</td><td class="num">${x.femto}</td><td class="num">${x.commitBytes}</td><td>${esc(note)}</td></tr>`; }).join('') +
@@ -51,7 +51,8 @@
   // ---------- one commit, through the femto: the state, the reader, the lit and the shadow, the verdict ----------
   const inspect = (text) => S8.inspect8(cm, text);
   const doubtOf = (o) => (o ? (o.doubt !== null ? 1 / (1 + Math.exp(-o.doubt)) : o.shadow2 / (o.lit2 + o.shadow2 + 1e-12)) : NaN); // the doubt head's estimate that the answer is wrong
-  const doubtBar = (d) => `<span class="doubt" title="doubt ${(100 * d).toFixed(0)}%: the doubt head's estimate that the answer is wrong"><i style="width:${Math.round(100 * d)}%"></i></span> <span class="mono">${(100 * d).toFixed(0)}%</span>`;
+  const clipText = (t, n) => { t = String(t).replace(/\s+/g, ' '); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + ' …'; };
+  const doubtBar = (d) => `<span class="doubt" title="doubt ${(100 * d).toFixed(0)}%: the doubt head's score for how likely the answer is wrong (it ranks answers; it does not refuse)"><i style="width:${Math.round(100 * d)}%"></i></span> <span class="mono">${(100 * d).toFixed(0)}%</span>`;
   const sparse = (X) => X.map((x, i) => (x ? (x < 0 ? '−' : '+') + Math.abs(x) + 'e' + i : null)).filter(Boolean).join(' ') || '0';
 
   // ---------- the coordinator (scaffold lane, round 10's) and the plan: who settles each decision ----------
@@ -141,12 +142,12 @@
     if (!o) { $('cubetrace').innerHTML = '<p>Type or paste a commit record.</p>'; return; }
     const y = cd.mul(Array.from(cm.a), o.X), share = o.lit2 / (o.lit2 + o.shadow2 + 1e-12), refuse = o.lit2 + o.shadow2 === 0 || share <= tol / 65536;
     $('cubetrace').innerHTML = `<table><tbody>
-      <tr><td>State X (the exact integer sedenion, scale ${cm.S})</td><td class="mono">${esc(sparse(o.X))}</td></tr>
+      <tr><td>State X (exact integers; the real state is each number ÷ ${cm.S})</td><td class="mono">${esc(sparse(o.X))}</td></tr>
       <tr><td>Reader a</td><td class="mono">${esc(sparse(Array.from(cm.a)))}</td></tr>
       <tr><td>a · X</td><td class="mono">${esc(sparse(y))}</td></tr>
       <tr><td>|lit|² / |shadow|² (state units)</td><td class="mono">${o.lit2.toFixed(3)} / ${o.shadow2.toFixed(3)}</td></tr>
       <tr><td>Lit share (the seam reads this)</td><td>${(100 * share).toFixed(1)}%</td></tr>
-      <tr><td>Doubt (the head's estimate that the answer is wrong)</td><td>${doubtBar(doubtOf(o))}</td></tr>
+      <tr><td>Doubt (a score for how likely the answer is wrong; it ranks, it does not refuse)</td><td>${doubtBar(doubtOf(o))}</td></tr>
       <tr><td>The answer it would give</td><td><b>${esc(LBL[o.top])}</b> <span class="mut">(p ${o.p.toFixed(2)}, entropy ${entropy(o.probs).toFixed(2)})</span></td></tr></tbody></table>
       <p>${refuse ? '<span class="tag def">REFUSES</span> the lit share is within the tolerance: a · X = 0 within tolerance, no class is emitted, the commit goes to vertex 7.' : '<span class="tag pass">ANSWERS</span> the lit share is above the tolerance: the femto says <b>' + esc(LBL[o.top]) + '</b>.'} <span class="mut">${tol === TOL ? 'This is the sealed tolerance.' : 'The sealed tolerance is ' + TOL + '; the kernel decides at the sealed one.'}</span></p>
       <p class="mut" id="tracev7"></p>`;
@@ -230,7 +231,7 @@
     const nGo = plan.filter((p) => p.go).length, nRef = plan.filter((p) => p.refused).length, nC = plan.filter((p) => p.lane === 'commit').length;
     const fAns = (lane, i) => (!ids ? null : lane === 'commit' ? D.frontier.commit[ids.commit[i]] : lane === 'scaffold' ? D.frontier.scaffold[ids.scaffold] : D.frontier.config[ids.config]);
     const ownLine = own ? (() => { const n = own.filter(Boolean).length, k = own.filter((t, i) => t && r.answers.types[i] === t).length; return `<p><b>Against your history's own prefixes:</b> ${k} of ${n} commit types match the type your maintainers wrote (${n ? (100 * k / n).toFixed(1) : '–'}%). The prefix was removed before the femto read the record.</p>`; })() : '';
-    let html = `<div class="box"><h3>Each decision: answered or refused</h3><p class="mut"><b>${nRef}</b> of ${nC} commits refused (${nC ? (100 * nRef / nC).toFixed(0) : 0}%): the lit share of the state fell within the tolerance, so the femto emitted no class. ${nGo} decisions in all went across the face to vertex 7 (${esc(v7note)}).${Object.keys(over).length ? ' ' + Object.keys(over).length + ' corrected by you.' : ''}</p>${ownLine}`;
+    let html = `<div class="box"><h3>Each decision: answered or refused</h3><p class="mut"><b>${nRef}</b> of ${nC} commits refused (${nC ? (100 * nRef / nC).toFixed(0) : 0}%): the lit share of the state fell within the tolerance, so the femto emitted no class. (The refusal is arithmetic on the state; the doubt is a separate estimate that the answer is wrong, so a refused commit can show less doubt than an answered one.) ${nGo} decisions in all went across the face to vertex 7 (${esc(v7note)}).${Object.keys(over).length ? ' ' + Object.keys(over).length + ' corrected by you.' : ''}</p>${ownLine}`;
     r.steps.forEach((s, i) => {
       const p = plan[i], li = s.step.startsWith('commit') ? +s.step.split('#')[1] : 0, t = truth ? (s.lane === 'commit' ? truth.types[li] : s.lane === 'scaffold' ? truth.scaffold : truth.defect) : null, fa = fAns(s.lane, li);
       const mine = own && s.lane === 'commit' && own[li] ? (s.out && s.out.label === own[li] ? ' <span class="tag pass">matches your prefix</span>' : ' <span class="tag fail">your prefix: ' + esc(own[li]) + '</span>') : '';
@@ -242,7 +243,7 @@
       else if (p.refused) who = `<span class="tag def">REFUSED</span> doubt ${doubtBar(p.doubt)} · for vertex 7 (not loaded)`;
       else if (p.go) who = `<span class="tag def">for vertex 7</span> (not loaded) · femto says <b>${esc(p.out ? p.out.label : '—')}</b>`;
       else who = `<span class="tag pass">femto</span> says <b>${esc(s.out ? s.out.label : '—')}</b>${p.lane === 'commit' ? ' · doubt ' + doubtBar(p.doubt) : ''}`;
-      html += `<div class="step"><div><b>${esc(s.step)}</b><br><span class="mut">${s.lane}</span></div><div><div class="in">${esc(String(s.input).replace(/\s+/g, ' ').slice(0, 160))}</div>
+      html += `<div class="step"><div><b>${esc(s.step)}</b><br><span class="mut">${s.lane}</span></div><div><div class="in">${esc(clipText(s.input, 160))}</div>
         <div>${who} → ${p.refused && s.by !== 'vertex7' ? '<span class="mut">held: the femto emitted no class, so there is nothing for the gate to check</span>' : 'gate ' + verdictTag(s.verdict) + ' ' + s.findings.map((f) => `<span class="pill">${esc(f)}</span>`).join('')}${mark}${fa ? ` <span class="mut">frontier: ${esc(fa)}</span>` : ''}</div></div></div>`;
     });
     html += '</div><div class="box"><h3>What it built</h3>';
@@ -255,7 +256,7 @@
       const bits = []; if (r.answers.scaffold === null) bits.push('scaffold'); if (r.answers.defect === null) bits.push('config verdict'); r.answers.types.forEach((t, i) => { if (t === null) bits.push('change ' + (i + 1)); });
       html += `<p>Held: ${bits.map((b) => `<span class="pill">${b}</span>`).join('')}</p>`;
     }
-    html += `<p class="mut">Wires that carried a payload: ${r.wires.filter((w) => w.ok).length} of 12.</p></div>`;
+    html += `<p class="mut">Connections between the build's parts that carried a value: ${r.wires.filter((w) => w.ok).length} of 12. A held decision leaves its connections empty.</p></div>`;
     $('out').innerHTML = html;
     lastBuild = { task, r, plan, v7note, sealed: !!ids, truth, ids, hand, over };
     $('out').querySelectorAll('select[data-over]').forEach((el) => { el.onchange = () => { const o = { ...over }; if (el.value) o[el.dataset.over] = el.value; else delete o[el.dataset.over]; renderRun(task, truth, ids, plan, hand, v7note, o); }; });
@@ -316,7 +317,7 @@
     }
     const O = A['FULL-open'], same = sc === sw.correct && sStrict === sw.strict && fc === fr.correct && fStrict === fr.strict && oc === O.correct && calls === O.calls && refusals === O.refusals;
     $('allout').innerHTML = `<div class="box"><h3>Live score, computed just now in this tab</h3><table><thead><tr><th></th><th class="num">Decisions right (of ${st})</th><th class="num">Whole builds exact (of ${sheet.length})</th><th class="num">vs frontier</th></tr></thead><tbody>
-      <tr><td><b>Open cube</b> (the femto and its seam + vertex 7's recorded answers, ${calls} calls, ${refusals} refusals)</td><td class="num">${oc}</td><td class="num">${oStrict}</td><td class="num">${pct(oc / fc)}</td></tr>
+      <tr><td><b>Open cube</b> (the femto and its seam + vertex 7's recorded answers: ${calls} calls, the ${refusals} refused commits and ${calls - refusals} the scaffold coordinator handed over)</td><td class="num">${oc}</td><td class="num">${oStrict}</td><td class="num">${pct(oc / fc)}</td></tr>
       <tr><td><b>The femto alone</b> (a refusal is an unanswered decision)</td><td class="num">${sc}</td><td class="num">${sStrict}</td><td class="num">${pct(sc / fc)}</td></tr>
       <tr><td><b>Frontier model</b> (recorded answers)</td><td class="num">${fc}</td><td class="num">${fStrict}</td><td class="num">–</td></tr></tbody></table>
       <p>Matches the sealed numbers: <span class="tag ${same ? 'pass' : 'fail'}">${same ? 'YES — reproduced' : 'NO — mismatch'}</span></p></div>`;
