@@ -1,6 +1,8 @@
 import { viewFeatures, N_VIEWS } from './featurize.mjs';
+import { MAGIC8, pack8, unpack8, predict8 } from './sedenion.mjs';
 // femto.mjs — a FEMTO: a kilobyte expert. Two formats, one door (pack / unpack / predict dispatch on the model):
 //   FMT1  an int8 softmax regression over hashed features.           Size = 11 + K + K*D bytes (K labels, D buckets).
+//   FMT8  (ROUND 11) the SEDENION femto: a cube whose 16-dimensional state is read through a zero-divisor and may refuse to answer (src/sedenion.mjs, which holds the format; this door only dispatches).
 //   FMT7  (ROUND 9) the OPEN cube: an FMT6-style cube in which a vertex may itself be a CUBE of nodes (Thomas Frumkin's hypercube fold); see below.
 //   FMT6  (ROUND 8) a CUBE of members that each read an INDEPENDENT observation, trained jointly into one shared latent and combined there by an entropy-surface rule; see below.
 //   FMT5  (ROUND 7) a STITCH: members that read different views are carried by ONE orthogonal map each into a shared latent, combined THERE, then decoded; see below.
@@ -28,6 +30,7 @@ export function quantize(wf, bf, K, D) {
 
 /** pack(model) → Uint8Array | null   (a model with an H is a hidden-layer FMT2 model) */
 export function pack(m) {
+  if (m && m.sed !== undefined) return pack8(m);
   if (m && m.open !== undefined) return packOpen(m);
   if (m && m.nodes !== undefined) return packCube(m);
   if (m && m.faces !== undefined) return packStitch(m);
@@ -48,6 +51,7 @@ export function pack(m) {
 
 /** unpack(bytes) → model | null (wrong magic, wrong length, bad scale all refuse) */
 export function unpack(bytes) {
+  if (bytes instanceof Uint8Array && bytes[3] === MAGIC8[3]) return unpack8(bytes); // "FMT8": a sedenion femto
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC7[3]) return unpackOpen(bytes); // "FMT7": an open cube
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC6[3]) return unpackCube(bytes); // "FMT6": a cube
   if (bytes instanceof Uint8Array && bytes[3] === MAGIC5[3]) return unpackStitch(bytes); // "FMT5": a stitch
@@ -68,6 +72,7 @@ export function unpack(bytes) {
 /** predict(model, idxs) → { probs, top, p, margin } | null.  idxs = active feature buckets; out-of-range buckets are ignored. */
 export function predict(m, idxs, text) {
   if (!m || !Array.isArray(idxs)) return null;
+  if (m.sed !== undefined) return predict8(m, text); // a sedenion femto answers null when it refuses
   const probs = m.open !== undefined ? openProbs(m, text) : m.nodes !== undefined ? cubeProbs(m, text) : m.faces !== undefined ? stitchProbs(m, text) : m.views !== undefined ? routerProbs(m, text) : m.members !== undefined ? foldProbs(m, idxs) : memberProbs(m, idxs);
   if (!probs) return null;
   const top = probs.indexOf(Math.max(...probs));

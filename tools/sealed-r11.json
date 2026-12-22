@@ -1,0 +1,622 @@
+{
+ "round": 11,
+ "substrate": "topology",
+ "reader": {
+  "a": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "name": "e1 + e10",
+  "annihilator": "span of e7 + e12, e13 - e6, e5 + e14, e15 - e4 (four-dimensional)",
+  "stateScale": 32,
+  "H": 16
+ },
+ "combine": {
+  "mode": "GEP",
+  "beta": 4,
+  "gamma": 2,
+  "coast": 0.05,
+  "topo": 1
+ },
+ "recipe": {
+  "epochs": 8,
+  "seed": 41,
+  "lamV": 0.5,
+  "lamA": 0.03,
+  "lr": 0.04,
+  "clip1": 3,
+  "clip2": 4,
+  "alpha": 0.5,
+  "T": 2,
+  "classBalanced": true,
+  "repositories": 500
+ },
+ "arms": {
+  "SED": {
+   "spec": "SED",
+   "sel": null,
+   "packed": 0,
+   "seam": 0
+  },
+  "ABS": {
+   "spec": "SED",
+   "sel": {
+    "alpha": 0.5,
+    "lamC": 32,
+    "lamB": 1,
+    "lamBV": 1,
+    "soft": 0,
+    "cLo": 0.4,
+    "cHi": 0.9,
+    "from": 1
+   },
+   "packed": 0,
+   "seam": 1
+  },
+  "FOLD": {
+   "spec": "F1",
+   "sel": {
+    "alpha": 0.5,
+    "lamC": 32,
+    "lamB": 1,
+    "lamBV": 1,
+    "soft": 0,
+    "cLo": 0.4,
+    "cHi": 0.9,
+    "from": 1
+   },
+   "packed": 1,
+   "seam": 1
+  },
+  "FULL": {
+   "spec": "F3",
+   "sel": {
+    "alpha": 0.5,
+    "lamC": 32,
+    "lamB": 1,
+    "lamBV": 1,
+    "soft": 0,
+    "cLo": 0.4,
+    "cHi": 0.9,
+    "from": 1
+   },
+   "packed": 1,
+   "seam": 1
+  }
+ },
+ "specs": {
+  "SED": [
+   [
+    0,
+    240
+   ],
+   [
+    4,
+    240
+   ],
+   [
+    5,
+    96
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6,
+    144
+   ],
+   [
+    2,
+    144
+   ],
+   [
+    1,
+    120
+   ],
+   [
+    3,
+    48
+   ]
+  ],
+  "F1": [
+   [
+    0,
+    220
+   ],
+   {
+    "cube": [
+     [
+      11,
+      88
+     ],
+     [
+      12,
+      26
+     ],
+     [
+      13,
+      53
+     ],
+     [
+      14,
+      13
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      16,
+      13
+     ],
+     [
+      17,
+      9
+     ],
+     [
+      18,
+      79
+     ]
+    ]
+   },
+   [
+    5,
+    88
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6,
+    132
+   ],
+   [
+    2,
+    132
+   ],
+   [
+    1,
+    110
+   ],
+   [
+    3,
+    44
+   ]
+  ],
+  "F3": [
+   [
+    0,
+    175
+   ],
+   {
+    "cube": [
+     [
+      11,
+      80
+     ],
+     [
+      12,
+      24
+     ],
+     [
+      13,
+      48
+     ],
+     [
+      14,
+      12
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      12
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      18,
+      72
+     ]
+    ]
+   },
+   [
+    5,
+    80
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6,
+    108
+   ],
+   [
+    2,
+    100
+   ],
+   [
+    1,
+    90
+   ],
+   {
+    "cube": [
+     [
+      21,
+      29
+     ],
+     [
+      22,
+      29
+     ],
+     [
+      23,
+      29
+     ],
+     [
+      24,
+      29
+     ],
+     [
+      25,
+      29
+     ],
+     [
+      26,
+      22
+     ],
+     [
+      27,
+      14
+     ],
+     [
+      28,
+      29
+     ]
+    ]
+   }
+  ]
+ },
+ "leaves": {
+  "SED": 8,
+  "F1": 15,
+  "F3": 22
+ },
+ "equalBytes": [
+  0.95,
+  1.05
+ ],
+ "round10CommitBytes": 16867,
+ "seam": {
+  "rule": "refuses when 65536 * |lit|^2 <= tol * (|lit|^2 + |shadow|^2), exact integers (src/sedenion.mjs)",
+  "training": "SelectiveNet risk (alpha 0.5) centred on the running risk, the lit share regressed on the femto's own correctness (lamB 1, on the mean state and on every vertex, lamBV 1), coverage regulated by the running accuracy clamped to [0.4, 0.9] with pressure lamC 32; the seam is off in epoch 0 (warm-up)"
+ },
+ "tolRule": "tol = the largest multiple of 1/256 (times 65536) whose refused share of the 800 commit validation decisions is at most 0.515: the share round 10's online coordinator handed over on the same decisions (out/coordinator.json of round 10, commitRate 0.515)",
+ "budget": 0.515,
+ "handoff": {
+  "commit": "the femto's refusals only (the seam), for the arms that have one; round 10's online entropy coordinator for R10, +SED and the BES control",
+  "scaffold": "round 10's gate and coordinator, unchanged",
+  "config": "never goes to vertex 7 (an exact validator)"
+ },
+ "taus": {
+  "commit": 0,
+  "scaffold": 0,
+  "config": 0,
+  "rule": "round 10's floors, unchanged: the commit floor is 0, so a decision leaves the femto only by refusing"
+ },
+ "k": 0.25,
+ "W": 64,
+ "n0": 16,
+ "poolForPrior": 5000,
+ "vertex7": "form (a), round 10's int8 ONNX, unchanged (same 500 repositories, same recipe); it reads the round-10 record, the diff-shape segment stripped",
+ "fullPlacementRule": "the placement of the diff-shape cube in FULL (F2: it replaces the shape-of-the-file-list vertex; F3: it replaces the surface vertex) was chosen on validation by the highest accuracy of the answered decisions at the budget, written after the first development numbers were seen and before the seal",
+ "dev": [
+  {
+   "name": "d1_sed",
+   "arm": "SED",
+   "spec": "SED",
+   "targets": "hard",
+   "perVertexDoubt": false,
+   "bytes": null,
+   "guessAccuracy": 0.47,
+   "doubtAUC": 0.6022,
+   "shadowAUC": 0.5009,
+   "entropyAUC": 0.7558,
+   "rho": 0.9844,
+   "refusedShare": 0.4175,
+   "accuracyOfTheAnswered": 0.53,
+   "entropyAccuracyOfTheAnsweredAtTheSameShare": 0.6245,
+   "perfRightOrRefused": 0.57,
+   "refactorRightOrRefused": 0.55,
+   "perClassGuess": {
+    "feat": 0.54,
+    "fix": 0.64,
+    "docs": 0.76,
+    "refactor": 0.1,
+    "test": 0.66,
+    "chore": 0.42,
+    "ci-build": 0.64,
+    "perf": 0
+   }
+  },
+  {
+   "name": "d10_abs_bv",
+   "arm": "ABS",
+   "spec": "SED",
+   "targets": "hard",
+   "perVertexDoubt": true,
+   "bytes": null,
+   "guessAccuracy": 0.4662,
+   "doubtAUC": 0.7462,
+   "shadowAUC": 0.6299,
+   "entropyAUC": 0.7578,
+   "rho": 0.5391,
+   "refusedShare": 0.5138,
+   "accuracyOfTheAnswered": 0.6581,
+   "entropyAccuracyOfTheAnsweredAtTheSameShare": 0.6735,
+   "perfRightOrRefused": 0.78,
+   "refactorRightOrRefused": 0.84,
+   "perClassGuess": {
+    "feat": 0.56,
+    "fix": 0.65,
+    "docs": 0.77,
+    "refactor": 0.06,
+    "test": 0.67,
+    "chore": 0.39,
+    "ci-build": 0.63,
+    "perf": 0
+   }
+  },
+  {
+   "name": "d4_abs",
+   "arm": "ABS (no per-vertex doubt)",
+   "spec": "SED",
+   "targets": "hard",
+   "perVertexDoubt": false,
+   "bytes": null,
+   "guessAccuracy": 0.4738,
+   "doubtAUC": 0.7308,
+   "shadowAUC": 0.6672,
+   "entropyAUC": 0.7664,
+   "rho": 0.6016,
+   "refusedShare": 0.515,
+   "accuracyOfTheAnswered": 0.6495,
+   "entropyAccuracyOfTheAnsweredAtTheSameShare": 0.6881,
+   "perfRightOrRefused": 0.77,
+   "refactorRightOrRefused": 0.84,
+   "perClassGuess": {
+    "feat": 0.56,
+    "fix": 0.65,
+    "docs": 0.76,
+    "refactor": 0.09,
+    "test": 0.66,
+    "chore": 0.39,
+    "ci-build": 0.68,
+    "perf": 0
+   }
+  },
+  {
+   "name": "d5_f1",
+   "arm": "FOLD (no per-vertex doubt)",
+   "spec": "F1",
+   "targets": "hard",
+   "perVertexDoubt": false,
+   "bytes": null,
+   "guessAccuracy": 0.4775,
+   "doubtAUC": 0.7127,
+   "shadowAUC": 0.6714,
+   "entropyAUC": 0.7597,
+   "rho": 0.6797,
+   "refusedShare": 0.515,
+   "accuracyOfTheAnswered": 0.6237,
+   "entropyAccuracyOfTheAnsweredAtTheSameShare": 0.7036,
+   "perfRightOrRefused": 0.75,
+   "refactorRightOrRefused": 0.83,
+   "perClassGuess": {
+    "feat": 0.5,
+    "fix": 0.62,
+    "docs": 0.77,
+    "refactor": 0.18,
+    "test": 0.68,
+    "chore": 0.44,
+    "ci-build": 0.63,
+    "perf": 0
+   }
+  },
+  {
+   "name": "d12_f1_bv",
+   "arm": "FOLD",
+   "spec": "F1",
+   "targets": "hard",
+   "perVertexDoubt": true,
+   "bytes": null,
+   "guessAccuracy": 0.475,
+   "doubtAUC": 0.6851,
+   "shadowAUC": 0.467,
+   "entropyAUC": 0.7488,
+   "rho": 0.5742,
+   "refusedShare": 0.515,
+   "accuracyOfTheAnswered": 0.6031,
+   "entropyAccuracyOfTheAnsweredAtTheSameShare": 0.6624,
+   "perfRightOrRefused": 0.68,
+   "refactorRightOrRefused": 0.8,
+   "perClassGuess": {
+    "feat": 0.53,
+    "fix": 0.63,
+    "docs": 0.77,
+    "refactor": 0.17,
+    "test": 0.65,
+    "chore": 0.43,
+    "ci-build": 0.62,
+    "perf": 0
+   }
+  },
+  {
+   "name": "d6_f2",
+   "arm": "FULL candidate F2 (no per-vertex doubt)",
+   "spec": "F2",
+   "targets": "hard",
+   "perVertexDoubt": false,
+   "bytes": null,
+   "guessAccuracy": 0.495,
+   "doubtAUC": 0.664,
+   "shadowAUC": 0.5455,
+   "entropyAUC": 0.7526,
+   "rho": 0.7813,
+   "refusedShare": 0.5088,
+   "accuracyOfTheAnswered": 0.6005,
+   "entropyAccuracyOfTheAnsweredAtTheSameShare": 0.687,
+   "perfRightOrRefused": 0.69,
+   "refactorRightOrRefused": 0.74,
+   "perClassGuess": {
+    "feat": 0.61,
+    "fix": 0.49,
+    "docs": 0.8,
+    "refactor": 0.27,
+    "test": 0.65,
+    "chore": 0.47,
+    "ci-build": 0.67,
+    "perf": 0
+   }
+  },
+  {
+   "name": "d9_f2_bv",
+   "arm": "FULL candidate F2",
+   "spec": "F2",
+   "targets": "hard",
+   "perVertexDoubt": true,
+   "bytes": null,
+   "guessAccuracy": 0.4925,
+   "doubtAUC": 0.663,
+   "shadowAUC": 0.5468,
+   "entropyAUC": 0.7383,
+   "rho": 0.7891,
+   "refusedShare": 0.5138,
+   "accuracyOfTheAnswered": 0.6118,
+   "entropyAccuracyOfTheAnsweredAtTheSameShare": 0.6967,
+   "perfRightOrRefused": 0.75,
+   "refactorRightOrRefused": 0.74,
+   "perClassGuess": {
+    "feat": 0.65,
+    "fix": 0.51,
+    "docs": 0.81,
+    "refactor": 0.24,
+    "test": 0.63,
+    "chore": 0.45,
+    "ci-build": 0.65,
+    "perf": 0
+   }
+  },
+  {
+   "name": "d11_f3_bv",
+   "arm": "FULL",
+   "spec": "F3",
+   "targets": "hard",
+   "perVertexDoubt": true,
+   "bytes": null,
+   "guessAccuracy": 0.48,
+   "doubtAUC": 0.7167,
+   "shadowAUC": 0.5698,
+   "entropyAUC": 0.7717,
+   "rho": 0.6563,
+   "refusedShare": 0.51,
+   "accuracyOfTheAnswered": 0.6352,
+   "entropyAccuracyOfTheAnsweredAtTheSameShare": 0.7117,
+   "perfRightOrRefused": 0.7,
+   "refactorRightOrRefused": 0.83,
+   "perClassGuess": {
+    "feat": 0.64,
+    "fix": 0.53,
+    "docs": 0.8,
+    "refactor": 0.15,
+    "test": 0.66,
+    "chore": 0.45,
+    "ci-build": 0.61,
+    "perf": 0
+   }
+  },
+  {
+   "name": "d8_abs_bin",
+   "arm": "ABS, distilled, binary correctness",
+   "spec": "SED",
+   "targets": "distilled",
+   "perVertexDoubt": false,
+   "bytes": null,
+   "guessAccuracy": 0.4437,
+   "doubtAUC": 0.7325,
+   "shadowAUC": 0.6904,
+   "entropyAUC": 0.7388,
+   "rho": 0.5938,
+   "refusedShare": 0.5088,
+   "accuracyOfTheAnswered": 0.598,
+   "entropyAccuracyOfTheAnsweredAtTheSameShare": 0.6183,
+   "perfRightOrRefused": 0.76,
+   "refactorRightOrRefused": 0.82,
+   "perClassGuess": {
+    "feat": 0.58,
+    "fix": 0.65,
+    "docs": 0.73,
+    "refactor": 0.01,
+    "test": 0.63,
+    "chore": 0.34,
+    "ci-build": 0.61,
+    "perf": 0
+   }
+  },
+  {
+   "name": "d7_abs_soft",
+   "arm": "ABS, distilled, soft correctness",
+   "spec": "SED",
+   "targets": "distilled",
+   "perVertexDoubt": false,
+   "bytes": null,
+   "guessAccuracy": 0.4462,
+   "doubtAUC": 0.7207,
+   "shadowAUC": 0.6791,
+   "entropyAUC": 0.7354,
+   "rho": 0.5703,
+   "refusedShare": 0.5062,
+   "accuracyOfTheAnswered": 0.5924,
+   "entropyAccuracyOfTheAnsweredAtTheSameShare": 0.6177,
+   "perfRightOrRefused": 0.77,
+   "refactorRightOrRefused": 0.81,
+   "perClassGuess": {
+    "feat": 0.6,
+    "fix": 0.65,
+    "docs": 0.74,
+    "refactor": 0.03,
+    "test": 0.63,
+    "chore": 0.34,
+    "ci-build": 0.58,
+    "perf": 0
+   }
+  }
+ ],
+ "devNotes": [
+  "The first seam objective (SelectiveNet's risk without its baseline term, coverage penalty 1) collapsed: the femto refused every decision (coverage 0.0005). The gradient was centred on the running risk, the coverage pressure raised to 32, and the seam was made an exact rule on the lit share; every number above comes from the repaired objective.",
+  "At equal bytes the sedenion femto (+SED) is below round 10's R8 on validation: 47.0 % against 50.0 % with hard labels. Distillation costs the commit femto about the same again (round 10 saw 48.9 % against 50.0 %).",
+  "The plain entropy of the answer ranks the femto's errors about as well as the learned doubt does (AUC 0.74-0.77 against 0.66-0.75) and picks the decisions to hand over slightly better at the same budget.",
+  "tools/dev-r11.mjs reads validation only. The dry run of scripts/run-r11.mjs (R11_DRY=1) reads round 10's frozen test, which is already seen, and never the fresh test."
+ ]
+}

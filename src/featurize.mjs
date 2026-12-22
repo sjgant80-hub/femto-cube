@@ -1,3 +1,4 @@
+import { parseShape } from './dshape.mjs';
 // featurize.mjs — vertex 0. Turns a text into a SET of hashed feature buckets (binary features, no model, no float).
 // One featurizer for training (tools/) and for inference (the page), so the two can never drift: same file, same hash.
 // Pure and total: never throws, no I/O. Hashing trick: FNV-1a (32 bit) mod D.
@@ -217,11 +218,45 @@ export function allFeatures(text, D) {
   return [textFeatures, filesFlatFeatures, bodyFeatures, authorFeatures, forgeFeatures, diffFeatures].flatMap((fn, j) => fn(text, d).map((i) => i + j * d));
 }
 
+// ---------------- ROUND 11: the SHAPE of a change (src/dshape.mjs), eight sub-views ----------------
+// A round-11 record adds one segment, "dshape: a=14 d=9 mv=3 ...": counts computed from the FULL old and new text of the files a change touched. The mined diff keeps four changed
+// lines a file and a multiset diff cancels a moved line; the shape says what the change DID: how much code moved, how many lines were renamed or retuned, how much is white space,
+// comments and imports, what was defined, whether it reads like performance work, whether it sits on a benchmark or hot-path file. Views 21-28 are the eight sub-views (the vertices
+// of the diff-shape sub-cube), 29 is the eight in one bag. A record without the segment answers with one marker bucket.
+const dsOf = (text) => parseShape(seg(text, 'dshape'));
+const quint = (x, tot) => (tot > 0 ? Math.min(4, Math.floor((5 * x) / tot)) : -1);
+const mx1 = (...xs) => Math.max(1, ...xs);
+const sub = (f) => (text, D) => { const d = dsOf(text); return buckets(d ? f(d) : ['nods'], D); };
+/** dsMoveFeatures — how much code MOVED (removed in one place, added in another): the count, its share of the removed and of the added lines, and whether the change is nothing but a move */
+export const dsMoveFeatures = sub((d) => ['mv:' + lg(d.mv), 'mvd:' + quint(d.mv, d.d), 'mva:' + quint(d.mv, d.a), 'mvpure:' + (d.mv > 0 && d.mv === d.a && d.mv === d.d)]);
+/** dsRenameFeatures — lines that differ from their partner in an identifier (a rename) or in a number (a retuned constant): counts, shares, and whether one rename repeats */
+export const dsRenameFeatures = sub((d) => ['rn:' + lg(d.rn), 'rr:' + lg(d.rr), 'rnq:' + quint(d.rn, mx1(d.a, d.d)), 'nm:' + lg(d.nm), 'nmq:' + quint(d.nm, mx1(d.a, d.d)), 'rrany:' + (d.rr > 0)]);
+/** dsBalanceFeatures — added against removed: both counts, the balance in seven steps from all-removed to all-added, a pure addition, a pure deletion, the total */
+export const dsBalanceFeatures = sub((d) => ['a:' + lg(d.a), 'd:' + lg(d.d), 'bal:' + (d.a + d.d > 0 ? Math.round((3 * (d.a - d.d)) / (d.a + d.d)) : 'none'), 'pureadd:' + (d.d === 0 && d.a > 0), 'puredel:' + (d.a === 0 && d.d > 0), 'tot:' + lg(d.a + d.d)]);
+/** dsHotFeatures — performance work: lines with a performance word added and removed, their share of the added lines, and the benchmark and hot-path files touched */
+export const dsHotFeatures = sub((d) => ['hp:' + lg(d.hp), 'hn:' + lg(d.hn), 'hpq:' + quint(d.hp, d.a), 'hpgt:' + (d.hp > d.hn) + (d.hn > 0), 'bn:' + Math.min(d.bn, 3), 'ht:' + Math.min(d.ht, 3)]);
+/** dsNoiseFeatures — what is not logic: white-space-only lines, comment lines, import lines: counts and shares of the changed lines */
+export const dsNoiseFeatures = sub((d) => ['ws:' + lg(d.ws), 'wsq:' + quint(d.ws, mx1(d.a, d.d)), 'cm:' + lg(d.cm), 'cmq:' + quint(d.cm, mx1(d.a + d.d)), 'im:' + lg(d.im), 'imq:' + quint(d.im, mx1(d.a + d.d))]);
+/** dsStructFeatures — definitions (function, class, struct, ...) added and removed: both counts, which sides, and their share of the changed lines */
+export const dsStructFeatures = sub((d) => ['sa:' + lg(d.sa), 'sd:' + lg(d.sd), 'sg:' + (d.sa > 0) + (d.sd > 0), 'sgq:' + quint(d.sa + d.sd, mx1(d.a + d.d))]);
+/** dsSizeFeatures — how big: files read (to 3), whether a file was too long to diff in order, the total changed lines, and both together */
+export const dsSizeFeatures = sub((d) => ['n:' + Math.min(d.n, 3), 'big:' + d.big, 'sz:' + lg(d.a + d.d), 'nz:' + Math.min(d.n, 3) + '-' + lg(d.a + d.d)]);
+/** dsCrossFeatures — whole-change readings: balanced, growing, shrinking, mostly moved or renamed or retuned, performance words on a hot path or a benchmark */
+export const dsCrossFeatures = sub((d) => ['bal:' + (Math.abs(d.a - d.d) * 5 <= mx1(d.a, d.d)), 'grow:' + (d.a > 2 * d.d), 'shrink:' + (d.d > 2 * d.a), 'reshape:' + ((d.mv + d.rn + d.ws + d.nm) * 2 >= mx1(d.a, d.d)), 'mvrn:' + (d.mv > 0) + (d.rn > 0), 'hot:' + (d.hp > 0) + (d.bn > 0) + (d.ht > 0)]);
+export const DS_SUBVIEWS = Object.freeze([21, 22, 23, 24, 25, 26, 27, 28]);
+/** dsFlatFeatures(text, D) → the eight shape sub-views in ONE bag, each in its own eighth of the buckets (the flat vertex the sub-cube is measured against) */
+export function dsFlatFeatures(text, D) {
+  const d = Math.floor(D / 8);
+  return [dsMoveFeatures, dsRenameFeatures, dsBalanceFeatures, dsHotFeatures, dsNoiseFeatures, dsStructFeatures, dsSizeFeatures, dsCrossFeatures].flatMap((fn, j) => fn(text, d).map((i) => i + j * d));
+}
+
 const VIEWS = [textFeatures, orderFeatures, charFeatures, surfaceFeatures, pathFeatures, shapeFeatures, bodyFeatures, authorFeatures, unionFeatures, diffFeatures, forgeFeatures,
-  filesPathFeatures, filesExtFeatures, filesTopFeatures, filesCountFeatures, filesTestFeatures, filesMaintFeatures, filesDocFeatures, filesNameFeatures, filesFlatFeatures, allFeatures];
+  filesPathFeatures, filesExtFeatures, filesTopFeatures, filesCountFeatures, filesTestFeatures, filesMaintFeatures, filesDocFeatures, filesNameFeatures, filesFlatFeatures, allFeatures,
+  dsMoveFeatures, dsRenameFeatures, dsBalanceFeatures, dsHotFeatures, dsNoiseFeatures, dsStructFeatures, dsSizeFeatures, dsCrossFeatures, dsFlatFeatures];
 export const N_VIEWS = VIEWS.length;
 /** the views a member can read: 0 subject words, 1 subject order, 2 subject characters, 3 subject surface, 4 files touched, 5 shape of the change, 6 body, 7 author, 8 all of round 8's in one bag,
- *  9 diff content, 10 forge (labels + issues), 11-18 the files sub-views (paths, extensions, top dirs, counts, test split, maintenance, docs, names), 19 the files sub-views in one bag, 20 every round-9 observation in one bag */
+ *  9 diff content, 10 forge (labels + issues), 11-18 the files sub-views (paths, extensions, top dirs, counts, test split, maintenance, docs, names), 19 the files sub-views in one bag, 20 every round-9 observation in one bag,
+ *  21-28 the diff-shape sub-views (moved, renamed / retuned, balance, performance, noise, definitions, size, whole-change readings), 29 the diff-shape sub-views in one bag */
 export function viewFeatures(view, text, D) {
   return Number.isInteger(view) && view >= 0 && view < VIEWS.length ? VIEWS[view](text, D) : [];
 }

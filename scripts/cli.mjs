@@ -1,19 +1,31 @@
 #!/usr/bin/env node
-// cli.mjs — femto-cube without a browser: the same kernels, the same shipped femtos, the same coordinator, and (optionally) vertex 7 through onnxruntime-node.
+// cli.mjs — femto-cube without a browser (ROUND 11: the commit femto may REFUSE; its refusals go to vertex 7, and every run writes a receipt that --verify re-runs): the same kernels, the same shipped femtos, the same coordinator, and (optionally) vertex 7 through onnxruntime-node.
 // For CI: read a repository's history (or one record per line), the project brief and the package file; write build.json and CHANGELOG.md.
 //   git log -n 100 --no-merges -p --format="@@@ %an <%ae>%n%s%n%b%n@@@" > git.log
 //   node scripts/cli.mjs --log git.log --brief "A Node.js command line tool …" --config package.json [--records records.txt] [--use-validator] [--v7 <dir with v7-int8.onnx and tok/> (needs `npm install onnxruntime-node`, or --ort <folder that has it>)] [--out .]
 // Without --v7 the decisions the coordinator hands across keep the femto's answer (a refused one stays deferred), exactly as the page does before vertex 7 is loaded.
 // The git-log parser below is the page's own (page/app.js), copied verbatim by tools when the page changes.
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { unpack } from '../src/femto.mjs';
+import { inspect8 } from '../src/sedenion.mjs';
+import { dshapeOfEdits } from '../src/dshape.mjs';
 import { runBuild, classify } from '../src/build.mjs';
 import { judge, LANE_LABELS } from '../src/gate.mjs';
 import { surprise, stream } from '../src/coordinator.mjs';
 import { validate } from '../src/validate.mjs';
 const R = (f) => new URL('../' + f, import.meta.url), J = (f) => JSON.parse(fs.readFileSync(R(f), 'utf8'));
 const arg = (k) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : undefined; };
-if (process.argv.includes('--help') || (!arg('log') && !arg('records'))) { console.log('usage: node scripts/cli.mjs --log git.log | --records records.txt  --brief "<text>" --config package.json [--v7 <dir>] [--out <dir>]'); process.exit(arg('log') || arg('records') ? 0 : 1); }
+const sha = (u8) => createHash('sha256').update(u8).digest('hex');
+if (arg('verify')) { // re-run a receipt: every commit's state, refusal and answer is recomputed from the record inside it
+  const rc = JSON.parse(fs.readFileSync(arg('verify'), 'utf8')), rcr = rc.receipt || rc, m = unpack(new Uint8Array(fs.readFileSync(R('out/femtos/commit.fmt'))));
+  const same = rcr.models && rcr.models.commit && rcr.models.commit.sha256 === sha(fs.readFileSync(R('out/femtos/commit.fmt')));
+  let ok = 0, refused = 0; for (const c of rcr.commits || []) { const o = inspect8(m, c.record); if (o && JSON.stringify(o.X) === JSON.stringify(c.X) && o.abstain === c.refused && (o.abstain || ['feat', 'fix', 'docs', 'refactor', 'test', 'chore', 'ci-build', 'perf'][o.top] === c.femto)) ok++; if (c.refused) refused++; }
+  const all = (rcr.commits || []).length;
+  console.log(`${same && ok === all && all > 0 ? '✓ the receipt re-runs' : '✗ the receipt does not re-run'}: ${ok} of ${all} commit states, refusals and answers reproduce exactly (${refused} refused)${same ? ', the same femto file' : ', but the femto file is not this repository\'s'}`);
+  process.exit(same && ok === all && all > 0 ? 0 : 1);
+}
+if (process.argv.includes('--help') || (!arg('log') && !arg('records'))) { console.log('usage: node scripts/cli.mjs --log git.log | --records records.txt  --brief "<text>" --config package.json [--v7 <dir>] [--out <dir>]   |   node scripts/cli.mjs --verify receipt.json'); process.exit(arg('log') || arg('records') ? 0 : 1); }
 const BOT = /\[bot\]|dependabot|renovate|github-actions|pre-commit-ci|semantic-release|release-please|bot@|-bot\b|\bbot-/i, CCRE = /^(\w+)(?:\([^)]*\))?!?:\s+(.+)$/;
 const PREFIX = /\b(feat|feature|fix|bugfix|hotfix|docs?|refactor|tests?|chore|ci|build|perf|style|revert|types|deps|release|workflow|wip)(\([^)]*\))?!?:\s*/gi;
 const SKIP = /(\.(png|jpe?g|gif|ico|svg|webp|avif|bmp|woff2?|ttf|otf|eot|pdf|zip|gz|tgz|wasm|node|exe|dll|so|dylib|mp4|mp3|wav|webm|snap|map|min\.js|min\.css)$)|(lock\.ya?ml|lock\.json|\.lock|lockb)$|(^|\/)(dist|vendor|node_modules|__snapshots__)\//i;
@@ -46,7 +58,7 @@ function parseGitLog(textIn) { // → records, oldest first; fills ownTypes alig
     }).filter((p) => p.add.length + p.del.length);
     const diff = parts.map((p) => '[' + p.path.split('/').slice(-2).join('/') + '] ' + [...p.add.slice(0, 4), ...p.del.slice(0, Math.max(1, 4 - Math.min(p.add.length, 4)))].slice(0, 4).join(' ¦ ') + ` (+${p.add.length} -${p.del.length})`).join(' ‖ ').slice(0, 520) || '(none)';
     const files = x.files.slice(0, 12).map((f) => f.st + ' ' + f.path).join(', ') + (x.files.length > 12 ? ` (+${x.files.length - 12} more)` : '');
-    return [subject, 'files: ' + (files || '(none)'), 'body: ' + (cleanBody(x.body.join('\n')) || '(none)'), 'by: ' + (BOT.test(x.author) ? 'bot' : 'human'), 'labels: (none)', 'issue: (none)', 'diff: ' + diff].join(' ␟ ');
+    return [subject, 'files: ' + (files || '(none)'), 'body: ' + (cleanBody(x.body.join('\n')) || '(none)'), 'by: ' + (BOT.test(x.author) ? 'bot' : 'human'), 'labels: (none)', 'issue: (none)', 'diff: ' + diff, 'dshape: ' + dshapeOfEdits(x.files.filter((f) => !SKIP.test(f.path)).slice(0, 3).map((f) => ({ path: f.path, rem: f.del, add: f.add })))].join(' ␟ ');
   });
 }
 
@@ -55,8 +67,9 @@ const taus = J('out/taus.json'), CD = J('out/coordinator.json');
 const changes = arg('log') ? parseGitLog(fs.readFileSync(arg('log'), 'utf8')) : fs.readFileSync(arg('records'), 'utf8').split('\n').map((x) => x.trim()).filter(Boolean);
 const task = { brief: arg('brief') || '', config: arg('config') ? fs.readFileSync(arg('config'), 'utf8') : '', changes };
 // the coordinator over THIS history, oldest first, as the page runs it
-const live = stream(changes.map((c) => surprise(models.commit, c)), { prior: CD.prior.commit, k: CD.k, W: CD.W });
-const plan = changes.map((c, i) => { const o = classify('commit', models.commit, c); return { lane: 'commit', text: c, go: judge('commit', c, o, taus.commit).verdict !== 'ACCEPT' || live[i].route, h: live[i].h, thr: live[i].thr, femto: o ? o.label : null }; });
+const seamed = models.commit.sed === 1; // the sedenion femto refuses by itself: its refusals are the hand-off to vertex 7; an older femto is handed over by the online entropy coordinator
+const live = seamed ? null : stream(changes.map((c) => surprise(models.commit, c)), { prior: CD.prior.commit, k: CD.k, W: CD.W });
+const plan = changes.map((c, i) => { const o = classify('commit', models.commit, c), ins = seamed ? inspect8(models.commit, c) : null; return { lane: 'commit', text: c, go: judge('commit', c, o, taus.commit).verdict !== 'ACCEPT' || (live ? live[i].route : false), h: live ? live[i].h : NaN, thr: live ? live[i].thr : NaN, femto: o ? o.label : null, refused: !!(ins && ins.abstain), ins, doubt: ins ? ins.shadow2 / (ins.lit2 + ins.shadow2 + 1e-12) : null }; });
 { const o = classify('scaffold', models.scaffold, task.brief), s = stream([surprise(models.scaffold, task.brief)], { prior: CD.prior.scaffold, k: CD.k, W: CD.W })[0]; plan.push({ lane: 'scaffold', text: task.brief, go: judge('scaffold', task.brief, o, taus.scaffold).verdict !== 'ACCEPT' || s.route, h: s.h, thr: s.thr, femto: o ? o.label : null }); }
 const hand = { commit: [] }; let v7note = 'vertex 7 not loaded: handed-over decisions keep the femto\'s answer';
 if (arg('v7')) {
@@ -75,12 +88,17 @@ if (cfgStep && cfgStep.verdict !== 'ACCEPT' && task.config) { const v = validate
   if (process.argv.includes('--use-validator')) { hand.config = { label: v, p: 1, margin: 1 }; corrected.config = v; r = runBuild(task, models, taus, hand); }
   else console.log(`the gate refused the package-file femto; the exact validator says "${v}": add --use-validator to accept it`); }
 const release = r.artifacts ? r.artifacts.release : { bump: 'deferred', changelog: '' };
-const build = { brief: task.brief, changes, decisions: r.steps.map((s, i) => ({ step: s.step, label: s.out ? s.out.label : null, gate: s.verdict, settledBy: s.by, femto: plan[i] ? plan[i].femto : null, entropy: plan[i] && Number.isFinite(plan[i].h) ? +plan[i].h.toFixed(4) : null, threshold: plan[i] && Number.isFinite(plan[i].thr) ? +plan[i].thr.toFixed(4) : null })), coordinator: { k: CD.k, W: CD.W, vertex7: v7note }, correctedByYou: corrected, files: r.artifacts ? r.artifacts.files : [], release, manifest: r.artifacts ? r.artifacts.manifest : null, complete: r.complete };
+const build = { brief: task.brief, changes, decisions: r.steps.map((s, i) => ({ step: s.step, label: s.out ? s.out.label : null, gate: s.verdict, settledBy: s.by, femto: plan[i] ? plan[i].femto : null, refused: plan[i] && plan[i].refused ? true : undefined, doubt: plan[i] && Number.isFinite(plan[i].doubt) ? +plan[i].doubt.toFixed(4) : undefined, entropy: plan[i] && Number.isFinite(plan[i].h) ? +plan[i].h.toFixed(4) : null, threshold: plan[i] && Number.isFinite(plan[i].thr) ? +plan[i].thr.toFixed(4) : null })), coordinator: { k: CD.k, W: CD.W, vertex7: v7note }, correctedByYou: corrected, files: r.artifacts ? r.artifacts.files : [], release, manifest: r.artifacts ? r.artifacts.manifest : null, complete: r.complete };
 const own = arg('log') && ownTypes.length === changes.length ? ownTypes : null, ownN = own ? own.filter(Boolean).length : 0, ownK = own ? own.filter((t, i) => t && r.answers.types[i] === t).length : 0;
 if (own) build.againstYourPrefixes = { matched: ownK, of: ownN };
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(out + '/build.json', JSON.stringify(build, null, 2) + '\n');
 fs.writeFileSync(out + '/CHANGELOG.md', '# Changelog\n\nRelease: ' + release.bump + '\n\n' + (release.changelog || '(no accepted change types)') + '\n');
 if (!arg('config')) console.log('no --config given: the package file is empty, so it reads as bad-json and the release bump is on hold');
-const handed = plan.filter((p) => p.go).length;
-console.log((own ? `against your history's own prefixes: ${ownK} of ${ownN} commit types match · ` : '') + `${changes.length} commits read · ${plan.length - handed} decisions settled by the femtos, ${handed} handed to vertex 7 (${v7note}) · release: ${release.bump} · complete: ${r.complete} → ${out}/build.json, ${out}/CHANGELOG.md`);
+const handed = plan.filter((p) => p.go).length, refusedN = plan.filter((p) => p.refused).length;
+if (seamed) { // the receipt: the femto files' hashes, the tolerance, and every commit's exact state, so --verify can re-run it
+  const mh = Object.fromEntries(['commit', 'scaffold', 'config'].map((l) => { const b = fs.readFileSync(R(`out/femtos/${l}.fmt`)); return [l, { bytes: b.length, sha256: sha(b) }]; }));
+  const rec = { what: 'femto-cube receipt', round: 11, models: mh, tolerance: models.commit.tol, tolerance_of: 65536, reader: Array.from(models.commit.a), stateScale: models.commit.S, task: { brief: task.brief, config: task.config }, commits: plan.filter((p) => p.lane === 'commit').map((p, i) => ({ i, record: p.text, refused: p.refused, femto: p.refused ? null : p.femto, guess: p.ins ? LANE_LABELS.commit[p.ins.top] : null, X: p.ins ? p.ins.X : null, litShare: p.ins ? +(p.ins.lit2 / (p.ins.lit2 + p.ins.shadow2 + 1e-12)).toFixed(6) : null, doubt: Number.isFinite(p.doubt) ? +p.doubt.toFixed(6) : null, settledBy: r.steps[i].by, final: r.answers.types[i] })), verify: 'node scripts/cli.mjs --verify receipt.json' };
+  fs.writeFileSync(out + '/receipt.json', JSON.stringify(rec, null, 2) + '\n');
+}
+console.log((own ? `against your history's own prefixes: ${ownK} of ${ownN} commit types match · ` : '') + `${changes.length} commits read · ${seamed ? refusedN + ' refused by the femto\'s own seam · ' : ''}${plan.length - handed} decisions settled by the femtos, ${handed} handed to vertex 7 (${v7note}) · release: ${release.bump} · complete: ${r.complete} → ${out}/build.json, ${out}/CHANGELOG.md${seamed ? ', ' + out + '/receipt.json' : ''}`);

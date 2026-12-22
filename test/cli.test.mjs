@@ -27,3 +27,13 @@ test('without --config the package file reads as bad-json, the release is on hol
   const said = run(['--records', path.join(dir, 'records.txt'), '--out', path.join(dir, 'c')]);
   assert.ok(/no --config given/.test(said)); const b = JSON.parse(fs.readFileSync(path.join(dir, 'c', 'build.json'), 'utf8')); assert.equal(b.release.bump, 'hold'); assert.equal(b.manifest.defect, 'bad-json');
 });
+test('round 11: the run writes a receipt, --verify re-runs it, and a tampered one is refused', () => {
+  const out = path.join(dir, 'r'); const said = run(['--records', path.join(dir, 'records.txt'), '--brief', 'A Node.js command line tool that renames photos.', '--config', path.join(dir, 'package.json'), '--out', out]);
+  const rc = JSON.parse(fs.readFileSync(path.join(out, 'receipt.json'), 'utf8'));
+  assert.equal(rc.what, 'femto-cube receipt'); assert.equal(rc.commits.length, 3); assert.ok(rc.commits.every((c) => Array.isArray(c.X) && c.X.length === 16 && typeof c.refused === 'boolean'));
+  assert.ok(/refused by the femto's own seam/.test(said));
+  const b = JSON.parse(fs.readFileSync(path.join(out, 'build.json'), 'utf8')); assert.ok(b.decisions.slice(0, 3).every((d) => typeof d.doubt === 'number'));
+  assert.ok(/✓ the receipt re-runs: 3 of 3/.test(run(['--verify', path.join(out, 'receipt.json')])));
+  rc.commits[1].X[3] += 1; fs.writeFileSync(path.join(dir, 'bad.json'), JSON.stringify(rc));
+  assert.throws(() => run(['--verify', path.join(dir, 'bad.json')]));
+});

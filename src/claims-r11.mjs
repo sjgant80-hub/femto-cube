@@ -1,0 +1,44 @@
+// claims-r11.mjs — ROUND 11. The sealed bars of the SEDENION FUSION and the pure judge. Written BEFORE any round-11 femto is fitted for the run, vertex 7 answers a fresh test item, or any frontier answer on the
+// fresh test is read; scripts/run-r11.mjs feeds measured numbers in, this file says pass or FAIL. C1..C7 stay in src/claims.mjs (byte-identical to round 1), C1 judged on the open cube (femtos + the seam + vertex 7)
+// and on the femtos alone. The five new bars:
+//   C-SED     the sedenion state: the +SED femtos alone (the 16-dimensional state read through the zero-divisor, every decision answered) get at least 12 more of the 400 fresh decisions right than round 10's
+//             shipped femtos, at equal bytes (95-105 % of the swarm).
+//   C-ABS     the seam is sound: over at least 20,000 fresh inputs the femto refuses exactly where the algebra says (a . X = 0 within the file's tolerance), a refusal emits no class, 0 violations; and on the sealed
+//             open run every refusal is handed to vertex 7 and none is scored as the femto's wrong guess (at least one refusal happened: a femto that never refuses proves nothing).
+//   C-CAUSE   the named cause of round 10: on the fresh test the shipped commit femto gets perf and refactor right-or-soundly-refused at least 20 of 30 each (round 10: perf 0, refactor 2), and neither freezes
+//             (refuses under 5 % of the 240 commit decisions) nor blows up (refuses over 60 %).
+//   C-SHADOW  the doubt channel is real: the shadow's share of the state, |shadow|^2 / (|lit|^2 + |shadow|^2), ranks the shipped femto's own errors on the 240 fresh commit decisions with AUC at least 0.70.
+//   C-FOLD    the vertex-is-a-cube golden fold: the +FOLD femtos alone get at least 12 more of the 400 fresh decisions right than the flat cube of the same sedenion femto (+ABS), at equal bytes.
+// A miss stays red: nothing here is ever re-tuned after a run. Pure and total: never throws.
+export const R11_BARS = Object.freeze({
+  MARGIN: 12,         // C-SED, C-FOLD: decisions (3% of the 400), the margin of every earlier comparative bar
+  EQ_MIN: 0.95,       // "equal bytes": the compared femto swarm within 95% ...
+  EQ_MAX: 1.05,       // ... and 105% of the compared swarm's bytes
+  INPUTS: 20000,      // C-ABS: fresh inputs checked
+  EACH: 20,           // C-CAUSE: perf and refactor, each right-or-refused out of 30
+  REFUSE_MIN: 0.05,   // C-CAUSE: the commit femto refuses at least 5 % of its decisions (not frozen) ...
+  REFUSE_MAX: 0.6,    // ... and at most 60 % (not blown up)
+  AUC_MIN: 0.7,       // C-SHADOW
+});
+
+const num = (x) => (Number.isFinite(x) ? x : NaN); // Number.isFinite never coerces: a string, null or Infinity is not a count
+const obj = (x) => (x && typeof x === 'object' ? x : {});
+
+/** evaluateR11(m) → [{ id, pass, value, bar, claim }] for C-SED, C-ABS, C-CAUSE, C-SHADOW, C-FOLD.
+ *  m = { sed: { arm, ref }, abs: { inputs, violations, refusals, handed, scoredWrong }, cause: { perf, refactor, refusedShare }, shadow: { auc }, fold: { arm, ref } };
+ *  arm / ref = { correct, bytes } of a femto swarm (vertex 7 unloaded); perf / refactor = { n, right, refused } on the fresh test; refusedShare = the share of the 240 commit decisions the femto refuses */
+export function evaluateR11(m) {
+  const x = obj(m), sed = obj(x.sed), abs = obj(x.abs), cause = obj(x.cause), sh = obj(x.shadow), fold = obj(x.fold);
+  const eq = (y, ref) => num(obj(y).bytes) >= num(obj(ref).bytes) * R11_BARS.EQ_MIN && num(obj(y).bytes) <= num(obj(ref).bytes) * R11_BARS.EQ_MAX;
+  const dSed = num(obj(sed.arm).correct) - num(obj(sed.ref).correct), dFold = num(obj(fold.arm).correct) - num(obj(fold.ref).correct);
+  const roR = (c) => { const k = obj(c), n = num(k.n), v = num(k.right) + num(k.refused); return n >= 30 && v <= n ? v : NaN; }; // right-or-refused out of the class's 30 fresh items (more than n is not a count)
+  const perf = roR(cause.perf), refactor = roR(cause.refactor), share = num(cause.refusedShare), lowest = Math.min(perf, refactor);
+  const sound = num(abs.violations) === 0 && num(abs.inputs) >= R11_BARS.INPUTS && num(abs.refusals) >= 1 && num(abs.handed) === num(abs.refusals) && num(abs.scoredWrong) === 0;
+  return [
+    { id: 'C-SED', pass: dSed >= R11_BARS.MARGIN && eq(sed.arm, sed.ref), value: dSed, bar: R11_BARS.MARGIN, claim: 'the sedenion state: the femtos alone, the commit femto\'s 16-dimensional state read through a zero-divisor, get at least 12 more of the 400 fresh decisions right than round 10\'s shipped femtos at equal bytes' },
+    { id: 'C-ABS', pass: sound, value: num(abs.violations), bar: 0, claim: 'the seam is sound: over at least 20,000 fresh inputs the femto refuses exactly where the algebra says a . X = 0 within tolerance, every refusal is handed to vertex 7 and none is scored as a wrong guess' },
+    { id: 'C-CAUSE', pass: lowest >= R11_BARS.EACH && share >= R11_BARS.REFUSE_MIN && share <= R11_BARS.REFUSE_MAX, value: lowest, bar: R11_BARS.EACH, claim: 'the named cause: the commit femto gets perf and refactor right or soundly refused on at least 20 of 30 fresh items each, without freezing (refusing under 5 %) or blowing up (over 60 %)' },
+    { id: 'C-SHADOW', pass: num(sh.auc) >= R11_BARS.AUC_MIN, value: num(sh.auc), bar: R11_BARS.AUC_MIN, claim: 'the doubt channel is real: the shadow\'s share of the state ranks the commit femto\'s own errors on the fresh test with AUC at least 0.70' },
+    { id: 'C-FOLD', pass: dFold >= R11_BARS.MARGIN && eq(fold.arm, fold.ref), value: dFold, bar: R11_BARS.MARGIN, claim: 'the vertex-is-a-cube golden fold: the folded cube gets at least 12 more of the 400 fresh decisions right than the flat cube of the same sedenion femto at equal bytes' },
+  ];
+}

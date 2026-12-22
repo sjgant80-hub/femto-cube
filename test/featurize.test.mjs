@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fnv1a, buckets, words, textFeatures, charGrams, shape, configFeatures, orderFeatures, charFeatures, surfaceFeatures, viewFeatures, SEP, subjectOf, filesOf, pathFeatures, shapeFeatures, bodyFeatures, authorFeatures, unionFeatures, diffOf, diffFeatures, forgeFeatures, filesPathFeatures, filesExtFeatures, filesTopFeatures, filesCountFeatures, filesTestFeatures, filesMaintFeatures, filesDocFeatures, filesNameFeatures, filesFlatFeatures, allFeatures, FILES_SUBVIEWS, N_VIEWS } from '../src/featurize.mjs';
+import { fnv1a, buckets, words, textFeatures, charGrams, shape, configFeatures, orderFeatures, charFeatures, surfaceFeatures, viewFeatures, SEP, subjectOf, filesOf, pathFeatures, shapeFeatures, bodyFeatures, authorFeatures, unionFeatures, diffOf, diffFeatures, forgeFeatures, filesPathFeatures, filesExtFeatures, filesTopFeatures, filesCountFeatures, filesTestFeatures, filesMaintFeatures, filesDocFeatures, filesNameFeatures, filesFlatFeatures, allFeatures, FILES_SUBVIEWS, N_VIEWS, dsMoveFeatures, dsRenameFeatures, dsBalanceFeatures, dsHotFeatures, dsNoiseFeatures, dsStructFeatures, dsSizeFeatures, dsCrossFeatures, dsFlatFeatures, DS_SUBVIEWS } from '../src/featurize.mjs';
 const B = (fs, D) => [...new Set(fs.map((f) => fnv1a(f) % D))].sort((a, b) => a - b);
 const BIG = 1000003;
 
@@ -148,7 +148,7 @@ test('viewFeatures dispatches on the view number', () => {
   assert.deepEqual(viewFeatures(1, t, 512), orderFeatures(t, 512));
   assert.deepEqual(viewFeatures(2, t, 512), charFeatures(t, 512));
   assert.deepEqual(viewFeatures(3, t, 512), surfaceFeatures(t, 512));
-  for (const v of [21, -1, 1.5, '0', null, undefined, 255]) assert.deepEqual(viewFeatures(v, t, 512), []);
+  for (const v of [30, -1, 1.5, '0', null, undefined, 255]) assert.deepEqual(viewFeatures(v, t, 512), []);
   const rec = t + SEP + 'files: M src/a.ts' + SEP + 'body: handle it' + SEP + 'by: bot';
   assert.deepEqual(viewFeatures(4, rec, 512), pathFeatures(rec, 512)); assert.deepEqual(viewFeatures(5, rec, 512), shapeFeatures(rec, 512));
   assert.deepEqual(viewFeatures(6, rec, 512), bodyFeatures(rec, 512)); assert.deepEqual(viewFeatures(7, rec, 512), authorFeatures(rec, 512)); assert.deepEqual(viewFeatures(8, rec, 512), unionFeatures(rec, 512));
@@ -308,7 +308,71 @@ test('viewFeatures: views 9-20 are the round-9 views', () => {
   const r = rec9({ s: 'Fix it now', f: 'M src/a.ts, A test/b.test.ts', l: 'bug', i: 'crash', d: '[a.ts] + x (+1 -0)' });
   const fns = [diffFeatures, forgeFeatures, filesPathFeatures, filesExtFeatures, filesTopFeatures, filesCountFeatures, filesTestFeatures, filesMaintFeatures, filesDocFeatures, filesNameFeatures, filesFlatFeatures, allFeatures];
   fns.forEach((fn, j) => assert.deepEqual(viewFeatures(9 + j, r, 960), fn(r, 960), fn.name));
-  assert.equal(N_VIEWS, 21); assert.deepEqual(viewFeatures(N_VIEWS, r, 960), []);
+  assert.equal(N_VIEWS, 30); assert.deepEqual(viewFeatures(N_VIEWS, r, 960), []);
   assert.deepEqual(viewFeatures(0, r, 960), textFeatures(r, 960)); // the older views are unchanged
   assert.deepEqual(viewFeatures(8, r, 960), unionFeatures(r, 960));
+});
+
+// ---------------- round 11: the diff-shape views, against an independent reference ----------------
+const KEYS = ['a', 'd', 'mv', 'ws', 'rn', 'rr', 'nm', 'cm', 'im', 'sa', 'sd', 'hp', 'hn', 'bn', 'ht', 'n', 'big'];
+const seg11 = (o) => KEYS.map((k) => k + '=' + o[k]).join(' ');
+const rec11 = (o, subj = 'tidy the cache layer') => [subj, 'files: M src/a.js', 'dshape: ' + seg11(o)].join(SEP);
+const Z = { a: 0, d: 0, mv: 0, ws: 0, rn: 0, rr: 0, nm: 0, cm: 0, im: 0, sa: 0, sd: 0, hp: 0, hn: 0, bn: 0, ht: 0, n: 1, big: 0 };
+const L2 = (n) => Math.min(Math.floor(Math.log2(n + 1)), 6);
+const Q5 = (x, tot) => (tot > 0 ? Math.min(4, Math.floor((5 * x) / tot)) : -1);
+const M1 = (...xs) => Math.max(1, ...xs);
+const REF = {
+  21: (d) => ['mv:' + L2(d.mv), 'mvd:' + Q5(d.mv, d.d), 'mva:' + Q5(d.mv, d.a), 'mvpure:' + (d.mv > 0 && d.mv === d.a && d.mv === d.d)],
+  22: (d) => ['rn:' + L2(d.rn), 'rr:' + L2(d.rr), 'rnq:' + Q5(d.rn, M1(d.a, d.d)), 'nm:' + L2(d.nm), 'nmq:' + Q5(d.nm, M1(d.a, d.d)), 'rrany:' + (d.rr > 0)],
+  23: (d) => ['a:' + L2(d.a), 'd:' + L2(d.d), 'bal:' + (d.a + d.d > 0 ? Math.round((3 * (d.a - d.d)) / (d.a + d.d)) : 'none'), 'pureadd:' + (d.d === 0 && d.a > 0), 'puredel:' + (d.a === 0 && d.d > 0), 'tot:' + L2(d.a + d.d)],
+  24: (d) => ['hp:' + L2(d.hp), 'hn:' + L2(d.hn), 'hpq:' + Q5(d.hp, d.a), 'hpgt:' + (d.hp > d.hn) + (d.hn > 0), 'bn:' + Math.min(d.bn, 3), 'ht:' + Math.min(d.ht, 3)],
+  25: (d) => ['ws:' + L2(d.ws), 'wsq:' + Q5(d.ws, M1(d.a, d.d)), 'cm:' + L2(d.cm), 'cmq:' + Q5(d.cm, M1(d.a + d.d)), 'im:' + L2(d.im), 'imq:' + Q5(d.im, M1(d.a + d.d))],
+  26: (d) => ['sa:' + L2(d.sa), 'sd:' + L2(d.sd), 'sg:' + (d.sa > 0) + (d.sd > 0), 'sgq:' + Q5(d.sa + d.sd, M1(d.a + d.d))],
+  27: (d) => ['n:' + Math.min(d.n, 3), 'big:' + d.big, 'sz:' + L2(d.a + d.d), 'nz:' + Math.min(d.n, 3) + '-' + L2(d.a + d.d)],
+  28: (d) => ['bal:' + (Math.abs(d.a - d.d) * 5 <= M1(d.a, d.d)), 'grow:' + (d.a > 2 * d.d), 'shrink:' + (d.d > 2 * d.a), 'reshape:' + ((d.mv + d.rn + d.ws + d.nm) * 2 >= M1(d.a, d.d)), 'mvrn:' + (d.mv > 0) + (d.rn > 0), 'hot:' + (d.hp > 0) + (d.bn > 0) + (d.ht > 0)],
+};
+const FNS = { 21: dsMoveFeatures, 22: dsRenameFeatures, 23: dsBalanceFeatures, 24: dsHotFeatures, 25: dsNoiseFeatures, 26: dsStructFeatures, 27: dsSizeFeatures, 28: dsCrossFeatures };
+test('the diff-shape sub-views: the exact features, on a hand-made record', () => {
+  const d = { ...Z, a: 10, d: 8, mv: 4, rn: 2, rr: 1, nm: 1, im: 1, sa: 1, sd: 1, hp: 2, ht: 1, ws: 0, cm: 3 };
+  const t = rec11(d);
+  assert.deepEqual(dsMoveFeatures(t, BIG), B(['mv:2', 'mvd:2', 'mva:2', 'mvpure:false'], BIG));
+  assert.deepEqual(dsRenameFeatures(t, BIG), B(['rn:1', 'rr:1', 'rnq:1', 'nm:1', 'nmq:0', 'rrany:true'], BIG));
+  assert.deepEqual(dsBalanceFeatures(t, BIG), B(['a:3', 'd:3', 'bal:0', 'pureadd:false', 'puredel:false', 'tot:4'], BIG));
+  assert.deepEqual(dsHotFeatures(t, BIG), B(['hp:1', 'hn:0', 'hpq:1', 'hpgt:truefalse', 'bn:0', 'ht:1'], BIG));
+  assert.deepEqual(dsNoiseFeatures(t, BIG), B(['ws:0', 'wsq:0', 'cm:2', 'cmq:0', 'im:1', 'imq:0'], BIG));
+  assert.deepEqual(dsStructFeatures(t, BIG), B(['sa:1', 'sd:1', 'sg:truetrue', 'sgq:0'], BIG));
+  assert.deepEqual(dsSizeFeatures(t, BIG), B(['n:1', 'big:0', 'sz:4', 'nz:1-4'], BIG));
+  assert.deepEqual(dsCrossFeatures(t, BIG), B(['bal:true', 'grow:false', 'shrink:false', 'reshape:true', 'mvrn:truetrue', 'hot:truefalsetrue'], BIG));
+});
+test('the diff-shape sub-views match an independent reference on random records, at the quintile and log steps', () => {
+  let seed = 4242; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const pick = (max) => (rnd() < 0.3 ? Math.floor(rnd() * 4) : rnd() < 0.5 ? Math.floor(rnd() * 40) : Math.floor(rnd() * max));
+  for (let k = 0; k < 600; k++) {
+    const a = pick(200), dd = pick(200), o = { ...Z, a, d: dd, mv: Math.min(pick(60), a, dd), ws: pick(10), rn: pick(30), rr: pick(5), nm: pick(10), cm: pick(10), im: pick(10), sa: pick(6), sd: pick(6), hp: pick(20), hn: pick(8), bn: pick(5), ht: pick(5), n: 1 + pick(3), big: rnd() < 0.2 ? 1 : 0 };
+    if (k % 7 === 0) { o.mv = a; o.d = a; } // a pure move
+    const t = rec11(o);
+    for (const v of Object.keys(REF)) assert.deepEqual(FNS[v](t, 4099), B(REF[v](o), 4099), v + ' ' + seg11(o));
+  }
+});
+test('the quintile steps, exactly', () => {
+  const at = (mv, d) => dsMoveFeatures(rec11({ ...Z, a: 9, d, mv }), BIG);
+  for (const [mv, d, q] of [[0, 10, 0], [1, 10, 0], [1, 5, 1], [2, 10, 1], [3, 10, 1], [4, 10, 2], [5, 10, 2], [6, 10, 3], [8, 10, 4], [9, 10, 4], [10, 10, 4], [7, 5, 4]]) assert.ok(at(mv, d).includes(B(['mvd:' + q], BIG)[0]), mv + '/' + d);
+  assert.ok(dsMoveFeatures(rec11({ ...Z, a: 9, d: 0, mv: 0 }), BIG).includes(B(['mvd:-1'], BIG)[0])); // nothing removed: no share
+});
+test('the diff-shape views answer a marker when there is no shape, and read nothing else', () => {
+  for (const t of ['subject only', 'subj' + SEP + 'files: M a.js', rec9({ s: 'x', d: 'a=1' }), 'x' + SEP + 'dshape: (none)', 'x' + SEP + 'dshape: a=1 d=2', 'x' + SEP + 'dshape: ' + seg11(Z) + ' z=1', 'x' + SEP + 'dshape: ' + seg11(Z).replace('a=0', 'a=x')]) for (const v of Object.keys(FNS)) assert.deepEqual(FNS[v](t, 512), B(['nods'], 512), v + ' ' + t.slice(0, 30));
+  const a = rec11({ ...Z, a: 3 }, 'one subject'), b = rec11({ ...Z, a: 3 }, 'another subject');
+  for (const v of Object.keys(FNS)) assert.deepEqual(FNS[v](a, 512), FNS[v](b, 512)); // the subject does not matter
+  assert.deepEqual(subjectOf(a), 'one subject');
+  assert.deepEqual(textFeatures(rec11(Z, 'fix the bug'), 512), textFeatures('fix the bug' + SEP + 'files: M src/a.js', 512)); // the older views do not see the segment
+});
+test('viewFeatures 21-29: the eight shape sub-views and the flat bag', () => {
+  const t = rec11({ ...Z, a: 12, d: 3, mv: 2, hp: 1, bn: 1 });
+  DS_SUBVIEWS.forEach((v, j) => assert.deepEqual(viewFeatures(v, t, 960), FNS[21 + j](t, 960)));
+  assert.deepEqual([...DS_SUBVIEWS], [21, 22, 23, 24, 25, 26, 27, 28]);
+  assert.deepEqual(viewFeatures(29, t, 960), dsFlatFeatures(t, 960));
+  const flat = dsFlatFeatures(t, 960);
+  assert.deepEqual(flat, Object.keys(FNS).flatMap((v, j) => FNS[v](t, 120).map((i) => i + j * 120)));
+  assert.ok(flat.every((i) => i >= 0 && i < 960)); assert.deepEqual(dsFlatFeatures(t, 7), Object.keys(FNS).flatMap((v, j) => FNS[v](t, 0).map((i) => i + j * 0))); // fewer buckets than sub-views
+  assert.deepEqual(dsFlatFeatures('plain', 800), Object.keys(FNS).flatMap((v, j) => FNS[v]('plain', 100).map((i) => i + j * 100)));
 });

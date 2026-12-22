@@ -1,0 +1,52 @@
+{
+ "commit": {
+  "bestHard": {
+   "file": "out/arms10-hard/S1_bal.fmt",
+   "test": 0.4667
+  },
+  "bestDistill": {
+   "file": "out/arms10/S1_bal.fmt",
+   "test": 0.45
+  },
+  "teacher": {
+   "base": "vertex 7: roberta-large, two heads, retrained on hundreds of repositories (int8 ONNX ships)",
+   "val_acc": 0.7025,
+   "test_acc": 0.675,
+   "seconds": 5335
+  }
+ },
+ "scaffold": {
+  "bestHard": {
+   "file": "out/arms10/scaffold-S0-hard.fmt",
+   "test": 0.6979
+  },
+  "bestDistill": {
+   "file": "out/femtos/scaffold.fmt",
+   "test": 0.7396
+  },
+  "teacher": {
+   "base": "vertex 7: roberta-large, two heads, retrained on hundreds of repositories (int8 ONNX ships)",
+   "val_acc": 0.7227157360406091,
+   "test_acc": 0.8125
+  }
+ },
+ "config": {
+  "bestHard": {
+   "file": "out/femtos/config.fmt",
+   "test": 0.9841
+  },
+  "bestDistill": {
+   "file": "out/arms10/config-distill.fmt",
+   "test": 0.9841
+  },
+  "teacher": {
+   "base": "roberta-base (round 8's config teacher; the config lane is decided by an exact validator and never goes to vertex 7)",
+   "val_acc": 0.9264705882352942,
+   "test_acc": null
+  }
+ },
+ "reproduced": {
+  "scaffoldHardVal": 0.6834,
+  "configDistillVal": 0.9902
+ }
+}

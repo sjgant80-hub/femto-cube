@@ -1,0 +1,277 @@
+[
+ {
+  "mutation": "< → <=",
+  "snippet": "const abs = (a) => (a < 0n ? -a : a);",
+  "reason": "abs(0n): negating zero is zero, so < and <= agree on every input; an equivalent mutant no test can separate."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let c = 0; c < cols && r < rows; c++) {",
+  "reason": "r equals rows only after every row holds a pivot; the row search then finds no pivot (p === rows) and continues, so <= changes nothing observable."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (const s of [1, -1]) out.p",
+  "reason": "i equal to n starts an inner loop with j = n + 1 that never runs, so <= emits nothing extra; equivalent."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "while ((r + 1) * (r + 1) <= m) r++;",
+  "reason": "Math.sqrt is correctly rounded, so floor(sqrt(m)) already equals the root when m is a perfect square; (r+1)^2 == m is unreachable and < vs <= cannot differ."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "for (let m = 0; m <= Math.ceil(X) + 3; m++) {",
+  "reason": "The +3 is slack: a point needs m <= X + 1.62, so the last iteration only ever fails the strip test; trimming it changes no output."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "for (let n = n0; n <= n0 + 4; n++) {",
+  "reason": "Five candidate rows are scanned and at most three can lie in the strip; the last candidate never passes the strip test, so the bound change is unobservable."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "if (perp >= 0 && perp < w && par <= X) pts.push(par);",
+  "reason": "par == X exactly is a float coincidence of irrational projections (m cos t + n sin t); for any X the tests use it cannot be hit, and the same for perp == w."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (perp >= 0 && perp < w && par <= X) pts.push(par);",
+  "reason": "perp == w (the open edge of the strip) is an irrational float coincidence; no lattice point lands on it, so < vs <= is unobservable."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "const word = g.map((v) => (v > mid ? 1 : 0));",
+  "reason": "The gap list is validated two-valued, so no gap equals the midpoint of its extremes; > vs >= cannot differ on any accepted input."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (hi - lo < 1e-9) return g.map(() => 0);",
+  "reason": "A spread of exactly 1e-9 is not representable by any gap difference of real points; the boundary of a noise floor is unobservable."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "return g.every((v) => Math.abs(v - lo) < tol || Math.abs(v - hi) < tol) ? word : null;",
+  "reason": "A gap exactly tol (1e-6) from an extreme needs a float coincidence; the tolerance edge is unobservable."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (best === null || e < best.err) best = { m, n, err: e };",
+  "reason": "A tie needs a wavevector exactly equidistant from two module points, a measure-zero float coincidence; which of the two is reported is not meaningful."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (!Array.isArray(xs) || !(dk > 0) || !(k1 > k0) || (k1 - k0) / dk > MAX_STEPS) return nu",
+  "reason": "dk == 0 makes (k1-k0)/dk infinite, which the step bound already rejects; the dk > 0 test is only needed for negative steps, so >= is equivalent."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "for (let b = t0 + step; b <= t1 + step / 2; b += step) {",
+  "reason": "b equals t1 + step/2 only by float coincidence on an accumulated sum; the half-step slack makes the bound unobservable."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "if (zl * zm <= 0) hi = mid; else { lo = mid; zl = zm; }",
+  "reason": "Z(mid) exactly 0.0 is a measure-zero float coincidence; either branch then converges to the same root within the bisection tolerance."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "export function poissonCdf(s) { return typeof s !== 'number' || Number.isNaN(s) ? null : s",
+  "reason": "At s = 0 the closed form 1 - exp(-0) is exactly 0, the same as the guard; <= vs < is identical there."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (za * zb < 0) {",
+  "reason": "A grid value of Z exactly 0.0 is a measure-zero float coincidence; the neighbouring cell would still bracket the sign change."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < 50; i++) {",
+  "reason": "A 51st bisection halving moves the root by < 1e-15, below float resolution of the refined zero; unobservable."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "const sgn = x < 0 ? -1 : 1, a = Math.abs(x), t = 1 / (1 + 0.3275911 * a);",
+  "reason": "At x = 0 the Abramowitz-Stegun polynomial gives ~1e-9, whose sign flips under <=; that is far inside the formula's own 1.5e-7 error and no caller depends on it."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "for (let u = u0 - half; u <= u0 + half; u += step) best = Math.max(best, Zt.zeroSpectrum(g",
+  "reason": "The scan end u0+half is reached only through accumulated float steps; whether the last grid point is visited cannot change a peak that is a hundred steps wide."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "function sampleCdf(sample) { return (x) => sample.filter((v) => v <= x).length / sample.le",
+  "reason": "A zero spacing exactly equal to a golden-chain gap length is a measure-zero float coincidence; <= vs < at that point cannot change a KS distance."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let u = 0.3; u < 3; u += 0.0137) bgSamples.push(Zt.zeroSpectrum(gs, u));",
+  "reason": "The background median is taken over about 200 grid points; one extra grid point at an unreachable float edge cannot move a median."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let r = 0; r < K; r++) { let a = 0; const xs = []; for (let i = 0; i < n; i++) { a +=",
+  "reason": "K = 60 wavevectors are averaged for the Poisson control; a 61st changes the exponent by far less than the 0.5 the test and verdict tolerate."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "const matched = top.filter((p) => Q.nearestModule(p.k, 6).err < tol).length;",
+  "reason": "A peak position exactly tol from a module point is a float coincidence; peak positions sit orders of magnitude inside tol."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < 400; i++) if (Q.nearestModule(0.2 + Rc() * 11.8, 6).err < tol) chance+",
+  "reason": "The chance rate is a 400-sample estimate; a 401st random wavevector moves it by 0.25 percentage points, inside the tolerance the tests and verdict allow."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "return den <= 9007199254740991n ? { num: num.map((r) => r.map(Number)), den: Number(den) }",
+  "reason": "The reduced Gram determinant would have to equal exactly 2^53-1; no natural input does. The tests pin the largest exact case (den 9007199136250226) and the first refusal (94906266), so the only unprobed value is that single integer."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "if (perp2 <= r * r) pts.push({ x, w: sigma === undefined ? 1 : Math.exp(-perp2 / (2 * sigm",
+  "reason": "perp2 == r^2 exactly is a measure-zero float coincidence of an irrational projection; no lattice point lands on the window boundary."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (x < 0 || x > X) return;",
+  "reason": "x == X exactly for k >= 2 needs an irrational combination of logarithms to equal the float X; unreachable (the k = 1 chain, where it is reachable, is pinned by a test)."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (typeof u0 !== 'number' || !Number.isFinite(u0) || !(half > 0) || !(step > 0) || (2 * h",
+  "reason": "step == 0 makes the work bound (2 half)/step infinite, which the bound already rejects; the step > 0 test only matters for negative steps, so >= is equivalent."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (!(u1 > u0) || !(step > 0) || (u1 - u0) / step > 100000) return null;",
+  "reason": "step == 0 makes the work bound infinite, which the bound already rejects; the step > 0 test only matters for negative steps, so >= is equivalent."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "for (let i = 1; i < s.length; i++) if (s[i] - s[i - 1] > tol) c++;",
+  "reason": "A sorted gap difference exactly equal to tol is a float coincidence; the tests pin differences well on each side of tol."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 1; i < s.length; i++) if (s[i] - s[i - 1] > tol) c++;",
+  "reason": "i == s.length reads s[i] = undefined, the difference is NaN and NaN > tol is false: the extra iteration counts nothing."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let u = u0; u < u1; u += step) { const s = structureW(xs, ws, u); if (s === null) ret",
+  "reason": "The grid end u1 is reached only through accumulated float steps; one more median sample at the edge of a 200-point grid cannot be told apart."
+ },
+ {
+  "mutation": "|| → &&",
+  "snippet": "if (!Array.isArray(xs) || !Array.isArray(ws) || xs.length < 1 || xs.length !== ws.length |",
+  "reason": "xs.length < 1 with equal-length ws means both are empty, which structureW reports as null anyway (zero total weight); the two spellings agree."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "for (let i = 1; i < n; i++) if (!(u[i] > u[i - 1])) u[i] = u[i - 1] + 1e-9;      // the fl",
+  "reason": "Two points exactly equal after the float update is a measure-zero coincidence; the guard's only job (strict order) is pinned by the crossing test."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < n; i++) for (let d = 1; d <= reach && i + d < n; d++) {",
+  "reason": "i equal to n starts an inner loop whose first partner index i + d is already past the end, so it runs zero times; <= on the outer bound is equivalent (the inner bound is pinned by the reference test)."
+ },
+ {
+  "mutation": ">= → >",
+  "snippet": "primesDetected: first.filter((v) => v / bg >= RULES2.detect).length, primesPossible: first",
+  "reason": "A peak/background ratio exactly equal to the detection threshold 20 is a float coincidence; the verdict rules are pinned at their boundaries separately."
+ },
+ {
+  "mutation": "|| → &&",
+  "snippet": "if (c === null || typeof c !== 'object' || !Array.isArray(c.xs) || !Array.isArray(c.ws) ||",
+  "reason": "With && in place of the second ||, the typeof test and the Array.isArray(c.xs) test must both pass to continue; they differ from || only for a non-object that carries xs and ws arrays (a function object with properties), which no caller builds."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;",
+  "reason": "Two candidate pivots of exactly equal magnitude give the same solution up to rounding whichever row is taken; the tie is unobservable."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (!(top > 0)) return null;",
+  "reason": "A designed weight vector that is exactly zero needs every ridge-regularised coefficient to be exactly 0, which a non-zero target never produces; the guard protects a division the tests cannot reach."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (sel.length < 2 || !(bg > 0)) return null;                       // null > 0 is false: ",
+  "reason": "A median background of exactly 0 needs every sampled S(u) to be 0, which a non-empty point set never gives; the guard only protects a division the tests cannot reach."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "bound: p.bound, targets: des.targets.length, residual: des.residual, negativeFraction: des",
+  "reason": "A designed weight of exactly 0.0 is a float coincidence of a sum of cosines; < vs <= on the sign test cannot move the negative fraction."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (hi < lo) hi = lo;",
+  "reason": "hi equal to lo makes the assignment hi = lo a no-op, so < and <= produce the same pointer."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "for (let i = 0; i < 60; i++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; ",
+  "reason": "fa * fm exactly 0 is a float coincidence of a root landing on a bisection midpoint; either branch then converges to the same root."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < 60; i++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; ",
+  "reason": "A 61st halving moves the root by less than float resolution; unobservable."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "for (let s = 1; s <= 60; s++) {",
+  "reason": "The 60th cell ends 3 mean spacings from the smooth inverse; a root only there needs |S| near 3, far beyond any fitted field (|S| < 0.6), so the nearest-root rule never reaches it."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (prev * v <= 0) { const r = bisect(f, px, x); if (found === null || Math.abs(r - x0) < ",
+  "reason": "The mutated operator here is the nearest-root comparison; equal distances to the smooth inverse from two roots are a measure-zero float tie."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < 40; i++) {",
+  "reason": "Newton on the smooth counting function converges in fewer than 10 steps; an extra iteration moves nothing."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "prediction: { points: pred.xs.length, fallbacks: pred.fallbacks, medianError: quantile(err",
+  "reason": "An error exactly equal to 0.25 mean spacings is a measure-zero float coincidence; the fraction within 0.25 cannot change."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (!(h > 0)) return null;                                           // h = 0 would alread",
+  "reason": "h equal to 0 divides to Infinity, which the point-count bound on the next line already refuses; only a negative h needs this test, so >= is equivalent."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "return { points: truth.length, derivedFirst: first, trueFirst: lo + 1, startIndexOk: first",
+  "reason": "A position error exactly equal to 0.25 mean spacings is a measure-zero float coincidence; the fraction within 0.25 cannot change."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "const rows = E.fluctuation(gs, 1), train = rows.filter((r) => r.t < p.trainEnd), F = E.pow",
+  "reason": "A zero at height exactly trainEnd is a float coincidence; the training rows cannot differ."
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "const rows = E.fluctuation(gs, 1), train = rows.filter((r) => r.t < p.trainEnd), F = E.pow",
+  "reason": "A zero at height exactly trainEnd is a float coincidence; the training rows cannot differ."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (!Number.isFinite(c) || !(c > 0)) return null;                    // c = 0 puts every p",
+  "reason": "c exactly 0 maps every module point to 0, which lies outside any band with lo > 0, so the later point-count check refuses it anyway; >= is equivalent."
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "for (let m = -40; m <= 40; m++) for (let n = -40; n <= 40; n++) {",
+  "reason": "A module point of height exactly 40 is never among the lowest-height `count` points inside the band for the counts and scales used; the search box edge is unobservable."
+ }
+]

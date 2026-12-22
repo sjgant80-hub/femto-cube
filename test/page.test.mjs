@@ -53,17 +53,23 @@ test('headless: the page code reproduces the sealed numbers', () => {
   assert.equal(strict, D.result.metrics.swarm.strict);
   assert.equal(D.sheet.length, 80);
   assert.ok(M.router.topology().ok);
-  // the open cube: the recorded routes and vertex 7's recorded answers reproduce the sealed open count and its calls
-  let oc = 0, calls = 0;
+  // the open cube: the femto's own refusals go to vertex 7 (its recorded answers), the scaffold coordinator's recorded routes too: the sealed open count, its calls and its refusals
+  let oc = 0, calls = 0, refusals = 0;
   for (const b of D.sheet) {
-    const hand = { commit: b.ids.commit.map((id, i) => { const o = M.build.classify('commit', models.commit, b.task.changes[i]); const go = M.gate.judge('commit', b.task.changes[i], o, D.taus.commit).verdict !== 'ACCEPT' || D.routes.commit[id].route; return go ? D.v7ans.commit[id] : undefined; }) };
+    const hand = { commit: b.ids.commit.map((id, i) => { const o = M.build.classify('commit', models.commit, b.task.changes[i]); const go = M.gate.judge('commit', b.task.changes[i], o, D.taus.commit).verdict !== 'ACCEPT'; if (o === null) refusals++; return go ? D.v7ans.commit[id] : undefined; }) };
     const so = M.build.classify('scaffold', models.scaffold, b.task.brief);
     if (M.gate.judge('scaffold', b.task.brief, so, D.taus.scaffold).verdict !== 'ACCEPT' || D.routes.scaffold[b.ids.scaffold].route) hand.scaffold = D.v7ans.scaffold[b.ids.scaffold];
     const r = M.build.runBuild(b.task, models, D.taus, hand);
     oc += M.build.score(r.answers, b.truth).correct; calls += r.steps.filter((x) => x.by === 'vertex7').length;
   }
-  assert.equal(oc, D.open.arms.OPEN.correct);
-  assert.equal(calls, D.open.arms.OPEN.calls);
+  assert.equal(oc, D.r11.arms['FULL-open'].correct);
+  assert.equal(calls, D.r11.arms['FULL-open'].calls);
+  assert.equal(refusals, D.r11.arms['FULL-open'].refusals);
+  // the page's femto answers null exactly when its seam fires, and the receipt's statistic is the kernel's
+  const S8 = M.sedenion; let seen = 0;
+  for (const b of D.sheet) for (const c of b.task.changes) { const o = S8.inspect8(models.commit, c), p = M.femto.predict(models.commit, [], c); assert.equal(p === null, o.abstain); if (o.abstain) seen++; }
+  assert.equal(seen, refusals);
+  assert.equal(D.r11.verdicts.length, 5);
 });
 test('the house standard ship gate passes: crystal hero, receipts with sources, a stack, a glass, honest expanders, both credits, no price', async () => {
   const { check } = await import('../vendor/house/standard.mjs');

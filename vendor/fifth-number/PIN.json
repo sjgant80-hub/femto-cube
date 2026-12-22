@@ -1,0 +1,34 @@
+{
+ "what": "fifth-number's gated kernels, vendored BYTE FOR BYTE (the upstream blobs, line endings included) and pinned by SHA-256. The sedenion femto (src/sedenion.mjs) does not rewrite the algebra: cd.mjs is the Cayley-Dickson tower, zerodiv.mjs + seam.mjs + rat.mjs the annihilator and its exact projector, value.mjs the lit / shadow Value, quasi.mjs the golden cut-and-project, rng.mjs the seeded stream the tests use.",
+ "source": "https://github.com/sjgant80-hub/fifth-number (local C:/Users/sjgan/fifth-number)",
+ "commit": "9d8222392e0206fd044aded048468fcb65b1ef78",
+ "files": {
+  "cd": "09e55382e0a46bb8ac3179275017616c7266fc4cc53f70bacb5297d8dd80ff79",
+  "rat": "4be41a4b002ae4ba423da924a5e5d09f96397715387a45ac447740fd8b5cf396",
+  "rng": "7ec0df4f6162e4b8a51b38abd69e0d8b9165d6757d5351acf7db5c90effd7525",
+  "zerodiv": "e24da4f8752904edc1927ccf135218e2d25cd8dc28b827f14c591f4b8df81ca6",
+  "seam": "7d7578d12f5111eb4f244a9078ce4b5725a1fc79beee26aeaa9e77c8df1b317d",
+  "value": "e9f24730d2d8668aa810b4e3175c87ff2cf97c7c9594e7c67957fe583272daaf",
+  "quasi": "469315a7c68d9f8a87a000faafa296c2b7293fab138233d0124ee0a058f353f0"
+ },
+ "tests": {
+  "cd": "2d3ce2f3f80682ff2571fc3984b7cd8318f03c337c72ebd6586df2ecf75f797d",
+  "rat": "99e2d309c92f2e602f6ad975033058dde0723b5fed38b16eb7fee2ff52d70f3f",
+  "rng": "7e86bec0b5c6bc12ece22362bcb764318e242577645a641675df52a7bb608fae",
+  "zerodiv": "0cdbfbb4a7fe87d7f59d1266bb9b0b192fe03b7e9754cb8b6391e99cd3c42a84",
+  "seam": "4f3398f5b16d3447eac3591578ae31f94f4ba58d54a21cb7c29a8c530a8ca7d5",
+  "value": "35818a94e3f1dbac98aaf54425743ae14cb085793eb85f0bac64dfcebec7bf5b",
+  "quasi": "d079a42043d5e4f9e45ce512611cbf62393289b316fbf4b991931407e814875f"
+ },
+ "upstreamGate": {
+  "cd": "60/60",
+  "rat": "27/29 + 2 reviewed-equivalent (witness-v0.6)",
+  "rng": "no mutable operator sites (pinned stream test + fuzz)",
+  "zerodiv": "32/33 + 1 reviewed-equivalent",
+  "seam": "26/26",
+  "value": "63/63",
+  "quasi": "154/165 + 11 reviewed-equivalent"
+ },
+ "baseline": "vendor/fifth-number/src/witness.baseline.json (upstream, each entry with its written reason)",
+ "rerun": "node scripts/gate-r11.mjs --only fifth-cd,fifth-rat,fifth-zerodiv,fifth-seam,fifth-value,fifth-quasi (witness-v0.6, in a throwaway copy)"
+}

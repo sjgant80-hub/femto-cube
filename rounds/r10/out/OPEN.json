@@ -1,0 +1,2033 @@
+{
+ "at": "2026-12-17T11:38:49.890Z",
+ "seal": "2026-12-17T08:17:41.394Z",
+ "coordinator": {
+  "k": 0.25,
+  "W": 64,
+  "prior": {
+   "commit": {
+    "mean": 0.5293272220723081,
+    "sd": 0.22911400044257244,
+    "n": 16
+   },
+   "scaffold": {
+    "mean": 0.43625475562156407,
+    "sd": 0.25357446152923496,
+    "n": 16
+   }
+  },
+  "fixedTau": {
+   "commit": 0.6189122828697268,
+   "scaffold": 0.4633839849958098
+  },
+  "vertex7": "a",
+  "validation": {
+   "handedOver": 300,
+   "right": {
+    "a": 187,
+    "b": 119,
+    "both": 175
+   },
+   "sheetShare": 0.3556,
+   "commitRate": 0.4595,
+   "scaffoldRate": 0.3997
+  },
+  "sealed": {
+   "k": 0.25,
+   "W": 64,
+   "n0": 16,
+   "poolForPrior": 5000,
+   "budget": 0.4,
+   "grid": [
+    -1,
+    -0.75,
+    -0.5,
+    -0.25,
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+   ],
+   "devShares": [
+    {
+     "k": -1,
+     "share": 0.6461,
+     "commitRate": 0.7995,
+     "scaffoldRate": 0.8319
+    },
+    {
+     "k": -0.75,
+     "share": 0.5814,
+     "commitRate": 0.726,
+     "scaffoldRate": 0.7291
+    },
+    {
+     "k": -0.5,
+     "share": 0.5273,
+     "commitRate": 0.6645,
+     "scaffoldRate": 0.6428
+    },
+    {
+     "k": -0.25,
+     "share": 0.4667,
+     "commitRate": 0.591,
+     "scaffoldRate": 0.5603
+    },
+    {
+     "k": 0,
+     "share": 0.4084,
+     "commitRate": 0.5205,
+     "scaffoldRate": 0.4803
+    },
+    {
+     "k": 0.25,
+     "share": 0.349,
+     "commitRate": 0.4485,
+     "scaffoldRate": 0.3997
+    },
+    {
+     "k": 0.5,
+     "share": 0.2819,
+     "commitRate": 0.3635,
+     "scaffoldRate": 0.3192
+    },
+    {
+     "k": 0.75,
+     "share": 0.2116,
+     "commitRate": 0.268,
+     "scaffoldRate": 0.2538
+    },
+    {
+     "k": 1,
+     "share": 0.1422,
+     "commitRate": 0.174,
+     "scaffoldRate": 0.1891
+    }
+   ],
+   "devFemto": "hard-label FULL (pre-seal, validation only)",
+   "devPriors": {
+    "commit": {
+     "mean": 0.4776687072992808,
+     "sd": 0.2415762412064076,
+     "n": 16
+    },
+    "scaffold": {
+     "mean": 0.43625475562156407,
+     "sd": 0.25357446152923496,
+     "n": 16
+    }
+   },
+   "vertex7Rule": "on the VALIDATION items the shipped coordinator hands over (BES routes + gate rejections), commit and scaffold together: (a) the int8 roberta-large, (b) the local instruct model, (both) a's probabilities + 0.5 on b's label; the most right answers wins, a tie goes to (a)",
+   "fixedRule": "per lane, the constant entropy threshold that hands over the SAME number of validation items as the shipped BES coordinator does (the midpoint between the n-th and the n+1-th highest validation entropy)",
+   "priorRule": "per lane, the mean and spread of the shipped femto's entropy over the first 5000 UNLABELED pool texts, counted as n0 = 16 observations"
+  }
+ },
+ "frontier": {
+  "correct": 320,
+  "total": 400,
+  "strict": 20,
+  "builds": 80
+ },
+ "c1": {
+  "open": [
+   {
+    "id": "C1",
+    "pass": true,
+    "value": 0.8562500000000001,
+    "bar": 0.85,
+    "claim": "the swarm gets at least 85% as many of the 400 build decisions right as the frontier model"
+   },
+   {
+    "id": "C2",
+    "pass": false,
+    "value": 0.5,
+    "bar": 0.7,
+    "claim": "the swarm finishes at least 70% as many whole builds exactly right as the frontier model"
+   }
+  ],
+  "closed": [
+   {
+    "id": "C1",
+    "pass": false,
+    "value": 0.709375,
+    "bar": 0.85,
+    "claim": "the swarm gets at least 85% as many of the 400 build decisions right as the frontier model"
+   },
+   {
+    "id": "C2",
+    "pass": false,
+    "value": 0.05,
+    "bar": 0.7,
+    "claim": "the swarm finishes at least 70% as many whole builds exactly right as the frontier model"
+   }
+  ]
+ },
+ "verdicts": [
+  {
+   "id": "C19",
+   "pass": true,
+   "value": 0.6025,
+   "bar": 0.5,
+   "claim": "compute (GEP): the femtos alone settle at least 50% of all decisions, and vertex 7 is called on at most 50%"
+  },
+  {
+   "id": "C20",
+   "pass": false,
+   "value": 3,
+   "bar": 12,
+   "claim": "the regulated +1: the online BES hand-off threshold gets at least 12 more decisions right on the fresh test than a threshold fixed on validation"
+  },
+  {
+   "id": "C21",
+   "pass": false,
+   "value": -6,
+   "bar": 12,
+   "claim": "recursion: the files vertex as a sub-cube of its own observations gets at least 12 more decisions right than one flat files vertex at equal bytes"
+  },
+  {
+   "id": "C22",
+   "pass": false,
+   "value": -8,
+   "bar": 12,
+   "claim": "the diff view: adding the diff observation gets at least 12 more decisions right (the cube without it reads another view at equal bytes)"
+  }
+ ],
+ "arms": {
+  "OPEN": {
+   "correct": 274,
+   "perLane": {
+    "commit": 126,
+    "scaffold": 68,
+    "config": 80
+   },
+   "calls": 159,
+   "femto": 241,
+   "strict": 10,
+   "by": {
+    "femto": {
+     "n": 241,
+     "right": 184
+    },
+    "vertex7": {
+     "n": 159,
+     "right": 90
+    }
+   },
+   "bytes": 44399
+  },
+  "CLOSED": {
+   "correct": 227,
+   "perLane": {
+    "commit": 89,
+    "scaffold": 58,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 1,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 227
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44399
+  },
+  "FIXED": {
+   "correct": 271,
+   "perLane": {
+    "commit": 124,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 163,
+   "femto": 237,
+   "strict": 9,
+   "by": {
+    "femto": {
+     "n": 237,
+     "right": 183
+    },
+    "vertex7": {
+     "n": 163,
+     "right": 88
+    }
+   },
+   "bytes": 44399
+  },
+  "RANDOM": {
+   "correct": 255,
+   "perLane": {
+    "commit": 114,
+    "scaffold": 61,
+    "config": 80
+   },
+   "calls": 160,
+   "femto": 240,
+   "strict": 6,
+   "by": {
+    "femto": {
+     "n": 240,
+     "right": 153
+    },
+    "vertex7": {
+     "n": 160,
+     "right": 102
+    }
+   },
+   "bytes": 44399
+  },
+  "V7ALL": {
+   "correct": 290,
+   "perLane": {
+    "commit": 143,
+    "scaffold": 67,
+    "config": 80
+   },
+   "calls": 320,
+   "femto": 80,
+   "strict": 14,
+   "by": {
+    "femto": {
+     "n": 80,
+     "right": 80
+    },
+    "vertex7": {
+     "n": 320,
+     "right": 210
+    }
+   },
+   "bytes": 44399
+  },
+  "FLAT-closed": {
+   "correct": 233,
+   "perLane": {
+    "commit": 95,
+    "scaffold": 58,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 4,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 233
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "FLAT-open": {
+   "correct": 277,
+   "perLane": {
+    "commit": 129,
+    "scaffold": 68,
+    "config": 80
+   },
+   "calls": 169,
+   "femto": 231,
+   "strict": 12,
+   "by": {
+    "femto": {
+     "n": 231,
+     "right": 185
+    },
+    "vertex7": {
+     "n": 169,
+     "right": 92
+    }
+   },
+   "bytes": 44294
+  },
+  "NODIFF-closed": {
+   "correct": 235,
+   "perLane": {
+    "commit": 97,
+    "scaffold": 58,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 3,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 235
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44399
+  },
+  "NODIFF-open": {
+   "correct": 275,
+   "perLane": {
+    "commit": 127,
+    "scaffold": 68,
+    "config": 80
+   },
+   "calls": 160,
+   "femto": 240,
+   "strict": 10,
+   "by": {
+    "femto": {
+     "n": 240,
+     "right": 186
+    },
+    "vertex7": {
+     "n": 160,
+     "right": 89
+    }
+   },
+   "bytes": 44399
+  },
+  "NOFORGE-closed": {
+   "correct": 232,
+   "perLane": {
+    "commit": 94,
+    "scaffold": 58,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 4,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 232
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44399
+  },
+  "NOFORGE-open": {
+   "correct": 274,
+   "perLane": {
+    "commit": 126,
+    "scaffold": 68,
+    "config": 80
+   },
+   "calls": 158,
+   "femto": 242,
+   "strict": 12,
+   "by": {
+    "femto": {
+     "n": 242,
+     "right": 189
+    },
+    "vertex7": {
+     "n": 158,
+     "right": 85
+    }
+   },
+   "bytes": 44399
+  },
+  "R8-closed": {
+   "correct": 234,
+   "perLane": {
+    "commit": 96,
+    "scaffold": 58,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 2,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 234
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44294
+  },
+  "R8-open": {
+   "correct": 280,
+   "perLane": {
+    "commit": 132,
+    "scaffold": 68,
+    "config": 80
+   },
+   "calls": 170,
+   "femto": 230,
+   "strict": 13,
+   "by": {
+    "femto": {
+     "n": 230,
+     "right": 181
+    },
+    "vertex7": {
+     "n": 170,
+     "right": 99
+    }
+   },
+   "bytes": 44294
+  },
+  "S1-closed": {
+   "correct": 217,
+   "perLane": {
+    "commit": 79,
+    "scaffold": 58,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 2,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 217
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44182
+  },
+  "S1-open": {
+   "correct": 262,
+   "perLane": {
+    "commit": 114,
+    "scaffold": 68,
+    "config": 80
+   },
+   "calls": 139,
+   "femto": 261,
+   "strict": 8,
+   "by": {
+    "femto": {
+     "n": 261,
+     "right": 181
+    },
+    "vertex7": {
+     "n": 139,
+     "right": 81
+    }
+   },
+   "bytes": 44182
+  },
+  "R8SHIPPED-closed": {
+   "correct": 235,
+   "perLane": {
+    "commit": 97,
+    "scaffold": 58,
+    "config": 80
+   },
+   "calls": 0,
+   "femto": 400,
+   "strict": 2,
+   "by": {
+    "femto": {
+     "n": 400,
+     "right": 235
+    },
+    "vertex7": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "bytes": 44287
+  }
+ },
+ "pairs": [
+  {
+   "x": "OPEN",
+   "y": "CLOSED",
+   "what": "vertex 7 loaded (the open cube vs the femtos alone)",
+   "delta": 47,
+   "xOnly": 54,
+   "yOnly": 7,
+   "p": 0
+  },
+  {
+   "x": "OPEN",
+   "y": "FIXED",
+   "what": "the regulated +1: online BES threshold vs a threshold fixed on validation (C20)",
+   "delta": 3,
+   "xOnly": 6,
+   "yOnly": 3,
+   "p": 0.5078
+  },
+  {
+   "x": "OPEN",
+   "y": "RANDOM",
+   "what": "entropy hand-off vs the same number of hand-offs at random",
+   "delta": 19,
+   "xOnly": 32,
+   "yOnly": 13,
+   "p": 0.0066
+  },
+  {
+   "x": "V7ALL",
+   "y": "OPEN",
+   "what": "vertex 7 on everything vs the open cube (what the femtos cost)",
+   "delta": 16,
+   "xOnly": 25,
+   "yOnly": 9,
+   "p": 0.009
+  },
+  {
+   "x": "CLOSED",
+   "y": "FLAT-closed",
+   "what": "recursion: files sub-cube vs one flat files vertex, femtos alone (C21)",
+   "delta": -6,
+   "xOnly": 7,
+   "yOnly": 13,
+   "p": 0.2632
+  },
+  {
+   "x": "OPEN",
+   "y": "FLAT-open",
+   "what": "recursion, open cube",
+   "delta": -3,
+   "xOnly": 4,
+   "yOnly": 7,
+   "p": 0.5488
+  },
+  {
+   "x": "CLOSED",
+   "y": "NODIFF-closed",
+   "what": "the diff view, femtos alone (C22)",
+   "delta": -8,
+   "xOnly": 2,
+   "yOnly": 10,
+   "p": 0.0386
+  },
+  {
+   "x": "OPEN",
+   "y": "NODIFF-open",
+   "what": "the diff view, open cube",
+   "delta": -1,
+   "xOnly": 1,
+   "yOnly": 2,
+   "p": 1
+  },
+  {
+   "x": "CLOSED",
+   "y": "NOFORGE-closed",
+   "what": "the forge view (labels + issues), femtos alone",
+   "delta": -5,
+   "xOnly": 6,
+   "yOnly": 11,
+   "p": 0.3323
+  },
+  {
+   "x": "OPEN",
+   "y": "NOFORGE-open",
+   "what": "the forge view, open cube",
+   "delta": 0,
+   "xOnly": 6,
+   "yOnly": 6,
+   "p": 1
+  },
+  {
+   "x": "CLOSED",
+   "y": "R8-closed",
+   "what": "everything new in the femto at once vs round 8's cube on the same data",
+   "delta": -7,
+   "xOnly": 6,
+   "yOnly": 13,
+   "p": 0.1671
+  },
+  {
+   "x": "CLOSED",
+   "y": "S1-closed",
+   "what": "the open cube's femto vs one femto reading every observation in one bag",
+   "delta": 10,
+   "xOnly": 21,
+   "yOnly": 11,
+   "p": 0.1102
+  },
+  {
+   "x": "CLOSED",
+   "y": "R8SHIPPED-closed",
+   "what": "this round's femto vs round 8's shipped file",
+   "delta": -8,
+   "xOnly": 9,
+   "yOnly": 17,
+   "p": 0.1686
+  }
+ ],
+ "frozenR8": {
+  "closed": {
+   "correct": 238,
+   "frontier": 323,
+   "ratio": 0.7368,
+   "calls": 0
+  },
+  "open (commit lane only: round 8 has no vertex-7 answers for its scaffold briefs)": {
+   "correct": 278,
+   "frontier": 323,
+   "ratio": 0.8607,
+   "calls": 154
+  }
+ },
+ "routesOpen": {
+  "commit": {
+   "c201": {
+    "h": 0.8707493682973765,
+    "route": true
+   },
+   "c128": {
+    "h": 0.4218220945937898,
+    "route": false
+   },
+   "c120": {
+    "h": 0.3457856476587652,
+    "route": false
+   },
+   "c170": {
+    "h": 0.35638656172482736,
+    "route": false
+   },
+   "c111": {
+    "h": 0.35557680206398556,
+    "route": false
+   },
+   "c103": {
+    "h": 0.6254341096549667,
+    "route": true
+   },
+   "c137": {
+    "h": 0.6782906461547553,
+    "route": true
+   },
+   "c32": {
+    "h": 0.40957054384228836,
+    "route": false
+   },
+   "c36": {
+    "h": 0.7861704317935299,
+    "route": true
+   },
+   "c155": {
+    "h": 0.7455578504361355,
+    "route": true
+   },
+   "c30": {
+    "h": 0.8095398124301967,
+    "route": true
+   },
+   "c82": {
+    "h": 0.8519035949289563,
+    "route": true
+   },
+   "c80": {
+    "h": 0.3952599180868814,
+    "route": false
+   },
+   "c14": {
+    "h": 0.3791050063862554,
+    "route": false
+   },
+   "c127": {
+    "h": 0.6689261825006115,
+    "route": true
+   },
+   "c49": {
+    "h": 0.6274174011918859,
+    "route": true
+   },
+   "c187": {
+    "h": 0.7756134329693736,
+    "route": true
+   },
+   "c229": {
+    "h": 0.38423062046737777,
+    "route": false
+   },
+   "c39": {
+    "h": 0.7961829606961202,
+    "route": true
+   },
+   "c67": {
+    "h": 0.7782555595887165,
+    "route": true
+   },
+   "c76": {
+    "h": 0.1075460365167182,
+    "route": false
+   },
+   "c193": {
+    "h": 0.8880185392018962,
+    "route": true
+   },
+   "c125": {
+    "h": 0.8310034970458499,
+    "route": true
+   },
+   "c50": {
+    "h": 0.8272319003546568,
+    "route": true
+   },
+   "c233": {
+    "h": 0.8235869705286252,
+    "route": true
+   },
+   "c51": {
+    "h": 0.6422930279724122,
+    "route": false
+   },
+   "c52": {
+    "h": 0.757756004543438,
+    "route": true
+   },
+   "c181": {
+    "h": 0.6531463592985643,
+    "route": false
+   },
+   "c101": {
+    "h": 0.4673258039258587,
+    "route": false
+   },
+   "c139": {
+    "h": 0.7782769151331571,
+    "route": true
+   },
+   "c92": {
+    "h": 0.8118289817222651,
+    "route": true
+   },
+   "c95": {
+    "h": 0.3523456648457479,
+    "route": false
+   },
+   "c210": {
+    "h": 0.1788576089936614,
+    "route": false
+   },
+   "c142": {
+    "h": 0.4934704236244913,
+    "route": false
+   },
+   "c147": {
+    "h": 0.5266463453063083,
+    "route": false
+   },
+   "c37": {
+    "h": 0.41935883214262426,
+    "route": false
+   },
+   "c88": {
+    "h": 0.49517731324001796,
+    "route": false
+   },
+   "c223": {
+    "h": 0.49486817979519526,
+    "route": false
+   },
+   "c0": {
+    "h": 0.7621216476421573,
+    "route": true
+   },
+   "c70": {
+    "h": 0.6704856316476681,
+    "route": true
+   },
+   "c43": {
+    "h": 0.48463145562299426,
+    "route": false
+   },
+   "c68": {
+    "h": 0.6694484283771852,
+    "route": false
+   },
+   "c191": {
+    "h": 0.5401191557513347,
+    "route": false
+   },
+   "c157": {
+    "h": 0.7145116134854848,
+    "route": true
+   },
+   "c74": {
+    "h": 0.743212177760507,
+    "route": true
+   },
+   "c89": {
+    "h": 0.781574051999487,
+    "route": true
+   },
+   "c179": {
+    "h": 0.4001159747602343,
+    "route": false
+   },
+   "c189": {
+    "h": 0.684870780347108,
+    "route": true
+   },
+   "c1": {
+    "h": 0.3837503726890044,
+    "route": false
+   },
+   "c207": {
+    "h": 0.8037650534312752,
+    "route": true
+   },
+   "c35": {
+    "h": 0.48536575030156853,
+    "route": true
+   },
+   "c184": {
+    "h": 0.8496941426616164,
+    "route": true
+   },
+   "c18": {
+    "h": 0.1311726737085265,
+    "route": false
+   },
+   "c91": {
+    "h": 0.3195873266366553,
+    "route": false
+   },
+   "c13": {
+    "h": 0.7471279087405169,
+    "route": true
+   },
+   "c56": {
+    "h": 0.16080948073456922,
+    "route": false
+   },
+   "c225": {
+    "h": 0.2070548200605264,
+    "route": false
+   },
+   "c78": {
+    "h": 0.7954698180059377,
+    "route": true
+   },
+   "c126": {
+    "h": 0.6123516682457539,
+    "route": true
+   },
+   "c192": {
+    "h": 0.6748781194776137,
+    "route": true
+   },
+   "c198": {
+    "h": 0.7456966380789305,
+    "route": true
+   },
+   "c5": {
+    "h": 0.495720979343507,
+    "route": true
+   },
+   "c162": {
+    "h": 0.7556056369897259,
+    "route": true
+   },
+   "c145": {
+    "h": 0.39181502075099295,
+    "route": false
+   },
+   "c53": {
+    "h": 0.7176636504211817,
+    "route": true
+   },
+   "c208": {
+    "h": 0.15444554511569647,
+    "route": false
+   },
+   "c185": {
+    "h": 0.8494970834320735,
+    "route": true
+   },
+   "c197": {
+    "h": 0.15765484454194575,
+    "route": false
+   },
+   "c159": {
+    "h": 0.19236209374488716,
+    "route": false
+   },
+   "c178": {
+    "h": 0.8462687244114429,
+    "route": true
+   },
+   "c129": {
+    "h": 0.5817276906917004,
+    "route": true
+   },
+   "c4": {
+    "h": 0.8255400118831681,
+    "route": true
+   },
+   "c110": {
+    "h": 0.5586323468062754,
+    "route": true
+   },
+   "c161": {
+    "h": 0.8099263262263864,
+    "route": true
+   },
+   "c12": {
+    "h": 0.8260903325620087,
+    "route": true
+   },
+   "c10": {
+    "h": 0.3860724845188136,
+    "route": false
+   },
+   "c99": {
+    "h": 0.8274183740512151,
+    "route": true
+   },
+   "c152": {
+    "h": 0.7378025681438076,
+    "route": true
+   },
+   "c97": {
+    "h": 0.2903332304715754,
+    "route": false
+   },
+   "c219": {
+    "h": 0.6531982952805857,
+    "route": true
+   },
+   "c143": {
+    "h": 0.7727801456251953,
+    "route": true
+   },
+   "c163": {
+    "h": 0.7030433593835903,
+    "route": true
+   },
+   "c176": {
+    "h": 0.8163840933417998,
+    "route": true
+   },
+   "c165": {
+    "h": 0.5427861209876894,
+    "route": false
+   },
+   "c146": {
+    "h": 0.5098829839425844,
+    "route": false
+   },
+   "c96": {
+    "h": 0.8335103047691514,
+    "route": true
+   },
+   "c200": {
+    "h": 0.8053239007060103,
+    "route": true
+   },
+   "c34": {
+    "h": 0.280413628302961,
+    "route": false
+   },
+   "c25": {
+    "h": 0.44254826658771135,
+    "route": false
+   },
+   "c121": {
+    "h": 0.4486706698432243,
+    "route": false
+   },
+   "c231": {
+    "h": 0.7222975393923113,
+    "route": true
+   },
+   "c100": {
+    "h": 0.3383269940311847,
+    "route": false
+   },
+   "c46": {
+    "h": 0.8566584446786488,
+    "route": true
+   },
+   "c168": {
+    "h": 0.7487634398446166,
+    "route": true
+   },
+   "c75": {
+    "h": 0.3998803784942575,
+    "route": false
+   },
+   "c24": {
+    "h": 0.2972726548953626,
+    "route": false
+   },
+   "c15": {
+    "h": 0.730145924474832,
+    "route": true
+   },
+   "c108": {
+    "h": 0.6075661150372395,
+    "route": false
+   },
+   "c22": {
+    "h": 0.8196602562452682,
+    "route": true
+   },
+   "c117": {
+    "h": 0.63364527619337,
+    "route": false
+   },
+   "c71": {
+    "h": 0.6864961720027204,
+    "route": true
+   },
+   "c60": {
+    "h": 0.7821349442395782,
+    "route": true
+   },
+   "c196": {
+    "h": 0.3418102733902337,
+    "route": false
+   },
+   "c58": {
+    "h": 0.7558625050868133,
+    "route": false
+   },
+   "c84": {
+    "h": 0.7164264840763478,
+    "route": false
+   },
+   "c113": {
+    "h": 0.840393536665133,
+    "route": true
+   },
+   "c174": {
+    "h": 0.8669797456516634,
+    "route": true
+   },
+   "c61": {
+    "h": 0.7840876318980712,
+    "route": true
+   },
+   "c237": {
+    "h": 0.8391481412020818,
+    "route": true
+   },
+   "c8": {
+    "h": 0.40976819925614305,
+    "route": false
+   },
+   "c167": {
+    "h": 0.8297029729156615,
+    "route": true
+   },
+   "c222": {
+    "h": 0.785217500248248,
+    "route": true
+   },
+   "c220": {
+    "h": 0.6687615834103068,
+    "route": false
+   },
+   "c83": {
+    "h": 0.5168805045199778,
+    "route": false
+   },
+   "c106": {
+    "h": 0.6855002271980171,
+    "route": false
+   },
+   "c6": {
+    "h": 0.8234124559673134,
+    "route": true
+   },
+   "c118": {
+    "h": 0.6072553072134704,
+    "route": false
+   },
+   "c86": {
+    "h": 0.7865142266875661,
+    "route": true
+   },
+   "c171": {
+    "h": 0.621025317898959,
+    "route": false
+   },
+   "c2": {
+    "h": 0.6309230764048303,
+    "route": true
+   },
+   "c232": {
+    "h": 0.7915940422650303,
+    "route": true
+   },
+   "c40": {
+    "h": 0.542429651586948,
+    "route": false
+   },
+   "c27": {
+    "h": 0.34233918665249824,
+    "route": false
+   },
+   "c148": {
+    "h": 0.6048150205793617,
+    "route": false
+   },
+   "c105": {
+    "h": 0.5475032920328777,
+    "route": false
+   },
+   "c202": {
+    "h": 0.5208244577480264,
+    "route": false
+   },
+   "c77": {
+    "h": 0.2992827477707871,
+    "route": false
+   },
+   "c138": {
+    "h": 0.8394566284416628,
+    "route": true
+   },
+   "c11": {
+    "h": 0.8650233362693107,
+    "route": true
+   },
+   "c44": {
+    "h": 0.812585444716684,
+    "route": true
+   },
+   "c102": {
+    "h": 0.5081668519103427,
+    "route": false
+   },
+   "c149": {
+    "h": 0.8612517759356737,
+    "route": true
+   },
+   "c93": {
+    "h": 0.6033441035075716,
+    "route": true
+   },
+   "c79": {
+    "h": 0.4922724915949711,
+    "route": false
+   },
+   "c19": {
+    "h": 0.40903714177374967,
+    "route": false
+   },
+   "c238": {
+    "h": 0.14024631320339004,
+    "route": false
+   },
+   "c9": {
+    "h": 0.761601948987204,
+    "route": true
+   },
+   "c227": {
+    "h": 0.33127139192876803,
+    "route": false
+   },
+   "c23": {
+    "h": 0.3211711522785074,
+    "route": false
+   },
+   "c66": {
+    "h": 0.11124533909741384,
+    "route": false
+   },
+   "c206": {
+    "h": 0.19035144990456043,
+    "route": false
+   },
+   "c7": {
+    "h": 0.27108039962972014,
+    "route": false
+   },
+   "c109": {
+    "h": 0.6209417056094813,
+    "route": true
+   },
+   "c132": {
+    "h": 0.0943452440215094,
+    "route": false
+   },
+   "c194": {
+    "h": 0.8977620649962408,
+    "route": true
+   },
+   "c166": {
+    "h": 0.6961118926998303,
+    "route": true
+   },
+   "c177": {
+    "h": 0.8082927245598995,
+    "route": true
+   },
+   "c151": {
+    "h": 0.7937324441568009,
+    "route": true
+   },
+   "c90": {
+    "h": 0.7991454417525582,
+    "route": true
+   },
+   "c239": {
+    "h": 0.7641609526999099,
+    "route": true
+   },
+   "c217": {
+    "h": 0.6363751386527751,
+    "route": false
+   },
+   "c172": {
+    "h": 0.6580958630597775,
+    "route": false
+   },
+   "c150": {
+    "h": 0.6479206357093551,
+    "route": false
+   },
+   "c156": {
+    "h": 0.4794365407001783,
+    "route": false
+   },
+   "c20": {
+    "h": 0.7441666165613422,
+    "route": true
+   },
+   "c119": {
+    "h": 0.3070926284990503,
+    "route": false
+   },
+   "c183": {
+    "h": 0.7714609899499297,
+    "route": true
+   },
+   "c235": {
+    "h": 0.7040796033042959,
+    "route": true
+   },
+   "c188": {
+    "h": 0.8430315996418691,
+    "route": true
+   },
+   "c169": {
+    "h": 0.16051011924326955,
+    "route": false
+   },
+   "c203": {
+    "h": 0.7502856066026093,
+    "route": true
+   },
+   "c153": {
+    "h": 0.716851031200477,
+    "route": true
+   },
+   "c69": {
+    "h": 0.6611420461745358,
+    "route": true
+   },
+   "c228": {
+    "h": 0.4397093764824637,
+    "route": false
+   },
+   "c21": {
+    "h": 0.7678424679220586,
+    "route": true
+   },
+   "c211": {
+    "h": 0.6034992670855172,
+    "route": true
+   },
+   "c204": {
+    "h": 0.7580657640624642,
+    "route": true
+   },
+   "c221": {
+    "h": 0.40665121496384515,
+    "route": false
+   },
+   "c218": {
+    "h": 0.31296726685677406,
+    "route": false
+   },
+   "c175": {
+    "h": 0.3132940198207227,
+    "route": false
+   },
+   "c45": {
+    "h": 0.45160865994584254,
+    "route": false
+   },
+   "c205": {
+    "h": 0.8159242084308017,
+    "route": true
+   },
+   "c182": {
+    "h": 0.5491955386123618,
+    "route": false
+   },
+   "c123": {
+    "h": 0.7672264372036053,
+    "route": true
+   },
+   "c33": {
+    "h": 0.4057610245240842,
+    "route": false
+   },
+   "c131": {
+    "h": 0.6036778457222995,
+    "route": false
+   },
+   "c104": {
+    "h": 0.8456824370827407,
+    "route": true
+   },
+   "c209": {
+    "h": 0.7857517175741574,
+    "route": true
+   },
+   "c73": {
+    "h": 0.8358513097593756,
+    "route": true
+   },
+   "c234": {
+    "h": 0.6305759020117719,
+    "route": false
+   },
+   "c180": {
+    "h": 0.7724581061348275,
+    "route": true
+   },
+   "c87": {
+    "h": 0.7661840925477511,
+    "route": true
+   },
+   "c72": {
+    "h": 0.6086115245483771,
+    "route": false
+   },
+   "c59": {
+    "h": 0.7541980268778056,
+    "route": true
+   },
+   "c236": {
+    "h": 0.7762459342236794,
+    "route": true
+   },
+   "c135": {
+    "h": 0.8444214834729921,
+    "route": true
+   },
+   "c212": {
+    "h": 0.5701760452850563,
+    "route": false
+   },
+   "c160": {
+    "h": 0.8168844475709471,
+    "route": true
+   },
+   "c63": {
+    "h": 0.5902138835049137,
+    "route": false
+   },
+   "c48": {
+    "h": 0.4360872907054002,
+    "route": false
+   },
+   "c144": {
+    "h": 0.7337141601078189,
+    "route": true
+   },
+   "c107": {
+    "h": 0.23381093454104987,
+    "route": false
+   },
+   "c186": {
+    "h": 0.7885033789771533,
+    "route": true
+   },
+   "c42": {
+    "h": 0.8529911419994429,
+    "route": true
+   },
+   "c65": {
+    "h": 0.6457340745572316,
+    "route": false
+   },
+   "c28": {
+    "h": 0.8244560174083725,
+    "route": true
+   },
+   "c81": {
+    "h": 0.8381423281801846,
+    "route": true
+   },
+   "c134": {
+    "h": 0.5863757852649135,
+    "route": false
+   },
+   "c133": {
+    "h": 0.7998320302416623,
+    "route": true
+   },
+   "c158": {
+    "h": 0.7124982534583406,
+    "route": false
+   },
+   "c17": {
+    "h": 0.8574592708686011,
+    "route": true
+   },
+   "c226": {
+    "h": 0.4856867117664686,
+    "route": false
+   },
+   "c29": {
+    "h": 0.8403574214384162,
+    "route": true
+   },
+   "c31": {
+    "h": 0.7840722568032791,
+    "route": true
+   },
+   "c213": {
+    "h": 0.8351393314243717,
+    "route": true
+   },
+   "c85": {
+    "h": 0.42282115340736487,
+    "route": false
+   },
+   "c41": {
+    "h": 0.4129818661099928,
+    "route": false
+   },
+   "c230": {
+    "h": 0.7979708832320481,
+    "route": true
+   },
+   "c124": {
+    "h": 0.7268235271182221,
+    "route": true
+   },
+   "c164": {
+    "h": 0.34347106250767956,
+    "route": false
+   },
+   "c141": {
+    "h": 0.6906121032441059,
+    "route": false
+   },
+   "c94": {
+    "h": 0.16156731673937794,
+    "route": false
+   },
+   "c47": {
+    "h": 0.6090603387056402,
+    "route": true
+   },
+   "c154": {
+    "h": 0.22833264803514547,
+    "route": false
+   },
+   "c112": {
+    "h": 0.35696590383449783,
+    "route": false
+   },
+   "c16": {
+    "h": 0.3123624345210867,
+    "route": false
+   },
+   "c173": {
+    "h": 0.8769263880211856,
+    "route": true
+   },
+   "c190": {
+    "h": 0.7465290975892551,
+    "route": true
+   },
+   "c199": {
+    "h": 0.5348152509345441,
+    "route": false
+   },
+   "c55": {
+    "h": 0.24298042469077227,
+    "route": false
+   },
+   "c98": {
+    "h": 0.7667383449539046,
+    "route": true
+   },
+   "c136": {
+    "h": 0.636237829834941,
+    "route": true
+   },
+   "c57": {
+    "h": 0.4630671408399948,
+    "route": false
+   },
+   "c140": {
+    "h": 0.8143855042363967,
+    "route": true
+   },
+   "c195": {
+    "h": 0.7862257485183569,
+    "route": true
+   },
+   "c116": {
+    "h": 0.7179522086085123,
+    "route": true
+   },
+   "c130": {
+    "h": 0.7344491992410479,
+    "route": true
+   },
+   "c215": {
+    "h": 0.7252236187032676,
+    "route": true
+   },
+   "c214": {
+    "h": 0.6848200636150933,
+    "route": true
+   },
+   "c54": {
+    "h": 0.8143443017409662,
+    "route": true
+   },
+   "c62": {
+    "h": 0.6525867522202999,
+    "route": true
+   },
+   "c122": {
+    "h": 0.5732249978165891,
+    "route": true
+   },
+   "c26": {
+    "h": 0.4785273560860299,
+    "route": false
+   },
+   "c64": {
+    "h": 0.48655920334041924,
+    "route": false
+   },
+   "c224": {
+    "h": 0.2409337664854115,
+    "route": false
+   },
+   "c3": {
+    "h": 0.34380822052539134,
+    "route": false
+   },
+   "c38": {
+    "h": 0.7730360911526699,
+    "route": true
+   },
+   "c216": {
+    "h": 0.35392980219594045,
+    "route": false
+   },
+   "c115": {
+    "h": 0.19313163540787487,
+    "route": false
+   },
+   "c114": {
+    "h": 0.2182934965933156,
+    "route": false
+   }
+  },
+  "scaffold": {
+   "s0": {
+    "h": 0.10075116092564956,
+    "route": false
+   },
+   "s1": {
+    "h": 0.4870344471246337,
+    "route": true
+   },
+   "s2": {
+    "h": 0.2642182797833533,
+    "route": false
+   },
+   "s3": {
+    "h": 0.4842664374310666,
+    "route": true
+   },
+   "s4": {
+    "h": 0.4894430525833468,
+    "route": true
+   },
+   "s5": {
+    "h": 0.2199948124079269,
+    "route": false
+   },
+   "s6": {
+    "h": 0.1165131380645527,
+    "route": false
+   },
+   "s7": {
+    "h": 0.05848814842204115,
+    "route": false
+   },
+   "s8": {
+    "h": 0.03483860199160445,
+    "route": false
+   },
+   "s9": {
+    "h": 0.7283031122666883,
+    "route": true
+   },
+   "s10": {
+    "h": 0.34272934342967754,
+    "route": false
+   },
+   "s11": {
+    "h": 0.3373165141246755,
+    "route": false
+   },
+   "s12": {
+    "h": 0.17989294810030293,
+    "route": false
+   },
+   "s13": {
+    "h": 0.35739545691320773,
+    "route": false
+   },
+   "s14": {
+    "h": 0.8241258989401,
+    "route": true
+   },
+   "s15": {
+    "h": 0.5788137021441355,
+    "route": true
+   },
+   "s16": {
+    "h": 0.03744615054090467,
+    "route": false
+   },
+   "s17": {
+    "h": 0.4449562240663146,
+    "route": true
+   },
+   "s18": {
+    "h": 0.32155232730066824,
+    "route": false
+   },
+   "s19": {
+    "h": 0.5106904268690085,
+    "route": true
+   },
+   "s20": {
+    "h": 0.40438343040543606,
+    "route": false
+   },
+   "s21": {
+    "h": 0.36812461233633065,
+    "route": false
+   },
+   "s22": {
+    "h": 0.22378584638038318,
+    "route": false
+   },
+   "s23": {
+    "h": 0.08337954831047238,
+    "route": false
+   },
+   "s24": {
+    "h": 0.5663948330330053,
+    "route": true
+   },
+   "s25": {
+    "h": 0.4414249045612698,
+    "route": true
+   },
+   "s26": {
+    "h": 0.057519178388047494,
+    "route": false
+   },
+   "s27": {
+    "h": 0.10419781029919234,
+    "route": false
+   },
+   "s28": {
+    "h": 0.04441845923680456,
+    "route": false
+   },
+   "s29": {
+    "h": 0.6086167653304543,
+    "route": true
+   },
+   "s30": {
+    "h": 0.6234794353816205,
+    "route": true
+   },
+   "s31": {
+    "h": 0.8308014874104375,
+    "route": true
+   },
+   "s32": {
+    "h": 0.265421860327888,
+    "route": false
+   },
+   "s33": {
+    "h": 0.4219355570449973,
+    "route": false
+   },
+   "s34": {
+    "h": 0.1300205267958562,
+    "route": false
+   },
+   "s35": {
+    "h": 0.21022727637552374,
+    "route": false
+   },
+   "s36": {
+    "h": 0.6245309364394837,
+    "route": true
+   },
+   "s37": {
+    "h": 0.0959127801073283,
+    "route": false
+   },
+   "s38": {
+    "h": 0.2685890698329602,
+    "route": false
+   },
+   "s39": {
+    "h": 0.42426128165641713,
+    "route": false
+   },
+   "s40": {
+    "h": 0.16193209227506364,
+    "route": false
+   },
+   "s41": {
+    "h": 0.8195226698720539,
+    "route": true
+   },
+   "s42": {
+    "h": 0.2630398450889892,
+    "route": false
+   },
+   "s43": {
+    "h": 0.3415176999300003,
+    "route": false
+   },
+   "s44": {
+    "h": 0.6476571538129988,
+    "route": true
+   },
+   "s45": {
+    "h": 0.6118421073833374,
+    "route": true
+   },
+   "s46": {
+    "h": 0.054525340423629505,
+    "route": false
+   },
+   "s47": {
+    "h": 0.2203370297345668,
+    "route": false
+   },
+   "s48": {
+    "h": 0.6897905985984455,
+    "route": true
+   },
+   "s49": {
+    "h": 0.12977579344622764,
+    "route": false
+   },
+   "s50": {
+    "h": 0.7460304354568555,
+    "route": true
+   },
+   "s51": {
+    "h": 0.32355669123342085,
+    "route": false
+   },
+   "s52": {
+    "h": 0.5706162224664917,
+    "route": true
+   },
+   "s53": {
+    "h": 0.3424862258826629,
+    "route": false
+   },
+   "s54": {
+    "h": 0.6140021181205223,
+    "route": true
+   },
+   "s55": {
+    "h": 0.11187667622934491,
+    "route": false
+   },
+   "s56": {
+    "h": 0.05619594984036459,
+    "route": false
+   },
+   "s57": {
+    "h": 0.20317501346090558,
+    "route": false
+   },
+   "s58": {
+    "h": 0.05594085497588043,
+    "route": false
+   },
+   "s59": {
+    "h": 0.37162780516470073,
+    "route": false
+   },
+   "s60": {
+    "h": 0.3899095855241012,
+    "route": false
+   },
+   "s61": {
+    "h": 0.34014095019659374,
+    "route": false
+   },
+   "s62": {
+    "h": 0.7669188600295341,
+    "route": true
+   },
+   "s63": {
+    "h": 0.6966201281660269,
+    "route": true
+   },
+   "s64": {
+    "h": 0.41019187719596806,
+    "route": false
+   },
+   "s65": {
+    "h": 0.8192260311636189,
+    "route": true
+   },
+   "s66": {
+    "h": 0.33328957478263915,
+    "route": false
+   },
+   "s67": {
+    "h": 0.3145877636182953,
+    "route": false
+   },
+   "s68": {
+    "h": 0.13912055378936458,
+    "route": false
+   },
+   "s69": {
+    "h": 0.5451062709556764,
+    "route": true
+   },
+   "s70": {
+    "h": 0.11007391871287427,
+    "route": false
+   },
+   "s71": {
+    "h": 0.6955591310415721,
+    "route": true
+   },
+   "s72": {
+    "h": 0.2653580529498797,
+    "route": false
+   },
+   "s73": {
+    "h": 0.3961873881701861,
+    "route": false
+   },
+   "s74": {
+    "h": 0.4872956832417053,
+    "route": true
+   },
+   "s75": {
+    "h": 0.19226633849247474,
+    "route": false
+   },
+   "s76": {
+    "h": 0.4554997030927054,
+    "route": true
+   },
+   "s77": {
+    "h": 0.26186643317974423,
+    "route": false
+   },
+   "s78": {
+    "h": 0.3687176910929389,
+    "route": false
+   },
+   "s79": {
+    "h": 0.505107508484326,
+    "route": true
+   },
+   "s80": {
+    "h": 0.11688772390058154,
+    "route": false
+   },
+   "s81": {
+    "h": 0.09116036125759708,
+    "route": false
+   },
+   "s82": {
+    "h": 0.15282963015000678,
+    "route": false
+   },
+   "s83": {
+    "h": 0.5668666124266485,
+    "route": true
+   },
+   "s84": {
+    "h": 0.5574040806754199,
+    "route": true
+   },
+   "s85": {
+    "h": 0.14091784572328309,
+    "route": false
+   },
+   "s86": {
+    "h": 0.4985883797878499,
+    "route": true
+   },
+   "s87": {
+    "h": 0.034737050742037645,
+    "route": false
+   },
+   "s88": {
+    "h": 0.6557607938965612,
+    "route": true
+   },
+   "s89": {
+    "h": 0.44899302232583077,
+    "route": true
+   },
+   "s90": {
+    "h": 0.13660773703353407,
+    "route": false
+   },
+   "s91": {
+    "h": 0.3587739596220203,
+    "route": false
+   },
+   "s92": {
+    "h": 0.04546114204517546,
+    "route": false
+   },
+   "s93": {
+    "h": 0.17017360776756824,
+    "route": false
+   },
+   "s94": {
+    "h": 0.08467982541249466,
+    "route": false
+   },
+   "s95": {
+    "h": 0.7660015079947262,
+    "route": true
+   }
+  }
+ }
+}

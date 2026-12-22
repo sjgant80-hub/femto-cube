@@ -1054,7 +1054,7 @@ test('open cube matches an independent reference on random models: MEAN and GEP,
   for (const [mode, topo, shape] of [[CUBE_MEAN, 0, [0, 3, 0]], [CUBE_GEP, 0, [0, 3, 0, 2]], [CUBE_GEP, 1, [0, 8, 0, 0, 0, 0, 0, 0]], [CUBE_GEP, 1, [0, 3, 0, 0, 0, 0, 0, 0]], [CUBE_GEP, 1, [0, 0, 8]], [CUBE_MEAN, 1, [8, 0, 0, 0, 0, 0, 0, 0]], [CUBE_GEP, 0, [1]]]) for (let rep = 0; rep < 3; rep++) {
     trial++;
     const K = 2 + Math.floor(rnd() * 5), H = 2 + Math.floor(rnd() * 5), rv = (n) => Int8Array.from({ length: n }, () => Math.floor(rnd() * 256) - 128);
-    const leaf = () => { const D = 8 + Math.floor(rnd() * 40); return { view: Math.floor(rnd() * 21), D, s1: Math.fround(0.005 + rnd() * 0.04), b1: rv(H), w1: rv(D * H) }; };
+    const leaf = () => { const D = 8 + Math.floor(rnd() * 40); return { view: Math.floor(rnd() * 30), D, s1: Math.fround(0.005 + rnd() * 0.04), b1: rv(H), w1: rv(D * H) }; };
     const nodes = shape.map((S) => (S === 0 ? leaf() : sc(...Array.from({ length: S }, leaf))));
     const m = op({ mode, K, H, topo, beta: Math.floor(rnd() * 30) / 8, gamma: Math.floor(rnd() * 30) / 8, coast: Math.floor(rnd() * 30) / 100, nodes, head: flat(K, H, Math.fround(0.01 + rnd() * 0.05), Array.from({ length: K }, () => Math.floor(rnd() * 20) - 10), Array.from({ length: K * H }, () => Math.floor(rnd() * 255) - 127)) });
     const u = unpack(pack(m));
@@ -1119,7 +1119,7 @@ test('pack refuses each bad open cube on its own', () => {
     m({ beta: -0.125 }), m({ beta: 0.1 }), m({ beta: 32 }), m({ gamma: 0.3 }), m({ gamma: -1 }), m({ coast: -0.01 }), m({ coast: 1.01 }), m({ coast: 0.155 }), m({ coast: NaN }), m({ coast: '0.1' }),
     m({ nodes: [] }), m({ nodes: null }), m({ nodes: [L(), null] }), m({ nodes: Array.from({ length: 256 }, L) }),
     m({ nodes: [L(), sc()] }), m({ nodes: [L(), sc(...Array.from({ length: 256 }, L))] }), m({ nodes: [L(), sc(L(), sc(L()))] }), m({ nodes: [L(), { nodes: null }] }), m({ nodes: [L(), sc(L(), null)] }),
-    m({ nodes: [L(), nd(21, 4, 2, [0, 0])] }), m({ nodes: [L(), nd(-1, 4, 2, [0, 0])] }), m({ nodes: [L(), nd(1.5, 4, 2, [0, 0])] }), m({ nodes: [L(), sc(nd(21, 4, 2, [0, 0]))] }),
+    m({ nodes: [L(), nd(30, 4, 2, [0, 0])] }), m({ nodes: [L(), nd(-1, 4, 2, [0, 0])] }), m({ nodes: [L(), nd(1.5, 4, 2, [0, 0])] }), m({ nodes: [L(), sc(nd(30, 4, 2, [0, 0]))] }),
     m({ nodes: [L(), nd(0, 0, 2, [0, 0])] }), m({ nodes: [L(), nd(0, 65536, 2, [0, 0], 1, { w1: new Int8Array(0) })] }), m({ nodes: [L(), nd(0, 2.5, 2, [0, 0])] }),
     m({ nodes: [L(), nd(0, 4, 2, [0, 0], 0)] }), m({ nodes: [L(), nd(0, 4, 2, [0, 0], NaN)] }), m({ nodes: [L(), nd(0, 4, 2, [0, 0, 0])] }), m({ nodes: [L(), nd(0, 4, 2, [0, 0], 1, { w1: new Int8Array(7) })] }),
     m({ nodes: [L(), nd(0, 4, 2, [0, 0], 1, { b1: null })] }), m({ nodes: [L(), nd(0, 4, 2, [0, 0], 1, { w1: null })] }), m({ nodes: [L(), sc(nd(0, 4, 2, [0, 0], 1, { w1: new Int8Array(9) }))] }),
@@ -1150,7 +1150,7 @@ test('unpack refuses each bad open-cube byte string on its own', () => {
   assert.equal(unpack(at(11, 0)), null); assert.equal(unpack(at(11, 1)), null); assert.equal(unpack(at(11, 3)), null); // M
   assert.equal(unpack(at(12, 2)), null); // the first vertex claims to be a sub-cube of two: the bytes no longer add up
   const one = unpack(at(12, 1)); assert.equal(one.nodes[0].nodes.length, 1); assert.ok(near(predict(one, [], 'x').probs, predict(m, [], 'x').probs)); // a sub-cube of one leaf is that leaf
-  assert.equal(unpack(at(13, 21)), null); assert.ok(unpack(at(13, 20))); // a view
+  assert.equal(unpack(at(13, 30)), null); assert.ok(unpack(at(13, 29))); // a view
   assert.equal(unpack(at(12 + 1 + leafLen, 1)), null); assert.equal(unpack(at(12 + 1 + leafLen, 3)), null); assert.equal(unpack(at(12 + 1 + leafLen, 0)), null); // the sub-cube's leaf count
   const D = (n) => { const c = b.slice(); new DataView(c.buffer).setUint16(14, n, true); return c; };
   assert.equal(unpack(D(3)), null); assert.equal(unpack(D(5)), null); assert.equal(unpack(D(0)), null);
@@ -1172,4 +1172,28 @@ test('predict a broken open cube: null, never a throw; it is one door', () => {
   assert.deepEqual([...pack(ok).slice(0, 4)], [...MAGIC7]);
   assert.equal(unpack(pack(ok)).open, 1); assert.equal(unpack(pack(cubeHand())).open, undefined); assert.equal(unpack(pack(hand())).open, undefined);
   assert.deepEqual([...pack({ ...cubeHand(), open: 1 }).slice(0, 4)], [...MAGIC7]); // the open flag makes an FMT7 file
+});
+
+// ---------------- ROUND 11: FMT8 (src/sedenion.mjs) through the femto door ----------------
+test('FMT8 passes through the door: pack and unpack dispatch on the model and on the fourth magic byte, predict answers null when the femto refuses', async () => {
+  const S8 = await import('../src/sedenion.mjs');
+  const X = new Int8Array(16); X[0] = 5; // a state outside the annihilator: answered
+  const Z = new Int8Array(16); Z[4] = -3; Z[15] = 3; // inside it: refused
+  const mk = (b1, o = {}) => ({ sed: 1, mode: 0, K: 4, H: 16, topo: 0, beta: 0, gamma: 0, coast: 0, S: 4, seam: 1, packed: 0, tol: 0, a: Int8Array.from(S8.DEFAULT_A), nodes: [{ view: 0, D: 1, s1: 0.25, b1, w1: new Int8Array(16) }], head: { K: 4, D: 16, scale: 0.25, bias: Int8Array.from([1, 2, 3, 4]), w: Int8Array.from({ length: 64 }, (_, i) => (i % 5) - 2) }, ...o });
+  const m = mk(X), bytes = pack(m);
+  assert.deepEqual([...bytes], [...S8.pack8(m)]);
+  assert.equal(bytes[3], 0x38);
+  assert.deepEqual([...pack(unpack(bytes))], [...bytes]);
+  assert.deepEqual(unpack(bytes), S8.unpack8(bytes));
+  const a = predict(m, [], 'fix: x'), b = S8.predict8(m, 'fix: x');
+  assert.ok(a !== null); assert.deepEqual(a, b);
+  assert.equal(predict(mk(Z), [], 'fix: x'), null); // refused: no class
+  assert.equal(predict(mk(Z, { seam: 0 }), [], 'fix: x') !== null, true); // the seam off: answered
+  assert.equal(predict(m, null, 'fix: x'), null); assert.equal(predict(m, 'x', 'fix: x'), null);
+  assert.equal(predict(m, [], 7), null);
+  assert.equal(pack({ ...m, K: 1 }), null);
+  assert.equal(unpack(Uint8Array.from([0x46, 0x4d, 0x54, 0x38])), null);
+  // the other formats are untouched by the new door
+  const flat = quantize(Float64Array.from({ length: 6 }, (_, i) => i - 3), Float64Array.from([0.1, -0.1]), 2, 3);
+  assert.deepEqual(unpack(pack(flat)).w, flat.w);
 });
