@@ -240,7 +240,7 @@
       else if (p.go) who = `<span class="tag def">for vertex 7</span> (not loaded) · femto says <b>${esc(p.out ? p.out.label : '—')}</b>`;
       else who = `<span class="tag pass">femto</span> says <b>${esc(s.out ? s.out.label : '—')}</b>${p.lane === 'commit' ? ' · doubt ' + doubtBar(p.doubt) : ''}`;
       html += `<div class="step"><div><b>${esc(s.step)}</b><br><span class="mut">${s.lane}</span></div><div><div class="in">${esc(String(s.input).replace(/\s+/g, ' ').slice(0, 160))}</div>
-        <div>${who} → gate ${verdictTag(s.verdict)} ${s.findings.map((f) => `<span class="pill">${esc(f)}</span>`).join('')}${mark}${fa ? ` <span class="mut">frontier: ${esc(fa)}</span>` : ''}</div></div></div>`;
+        <div>${who} → ${p.refused && s.by !== 'vertex7' ? '<span class="mut">held: the femto emitted no class, so there is nothing for the gate to check</span>' : 'gate ' + verdictTag(s.verdict) + ' ' + s.findings.map((f) => `<span class="pill">${esc(f)}</span>`).join('')}${mark}${fa ? ` <span class="mut">frontier: ${esc(fa)}</span>` : ''}</div></div></div>`;
     });
     html += '</div><div class="box"><h3>What it built</h3>';
     if (r.artifacts) {
