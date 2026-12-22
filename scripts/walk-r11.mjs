@@ -1,10 +1,10 @@
 // walk-r11.mjs — a first-time visitor, scripted: open the page in a real headless CHROME (a throwaway profile, closed when done; never Edge), press every control, read what came back, and report console errors.
 // usage: node scripts/walk-r11.mjs [url] [--v7] [--shots dir]       url defaults to a local static server over this repository (index.html or index-dry.html with --dry)
-//   --v7   also loads vertex 7 (358 MB) and has it answer a refused commit: run this against the LIVE page, once
+//   --v7   also loads vertex 7 (358 MB) and has it answer a refused commit: run this against the LIVE page, once, or locally with --v7dir <the femto-cube-vertex7 folder>
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync, existsSync, statSync, createReadStream } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, extname } from 'node:path';
+import { join, extname, resolve } from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 
@@ -12,9 +12,16 @@ const args = process.argv.slice(2), flag = (f) => args.includes(f), opt = (f) =>
 const ROOT = fileURLToPath(new URL('..', import.meta.url)), CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 let url = args.find((a) => /^https?:/.test(a)), server = null;
 if (!url) {
-  const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.mjs': 'text/javascript', '.css': 'text/css' };
-  server = http.createServer((q, r) => { const p = join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/' + (flag('--dry') ? 'index-dry.html' : 'index.html'))); if (!p.startsWith(ROOT) || !existsSync(p)) { r.statusCode = 404; r.end('no'); return; } r.setHeader('content-type', MIME[extname(p)] || 'application/octet-stream'); r.end(readFileSync(p)); });
-  await new Promise((res) => server.listen(0, '127.0.0.1', res)); url = `http://127.0.0.1:${server.address().port}/`;
+  // --v7dir <folder of the femto-cube-vertex7 repository>: serve it beside the page at /femto-cube-vertex7/, exactly where the page looks for it (../femto-cube-vertex7/), so vertex 7 can be loaded and checked from disk
+  const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.mjs': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm' }, V7DIR = opt('--v7dir') ? resolve(opt('--v7dir')) : null;
+  server = http.createServer((q, r) => {
+    let u = decodeURIComponent(q.url.split('?')[0]), base = ROOT;
+    if (V7DIR && u.startsWith('/femto-cube-vertex7/')) { base = V7DIR; u = u.slice('/femto-cube-vertex7'.length); } else if (V7DIR && u.startsWith('/femto-cube/')) u = u.slice('/femto-cube'.length);
+    const p = join(base, u.replace(/\/$/, '/' + (flag('--dry') ? 'index-dry.html' : 'index.html')));
+    if (!p.startsWith(base) || !existsSync(p)) { r.statusCode = 404; r.end('no'); return; }
+    r.setHeader('content-type', MIME[extname(p)] || 'application/octet-stream'); r.setHeader('content-length', statSync(p).size); createReadStream(p).pipe(r);
+  });
+  await new Promise((res) => server.listen(0, '127.0.0.1', res)); url = `http://127.0.0.1:${server.address().port}/${V7DIR ? 'femto-cube/' : ''}`;
 }
 const port = 9300 + Math.floor(Math.random() * 500), dir = mkdtempSync(join(tmpdir(), 'walk-r11-'));
 const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--disable-gpu', '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
@@ -105,7 +112,7 @@ try {
     check('vertex 7 loads in the browser and says so', !!ready, await ev(`document.getElementById('v7stat').innerText`));
     if (ready) {
       await ev(`document.getElementById('runc').click()`);
-      const ans = await until(`document.querySelectorAll('#out .tag.def').length && [...document.querySelectorAll('#out .tag.def')].some(x => x.innerText.includes('vertex 7')) && document.getElementById('runstat').innerText.startsWith('classified your text')`, 900000);
+      const ans = await until(`[...document.querySelectorAll('#out .step')].some(x => /vertex 7\\s+says/i.test(x.innerText)) && document.getElementById('runstat').innerText.startsWith('classified your text')`, 900000);
       check('vertex 7 answers the commits the femto refused', !!ans, await ev(`document.getElementById('runstat').innerText`));
     }
   }

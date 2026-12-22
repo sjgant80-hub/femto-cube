@@ -1,6 +1,6 @@
 {
  "url": "https://sjgant80-hub.github.io/femto-cube/",
- "at": "2026-12-22T04:13:45.624Z",
+ "at": "2026-12-22T05:12:16.997Z",
  "results": [
   {
    "name": "the page opens",
@@ -160,9 +160,19 @@
    }
   },
   {
+   "name": "pressing “Load vertex 7” says at once that it is loading",
+   "ok": true,
+   "detail": "loading vertex 7 into this tab: starting (358 MB in four parts, once; the browser keeps it for next time)…"
+  },
+  {
    "name": "vertex 7 loads in the browser and says so",
-   "ok": false,
-   "detail": "Vertex 7 is not loaded. The femto runs now; the commits it refuses wait for vertex 7."
+   "ok": true,
+   "detail": "Vertex 7 is loaded and runs on this machine. The commits the femto refuses now go to it."
+  },
+  {
+   "name": "vertex 7 answers the commits the femto refused",
+   "ok": true,
+   "detail": "classified your text: 2 decisions settled by the femto, 3 commits refused, 3 for vertex 7"
   },
   {
    "name": "the console has no errors",
