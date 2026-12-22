@@ -1,0 +1,954 @@
+{
+ "femtos": {
+  "R10 shipped (round 10)": {
+   "prior": "dist",
+   "offsets": [
+    -0.434,
+    -0.586,
+    0.174,
+    0.263,
+    0.735,
+    -0.42,
+    0.36,
+    1.048
+   ],
+   "tunedOnValidation": [
+    -0.6,
+    -0.5,
+    0.4,
+    0.3,
+    0.1,
+    -1.1,
+    0.1,
+    1.2
+   ],
+   "val": {
+    "raw": 0.4888,
+    "trainprior": 0.555,
+    "tuned": 0.5763,
+    "perClassRaw": [
+     0.71,
+     0.65,
+     0.76,
+     0.13,
+     0.66,
+     0.42,
+     0.58,
+     0
+    ],
+    "perClassTrainprior": [
+     0.59,
+     0.36,
+     0.79,
+     0.57,
+     0.8,
+     0.26,
+     0.79,
+     0.28
+    ]
+   },
+   "r12test": {
+    "raw": 0.4958,
+    "trainprior": 0.575,
+    "tuned": 0.5792,
+    "perClassRaw": [
+     0.7,
+     0.7,
+     0.8,
+     0.1,
+     0.77,
+     0.3,
+     0.6,
+     0
+    ],
+    "perClassTrainprior": [
+     0.67,
+     0.33,
+     0.9,
+     0.63,
+     0.83,
+     0.23,
+     0.67,
+     0.33
+    ]
+   },
+   "r11test": {
+    "raw": 0.4667,
+    "trainprior": 0.5333,
+    "tuned": 0.525,
+    "perClassRaw": [
+     0.6,
+     0.63,
+     0.73,
+     0.27,
+     0.5,
+     0.47,
+     0.53,
+     0
+    ],
+    "perClassTrainprior": [
+     0.47,
+     0.37,
+     0.77,
+     0.57,
+     0.6,
+     0.3,
+     0.8,
+     0.4
+    ]
+   },
+   "natural": {
+    "raw": 0.62,
+    "balanced": 0.5135,
+    "naturalPrior": 0.6085,
+    "macroRaw": 0.5135,
+    "macroBalanced": 0.59,
+    "macroNaturalPrior": 0.4597
+   }
+  },
+  "R10P distilled": {
+   "prior": "dist",
+   "offsets": [
+    -0.434,
+    -0.586,
+    0.174,
+    0.263,
+    0.735,
+    -0.42,
+    0.36,
+    1.048
+   ],
+   "tunedOnValidation": [
+    -0.7,
+    -1.2,
+    0,
+    -0.1,
+    0.6,
+    -0.3,
+    0.5,
+    0.9
+   ],
+   "val": {
+    "raw": 0.5425,
+    "trainprior": 0.615,
+    "tuned": 0.6462,
+    "perClassRaw": [
+     0.56,
+     0.66,
+     0.83,
+     0.42,
+     0.73,
+     0.45,
+     0.55,
+     0.14
+    ],
+    "perClassTrainprior": [
+     0.47,
+     0.46,
+     0.87,
+     0.67,
+     0.81,
+     0.29,
+     0.79,
+     0.56
+    ]
+   },
+   "r12test": {
+    "raw": 0.5583,
+    "trainprior": 0.675,
+    "tuned": 0.6375,
+    "perClassRaw": [
+     0.6,
+     0.77,
+     0.97,
+     0.33,
+     0.8,
+     0.3,
+     0.57,
+     0.13
+    ],
+    "perClassTrainprior": [
+     0.6,
+     0.6,
+     1,
+     0.6,
+     0.9,
+     0.27,
+     0.67,
+     0.77
+    ]
+   },
+   "r11test": {
+    "raw": 0.5,
+    "trainprior": 0.6125,
+    "tuned": 0.6125,
+    "perClassRaw": [
+     0.6,
+     0.7,
+     0.73,
+     0.43,
+     0.57,
+     0.43,
+     0.4,
+     0.13
+    ],
+    "perClassTrainprior": [
+     0.5,
+     0.53,
+     0.8,
+     0.67,
+     0.7,
+     0.23,
+     0.77,
+     0.7
+    ]
+   },
+   "natural": {
+    "raw": 0.644,
+    "balanced": 0.5815,
+    "naturalPrior": 0.63,
+    "macroRaw": 0.5752,
+    "macroBalanced": 0.6555,
+    "macroNaturalPrior": 0.5007
+   }
+  },
+  "R10P hard": {
+   "prior": "hard",
+   "offsets": [
+    -0.452,
+    -0.581,
+    0.091,
+    0.344,
+    0.704,
+    -0.394,
+    0.297,
+    1.204
+   ],
+   "tunedOnValidation": [
+    -0.9,
+    -1.5,
+    0,
+    0.1,
+    0.1,
+    -0.5,
+    0,
+    1
+   ],
+   "val": {
+    "raw": 0.555,
+    "trainprior": 0.615,
+    "tuned": 0.6425,
+    "perClassRaw": [
+     0.53,
+     0.63,
+     0.84,
+     0.45,
+     0.77,
+     0.44,
+     0.66,
+     0.12
+    ],
+    "perClassTrainprior": [
+     0.47,
+     0.45,
+     0.87,
+     0.64,
+     0.82,
+     0.33,
+     0.79,
+     0.55
+    ]
+   },
+   "r12test": {
+    "raw": 0.5875,
+    "trainprior": 0.65,
+    "tuned": 0.6333,
+    "perClassRaw": [
+     0.63,
+     0.77,
+     0.97,
+     0.37,
+     0.87,
+     0.37,
+     0.6,
+     0.13
+    ],
+    "perClassTrainprior": [
+     0.5,
+     0.6,
+     1,
+     0.53,
+     0.87,
+     0.3,
+     0.73,
+     0.67
+    ]
+   },
+   "r11test": {
+    "raw": 0.5458,
+    "trainprior": 0.6125,
+    "tuned": 0.5958,
+    "perClassRaw": [
+     0.5,
+     0.6,
+     0.83,
+     0.53,
+     0.67,
+     0.47,
+     0.67,
+     0.1
+    ],
+    "perClassTrainprior": [
+     0.43,
+     0.53,
+     0.83,
+     0.63,
+     0.8,
+     0.23,
+     0.87,
+     0.57
+    ]
+   },
+   "natural": {
+    "raw": 0.648,
+    "balanced": 0.5755,
+    "naturalPrior": 0.6365,
+    "macroRaw": 0.5917,
+    "macroBalanced": 0.6497,
+    "macroNaturalPrior": 0.5328
+   }
+  },
+  "SED distilled": {
+   "prior": "dist",
+   "offsets": [
+    -0.434,
+    -0.586,
+    0.174,
+    0.263,
+    0.735,
+    -0.42,
+    0.36,
+    1.048
+   ],
+   "tunedOnValidation": [
+    -0.7,
+    -0.8,
+    -0.4,
+    0.1,
+    -0.1,
+    -0.6,
+    0.2,
+    1.1
+   ],
+   "val": {
+    "raw": 0.5075,
+    "trainprior": 0.585,
+    "tuned": 0.605,
+    "perClassRaw": [
+     0.66,
+     0.71,
+     0.76,
+     0.27,
+     0.71,
+     0.31,
+     0.58,
+     0.06
+    ],
+    "perClassTrainprior": [
+     0.54,
+     0.5,
+     0.85,
+     0.62,
+     0.77,
+     0.22,
+     0.77,
+     0.41
+    ]
+   },
+   "r12test": {
+    "raw": 0.5417,
+    "trainprior": 0.6208,
+    "tuned": 0.6333,
+    "perClassRaw": [
+     0.67,
+     0.7,
+     0.83,
+     0.3,
+     0.87,
+     0.3,
+     0.6,
+     0.07
+    ],
+    "perClassTrainprior": [
+     0.63,
+     0.47,
+     0.93,
+     0.63,
+     0.9,
+     0.13,
+     0.67,
+     0.6
+    ]
+   },
+   "r11test": {
+    "raw": 0.4833,
+    "trainprior": 0.5625,
+    "tuned": 0.5875,
+    "perClassRaw": [
+     0.5,
+     0.7,
+     0.67,
+     0.33,
+     0.53,
+     0.43,
+     0.63,
+     0.07
+    ],
+    "perClassTrainprior": [
+     0.47,
+     0.6,
+     0.77,
+     0.57,
+     0.63,
+     0.27,
+     0.73,
+     0.47
+    ]
+   },
+   "natural": {
+    "raw": 0.6325,
+    "balanced": 0.5565,
+    "naturalPrior": 0.6165,
+    "macroRaw": 0.5295,
+    "macroBalanced": 0.6064,
+    "macroNaturalPrior": 0.4724
+   }
+  },
+  "SED hard": {
+   "prior": "hard",
+   "offsets": [
+    -0.452,
+    -0.581,
+    0.091,
+    0.344,
+    0.704,
+    -0.394,
+    0.297,
+    1.204
+   ],
+   "tunedOnValidation": [
+    -0.3,
+    -1.2,
+    -1,
+    -0.2,
+    0.1,
+    -0.6,
+    0,
+    0.3
+   ],
+   "val": {
+    "raw": 0.565,
+    "trainprior": 0.6062,
+    "tuned": 0.6175,
+    "perClassRaw": [
+     0.58,
+     0.65,
+     0.84,
+     0.45,
+     0.78,
+     0.33,
+     0.6,
+     0.29
+    ],
+    "perClassTrainprior": [
+     0.49,
+     0.47,
+     0.87,
+     0.58,
+     0.82,
+     0.26,
+     0.73,
+     0.63
+    ]
+   },
+   "r12test": {
+    "raw": 0.6042,
+    "trainprior": 0.6792,
+    "tuned": 0.625,
+    "perClassRaw": [
+     0.77,
+     0.67,
+     0.93,
+     0.3,
+     0.9,
+     0.37,
+     0.63,
+     0.27
+    ],
+    "perClassTrainprior": [
+     0.73,
+     0.47,
+     0.97,
+     0.63,
+     0.9,
+     0.3,
+     0.7,
+     0.73
+    ]
+   },
+   "r11test": {
+    "raw": 0.5542,
+    "trainprior": 0.5917,
+    "tuned": 0.55,
+    "perClassRaw": [
+     0.57,
+     0.7,
+     0.73,
+     0.43,
+     0.63,
+     0.37,
+     0.7,
+     0.3
+    ],
+    "perClassTrainprior": [
+     0.4,
+     0.47,
+     0.77,
+     0.67,
+     0.7,
+     0.27,
+     0.7,
+     0.77
+    ]
+   },
+   "natural": {
+    "raw": 0.6245,
+    "balanced": 0.53,
+    "naturalPrior": 0.622,
+    "macroRaw": 0.5727,
+    "macroBalanced": 0.6117,
+    "macroNaturalPrior": 0.5156
+   }
+  },
+  "ABS distilled": {
+   "prior": "dist",
+   "offsets": [
+    -0.434,
+    -0.586,
+    0.174,
+    0.263,
+    0.735,
+    -0.42,
+    0.36,
+    1.048
+   ],
+   "tunedOnValidation": [
+    -0.9,
+    -0.9,
+    -1.1,
+    -0.1,
+    0.3,
+    -1.3,
+    0,
+    0.9
+   ],
+   "val": {
+    "raw": 0.5038,
+    "trainprior": 0.5925,
+    "tuned": 0.6175,
+    "perClassRaw": [
+     0.59,
+     0.67,
+     0.81,
+     0.37,
+     0.72,
+     0.32,
+     0.5,
+     0.05
+    ],
+    "perClassTrainprior": [
+     0.49,
+     0.48,
+     0.85,
+     0.58,
+     0.82,
+     0.22,
+     0.75,
+     0.55
+    ]
+   },
+   "r12test": {
+    "raw": 0.5625,
+    "trainprior": 0.65,
+    "tuned": 0.6542,
+    "perClassRaw": [
+     0.73,
+     0.77,
+     0.9,
+     0.37,
+     0.9,
+     0.3,
+     0.47,
+     0.07
+    ],
+    "perClassTrainprior": [
+     0.63,
+     0.5,
+     0.97,
+     0.6,
+     0.9,
+     0.2,
+     0.67,
+     0.73
+    ]
+   },
+   "r11test": {
+    "raw": 0.4875,
+    "trainprior": 0.55,
+    "tuned": 0.5583,
+    "perClassRaw": [
+     0.57,
+     0.67,
+     0.67,
+     0.37,
+     0.53,
+     0.47,
+     0.6,
+     0.03
+    ],
+    "perClassTrainprior": [
+     0.47,
+     0.47,
+     0.73,
+     0.53,
+     0.63,
+     0.2,
+     0.73,
+     0.63
+    ]
+   },
+   "natural": {
+    "raw": 0.639,
+    "balanced": 0.541,
+    "naturalPrior": 0.6175,
+    "macroRaw": 0.5409,
+    "macroBalanced": 0.616,
+    "macroNaturalPrior": 0.4652
+   }
+  },
+  "FULL distilled (round 12 as shipped)": {
+   "prior": "dist",
+   "offsets": [
+    -0.434,
+    -0.586,
+    0.174,
+    0.263,
+    0.735,
+    -0.42,
+    0.36,
+    1.048
+   ],
+   "tunedOnValidation": [
+    -0.8,
+    -1.3,
+    -0.4,
+    -0.1,
+    0.1,
+    -2,
+    0,
+    0.6
+   ],
+   "val": {
+    "raw": 0.5,
+    "trainprior": 0.6,
+    "tuned": 0.61,
+    "perClassRaw": [
+     0.59,
+     0.64,
+     0.8,
+     0.29,
+     0.66,
+     0.4,
+     0.62,
+     0
+    ],
+    "perClassTrainprior": [
+     0.54,
+     0.55,
+     0.85,
+     0.51,
+     0.79,
+     0.29,
+     0.79,
+     0.48
+    ]
+   },
+   "r12test": {
+    "raw": 0.5125,
+    "trainprior": 0.6083,
+    "tuned": 0.625,
+    "perClassRaw": [
+     0.67,
+     0.73,
+     0.8,
+     0.13,
+     0.8,
+     0.33,
+     0.6,
+     0.03
+    ],
+    "perClassTrainprior": [
+     0.57,
+     0.57,
+     0.87,
+     0.43,
+     0.87,
+     0.3,
+     0.73,
+     0.53
+    ]
+   },
+   "r11test": {
+    "raw": 0.4792,
+    "trainprior": 0.5708,
+    "tuned": 0.5667,
+    "perClassRaw": [
+     0.63,
+     0.57,
+     0.8,
+     0.43,
+     0.5,
+     0.33,
+     0.57,
+     0
+    ],
+    "perClassTrainprior": [
+     0.47,
+     0.5,
+     0.8,
+     0.6,
+     0.63,
+     0.23,
+     0.8,
+     0.53
+    ]
+   },
+   "natural": {
+    "raw": 0.6255,
+    "balanced": 0.6025,
+    "naturalPrior": 0.617,
+    "macroRaw": 0.5348,
+    "macroBalanced": 0.6414,
+    "macroNaturalPrior": 0.4946
+   }
+  },
+  "FULL hard": {
+   "prior": "hard",
+   "offsets": [
+    -0.452,
+    -0.581,
+    0.091,
+    0.344,
+    0.704,
+    -0.394,
+    0.297,
+    1.204
+   ],
+   "tunedOnValidation": [
+    -0.9,
+    -1.5,
+    0.1,
+    0,
+    -0.2,
+    -0.9,
+    -0.1,
+    0.9
+   ],
+   "val": {
+    "raw": 0.5375,
+    "trainprior": 0.6062,
+    "tuned": 0.6238,
+    "perClassRaw": [
+     0.54,
+     0.62,
+     0.81,
+     0.36,
+     0.75,
+     0.43,
+     0.66,
+     0.13
+    ],
+    "perClassTrainprior": [
+     0.53,
+     0.45,
+     0.84,
+     0.54,
+     0.83,
+     0.35,
+     0.74,
+     0.57
+    ]
+   },
+   "r12test": {
+    "raw": 0.5583,
+    "trainprior": 0.6,
+    "tuned": 0.5958,
+    "perClassRaw": [
+     0.7,
+     0.73,
+     0.87,
+     0.27,
+     0.8,
+     0.33,
+     0.6,
+     0.17
+    ],
+    "perClassTrainprior": [
+     0.47,
+     0.6,
+     0.9,
+     0.43,
+     0.83,
+     0.27,
+     0.77,
+     0.53
+    ]
+   },
+   "r11test": {
+    "raw": 0.5125,
+    "trainprior": 0.5833,
+    "tuned": 0.5875,
+    "perClassRaw": [
+     0.43,
+     0.6,
+     0.77,
+     0.47,
+     0.57,
+     0.4,
+     0.7,
+     0.17
+    ],
+    "perClassTrainprior": [
+     0.4,
+     0.5,
+     0.83,
+     0.57,
+     0.67,
+     0.27,
+     0.83,
+     0.6
+    ]
+   },
+   "natural": {
+    "raw": 0.6275,
+    "balanced": 0.5755,
+    "naturalPrior": 0.6305,
+    "macroRaw": 0.5623,
+    "macroBalanced": 0.6327,
+    "macroNaturalPrior": 0.5259
+   }
+  }
+ },
+ "vertex7": {
+  "val": {
+   "raw": 0.7025,
+   "withOffsets": 0.725,
+   "perClassRaw": [
+    0.7,
+    0.72,
+    0.83,
+    0.71,
+    0.86,
+    0.53,
+    0.69,
+    0.58
+   ],
+   "perClassWithOffsets": [
+    0.65,
+    0.62,
+    0.89,
+    0.8,
+    0.9,
+    0.48,
+    0.76,
+    0.7
+   ]
+  },
+  "r10test": {
+   "raw": 0.675,
+   "withOffsets": 0.6875,
+   "perClassRaw": [
+    0.77,
+    0.73,
+    0.8,
+    0.53,
+    0.87,
+    0.53,
+    0.63,
+    0.53
+   ],
+   "perClassWithOffsets": [
+    0.67,
+    0.73,
+    0.8,
+    0.57,
+    0.9,
+    0.43,
+    0.77,
+    0.63
+   ]
+  },
+  "r9test": {
+   "raw": 0.6583,
+   "withOffsets": 0.6875,
+   "perClassRaw": [
+    0.7,
+    0.73,
+    0.83,
+    0.67,
+    0.9,
+    0.47,
+    0.57,
+    0.4
+   ],
+   "perClassWithOffsets": [
+    0.7,
+    0.67,
+    0.87,
+    0.7,
+    0.9,
+    0.43,
+    0.63,
+    0.6
+   ]
+  },
+  "r8test": {
+   "raw": 0.6542,
+   "withOffsets": 0.6917,
+   "perClassRaw": [
+    0.63,
+    0.73,
+    0.87,
+    0.63,
+    0.8,
+    0.3,
+    0.67,
+    0.6
+   ],
+   "perClassWithOffsets": [
+    0.63,
+    0.67,
+    0.87,
+    0.8,
+    0.93,
+    0.2,
+    0.77,
+    0.67
+   ]
+  }
+ },
+ "notes": [
+  "transfer checks read round 11's and round 12's frozen tests; the round-13 fresh test is not read",
+  "tuned = offsets tuned on the validation accuracy, for comparison; the sealed rule is the zero-parameter one"
+ ]
+}

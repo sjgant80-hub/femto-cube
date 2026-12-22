@@ -1,0 +1,994 @@
+{
+ "at": "2026-12-22T16:09:32.209Z",
+ "round": 12,
+ "what": "ROUND 12: the BYTE-CHEAP SEDENION LEAF (substrate: topology). Round 11 named its cause: bytes, not algebra (a sedenion leaf costs two round-10 leaves a bucket, so at equal bytes the fusion held half the buckets and C-SED and C-FOLD paid for it; the doubt, trained on the femto's own correctness, added nothing the softmax lacks). The leaf's weights now sit on a grid of a few levels and the file is one LIGHT stream (Thomas Frumkin's lossless codec, vendored byte for byte): the same bytes hold more buckets; the leaf may be an octonion lifted into the sedenion by its vertex's golden role; the doubt is a stored head over statistics of the forward pass the softmax does not read, fitted on repositories the femto never trained on. The seam (src/sedenion.mjs, exact) is unchanged: it alone refuses. Arms R10 / R10P (round 10's leaf, same grid, same bytes: the control) / +SED / +ABS / +FOLD / +FULL; scaffold and config femtos are round 10's, byte for byte. The same claim and C1-C7 bars (src/claims.mjs byte-identical to round 1), scoring (run.mjs, sheet.mjs), verifiers and every kernel except sedenion.mjs (byte-identical to round 11); sealed bars C-SED, C-ABS, C-CAUSE, C-SHADOW, C-FOLD, C-LEAF (src/claims-r12.mjs); FRESH test sets everywhere (commit: 16 repositories in no earlier round; scaffold: 96 new briefs; config: 126 new npm manifests); frozen BEFORE any round-12 femto was fitted for the run (only hard-label development on validation), vertex 7 answered a fresh item, or any frontier answer on the fresh test was read",
+ "unchangedFromEarlierRounds": {
+  "src/claims.mjs (vs round 1)": true,
+  "src/gate.mjs (vs round 1)": true,
+  "src/router.mjs (vs round 1)": true,
+  "src/emit.mjs (vs round 1)": true,
+  "src/validate.mjs (vs round 1)": true,
+  "scripts/sheet.mjs (vs round 1)": true,
+  "scripts/frontier-items.mjs (vs round 1)": true,
+  "scripts/run.mjs (vs round 11 as shipped, commit 781cd72)": true,
+  "src/build.mjs (vs round 11)": true,
+  "src/coordinator.mjs (vs round 11)": true,
+  "src/claims-open.mjs (vs round 11)": true,
+  "src/claims-r10.mjs (vs round 11)": true,
+  "src/claims-r11.mjs (vs round 11)": true,
+  "src/claims-fold.mjs (vs round 11)": true,
+  "src/claims-stitch.mjs (vs round 11)": true,
+  "src/claims-cube.mjs (vs round 11)": true,
+  "src/bpe.mjs (vs round 11)": true,
+  "src/featurize.mjs (vs round 11)": true,
+  "src/femto.mjs (vs round 11)": true,
+  "src/dshape.mjs (vs round 11)": true,
+  "src/gate.mjs (vs round 11)": true,
+  "scripts/sheet.mjs (vs round 11)": true,
+  "tools/open-lib.mjs (vs round 11)": true,
+  "tools/cube-lib.mjs (vs round 11)": true,
+  "tools/fit-lib.mjs (vs round 11)": true,
+  "tools/coord-lib.mjs (vs round 11)": true,
+  "tools/mine-r9.mjs (vs round 11)": true,
+  "tools/mine-r10.mjs (vs round 11)": true,
+  "tools/mine-r11.mjs (vs round 11)": true,
+  "tools/forge-r10.mjs (vs round 11)": true,
+  "tools/sed-lib.mjs (vs round 11)": true,
+  "data/commit-train.json (vs round 11)": true,
+  "data/commit-val.json (vs round 11)": true,
+  "data/commit-pool.json (vs round 11)": true,
+  "data/commit-val-natural.json (vs round 11)": true,
+  "data/r10-commit-test.json (vs round 11)": true,
+  "vendor/fifth-number/PIN.json (vs round 11)": true,
+  "vendor/fifth-number/src/cd.mjs (vs round 11)": true,
+  "vendor/fifth-number/src/rat.mjs (vs round 11)": true,
+  "vendor/fifth-number/src/rng.mjs (vs round 11)": true,
+  "vendor/fifth-number/src/zerodiv.mjs (vs round 11)": true,
+  "vendor/fifth-number/src/seam.mjs (vs round 11)": true,
+  "vendor/fifth-number/src/value.mjs (vs round 11)": true,
+  "vendor/fifth-number/src/quasi.mjs (vs round 11)": true
+ },
+ "changedKernels": [
+  "src/sedenion.mjs"
+ ],
+ "newKernels": [
+  "src/claims-r12.mjs",
+  "vendor/light/codec.mjs"
+ ],
+ "gate": {
+  "killed": 243,
+  "total": 243,
+  "clean": true,
+  "files": {
+   "claims-r12": {
+    "killed": 33,
+    "total": 33,
+    "ignored": 0,
+    "survived": 0
+   },
+   "sedenion": {
+    "killed": 210,
+    "total": 210,
+    "ignored": 0,
+    "survived": 0
+   }
+  }
+ },
+ "sealedConstants": {
+  "round": 12,
+  "substrate": "topology",
+  "bytes": 16867,
+  "equalBytes": [
+   0.95,
+   1.05
+  ],
+  "reader": {
+   "a": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "name": "e1 + e10",
+   "stateScale": 32,
+   "H": 16
+  },
+  "leaf": {
+   "sedenion": "16 numbers a bucket (h = 16), no lift",
+   "lift": "built, tested and measured (octonion leaf, h = 8, lifted by the vertices' golden roles): not chosen, see dev rows",
+   "control": "round 10's own leaf: 8 numbers a bucket, 8-dimensional state, no reader"
+  },
+  "packing": {
+   "rule": "the grid (a snap of 1, 2, 3, ... int8 units, symmetric rounding, the leaves' biases corrected over every 40th class-balanced training record) whose LIGHT-coded file is closest to 16,867 bytes within 95-105 % (none: the finest at most 105 %); a tie goes to the finer grid",
+   "codec": "vendor/light/codec.mjs (LIGHT, Thomas Frumkin), no dictionary, integer only",
+   "canonical": "unpack re-encodes the decoded body and refuses any stream that is not the canonical one"
+  },
+  "scales": {
+   "rule": "the highest mean of validation accuracy (800 balanced decisions) and class-macro accuracy on 1,482 natural-mix records of the same 40 repositories, each at the grid the packing rule gives it",
+   "sedenion": {
+    "k": 3,
+    "specScale": 6,
+    "buckets": 6240,
+    "mean": 0.5741
+   },
+   "control": {
+    "k": 5,
+    "buckets": 10400,
+    "mean": 0.5784
+   }
+  },
+  "armsDefined": {
+   "R10P": {
+    "control": 1,
+    "spec": "R8",
+    "k": 5,
+    "h": 8,
+    "lift": 0,
+    "sel": null,
+    "packed": 0,
+    "seam": 0
+   },
+   "SED": {
+    "spec": "SED",
+    "k": 6,
+    "h": 16,
+    "lift": 0,
+    "sel": null,
+    "packed": 0,
+    "seam": 0
+   },
+   "ABS": {
+    "spec": "SED",
+    "k": 6,
+    "h": 16,
+    "lift": 0,
+    "sel": {
+     "alpha": 0.5,
+     "lamC": 32,
+     "lamB": 1,
+     "lamBV": 1,
+     "soft": 0,
+     "cLo": 0.4,
+     "cHi": 0.9,
+     "from": 1
+    },
+    "packed": 0,
+    "seam": 1
+   },
+   "FOLD": {
+    "spec": "F1",
+    "k": 6,
+    "h": 16,
+    "lift": 0,
+    "sel": {
+     "alpha": 0.5,
+     "lamC": 32,
+     "lamB": 1,
+     "lamBV": 1,
+     "soft": 0,
+     "cLo": 0.4,
+     "cHi": 0.9,
+     "from": 1
+    },
+    "packed": 1,
+    "seam": 1
+   },
+   "FULL": {
+    "spec": "F3",
+    "k": 6,
+    "h": 16,
+    "lift": 0,
+    "sel": {
+     "alpha": 0.5,
+     "lamC": 32,
+     "lamB": 1,
+     "lamBV": 1,
+     "soft": 0,
+     "cLo": 0.4,
+     "cHi": 0.9,
+     "from": 1
+    },
+    "packed": 1,
+    "seam": 1
+   }
+  },
+  "specs": {
+   "R8": [
+    [
+     0,
+     480
+    ],
+    [
+     4,
+     480
+    ],
+    [
+     5,
+     192
+    ],
+    [
+     7,
+     16
+    ],
+    [
+     6,
+     288
+    ],
+    [
+     2,
+     288
+    ],
+    [
+     1,
+     240
+    ],
+    [
+     3,
+     96
+    ]
+   ],
+   "SED": [
+    [
+     0,
+     240
+    ],
+    [
+     4,
+     240
+    ],
+    [
+     5,
+     96
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     6,
+     144
+    ],
+    [
+     2,
+     144
+    ],
+    [
+     1,
+     120
+    ],
+    [
+     3,
+     48
+    ]
+   ],
+   "F1": [
+    [
+     0,
+     220
+    ],
+    {
+     "cube": [
+      [
+       11,
+       88
+      ],
+      [
+       12,
+       26
+      ],
+      [
+       13,
+       53
+      ],
+      [
+       14,
+       13
+      ],
+      [
+       15,
+       9
+      ],
+      [
+       16,
+       13
+      ],
+      [
+       17,
+       9
+      ],
+      [
+       18,
+       79
+      ]
+     ]
+    },
+    [
+     5,
+     88
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     6,
+     132
+    ],
+    [
+     2,
+     132
+    ],
+    [
+     1,
+     110
+    ],
+    [
+     3,
+     44
+    ]
+   ],
+   "F3": [
+    [
+     0,
+     175
+    ],
+    {
+     "cube": [
+      [
+       11,
+       80
+      ],
+      [
+       12,
+       24
+      ],
+      [
+       13,
+       48
+      ],
+      [
+       14,
+       12
+      ],
+      [
+       15,
+       8
+      ],
+      [
+       16,
+       12
+      ],
+      [
+       17,
+       8
+      ],
+      [
+       18,
+       72
+      ]
+     ]
+    },
+    [
+     5,
+     80
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     6,
+     108
+    ],
+    [
+     2,
+     100
+    ],
+    [
+     1,
+     90
+    ],
+    {
+     "cube": [
+      [
+       21,
+       29
+      ],
+      [
+       22,
+       29
+      ],
+      [
+       23,
+       29
+      ],
+      [
+       24,
+       29
+      ],
+      [
+       25,
+       29
+      ],
+      [
+       26,
+       22
+      ],
+      [
+       27,
+       14
+      ],
+      [
+       28,
+       29
+      ]
+     ]
+    }
+   ]
+  },
+  "combine": {
+   "mode": "GEP",
+   "beta": 4,
+   "gamma": 2,
+   "coast": 0.05,
+   "topo": 1
+  },
+  "recipe": {
+   "epochs": 8,
+   "seed": 41,
+   "lamV": 0.5,
+   "lamA": 0.03,
+   "lr": 0.04,
+   "clip1": 3,
+   "clip2": 4,
+   "alpha": 0.5,
+   "T": 2,
+   "classBalanced": true,
+   "repositories": 500
+  },
+  "seam": {
+   "rule": "refuses when 65536 * |lit|^2 <= tol * (|lit|^2 + |shadow|^2), exact integers (src/sedenion.mjs), unchanged from round 11",
+   "training": "SelectiveNet risk (alpha 0.5) centred on the running risk, the lit share regressed on the femto's own correctness (lamB 1, on the mean state and on every vertex, lamBV 1), coverage regulated by the running accuracy clamped to [0.4, 0.9] with pressure lamC 32; off in epoch 0 (warm-up): unchanged from round 11"
+  },
+  "doubt": {
+   "statistics": [
+    "the shadow's share of the state",
+    "mutual information between the eight vertices' answers",
+    "the share of the vertices that dissent from the answer",
+    "the mean entropy of the vertices' own answers",
+    "the mean top probability of the vertices' own answers",
+    "the lit spread of the vertex states around the state, over |state|^2",
+    "the shadow spread, over |state|^2"
+   ],
+   "head": "ridge logistic regression (L2 = 1 on standardised statistics, Newton) of \"the answer is wrong\" on the 800 validation decisions, never on a training record or a test item; stored as float32 (tools/doubt-lib.mjs)",
+   "judged": "C-SHADOW: AUC >= 0.70 and above the answer's own top probability and entropy on the 240 fresh commit decisions"
+  },
+  "tolRule": "tol = the largest multiple of 1/256 (times 65536) whose refused share of the 800 commit validation decisions is at most 0.515: the share round 10's online coordinator handed over on the same decisions (unchanged from round 11)",
+  "budget": 0.515,
+  "handoff": {
+   "commit": "the femto's refusals only (the seam), for the arms that have one; round 10's online entropy coordinator for R10, R10P, +SED and the BES control",
+   "scaffold": "round 10's gate and coordinator, unchanged",
+   "config": "never goes to vertex 7 (an exact validator)"
+  },
+  "taus": {
+   "commit": 0,
+   "scaffold": 0,
+   "config": 0
+  },
+  "k": 0.25,
+  "W": 64,
+  "n0": 16,
+  "poolForPrior": 5000,
+  "vertex7": "form (a), round 10's int8 ONNX, unchanged; it reads the round-10 record, the diff-shape segment stripped",
+  "dev": [
+   {
+    "file": "out/diag11/x2_sed.fmt",
+    "family": "sed16",
+    "k": 1,
+    "buckets": 2080,
+    "snap": 4,
+    "lightBytes": 16413,
+    "val": 0.5175,
+    "natMacro": 0.5677,
+    "mean": 0.5426
+   },
+   {
+    "file": "out/dev12/s125.fmt",
+    "family": "sed16",
+    "k": 1.25,
+    "buckets": 2600,
+    "snap": 6,
+    "lightBytes": 16616,
+    "val": 0.515,
+    "natMacro": 0.5605,
+    "mean": 0.5378
+   },
+   {
+    "file": "out/diag11/a_s3.fmt",
+    "family": "sed16",
+    "k": 1.5,
+    "buckets": 3120,
+    "snap": 7,
+    "lightBytes": 16556,
+    "val": 0.5212,
+    "natMacro": 0.561,
+    "mean": 0.5411
+   },
+   {
+    "file": "out/dev12/s15b.fmt",
+    "family": "sed16-seed42",
+    "k": 1.5,
+    "buckets": 3120,
+    "snap": 8,
+    "lightBytes": 16994,
+    "val": 0.5337,
+    "natMacro": 0.5855,
+    "mean": 0.5596
+   },
+   {
+    "file": "out/dev12/s175.fmt",
+    "family": "sed16",
+    "k": 1.75,
+    "buckets": 3640,
+    "snap": 10,
+    "lightBytes": 16920,
+    "val": 0.5413,
+    "natMacro": 0.5617,
+    "mean": 0.5515
+   },
+   {
+    "file": "out/dev12/s2.fmt",
+    "family": "sed16",
+    "k": 2,
+    "buckets": 4160,
+    "snap": 13,
+    "lightBytes": 16459,
+    "val": 0.5138,
+    "natMacro": 0.5751,
+    "mean": 0.5444
+   },
+   {
+    "file": "out/diag11/a_s5.fmt",
+    "family": "sed16",
+    "k": 2.5,
+    "buckets": 5200,
+    "snap": 16,
+    "lightBytes": 17234,
+    "val": 0.5437,
+    "natMacro": 0.5793,
+    "mean": 0.5615
+   },
+   {
+    "file": "out/dev12/s3.fmt",
+    "family": "sed16",
+    "k": 3,
+    "buckets": 6240,
+    "snap": 19,
+    "lightBytes": 16652,
+    "val": 0.565,
+    "natMacro": 0.5833,
+    "mean": 0.5741
+   },
+   {
+    "file": "out/dev12/s4.fmt",
+    "family": "sed16",
+    "k": 4,
+    "buckets": 8320,
+    "snap": 29,
+    "lightBytes": 16362,
+    "val": 0.5288,
+    "natMacro": 0.5684,
+    "mean": 0.5486
+   },
+   {
+    "file": "out/dev12/c2.fmt",
+    "family": "r10p",
+    "k": 2,
+    "buckets": 4160,
+    "snap": 3,
+    "lightBytes": 15380,
+    "val": 0.5337,
+    "natMacro": 0.5857,
+    "mean": 0.5597
+   },
+   {
+    "file": "out/dev12/c3.fmt",
+    "family": "r10p",
+    "k": 3,
+    "buckets": 6240,
+    "snap": 7,
+    "lightBytes": 16648,
+    "val": 0.5375,
+    "natMacro": 0.5792,
+    "mean": 0.5584
+   },
+   {
+    "file": "out/dev12/c4.fmt",
+    "family": "r10p",
+    "k": 4,
+    "buckets": 8320,
+    "snap": 13,
+    "lightBytes": 16305,
+    "val": 0.5425,
+    "natMacro": 0.6056,
+    "mean": 0.574
+   },
+   {
+    "file": "out/dev12/c5.fmt",
+    "family": "r10p",
+    "k": 5,
+    "buckets": 10400,
+    "snap": 16,
+    "lightBytes": 16915,
+    "val": 0.555,
+    "natMacro": 0.6019,
+    "mean": 0.5784
+   },
+   {
+    "file": "out/dev12/c6.fmt",
+    "family": "r10p",
+    "k": 6,
+    "buckets": 12480,
+    "snap": 13,
+    "lightBytes": 16730,
+    "val": 0.525,
+    "natMacro": 0.5714,
+    "mean": 0.5482
+   },
+   {
+    "file": "out/dev12/o3.fmt",
+    "family": "oct-lift",
+    "k": 3,
+    "buckets": 6240,
+    "snap": 5,
+    "lightBytes": 16716,
+    "val": 0.5225,
+    "natMacro": 0.5821,
+    "mean": 0.5523
+   },
+   {
+    "file": "out/arms10-hard/R8_bal.fmt",
+    "family": "r10-shipped-recipe-hard",
+    "k": 1,
+    "buckets": 2080,
+    "snap": 1,
+    "lightBytes": 11247,
+    "val": 0.5,
+    "natMacro": 0.5137,
+    "mean": 0.5068
+   },
+   {
+    "file": "rounds/r10/out/femtos/commit.fmt",
+    "family": "r10-shipped",
+    "k": 1,
+    "buckets": 2080,
+    "snap": 1,
+    "lightBytes": 11177,
+    "val": 0.4888,
+    "natMacro": 0.5291,
+    "mean": 0.5089
+   }
+  ],
+  "devNotes": [
+   "Hard labels, 8 epochs, round 10's recipe, the 500 training repositories; every figure below is validation only. Each grid row is the grid the packing rule gives at 16,867 bytes.",
+   "A first version of the packing rounded with Math.round (half up), which moved every weight sitting on a half step upward when the grid step was even: round 10's femto lost two points at even steps and the sedenion femto gained one by luck. The rounding is symmetric now and the biases are corrected; the curves are smooth.",
+   "At equal bytes the packing is worth about the same to round 10's leaf as to the sedenion leaf: the number of stored weights decides, not the shape of the leaf.",
+   "Quantisation-aware training (a grid of 7, 15 or 31 levels from epoch 4) was built and measured on three models: the LIGHT-coded files were 24-25 KB for 3,100-4,200 buckets, not smaller than the post-training grid, and not more accurate. It is in tools/sed2-lib.mjs and was not used.",
+   "The octonion lift (8-number leaves, the vertices' golden roles lifting them into the sedenion) was built and tested in src/sedenion.mjs: at 6,240 buckets it is a point below round 10's own leaf at the same size (o3 against c3). It is not used."
+  ]
+ },
+ "seals": {
+  "round1Seal": "5b46f1474ecaa16692db79862ee358c420a2404b1ce267490ff87884aab99632",
+  "round2Seal": "32536533d6a9aec7154d17635ad99e536a78fe95218a44c9259c51b6d511e78f",
+  "round3Seal": "dea692be971543df57d8a2008280cc0a8aa6fba7242cf2f7a882b5069b31da8d",
+  "round4Seal": "b6abd693390f5baddfd703e28cfb7f812da1250033783133270b31435b4e5df1",
+  "round5Seal": "27997dc96a0071b529d9712f5bf184cd6433451650c7e81f83c44ef84c3ffffd",
+  "round6Seal": "ef4cdba5179d8f31f5623ea29b538d513cc60842426e7a7c412a2f50421efe7a",
+  "round7Seal": "2fcf1a6f77bc61d5d9c89e7d609a5ebcc27ce043071b33901132ef7eca9650ab",
+  "round8Seal": "59380f78c478fb7b463eb5dda7610cf5eb8e101b69a5230ec015576c2218c730",
+  "round9Seal": "2322c101b971f7769942098c7e32a9d1376d2075a623df71dc7341b0270447ee",
+  "round10Seal": "24f5a1f1437f5cc48df64232b8dc7145340e1cc0e7708b1054685e30facddea0",
+  "round11Seal": "ed961bb4381ebfe40d3d8f78f19d62b3ac91714dedd4c0e0028719cd643d3f85"
+ },
+ "files": {
+  "CLAIMS.md": "1cffd942618003eb49622c9f5bffcc2fe42f3f210491fe608a0094164fe1492e",
+  "src/claims.mjs": "592493a2c6ed83eab3a158d702128ac497581eceff1473bf7492865900839320",
+  "src/featurize.mjs": "dbd97a95c4be25eb7d88675c93c3a45a6cf0ba350ea889d807674a02e7777e27",
+  "src/femto.mjs": "7868ff4e0a6f029c3d412b8481c40e67302d16bfa89c92088cd64020b5c2d617",
+  "src/gate.mjs": "783dee1f813ffb9bcaa30ce732168269658055005de8db72879c5cab04027120",
+  "src/router.mjs": "abb2693a1d8607520f8a6f79ef195b7ca93e22cd222be84e913bca1bdcaa9fa8",
+  "src/emit.mjs": "a630beba6a65d0f57a65fff3913401b53671f512c018f11cc580e92b5b5100b1",
+  "src/build.mjs": "6f9fbdf848a9e34d25629272e7d714f526b34562dfdcd8cf3f10f708ea32da38",
+  "src/validate.mjs": "568b06efba8155c772f85e64c4e433b51ba9c6b33f655ed588573ad7b2f15052",
+  "scripts/run.mjs": "1e81e32a2eb62ddaf38146931f72f25dee63f5f01235de9f30aee155af9d8275",
+  "scripts/sheet.mjs": "7924f5234f4cddfd1c194594bac880c59dc553d226e23929fa6013fcd2068f3c",
+  "scripts/frontier-items.mjs": "b9f95feebb6804d3d670752e3b2f6fdef072d99d8f510dc559426f7c11cc9298",
+  "tools/fit-all.mjs": "3d0fcea6266852aa8dbd37aea5884b83c3f429f8d422ad72c9a79cbefd1896fe",
+  "tools/teacher.py": "86ae88d4ea857ce9b6b7785a2c6d21b03aa843a4611ba6c32cf364d5895b0627",
+  "tools/build-data.mjs": "0680165d0380edcd8f5db0efa6b3cb916900027b4766daa75217de84c3be59c6",
+  "tools/gen-scaffold.mjs": "3edf4cfde510dbe2a990a418d1b5d0ca05c21a5f0fdf1699e54b7b5eebbd6579",
+  "tools/gen_briefs.py": "9735062eba37e1c5542632f748abe5a8b8a79064688109397716de9792e9efc8",
+  "tools/build-data-r2.mjs": "9dae85f9807a38b6c2538a1078364579c35c89dceb74cb05c37c62860a998d20",
+  "tools/build-data-r3.mjs": "07c9abf770e05e650754eb2536ebaa8b75fdd4d2d6259d05f8e58f45a9c56f6e",
+  "tools/fetch-natural.mjs": "4f8032f07bfae5ed61e2904f4c17466cb58b9e3966cf7a612e4affcd3018869f",
+  "tools/fetch-npm-r3.mjs": "fdaac7d39dcc63910ddebb616b28ceab006332d06025e855b936e44973cd93c3",
+  "tools/fetch-npm-r2.mjs": "0392d5b56cf53dc21c45c7c243592d9256fdd46cb312251fbff734ba6dc0e7f2",
+  "tools/build-data-r4.mjs": "c6064685fde8f84812a392241a9358c95a8dcf6f0311224b6b73a2b90fe0bf30",
+  "tools/build-data-r5.mjs": "279fe95de56ea303ce78276a7b47d8e2db0f18bb468a726b5645a0b364c9c8cb",
+  "tools/build-data-r6.mjs": "4cd086a7586dd69bb2806f7c36852859931d6449de2fe1075525a3985f03076d",
+  "tools/fetch-npm-r6.mjs": "bb680dfbd6048601f5b7d05799c9edbab149610681ea524980464266df2dd466",
+  "tools/fit-gep.mjs": "f1662402815de663bf023984dc74b37eacde1a8f9712388fcfd562e452dd7429",
+  "data/raw/scaffold-test-r6.json": "40a9466ffb3ab98c405b497f5b04669b2a0d905b4c5088f1853223d6b306a58a",
+  "data/raw/r6/commits_all.jsonl": "a8ff5a6b2c91b8132475dbf4ff8b396effcd0f90ded2eca70142ae9680905d8c",
+  "data/raw/npm_manifests_r6.json": "678c9482dc9149d52277a3c35c515a6ff3a4966a3e2103bf925702b0f64af9cf",
+  "tools/fetch-npm-r5.mjs": "3736ea47624b3fad697138c3faf9a328797911e260676bb51e8b3788458da5fb",
+  "tools/fit-fold.mjs": "eff643efcc9aa35f62f6f3cf6acd012c374c5fd3af73e82dd5d6ba7b12752075",
+  "tools/fit-lib.mjs": "634e27b40ebdd4ed6deed3a7001709804469c68481e04d3905663716fb2e440f",
+  "src/claims-fold.mjs": "4cbc62ddbdf024695582ce1b058c224cbef51a432e4568cf17c971eed35f2abe",
+  "scripts/run-fold.mjs": "4f4134c65b34eb3e7c74ffa9fc07c839fcdb9e0cb2c6e9c9397bb7ced5546e47",
+  "src/claims-stitch.mjs": "79858ff2d573feff252c03cfbca01934de5b3164ddf38f61b5a3a503026d7c3f",
+  "tools/fit-stitch.mjs": "5ae3fd89559d830d6c5a23f2c499ecbb23eb4544cbbd7e783be30d8c086ce201",
+  "scripts/run-stitch.mjs": "4573a1d92d55b54573536d19ff5607f73f73e275ad9e96e5ef54b05e7e780265",
+  "rounds/r7/SEAL.json": "2fcf1a6f77bc61d5d9c89e7d609a5ebcc27ce043071b33901132ef7eca9650ab",
+  "rounds/r7/out/femtos/commit.fmt": "1f754e3f23b02576d3d09af12d6ff55515a375ebd8511745f8605c3b3cc9c6fb",
+  "rounds/r7/out/femtos/scaffold.fmt": "7a57dc3e528dbffacf5f0c31564b3f1c7b51f918b843444b87f61b4f9c236a22",
+  "out/femtos/config.fmt": "6e7f4c3126a5b2c3c306bd277b167f330077e4710b56f90f697aca7494ba5006",
+  "src/claims-cube.mjs": "c09ee1a4d97ab57a6f8726b1e61e0865ae60d69963a53bcb15628a8a35355b14",
+  "tools/cube-lib.mjs": "2a3542e3fb93262e4a9421733a236423c4680a002da4039e8fb65e4558a70324",
+  "tools/fit-cube.mjs": "3973f245c8a75bd76bed5ea06715c751ab03f68ada81cd68f1b8d026728f4927",
+  "scripts/run-cube.mjs": "81b83052f17cb12a7fb6085dfeb8090bc825e020301d3e0935910bcc5df522c7",
+  "scripts/frontier-items-r8.mjs": "3b975ea81db903500191c5a3341bcead62896fcf47ecb828f590822d0835a223",
+  "tools/teacher8.py": "b18024159887e9fd1ff47eea0b69e381787dac1f4b4820d4ea9b81a198b2d99b",
+  "tools/gpu8.py": "48ad04619dae12b409698d0df6550fa42a0f633ffc996213b3654e27d6c7119b",
+  "tools/mine-r8.mjs": "d5c5f804e893b42f8c24c1a0cba86cca4db7f123281c29e9c34b574fb01bda91",
+  "tools/clone-r8.mjs": "a7a41f8580915b3dd4622834aa4077245de8ff8f2bbe6df6cc35e3f03fa1f506",
+  "tools/fetch-npm-r8.mjs": "19f6960d477c44b0ff0dc420a866c6afcd98e7e1039dffb8ca3dc08d4c36af11",
+  "tools/build-data-r8.mjs": "1a6adb15c9fc937e5fda2466c1812ad327157315c0371099a97951fc2210c11a",
+  "data/raw/scaffold-test-r8.json": "24299054a55658a0241ebf13873b6b4a47446c8b17c6c353841ba614758e76ac",
+  "data/raw/npm_manifests_r8.json": "a513e19adb92fee2ec9a42d43e6a36246e24b42d81d402f7c31ed6112b291955",
+  "src/coordinator.mjs": "6ee4fdf3a353405e791c9f5ee4a8c48a191d652f88859dd100799c6bbdfa2d85",
+  "src/claims-open.mjs": "06cb878319f0174c2d86edbd7e327cca902afb3a861d55f9dcc2b5d301a2410b",
+  "src/bpe.mjs": "e3c927d1d1e22581dc954b50d58fd323ee9514ec72613b9e119d721beb56cb3a",
+  "scripts/run-open.mjs": "52715f9b059a0bf1eb1cfa258b2aba4f5cb5ef843309b05894687a72737a0e8f",
+  "scripts/frontier-items-r9.mjs": "1ea455c1fdab64fd15ca947df2015219f0223c303bce72985b5b2789444b6215",
+  "tools/mine-r9.mjs": "dceb54771b5523598eb4a61de52d3539300a35b6dfd1a4a8be4f9cfb38adae66",
+  "tools/forge-r9.mjs": "12bd9aac59c5130ff4e285adee517a08e9da5dadfef69543bd5a38cac27d85a2",
+  "tools/build-data-r9.mjs": "ad994c04e7f94f4aa31bd1434993c80bd87a09bb556bdf5afe3d36dea74cfbed",
+  "tools/fetch-npm-r9.mjs": "4f7cb169966545ad52e8361c1539ced5038855f02122e39fe3c6cd2a90941024",
+  "tools/open-lib.mjs": "33e4f1c41249d7ba39003781a434897fbf1355ad9115cee1c4e90c21111c3d79",
+  "tools/fit-open.mjs": "a6be3afbe65a08befd521119b031a3c6fe71b27974723975139cc8302cb64b47",
+  "tools/teacher9.py": "39ed9316f5bf0b12741fa4c426373649a3d4a6e432259a983b5cf87b23f6251f",
+  "tools/v7-answers.mjs": "c356e2f1531f6348d9792bb1b4980a5a407272f831c296e3f8789b74bf37fdfd",
+  "tools/gpu9.py": "a752fc66eb3b750fddcff4cc545b448153f0e7525734e27e7b533a256e1888d6",
+  "page/vertex7.js": "85ee73576fd40e83189f85959ce4f189facf1cf801ea3588be1d372aeb485726",
+  "tools/coordinate.mjs": "adef98aa99ae18f1d140940d04091d2b425530dde255ff8cfe677f55bd4ad2f8",
+  "tools/v7b-local.mjs": "29da165717962db4fc57fbc2fc7b61325e6d7409e74158ab7b83c4aaa9416176",
+  "tools/choose-k.mjs": "3f83a2bec946977445e787db3882a83150f63e861c67baf91f35acdd53119f6c",
+  "tools/sealed-r9.json": "b446dda25dbc22907e10b375390ed46200e64f1816096cc7f3c05e0b1f5875d7",
+  "tools/coord-lib.mjs": "612345b06c2b93214b119c6c50f8f12261d828609f7b892254f217f0bb8d02a1",
+  "tools/c6-r9.mjs": "5195b538ffeddfec8fc05347a6a9ab0a73d738b9378913da567c0919722822fc",
+  "tools/pod9.sh": "ac2aac287d0d671d89f90e25e08dd0d475c464e0ebceef53b8b84fe2cc048568",
+  "test/bpe.test.mjs": "a8985355590d34a939740ecf98648b64d8cd7e3ed099bc9d52f20be3010c0ed9",
+  "data/raw/scaffold-test-r9.json": "d58a7b24841adfa911a1a5d54954ba89a3beb873c987bb0133577cc76790ac51",
+  "data/raw/npm_manifests_r9.json": "5efe84934811502b8f6aeb40fd7e4c68e21a892ba1209db4df8a0b68876ad538",
+  "data/raw/r9/train-raw.jsonl": "a436eb9008efda75bfd5ae3a6e71292d30b93f5fbe205ef059fe9f2f3eb6f5c2",
+  "data/raw/r9/test-raw.jsonl": "04dd2af30b31850ae122dc3159aa81822988e635f930dc5bd357266016f91f2b",
+  "data/commit-streams.json": "25555aa39e30fd7cad6e482cdbe094e3c125c73c9472be043ef2cb79baa18a48",
+  "data/r8-commit-test.json": "9d75ae4eac3bceeec9ce3594bb63a3292cf3e87b9acc01ab8f599725fef3103a",
+  "rounds/r8/SEAL.json": "59380f78c478fb7b463eb5dda7610cf5eb8e101b69a5230ec015576c2218c730",
+  "rounds/r8/out/femtos/commit.fmt": "047fe945e0249fe8a615fe7f2c661681a0d6bc80384d616630143c86744bfe94",
+  "data/raw/scaffold-test-r5.json": "16bea4b9475da527a684ab374ba6985ff3d576f1357a018f9ccb677a3a3e98b3",
+  "data/raw/r5/commits_all.jsonl": "631fecc495010fa4c7e38116d6afb02a852c867c48fcf228cd8157d5734c1b9a",
+  "data/raw/npm_manifests_r5.json": "7e6b6bd2663aaea35245293edf64905331eae1e8d8707db65e102fb263c0ed50",
+  "tools/fetch-npm-r4.mjs": "2a37a482c29fc7b0cb87e56f1be2239419380b6f651aacb9892b795310b10b36",
+  "data/raw/scaffold-test-r4.json": "a23f0e1532405a5ff308e5a3778703d5f7648d69a10e9a6fd4cdd295b85899ec",
+  "data/raw/r4/commits_all.jsonl": "51897f3b91b332ce5b8d5b6df77e3ee8a9e1e81141efe4247e83bb1e9d78cf1d",
+  "data/raw/npm_manifests_r4.json": "a278b9e41c7012b6e64f01bb950555a5394d4b365a4788b254e64c1efda0661c",
+  "tools/mine-commits.mjs": "daa7f5cb4d781582b517de4db7011d2bfa8d504c4d49d2b7ecc88c6dada54ac8",
+  "data/raw/scaffold-test-r2.json": "f13a1036ce2e0d72c0fdc4f9213ce3b4a56735d8efad64521ec335eebc325d93",
+  "data/raw/scaffold-test-r3.json": "1b1164d55edcd013118f56a9aa89f5c2f359aaf4142741329e7cc6ccd2cf3a1f",
+  "data/raw/r3/natural.json": "29c1bef5a607dcddc3f9c0a845260770b554a45ff0e4ff5697fa0418e2b3db3f",
+  "src/claims-r10.mjs": "b1ab488946be72605659578f52debcac25217d688cfa733e720ec1761c673911",
+  "test/claims-r10.test.mjs": "5797fcb0c1d50613acdee9e2ac4e55c14fda2b7c538b9d7c597827cdad174405",
+  "scripts/run-r10.mjs": "9fee12b1cb99f7cc31156cd667152584de55aa6421bb4cec116fc7b8927fdedd",
+  "scripts/frontier-items-r10.mjs": "57c9d8f4480c3c4680d505373f6f1e8172b6fb91f4ecfe4c2f98865b4ac666c9",
+  "tools/discover-r10.mjs": "84de111c0f6e3d583e92b7da28fca7de06d7c1b278d809b9abed0fdc9b32b1d8",
+  "tools/split-r10.mjs": "e1424e0ec749008dc175f01ac0d7f75ae83700b09263443a4f7f54e1f7d044a3",
+  "tools/mine-r10.mjs": "07c6fd88ff930ac95d7db5fd20d4041aab772c76184267f599d170279a3ed586",
+  "tools/forge-r10.mjs": "d6d6144224e2180cff990b231d18556530df5812111bb87f48794c096aa48de3",
+  "tools/build-data-r10.mjs": "5b628912369fb9efca29eda5b7881e3fe582658120370f3ce26941b4fb791137",
+  "tools/fetch-npm-r10.mjs": "7b57028cc386b1adf8f25eefd9dfc572eae4b6a5b16e55474dbfe3a82b1efc42",
+  "tools/fit-r10.mjs": "4c020a5ec81e89679f2c230e3f64036a65d3c28d02f9cc612d8868c54cddd160",
+  "tools/choose-r10.mjs": "58fe9c5aae8487e84da54b8c273b0e0f3573c049dde7e2c93f83699dbb72bf1f",
+  "tools/sealed-r10.json": "f2ba5551d0e54f21dfc04742d1155ce882f4e13a1437d0c6d1202cc1ff26909f",
+  "tools/teacher10.py": "af4d1ea24c84e8f0d989407300120d73498fe7e41a013a3830ea760d33dce60f",
+  "tools/gpu10.py": "cc62e7e5035fb042feb768b5de72e8db38d55a849064493aa89796be68fff11e",
+  "tools/pod10.sh": "3324e6b260fb40c6dd3e4b4b74efbf63f015d88ccc6a6319bd0900aa8d832ca5",
+  "tools/v7-answers-r10.mjs": "a2cbd02c77824a31fdc74da723c3c07a57aa354fa4595812a222ac5069e3afe7",
+  "tools/coordinate-r10.mjs": "e9a66534e47047787b015bb82d944ede38a48d65fadeb42cc82de0fd4b835ed0",
+  "tools/ship-r10.mjs": "d59cfa5bbaa7f80b14486a853e4ae7c3b0b5c7edbb60b6954aef32c5ceb4e164",
+  "tools/c6-r10.mjs": "6a340c641a35d5464c914a2edc907837fc0b2151d2e6b9f212a6eaabc704116b",
+  "data/raw/scaffold-test-r10.json": "24bb8fcfff2375f48fed02c9c2551e328590ec2634b1a3d03d4b70bf304bfcc5",
+  "data/raw/npm_manifests_r10.json": "33c0a824abb2e4126928ac6787492bdcc8ac9783704b39256b7ec794771932ee",
+  "data/raw/r10/candidates.json": "7aac3b3e66ef14d2d015e309be15b01298c85cd6782278cf0fa45667d0f3695c",
+  "data/raw/r10/split.json": "3d487797ea0c23cb88a9531af76e0c3d4609f204f38fa7044d77da4805997c71",
+  "data/commit-val-natural.json": "414cc4ef3d3cf63d595eb961b27803db30d3422af4351b86c1d074ae52a2fb4a",
+  "data/r9-commit-train.json": "570b5c3299696ebee44d6b9eab5b6ff7d8cd2f657aaf3f257d7ef7b8e662c0cd",
+  "data/r9-commit-test.json": "9810f237b68ae3140801e92b1d09dd61667479ddbcb98849a8895b966e7d3210",
+  "data/DATA-R10.json": "1d734a768472ec50ce32e88b242be1f18dfe09fb887107745cf383f583103f29",
+  "rounds/r9/SEAL.json": "2322c101b971f7769942098c7e32a9d1376d2075a623df71dc7341b0270447ee",
+  "data/TEST-HASHES.json": "ae871fdd560f52c6482b111f1027663842aa6c14340995a5ac556a5a6073323e",
+  "data/commit-test.json": "be343ef0701a7d5cf4bee4864000c0e3d1d684c43db2a4454868d5578d67c001",
+  "data/config-test.json": "1aa06ded4960062129cc0cf62630ad2522ae9eb0d608b5ae3d901b0493b59a3c",
+  "data/scaffold-test-flat.json": "8dce7aae9386006920c6b24166b06bdebe60dd2aceb9408d2a40f593c9b3afb1",
+  "data/scaffold-test.json": "4877eec8729b8171e95533c35c6dd9fda745abac5416df006dc7ad1ebabb747b",
+  "data/commit-train.json": "ad1631e6f75c8f156f151576959c233f3c9ea41286a6246dd930029059eef31d",
+  "data/commit-val.json": "57238197a4bfad7e296fc0d61012e7af34cccd7c3b0a5bbc4a3a0398124003da",
+  "data/commit-pool.json": "0d7ec5eae9db46e9f13402759621dd3a3d61f710f9a990beebad2b5eda21fcb6",
+  "data/config-train.json": "08fb112195b265c34209b55edc1f533f961270d4d252f3e9281e4adde32c389e",
+  "data/config-val.json": "4bf5f4643639ce26cb8128ac700b65ad883da17b726fb2c964fa83006804b5cc",
+  "data/config-pool.json": "0ae1921f04028c5f60fab24586ee37e26847c5266c1d738456686442f547c12b",
+  "data/scaffold-train.json": "bbc867434f84020c4551d9a23ef6a0d404d707dc86c417264da4eab994d9bceb",
+  "data/scaffold-val.json": "6efa552e49aa99e74b79a16c3b8b355a4fe09eb1a0a0df9658156cd74f230693",
+  "data/scaffold-pool.json": "5b6b69f85a52377f7b3fee2be0f4f64816be324508dcad44c9752f4611fddfb6",
+  "src/sedenion.mjs": "fdf6265f6570a25d71ce4f90241621ce4fbbf164ff7f9a40a178b0e58e40dc6d",
+  "src/claims-r11.mjs": "6540ee1bf1b4103a0e618ff0e7ad2c077a3a6e12369f0cba4785fffd04767b68",
+  "src/dshape.mjs": "9d4463ccaee8285569271049007b75281b348619522a9bd756b40bb8be3a5bb2",
+  "test/sedenion.test.mjs": "5b015f9ec410960ed1e0437e9aa627d4bd11f4dec48797391d6a988cbaab7724",
+  "test/claims-r11.test.mjs": "aa7b48541124d3c02008d7fc40ebad7ec3749ed4c465f27d7f58a9a6dca1588a",
+  "test/dshape.test.mjs": "05e9f7e62de4085dcca3735cb76210a30ea71f1adbd7b2cbd0ce386f425ed464",
+  "test/femto.test.mjs": "890072bfa82686ab0539af7ac32644a2bec320c97df190de1596b2b238f4d406",
+  "test/featurize.test.mjs": "4dfe0f86b1ac9c7bd9654b6e8a4032408f0875294f04de8dce395f18c5279cab",
+  "vendor/fifth-number/PIN.json": "8dbcbd5bc5708b2b279d4bbc0dfb80cd93b8d7178d1272287fafb938598cd375",
+  "vendor/fifth-number/src/witness.baseline.json": "9d31c3c984bc053dc338f0709f52e2a2a7bdd9825cde76ace255a30bd75ff067",
+  "vendor/fifth-number/src/cd.mjs": "09e55382e0a46bb8ac3179275017616c7266fc4cc53f70bacb5297d8dd80ff79",
+  "vendor/fifth-number/tests/cd.test.mjs": "2d3ce2f3f80682ff2571fc3984b7cd8318f03c337c72ebd6586df2ecf75f797d",
+  "vendor/fifth-number/src/rat.mjs": "4be41a4b002ae4ba423da924a5e5d09f96397715387a45ac447740fd8b5cf396",
+  "vendor/fifth-number/tests/rat.test.mjs": "99e2d309c92f2e602f6ad975033058dde0723b5fed38b16eb7fee2ff52d70f3f",
+  "vendor/fifth-number/src/rng.mjs": "7ec0df4f6162e4b8a51b38abd69e0d8b9165d6757d5351acf7db5c90effd7525",
+  "vendor/fifth-number/tests/rng.test.mjs": "7e86bec0b5c6bc12ece22362bcb764318e242577645a641675df52a7bb608fae",
+  "vendor/fifth-number/src/zerodiv.mjs": "e24da4f8752904edc1927ccf135218e2d25cd8dc28b827f14c591f4b8df81ca6",
+  "vendor/fifth-number/tests/zerodiv.test.mjs": "0cdbfbb4a7fe87d7f59d1266bb9b0b192fe03b7e9754cb8b6391e99cd3c42a84",
+  "vendor/fifth-number/src/seam.mjs": "7d7578d12f5111eb4f244a9078ce4b5725a1fc79beee26aeaa9e77c8df1b317d",
+  "vendor/fifth-number/tests/seam.test.mjs": "4f3398f5b16d3447eac3591578ae31f94f4ba58d54a21cb7c29a8c530a8ca7d5",
+  "vendor/fifth-number/src/value.mjs": "e9f24730d2d8668aa810b4e3175c87ff2cf97c7c9594e7c67957fe583272daaf",
+  "vendor/fifth-number/tests/value.test.mjs": "35818a94e3f1dbac98aaf54425743ae14cb085793eb85f0bac64dfcebec7bf5b",
+  "vendor/fifth-number/src/quasi.mjs": "469315a7c68d9f8a87a000faafa296c2b7293fab138233d0124ee0a058f353f0",
+  "vendor/fifth-number/tests/quasi.test.mjs": "d079a42043d5e4f9e45ce512611cbf62393289b316fbf4b991931407e814875f",
+  "tools/sed-lib.mjs": "32fda9a17b984115629464f83afc265245887c9ce734220888afff291a85eb30",
+  "tools/specs-r11.mjs": "bc2df19e85d5cd1593c65b8348f064fc57eb3b815ff37fd33ef1a94558632c61",
+  "tools/fit-r11.mjs": "43f8421bccb11fb5764d66257dd06d2ccbee68a29ae3d016cc4a4cea6a4ddd0a",
+  "tools/dev-r11.mjs": "b90aa4befa3c6f4138a27f32f8226db93949a8737c98e752cf90a42ae8488ee9",
+  "tools/ref8.mjs": "6f9a1456de2dd0f378ec3a6aaaabfd4f68ca65669c6fac5fcd371340808234d3",
+  "tools/c6-r11.mjs": "841bea72e77599a84a04119d9849477e7492b80188cc746aa1e9e09eb070812d",
+  "tools/v7-answers-r11.mjs": "d0af1eb89e9d3018806c20c6fbe2936fe5dc4058872f631657c852e3b43168ba",
+  "tools/build-data-r11.mjs": "93145e8e4e0c1d6f742dda3c350d52971d45637ecc25cacc2cd6141c64720ac8",
+  "tools/mine-r11.mjs": "0eaadd1649b9ca835bb574d90f1b0cc26ea8fdd4ea7b94de8d25894a83d48562",
+  "tools/forge-r11.mjs": "bab60b1f50bda6941c8924ca8c7e6fd2ab1c713fdf465212d5b2e449dc273665",
+  "tools/split-r11.mjs": "71229f408a5a6af44c508b4049608fe421fa1c69845abcf634f3992db2a751bb",
+  "tools/fetch-npm-r11.mjs": "51a564fc9e0754294a3e2d7d3b424a9760cfa86800097cdbfbb43a9f02370fc1",
+  "tools/sealed-r11.json": "756621ccd25854cafef9d2a5929cd8cd382c5dec1747966e457cffd3aa2001c4",
+  "scripts/run-r11.mjs": "ad2b049efb46fe53ecb4ae11f67fae2c071e82a0701b6b915e667741be2333e1",
+  "scripts/frontier-items-r11.mjs": "82f813051a5a5222f17ffe7168e69b24d355c38f8f9a288e14d0705b8738ac71",
+  "scripts/gate-r11.mjs": "3def36424bf8dd7013df8e6a0cc252124d4e935e7feda1d0f05a779fd3f52c8c",
+  "out/gate-r11.json": "5ad35a64d56d9cf9a192093aa26f2e7a380225b990dcb5c75d80ef5bb6746f0f",
+  "data/raw/scaffold-test-r11.json": "04948a60c7605e81f21c964a260ee247ab3719afde5fe406db75770370333eda",
+  "data/raw/npm_manifests_r11.json": "c486e650aaf1c31a10b1c43cae1b1b74b5ea590a2f3356ed4cf7cf26dbfe2395",
+  "data/raw/r11/split.json": "33d125c43b0531e3a16c87370328af1e316cac29f091958c2de5716c45cc68e8",
+  "data/DATA-R11.json": "b469f1ff0f240159eafe5174dda556b6edf46697f06d16eae54a44db411023e8",
+  "data/r10-commit-test.json": "8d3ff994c8067ec7378fefc745e2e72d573afa66d253051b4cb68e5ba60b2851",
+  "rounds/r10/SEAL.json": "24f5a1f1437f5cc48df64232b8dc7145340e1cc0e7708b1054685e30facddea0",
+  "rounds/r10/RESULT.md": "d096d5d39b009f471148fd0c9f2ebfd563b717fc975dcbdd187bbf435d2523f8",
+  "src/claims-r12.mjs": "d86533c701d4769d6d0533b0f1c89f9c572539e3c96b51eae9a04324e531f723",
+  "test/claims-r12.test.mjs": "6b661a645b8cf173ec4fb93a4bfa7a64a122e72255e8a59f52cab9bc7416aed4",
+  "test/vendor-light.test.mjs": "c9871fd4c77e9fbb1b36ef227fde54d1f5caa3b0205d08d24f809c5f33bfc787",
+  "test/vendor-fifth.test.mjs": "60d44bbb1a1046ae21b18f9a7fa41b295d973e138f8244c04b0f26a9e5e5d333",
+  "vendor/light/codec.mjs": "4f018272a05989fe8fbd0f675e0460b35365710a174a88dbf628165ef21f431d",
+  "vendor/light/SOURCE.json": "6da106d41b39e7ef7f13a2d1fcde492d812c1ce9d507803acf5afad807ef41e2",
+  "vendor/light/NOTICE": "b169e40912aaaa0ed06798f4b7fd238180aa206423257f6965fd49251770e88e",
+  "tools/sed2-lib.mjs": "902d0ee2273f2047020dd56a548a31775d05ac80e710acdc1ede726a001391a3",
+  "tools/specs-r12.mjs": "bce34f2238673bf340dec542e20a00064e89c5d28c1f8d0658d0d956045b6748",
+  "tools/arms-r12.mjs": "926c2487fb7e8ccb040badda5d4ade215efc8a3a0cee0a555906734ba9f6e978",
+  "tools/fit-r12.mjs": "eef7c9ba39ec567ecae7a9a61f11a4377e48b0a8ca622f52a29ea68ded388f0a",
+  "tools/dev-r12.mjs": "56ca33ec850c1176986fd36aaf36ceacb536541747e3e7cf9c30e2d3d4432ca0",
+  "tools/rd-r12.mjs": "12bae2f89207464d5742e64199eae99709e490815dc8465e04b6253d68fc8bf7",
+  "tools/doubt-lib.mjs": "9ba0c2fd27be553b94400a2a2351b08a9fcd5cc80cd6cce13c8332fae1e2e580",
+  "tools/queue-r12.mjs": "97e488ebe656c886fda89721952aa9dabb3e4cd81a62a4b64abe0fca8f80ea0d",
+  "tools/pack-lib.mjs": "aa83978f8b2099d8e76b0cc6c65e5c2bd1c844e38217afd4bdd35a9d3e1361e0",
+  "tools/seam-r12.mjs": "65950ece4c7b5a6db2cafa1e2526d8fb11775811eb92b1d77a1cc44c9ea811d7",
+  "tools/seal-constants-r12.mjs": "e538240879c6f27bd643034dbeaaea241010ef10f8a4ba1e1555b51ab02f703c",
+  "tools/c6-r12.mjs": "a923abcf8ec47dcbbac36147ae950c5ab0d8e1bd76c652f2e7bf5f8f7e39ffc4",
+  "tools/v7-answers-r12.mjs": "e0dcce13ddf8dbfb0308688202d74cf70ab67c782c58593e8fdcc5b5d80a2ccd",
+  "tools/split-r12.mjs": "9dcc4e6a0ade4a8fbc65458f66f44e39633f514faeafb4f8b3675af3a51c2bc9",
+  "tools/mine-r12.mjs": "5be6da1330fdaf0e7a758fbf066fea89d0c17947708de5f815830d26a65bbe5f",
+  "tools/forge-r12.mjs": "75d786fd9270c7d1566e09697c111b88de76aafe84c294e24d1edf4b7cd0eb2e",
+  "tools/fetch-npm-r12.mjs": "373d88bb1516129fa79dbdc9af6dd33c5cfd0031108e5e72c15201bcd669fafa",
+  "tools/build-data-r12.mjs": "4a581c0f3a862b93cc78a761970b2f600f4b75ed1394ee4035a461845d6e2389",
+  "tools/sealed-r12.json": "bd0e804f3cb3230239dc96eef5d4287fbe7472ac27eac43845a0d79ab801a33e",
+  "out/arms12-hard/R10P.fmt": "3d70611aa026dafe99179b5a20bfbcb74b4da2ab0c3ec644817f254cb1147656",
+  "out/arms12-hard/R10P.json": "c835064669743a71d722ea5b92c8ba69f217e9239faa7c8ff42441b5007815a4",
+  "out/arms12-hard/SED.fmt": "0475e614dfe098f714d31de861abb327f007a9772a98c5683d31ab37ed99589d",
+  "out/arms12-hard/SED.json": "91602891e824232f7af31fa7edba60b76c5804a2b149f11810305fc456b19582",
+  "out/arms12-hard/ABS.fmt": "33ef19c2d1d088377f5afb4de4d9c308f66d6417ca5d65499aa5e1ea8273f297",
+  "out/arms12-hard/ABS.json": "5e263c6350ae4d443d92d10939e072b424eb33f42587988078e2cf6c49b8de83",
+  "out/arms12-hard/FOLD.fmt": "f52f672b774464e2f78ed945b595da27c400938cbe8e9063186eec540609d9aa",
+  "out/arms12-hard/FOLD.json": "f63b69dac85108541b132e26a9051e1cefc9774d9c51c23f13988d902e6edee4",
+  "out/arms12-hard/FULL.fmt": "5b2179df0173770847d0393f379ba469da911670913480a66679a94d58601a66",
+  "out/arms12-hard/FULL.json": "ae8c45ab65d7caae2c5581f20c375ca75e93ca4d3298125fcfc7bc979c8c938a",
+  "out/dev12/constants-rows.json": "9475d39d610e524dd7c1a3a32f3110f206b21edd2f700e000a85c7bd80581d09",
+  "scripts/run-r12.mjs": "159b760c5e3574db80640ff10162a2009eccf10a6ee1b72b82b6ca1fb0e65e39",
+  "scripts/frontier-items-r12.mjs": "2834d279dd332473eba5d0d0abe6ce7a6295b162e7caf7507c625574154cd962",
+  "scripts/frontier-lanes-r12.mjs": "5da345db123f0addabde96c90b1906dda891ae3e7925c6b65ddfd2208934d1b9",
+  "scripts/gate-r12.mjs": "48f76ba9221a20ae899695a56294830786a64b088392b9214f7f1b2657339cdb",
+  "out/gate-r12.json": "13b8c365aac57052d0b71f4055067a85d1b07ea27be035d42325defce79a18f8",
+  "data/raw/scaffold-test-r12.json": "f9c0e5ef9cda38cdd041e4554a732b0282883be26c92e1cd799994b4917c68af",
+  "data/raw/npm_manifests_r12.json": "1308adbc5a10fcb8083ff95e58c31eafe9ccb4b287f74a314eac8cb2ff5c7c50",
+  "data/raw/r12/split.json": "e8e079748a37e1187ecd8f9223b4593634164e020c852bb4033331f69460e3a7",
+  "data/DATA-R12.json": "1c8566fe205bc06700576f12a01b796387ef22c7acc10eca15d482ea6fe63623",
+  "data/r11-commit-test.json": "a10348b4497dd2927dc9ecba43e3cafb6a47ebce4a94c9da66f56753dcd2dc65",
+  "rounds/r11/SEAL.json": "ed961bb4381ebfe40d3d8f78f19d62b3ac91714dedd4c0e0028719cd643d3f85",
+  "rounds/r11/RESULT.md": "f332020258b6adb4f1dd8ebf78c1856522b5aaac9cb1d8222df559b67f5838a4"
+ },
+ "raw12": {
+  "data/raw/r12/rows/1Panel-dev_CordysCRM.jsonl": "b51e8682a5d95d7cfa739ef25a20135ead54937a0b3450d11bbd4ab2c94823df",
+  "data/raw/r12/rows/ATQQ_sugar-blog.jsonl": "3b6396b512ed15a1370cbcef653028e988247b1f5b666bc7cb72c5dbc5c0335d",
+  "data/raw/r12/rows/Greedysky_TTKMusicPlayer.jsonl": "53bc12aad2b3bd2f16c16131d2b05f95fc9d45e2ac2f9209b32e169a60d664a4",
+  "data/raw/r12/rows/acsandmann_rift.jsonl": "cef8a768ed9c719c7db00818072ccff3dd1b1080a511dd071569ef581f17c9dc",
+  "data/raw/r12/rows/arkntools_arknights-toolbox.jsonl": "ab94faedb213d1d5f1b9190b0bcb468b07d5ac8c167472c8c259f570b87977be",
+  "data/raw/r12/rows/enzonotario_dolarapi.com.jsonl": "9a2190cc3f7ef544ad802648286472928511e285896e5ecc1affb63b4dcec0b8",
+  "data/raw/r12/rows/jpudysz_react-native-unistyles.jsonl": "8e4cd56102a67c000f0cb17b591f45280583a6ad703a050e99c6c3c4e4c63160",
+  "data/raw/r12/rows/kawre_leetcode.nvim.jsonl": "6ecd5dd8a14d25296c1e24daf292c41d2a341bf67afbd1b4d21041f747076c72",
+  "data/raw/r12/rows/leandrocp_mdex.jsonl": "ef78620857403b8c41c17bcbb77f70380d8f7bf35e2dbb89142557136b994c42",
+  "data/raw/r12/rows/marktext_marktext.jsonl": "d469855eb3f3416eecbe13a5d4c95fa6c5e6bbca36e448f11bbdbd1c34f9b18b",
+  "data/raw/r12/rows/obra_superpowers.jsonl": "82918bdc9f27c04456c7a00d7fe26a651fecd44c5533c0af5303faac0c7780a8",
+  "data/raw/r12/rows/rubycdp_ferrum.jsonl": "05b999ff0dc23998742f8309480694004c3b7294b01d06420ac5c1d9904abaec",
+  "data/raw/r12/rows/rukamori_ArchiveTune.jsonl": "6b02d54a8a8b048977bd76b7b45a68b9b50b81b374835b52a7a8d78fced4ffdb",
+  "data/raw/r12/rows/supabase_supabase-flutter.jsonl": "759cd581d132cd14d108efe95295dd8e0238b0a215170b586a0a8b64c9bb7368",
+  "data/raw/r12/rows/the-momentum_open-wearables.jsonl": "2ea3883c04f2733ef5f212fc997aac25bc72e8a1cc13f9999d0225d208330036",
+  "data/raw/r12/rows/usememos_memos.jsonl": "9ed905a8766595387a18d825d1562457af0f8852f01f07d2bff7424643f2aad8",
+  "data/raw/r12/forge/1Panel-dev_CordysCRM.json": "f6537832a96f2115a90c32d5d0ca1dd87767e2ad0eb1d6e0a1c3ffb41083f3ba",
+  "data/raw/r12/forge/ATQQ_sugar-blog.json": "be70643ab2f3781af8526af6996af2d222f2fcce7e1fdc83aa8d4a09b10fbd75",
+  "data/raw/r12/forge/Greedysky_TTKMusicPlayer.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "data/raw/r12/forge/acsandmann_rift.json": "e669d87dc28dba78cf98fd4a20d2ebada620bbe7807e2cd54bf24164265df146",
+  "data/raw/r12/forge/arkntools_arknights-toolbox.json": "d882bd09676a9f2c64852c2a94651704c1c05d89855910eb0bbba1eb3ca4cbc2",
+  "data/raw/r12/forge/enzonotario_dolarapi.com.json": "9d7fb297533c72e84b0377325b76316cc46ca52507ca97d41be68b3c2ae22bbd",
+  "data/raw/r12/forge/jpudysz_react-native-unistyles.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "data/raw/r12/forge/kawre_leetcode.nvim.json": "54d87af5511b35a295ffe9d5715002f1ece584d192d064350654145b787c934c",
+  "data/raw/r12/forge/leandrocp_mdex.json": "dd5bac5c9e8e58b1bd7f4012780364b28c195de2958abad5d82adc30e02bd15c",
+  "data/raw/r12/forge/marktext_marktext.json": "172f03e78a5502a73f1cd4d28ded4f549122bf7eff56d75ba82f26dba1129f98",
+  "data/raw/r12/forge/obra_superpowers.json": "b7f992bfdc05cb063a51e384c7ca8434bc5c426de3cb066c4def0c5c40ae90a5",
+  "data/raw/r12/forge/rubycdp_ferrum.json": "bae7a54eb584aa33c326960de59d093f2861bd5e360235662ca831b0960503eb",
+  "data/raw/r12/forge/rukamori_ArchiveTune.json": "d7a08907c182f0ff4cd4bf461e65161e5a74a9a63be19f86dafee3cda3bbc574",
+  "data/raw/r12/forge/supabase_supabase-flutter.json": "53d3fd39abaa65fd9f07ea955d507520c9f18c9cc8edfc3b1bca6465c95af6a6",
+  "data/raw/r12/forge/the-momentum_open-wearables.json": "ae2f33d85ead47f26e096a9090acc422bd46271ebdedb457da771a7b33a820b5",
+  "data/raw/r12/forge/usememos_memos.json": "b583b9e1010d473c3d0c0568217450a1ab1de57e5d365c15cf1fd6941c4d6474",
+  "data/raw/r12/ds/1Panel-dev_CordysCRM.json": "e62929f08d58bf35a3abec8ae6984609be87f2ed81bed8d602a880f790e7ff2d",
+  "data/raw/r12/ds/ATQQ_sugar-blog.json": "7a5d7b156dfd681818f21a78e89f58031b2595dce7d8c259c75e7275460a18d9",
+  "data/raw/r12/ds/Greedysky_TTKMusicPlayer.json": "39cde815d00d4e8341b88451e48eaeba4cec0b56a4405b84933f2eb3e5757986",
+  "data/raw/r12/ds/acsandmann_rift.json": "8e3d9fa6097fe6acb4cb93cce944db6d6d574f0911a9cee5b045d77e1b3d7352",
+  "data/raw/r12/ds/arkntools_arknights-toolbox.json": "5fef61bc861c71ac15f993ec0b9aadcf53b17dd80bad174c623da63f2d12726f",
+  "data/raw/r12/ds/enzonotario_dolarapi.com.json": "7a39562addbde1c427caf37854ba7d3ae9f713d22acdb66444089e3069980c16",
+  "data/raw/r12/ds/jpudysz_react-native-unistyles.json": "0d0a215f6c8e3920bab98efeea1a6652a309fd04b20b9f324302e3e49ff519f5",
+  "data/raw/r12/ds/kawre_leetcode.nvim.json": "44244125a17a3bbdf8f5a00e75a7b581a9ce645d9138237d420a853b4ae31c52",
+  "data/raw/r12/ds/leandrocp_mdex.json": "28c960eda13a509347aba37d1f37a2ed80bdb7a578bd395ef4896f83f79aa31f",
+  "data/raw/r12/ds/marktext_marktext.json": "b56662ce83f8489e53990f1ce289432e98efe8ca6b32e8f8922e7c701616176a",
+  "data/raw/r12/ds/obra_superpowers.json": "e18fb9ad0d7c7b11bd03d58e268bd77a29456430bc4cd0161becebff69097090",
+  "data/raw/r12/ds/rubycdp_ferrum.json": "cfee18ad6eab9f13a72172861cd5a2e11cfa0cb37378843fbedf187d99b9d67c",
+  "data/raw/r12/ds/rukamori_ArchiveTune.json": "2b6e0d3df31f3964eb80c423fb9b878ce940cfa9cec3cbc62ea6386eff01d44e",
+  "data/raw/r12/ds/supabase_supabase-flutter.json": "d229bc1232ed59695a797146599f1dc4290438078d758645639ea03572bb4359",
+  "data/raw/r12/ds/the-momentum_open-wearables.json": "676f7d4e3890889ea8928fccc91668f4ac17f038371b9c4a2419f29759de199a",
+  "data/raw/r12/ds/usememos_memos.json": "b3fd1e9a57b058cd337d397e3f4f732c77b9ca987b4e1f1d50ec0795b5b93864"
+ }
+}

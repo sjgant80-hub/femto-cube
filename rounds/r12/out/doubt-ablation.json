@@ -1,0 +1,26 @@
+{
+ "nine statistics and the class biases (what ships)": {
+  "validationCV": 0.7808,
+  "freshTest": 0.8009
+ },
+ "nine statistics, no class biases": {
+  "validationCV": 0.74,
+  "freshTest": 0.7689
+ },
+ "the seven the softmax does not read, alone": {
+  "validationCV": 0.7177,
+  "freshTest": 0.7399
+ },
+ "the seven and the class biases": {
+  "validationCV": 0.7774,
+  "freshTest": 0.7944
+ },
+ "the answer's top probability and entropy, alone": {
+  "validationCV": 0.7359,
+  "freshTest": 0.7533
+ },
+ "softmax": {
+  "topProbability": 0.7571,
+  "entropy": 0.7393
+ }
+}

@@ -1,8 +1,10 @@
 {
-  "data/commit-test.json": "be343ef0701a7d5cf4bee4864000c0e3d1d684c43db2a4454868d5578d67c001",
-  "data/config-test.json": "1aa06ded4960062129cc0cf62630ad2522ae9eb0d608b5ae3d901b0493b59a3c",
-  "data/scaffold-test-flat.json": "8dce7aae9386006920c6b24166b06bdebe60dd2aceb9408d2a40f593c9b3afb1",
-  "data/commit-streams.json": "25555aa39e30fd7cad6e482cdbe094e3c125c73c9472be043ef2cb79baa18a48",
+  "data/commit-test.json": "613e4e2b957775b4fa781ce0814d908efe51cfaa25a352a3de21aa5df5062861",
+  "data/commit-test-nat.json": "6d98122cab6d7e47eabc16cf8c8e2555706630ff0c2b767d0b0da2f0f22776b0",
+  "data/config-test.json": "d3fb99a834e95fbca8198ca163f749356037210c822f3bf00d095a2143b15c3f",
+  "data/scaffold-test-flat.json": "9d8174bfb673a405e5331520407bb0bc4b21bf43d074a8f07ef4996721223310",
+  "data/commit-streams.json": "2288f2e1a43a1c848ff7427efed8eacdac41100e1b857ad76f21de815edbb3e7",
   "data/r10-commit-test.json": "8d3ff994c8067ec7378fefc745e2e72d573afa66d253051b4cb68e5ba60b2851",
-  "data/r11-commit-test.json": "a10348b4497dd2927dc9ecba43e3cafb6a47ebce4a94c9da66f56753dcd2dc65"
+  "data/r11-commit-test.json": "a10348b4497dd2927dc9ecba43e3cafb6a47ebce4a94c9da66f56753dcd2dc65",
+  "data/r12-commit-test.json": "be343ef0701a7d5cf4bee4864000c0e3d1d684c43db2a4454868d5578d67c001"
 }

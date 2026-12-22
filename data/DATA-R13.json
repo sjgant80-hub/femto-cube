@@ -1,0 +1,93 @@
+{
+ "round": 13,
+ "split": "tools/split-r13.mjs, seed 20261223: 16 of the qualified repositories outside round 10's split and round 11's and round 12's fresh tests",
+ "test": {
+  "repos": 16,
+  "items": {
+   "n": 240,
+   "diff": 229,
+   "dshape": 230,
+   "labels": 22,
+   "issue": 5,
+   "classes": {
+    "feat": 30,
+    "fix": 30,
+    "docs": 30,
+    "refactor": 30,
+    "test": 30,
+    "chore": 30,
+    "ci-build": 30,
+    "perf": 30
+   }
+  },
+  "byRepo": {
+   "davila7/claude-code-templates": 20,
+   "snakem982/Pandora-Box": 18,
+   "keel-hq/keel": 16,
+   "qemus/qemu": 9,
+   "iOfficeAI/OfficeCLI": 21,
+   "pwntester/octo.nvim": 13,
+   "gre/react-native-view-shot": 17,
+   "szTheory/exifcleaner": 13,
+   "hedyhli/outline.nvim": 10,
+   "yansongda/pay": 13,
+   "YunaiV/ruoyi-vue-pro": 24,
+   "openai-php/client": 14,
+   "langchain-ai/docs": 10,
+   "arthelokyo/astrowind": 14,
+   "renkun-ken/formattable": 10,
+   "1204244136/index-X": 18
+  }
+ },
+ "testNat": {
+  "items": {
+   "n": 400,
+   "diff": 386,
+   "dshape": 392,
+   "labels": 48,
+   "issue": 23,
+   "classes": {
+    "feat": 91,
+    "fix": 155,
+    "docs": 45,
+    "refactor": 17,
+    "test": 17,
+    "chore": 35,
+    "ci-build": 37,
+    "perf": 3
+   }
+  }
+ },
+ "streams_test": {
+  "repos": 16,
+  "records": 11600,
+  "items": 240
+ },
+ "streams_val": {
+  "repos": 40,
+  "records": 34662,
+  "items": 800
+ },
+ "streams_r10test": {
+  "repos": 16,
+  "records": 18583,
+  "items": 240
+ },
+ "streams_r11test": {
+  "repos": 16,
+  "records": 17960,
+  "items": 240
+ },
+ "streams_r12test": {
+  "repos": 16,
+  "records": 20312,
+  "items": 240
+ },
+ "config": {
+  "bases": 700,
+  "test": 126
+ },
+ "scaffold": {
+  "test": 96
+ }
+}

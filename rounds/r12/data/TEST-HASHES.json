@@ -1,0 +1,8 @@
+{
+  "data/commit-test.json": "be343ef0701a7d5cf4bee4864000c0e3d1d684c43db2a4454868d5578d67c001",
+  "data/config-test.json": "1aa06ded4960062129cc0cf62630ad2522ae9eb0d608b5ae3d901b0493b59a3c",
+  "data/scaffold-test-flat.json": "8dce7aae9386006920c6b24166b06bdebe60dd2aceb9408d2a40f593c9b3afb1",
+  "data/commit-streams.json": "25555aa39e30fd7cad6e482cdbe094e3c125c73c9472be043ef2cb79baa18a48",
+  "data/r10-commit-test.json": "8d3ff994c8067ec7378fefc745e2e72d573afa66d253051b4cb68e5ba60b2851",
+  "data/r11-commit-test.json": "a10348b4497dd2927dc9ecba43e3cafb6a47ebce4a94c9da66f56753dcd2dc65"
+}

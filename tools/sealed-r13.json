@@ -1,0 +1,1266 @@
+{
+ "round": 13,
+ "substrate": "training",
+ "draft": false,
+ "bytes": 16867,
+ "equalBytes": [
+  0.95,
+  1.05
+ ],
+ "offsets": {
+  "rule": "d_k = -log(K * prior_k / sum prior): the prior a recipe trains toward (its mean target) for the femto, the class share of the class-balanced training rows for vertex 7; no validation item is read",
+  "classes": [
+   "feat",
+   "fix",
+   "docs",
+   "refactor",
+   "test",
+   "chore",
+   "ci-build",
+   "perf"
+  ],
+  "r12": [
+   -0.434,
+   -0.586,
+   0.174,
+   0.263,
+   0.735,
+   -0.42,
+   0.36,
+   1.048
+  ],
+  "dist": [
+   -0.434,
+   -0.586,
+   0.174,
+   0.263,
+   0.735,
+   -0.42,
+   0.36,
+   1.048
+  ],
+  "hard": [
+   -0.452,
+   -0.581,
+   0.091,
+   0.344,
+   0.704,
+   -0.394,
+   0.297,
+   1.204
+  ],
+  "v7": [
+   -0.452,
+   -0.581,
+   0.091,
+   0.344,
+   0.704,
+   -0.394,
+   0.297,
+   1.204
+  ],
+  "priors": {
+   "dist": [
+    0.193,
+    0.2247,
+    0.1051,
+    0.0961,
+    0.0599,
+    0.1902,
+    0.0872,
+    0.0438
+   ],
+   "hard": [
+    0.1963,
+    0.2234,
+    0.1141,
+    0.0886,
+    0.0618,
+    0.1853,
+    0.0929,
+    0.0375
+   ],
+   "rowShare": [
+    0.1963,
+    0.2234,
+    0.1141,
+    0.0886,
+    0.0618,
+    0.1853,
+    0.0929,
+    0.0375
+   ]
+  }
+ },
+ "recipe": {
+  "chosen": {
+   "mix": "dist",
+   "alpha": 0.5,
+   "T": 2,
+   "pool": 1,
+   "tprior": 0,
+   "la": 0,
+   "name": "round 12's recipe (dist) with the offsets baked in"
+  },
+  "candidates": {
+   "round 12's recipe + offsets (FULL, validation)": 0.6207,
+   "logit-adjusted loss (FULL, validation)": 0.6013
+  },
+  "rule": "the logit-adjusted recipe ships only if its score beats round 12's by 0.01; a tie goes to round 12's",
+  "score": "mean of validation accuracy (800 balanced) and class-macro accuracy on the 2,000 natural-mix records, each as the recipe's own femto answers",
+  "epochs": 8,
+  "seed": 41,
+  "lamV": 0.5,
+  "lamA": 0.03,
+  "lr": 0.04,
+  "clip1": 3,
+  "clip2": 4,
+  "repositories": 500
+ },
+ "armsDefined": {
+  "DIST": {
+   "fam": "full",
+   "spec": "F3",
+   "k": 6,
+   "h": 16,
+   "packed": 1,
+   "sel": {
+    "alpha": 0.5,
+    "lamC": 32,
+    "lamB": 1,
+    "lamBV": 1,
+    "soft": 0,
+    "cLo": 0.4,
+    "cHi": 0.9,
+    "from": 1
+   },
+   "seam": 1,
+   "recipe": {
+    "mix": "dist",
+    "alpha": 0.5,
+    "T": 2,
+    "pool": 1,
+    "tprior": 0,
+    "la": 0
+   },
+   "unpacked": 1
+  },
+  "HARD": {
+   "fam": "full",
+   "spec": "F3",
+   "k": 6,
+   "h": 16,
+   "packed": 1,
+   "sel": {
+    "alpha": 0.5,
+    "lamC": 32,
+    "lamB": 1,
+    "lamBV": 1,
+    "soft": 0,
+    "cLo": 0.4,
+    "cHi": 0.9,
+    "from": 1
+   },
+   "seam": 0,
+   "recipe": {
+    "mix": "hard",
+    "alpha": 0.5,
+    "T": 2,
+    "pool": 1,
+    "tprior": 0,
+    "la": 0
+   }
+  },
+  "R10P": {
+   "fam": "r10p",
+   "spec": "R8",
+   "k": 5,
+   "h": 8,
+   "packed": 0,
+   "sel": null,
+   "seam": 0,
+   "recipe": {
+    "mix": "dist",
+    "alpha": 0.5,
+    "T": 2,
+    "pool": 1,
+    "tprior": 0,
+    "la": 0
+   }
+  }
+ },
+ "packing": {
+  "rule": "the grid (a snap of 1, 2, 3, ... int8 units, symmetric rounding, the leaves' biases corrected over every 40th class-balanced training record) whose LIGHT-coded file is closest to 16,867 bytes within 95-105 % (none: the finest at most 105 %); a tie goes to the finer grid",
+  "codec": "vendor/light/codec.mjs (LIGHT, Thomas Frumkin), no dictionary, integer only",
+  "canonical": "unpack re-encodes the decoded body and refuses any stream that is not the canonical one",
+  "densePack": "built and measured on the same trained weights (tools/pack2-lib.mjs, tools/pack-dev-r13.mjs): per-leaf steps, importance-weighted rate-distortion quantisation, centroid levels; not shipped unless it beats the grid on fidelity at equal bytes",
+  "rows": {
+   "a2-dist-tprior": [
+    {
+     "pack": "unpacked (snap 1)",
+     "bytes": 58401,
+     "kl": 0,
+     "raw": 0.555,
+     "withD0": 0.6138,
+     "macroD0": 0.6137
+    },
+    {
+     "pack": "r12 grid snap 19",
+     "bytes": 16444,
+     "kl": 0.00806,
+     "raw": 0.5663,
+     "withD0": 0.6088,
+     "macroD0": 0.6088
+    },
+    {
+     "pack": "dense kappa 0 gamma null rho 1.34",
+     "bytes": 16859,
+     "kl": 0.0095,
+     "raw": 0.54,
+     "withD0": 0.6088,
+     "macroD0": 0.6088
+    },
+    {
+     "pack": "dense kappa 0.5 gamma null rho 0.65",
+     "bytes": 16999,
+     "kl": 0.01712,
+     "raw": 0.5487,
+     "withD0": 0.6212,
+     "macroD0": 0.6213
+    },
+    {
+     "pack": "dense kappa 0 gamma 0 rho 1.40",
+     "bytes": 16866,
+     "kl": 0.01265,
+     "raw": 0.5325,
+     "withD0": 0.6125,
+     "macroD0": 0.6125
+    },
+    {
+     "pack": "dense kappa 0.5 gamma 0 rho 0.68",
+     "bytes": 16784,
+     "kl": 0.02175,
+     "raw": 0.5337,
+     "withD0": 0.6088,
+     "macroD0": 0.6088
+    },
+    {
+     "pack": "dense kappa 0 gamma 0.5 rho 1.07",
+     "bytes": 16840,
+     "kl": 0.01061,
+     "raw": 0.5475,
+     "withD0": 0.61,
+     "macroD0": 0.61
+    },
+    {
+     "pack": "dense kappa 0.5 gamma 0.5 rho 0.51",
+     "bytes": 16961,
+     "kl": 0.01665,
+     "raw": 0.5413,
+     "withD0": 0.6138,
+     "macroD0": 0.6137
+    }
+   ],
+   "v0-r10p-dist": [
+    {
+     "pack": "unpacked (snap 1)",
+     "bytes": 57845,
+     "kl": 0,
+     "raw": 0.54,
+     "withD0": 0.6225,
+     "macroD0": 0.6225
+    },
+    {
+     "pack": "r12 grid snap 18",
+     "bytes": 17000,
+     "kl": 0.0078,
+     "raw": 0.5425,
+     "withD0": 0.615,
+     "macroD0": 0.615
+    },
+    {
+     "pack": "dense kappa 0 rho 1.36",
+     "bytes": 16820,
+     "kl": 0.01147,
+     "raw": 0.51,
+     "withD0": 0.6262,
+     "macroD0": 0.6262
+    },
+    {
+     "pack": "dense kappa 0.5 rho 0.87",
+     "bytes": 16822,
+     "kl": 0.01349,
+     "raw": 0.5138,
+     "withD0": 0.62,
+     "macroD0": 0.62
+    },
+    {
+     "pack": "dense kappa 1.5 rho 0.54",
+     "bytes": 16483,
+     "kl": 0.02267,
+     "raw": 0.4913,
+     "withD0": 0.6025,
+     "macroD0": 0.6025
+    }
+   ]
+  }
+ },
+ "scales": {
+  "full": {
+   "k": 6,
+   "buckets": 6210
+  },
+  "control": {
+   "k": 5,
+   "buckets": 10400
+  },
+  "rule": "round 12's scales, kept: changing them would break the attribution to round 12"
+ },
+ "reader": {
+  "a": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "name": "e1 + e10",
+  "stateScale": 32,
+  "H": 16
+ },
+ "combine": {
+  "mode": "GEP",
+  "beta": 4,
+  "gamma": 2,
+  "coast": 0.05,
+  "topo": 1
+ },
+ "specs": {
+  "R8": [
+   [
+    0,
+    480
+   ],
+   [
+    4,
+    480
+   ],
+   [
+    5,
+    192
+   ],
+   [
+    7,
+    16
+   ],
+   [
+    6,
+    288
+   ],
+   [
+    2,
+    288
+   ],
+   [
+    1,
+    240
+   ],
+   [
+    3,
+    96
+   ]
+  ],
+  "SED": [
+   [
+    0,
+    240
+   ],
+   [
+    4,
+    240
+   ],
+   [
+    5,
+    96
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6,
+    144
+   ],
+   [
+    2,
+    144
+   ],
+   [
+    1,
+    120
+   ],
+   [
+    3,
+    48
+   ]
+  ],
+  "F1": [
+   [
+    0,
+    220
+   ],
+   {
+    "cube": [
+     [
+      11,
+      88
+     ],
+     [
+      12,
+      26
+     ],
+     [
+      13,
+      53
+     ],
+     [
+      14,
+      13
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      16,
+      13
+     ],
+     [
+      17,
+      9
+     ],
+     [
+      18,
+      79
+     ]
+    ]
+   },
+   [
+    5,
+    88
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6,
+    132
+   ],
+   [
+    2,
+    132
+   ],
+   [
+    1,
+    110
+   ],
+   [
+    3,
+    44
+   ]
+  ],
+  "F3": [
+   [
+    0,
+    175
+   ],
+   {
+    "cube": [
+     [
+      11,
+      80
+     ],
+     [
+      12,
+      24
+     ],
+     [
+      13,
+      48
+     ],
+     [
+      14,
+      12
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      12
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      18,
+      72
+     ]
+    ]
+   },
+   [
+    5,
+    80
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6,
+    108
+   ],
+   [
+    2,
+    100
+   ],
+   [
+    1,
+    90
+   ],
+   {
+    "cube": [
+     [
+      21,
+      29
+     ],
+     [
+      22,
+      29
+     ],
+     [
+      23,
+      29
+     ],
+     [
+      24,
+      29
+     ],
+     [
+      25,
+      29
+     ],
+     [
+      26,
+      22
+     ],
+     [
+      27,
+      14
+     ],
+     [
+      28,
+      29
+     ]
+    ]
+   }
+  ]
+ },
+ "seam": {
+  "rule": "refuses when 65536 * |lit|^2 <= tol * (|lit|^2 + |shadow|^2), exact integers (src/sedenion.mjs), unchanged from round 11",
+  "training": "SelectiveNet risk (alpha 0.5) centred on the running risk, the lit share regressed on the femto's own correctness (lamB 1, on the mean state and on every vertex, lamBV 1), coverage regulated by the running accuracy clamped to [0.4, 0.9] with pressure lamC 32; off in epoch 0 (warm-up): unchanged from round 11"
+ },
+ "doubt": {
+  "statistics": [
+   "the shadow's share of the state",
+   "mutual information between the eight vertices' answers",
+   "the share of the vertices that dissent from the answer",
+   "the mean entropy of the vertices' own answers",
+   "the mean top probability of the vertices' own answers",
+   "the lit spread of the vertex states around the state, over |state|^2",
+   "the shadow spread, over |state|^2"
+  ],
+  "head": "ridge logistic regression (L2 = 1 on standardised statistics, Newton) of \"the answer is wrong\" on the 800 validation decisions, never on a training record or a test item; stored as float32 (tools/doubt-lib.mjs)",
+  "judged": "C-SHADOW: AUC >= 0.70 and above the answer's own top probability and entropy on the 240 fresh commit decisions"
+ },
+ "tolRule": "tol = the largest multiple of 1/256 (times 65536) whose refused share of the 800 commit validation decisions is at most 0.515: the share round 10's online coordinator handed over on the same decisions (unchanged from round 11)",
+ "budget": 0.515,
+ "handoff": {
+  "commit": "the femto's refusals only (the seam), for the arms that have one; round 10's online entropy coordinator for R10, R10P, +SED and the BES control",
+  "scaffold": "round 10's gate and coordinator, unchanged",
+  "config": "never goes to vertex 7 (an exact validator)"
+ },
+ "taus": {
+  "commit": 0,
+  "scaffold": 0,
+  "config": 0
+ },
+ "k": 0.25,
+ "W": 64,
+ "n0": 16,
+ "poolForPrior": 5000,
+ "vertex7": "form (a), round 10's int8 ONNX, unchanged, run on the laptop CPU after the seal; its eight class offsets (offsets.v7) are applied to its commit logits by src/calib.mjs shiftLogits in the page, the command line and the scorer",
+ "dev": {
+  "a1-hard": {
+   "args": {
+    "fam": "r10p",
+    "k": "5",
+    "mix": "hard"
+   },
+   "buckets": 10400,
+   "snap": 16,
+   "bytes": 16915,
+   "val": {
+    "raw": 0.555,
+    "withD0": 0.615,
+    "fittedInSample": 0.62,
+    "fittedCV": 0.6238,
+    "macroRaw": 0.555,
+    "perClassRaw": [
+     0.53,
+     0.63,
+     0.84,
+     0.45,
+     0.77,
+     0.44,
+     0.66,
+     0.12
+    ],
+    "perClassD0": [
+     0.47,
+     0.45,
+     0.87,
+     0.64,
+     0.82,
+     0.33,
+     0.79,
+     0.55
+    ]
+   },
+   "nat": {
+    "raw": 0.648,
+    "withD0": 0.5755,
+    "macroRaw": 0.5917,
+    "macroD0": 0.6497
+   },
+   "d0": [
+    -0.452,
+    -0.581,
+    0.091,
+    0.344,
+    0.704,
+    -0.394,
+    0.297,
+    1.204
+   ]
+  },
+  "a2-dist-tprior": {
+   "args": {
+    "fam": "r10p",
+    "k": "5",
+    "mix": "dist",
+    "tprior": "1"
+   },
+   "buckets": 10400,
+   "snap": 19,
+   "bytes": 16444,
+   "val": {
+    "raw": 0.5663,
+    "withD0": 0.6088,
+    "fittedInSample": 0.6088,
+    "fittedCV": 0.61,
+    "macroRaw": 0.5663,
+    "perClassRaw": [
+     0.54,
+     0.69,
+     0.85,
+     0.51,
+     0.77,
+     0.39,
+     0.65,
+     0.13
+    ],
+    "perClassD0": [
+     0.48,
+     0.54,
+     0.87,
+     0.58,
+     0.83,
+     0.34,
+     0.77,
+     0.46
+    ]
+   },
+   "nat": {
+    "raw": 0.658,
+    "withD0": 0.6055,
+    "macroRaw": 0.5989,
+    "macroD0": 0.6438
+   },
+   "d0": [
+    -0.306,
+    -0.418,
+    0.096,
+    0.156,
+    0.467,
+    -0.272,
+    0.204,
+    0.503
+   ]
+  },
+  "a3-dist-la": {
+   "args": {
+    "fam": "r10p",
+    "k": "5",
+    "mix": "dist",
+    "la": "1"
+   },
+   "buckets": 10400,
+   "snap": 19,
+   "bytes": 16370,
+   "val": {
+    "raw": 0.6188,
+    "withD0": 0.6188,
+    "fittedInSample": 0.61,
+    "fittedCV": 0.6062,
+    "macroRaw": 0.6188,
+    "perClassRaw": [
+     0.46,
+     0.48,
+     0.89,
+     0.57,
+     0.83,
+     0.31,
+     0.84,
+     0.57
+    ],
+    "perClassD0": [
+     0.46,
+     0.48,
+     0.89,
+     0.57,
+     0.83,
+     0.31,
+     0.84,
+     0.57
+    ]
+   },
+   "nat": {
+    "raw": 0.5735,
+    "withD0": 0.5735,
+    "macroRaw": 0.6462,
+    "macroD0": 0.6462
+   },
+   "d0": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "a6-dist-nopool": {
+   "args": {
+    "fam": "r10p",
+    "k": "5",
+    "mix": "dist",
+    "pool": "0"
+   },
+   "buckets": 10400,
+   "snap": 13,
+   "bytes": 16799,
+   "val": {
+    "raw": 0.5225,
+    "withD0": 0.6125,
+    "fittedInSample": 0.6088,
+    "fittedCV": 0.61,
+    "macroRaw": 0.5225,
+    "perClassRaw": [
+     0.57,
+     0.65,
+     0.82,
+     0.34,
+     0.75,
+     0.42,
+     0.58,
+     0.05
+    ],
+    "perClassD0": [
+     0.5,
+     0.5,
+     0.87,
+     0.6,
+     0.81,
+     0.33,
+     0.81,
+     0.48
+    ]
+   },
+   "nat": {
+    "raw": 0.6405,
+    "withD0": 0.584,
+    "macroRaw": 0.5504,
+    "macroD0": 0.6472
+   },
+   "d0": [
+    -0.434,
+    -0.548,
+    0.137,
+    0.258,
+    0.698,
+    -0.417,
+    0.331,
+    1.053
+   ]
+  },
+  "a7-dist-a25": {
+   "args": {
+    "fam": "r10p",
+    "k": "5",
+    "mix": "dist",
+    "alpha": "0.25"
+   },
+   "buckets": 10400,
+   "snap": 19,
+   "bytes": 16729,
+   "val": {
+    "raw": 0.55,
+    "withD0": 0.6275,
+    "fittedInSample": 0.6188,
+    "fittedCV": 0.62,
+    "macroRaw": 0.55,
+    "perClassRaw": [
+     0.56,
+     0.68,
+     0.83,
+     0.42,
+     0.74,
+     0.41,
+     0.61,
+     0.15
+    ],
+    "perClassD0": [
+     0.47,
+     0.49,
+     0.88,
+     0.64,
+     0.85,
+     0.32,
+     0.79,
+     0.58
+    ]
+   },
+   "nat": {
+    "raw": 0.6465,
+    "withD0": 0.5825,
+    "macroRaw": 0.5797,
+    "macroD0": 0.6627
+   },
+   "d0": [
+    -0.442,
+    -0.601,
+    0.152,
+    0.3,
+    0.738,
+    -0.41,
+    0.344,
+    1.113
+   ]
+  },
+  "a8-dist-a75": {
+   "args": {
+    "fam": "r10p",
+    "k": "5",
+    "mix": "dist",
+    "alpha": "0.75"
+   },
+   "buckets": 10400,
+   "snap": 13,
+   "bytes": 16754,
+   "val": {
+    "raw": 0.51,
+    "withD0": 0.6175,
+    "fittedInSample": 0.6125,
+    "fittedCV": 0.6125,
+    "macroRaw": 0.51,
+    "perClassRaw": [
+     0.59,
+     0.64,
+     0.81,
+     0.28,
+     0.71,
+     0.49,
+     0.52,
+     0.04
+    ],
+    "perClassD0": [
+     0.51,
+     0.48,
+     0.88,
+     0.58,
+     0.8,
+     0.38,
+     0.7,
+     0.61
+    ]
+   },
+   "nat": {
+    "raw": 0.646,
+    "withD0": 0.578,
+    "macroRaw": 0.5466,
+    "macroD0": 0.6435
+   },
+   "d0": [
+    -0.426,
+    -0.572,
+    0.196,
+    0.226,
+    0.732,
+    -0.43,
+    0.376,
+    0.988
+   ]
+  },
+  "b1-full-dist": {
+   "args": {
+    "fam": "full",
+    "k": "6",
+    "mix": "dist"
+   },
+   "buckets": 6210,
+   "snap": 24,
+   "bytes": 17056,
+   "val": {
+    "raw": 0.5,
+    "withD0": 0.6,
+    "fittedInSample": 0.5837,
+    "fittedCV": 0.5925,
+    "macroRaw": 0.5,
+    "perClassRaw": [
+     0.59,
+     0.64,
+     0.8,
+     0.29,
+     0.66,
+     0.4,
+     0.62,
+     0
+    ],
+    "perClassD0": [
+     0.54,
+     0.55,
+     0.85,
+     0.51,
+     0.79,
+     0.29,
+     0.79,
+     0.48
+    ]
+   },
+   "nat": {
+    "raw": 0.6255,
+    "withD0": 0.6025,
+    "macroRaw": 0.5348,
+    "macroD0": 0.6414
+   },
+   "d0": [
+    -0.434,
+    -0.586,
+    0.174,
+    0.263,
+    0.735,
+    -0.42,
+    0.36,
+    1.048
+   ]
+  },
+  "b2-full-hard": {
+   "args": {
+    "fam": "full",
+    "k": "6",
+    "mix": "hard"
+   },
+   "buckets": 6210,
+   "snap": 26,
+   "bytes": 16790,
+   "val": {
+    "raw": 0.5375,
+    "withD0": 0.6062,
+    "fittedInSample": 0.5962,
+    "fittedCV": 0.6,
+    "macroRaw": 0.5375,
+    "perClassRaw": [
+     0.54,
+     0.62,
+     0.81,
+     0.36,
+     0.75,
+     0.43,
+     0.66,
+     0.13
+    ],
+    "perClassD0": [
+     0.53,
+     0.45,
+     0.84,
+     0.54,
+     0.83,
+     0.35,
+     0.74,
+     0.57
+    ]
+   },
+   "nat": {
+    "raw": 0.6275,
+    "withD0": 0.5755,
+    "macroRaw": 0.5623,
+    "macroD0": 0.6327
+   },
+   "d0": [
+    -0.452,
+    -0.581,
+    0.091,
+    0.344,
+    0.704,
+    -0.394,
+    0.297,
+    1.204
+   ]
+  },
+  "b3-full-dist-la": {
+   "args": {
+    "fam": "full",
+    "k": "6",
+    "mix": "dist",
+    "la": "1"
+   },
+   "buckets": 6210,
+   "snap": 21,
+   "bytes": 16566,
+   "val": {
+    "raw": 0.5863,
+    "withD0": 0.5863,
+    "fittedInSample": 0.58,
+    "fittedCV": 0.5813,
+    "macroRaw": 0.5863,
+    "perClassRaw": [
+     0.57,
+     0.42,
+     0.88,
+     0.53,
+     0.84,
+     0.28,
+     0.82,
+     0.35
+    ],
+    "perClassD0": [
+     0.57,
+     0.42,
+     0.88,
+     0.53,
+     0.84,
+     0.28,
+     0.82,
+     0.35
+    ]
+   },
+   "nat": {
+    "raw": 0.541,
+    "withD0": 0.541,
+    "macroRaw": 0.6163,
+    "macroD0": 0.6163
+   },
+   "d0": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "k3-hard": {
+   "args": {
+    "fam": "r10p",
+    "k": "3",
+    "mix": "hard"
+   },
+   "buckets": 6240,
+   "snap": 7,
+   "bytes": 16648,
+   "val": {
+    "raw": 0.5375,
+    "withD0": 0.6275,
+    "fittedInSample": 0.6275,
+    "fittedCV": 0.6262,
+    "macroRaw": 0.5375,
+    "perClassRaw": [
+     0.54,
+     0.71,
+     0.84,
+     0.4,
+     0.75,
+     0.39,
+     0.63,
+     0.04
+    ],
+    "perClassD0": [
+     0.46,
+     0.49,
+     0.85,
+     0.66,
+     0.8,
+     0.32,
+     0.78,
+     0.66
+    ]
+   },
+   "nat": {
+    "raw": 0.6405,
+    "withD0": 0.531,
+    "macroRaw": 0.5708,
+    "macroD0": 0.6475
+   },
+   "d0": [
+    -0.452,
+    -0.581,
+    0.091,
+    0.344,
+    0.704,
+    -0.394,
+    0.297,
+    1.204
+   ]
+  },
+  "k8-hard": {
+   "args": {
+    "fam": "r10p",
+    "k": "8",
+    "mix": "hard"
+   },
+   "buckets": 16640,
+   "snap": 27,
+   "bytes": 16691,
+   "val": {
+    "raw": 0.54,
+    "withD0": 0.5962,
+    "fittedInSample": 0.6038,
+    "fittedCV": 0.6025,
+    "macroRaw": 0.54,
+    "perClassRaw": [
+     0.52,
+     0.65,
+     0.8,
+     0.37,
+     0.74,
+     0.39,
+     0.76,
+     0.09
+    ],
+    "perClassD0": [
+     0.48,
+     0.47,
+     0.85,
+     0.59,
+     0.82,
+     0.32,
+     0.83,
+     0.41
+    ]
+   },
+   "nat": {
+    "raw": 0.636,
+    "withD0": 0.5815,
+    "macroRaw": 0.5637,
+    "macroD0": 0.6326
+   },
+   "d0": [
+    -0.452,
+    -0.581,
+    0.091,
+    0.344,
+    0.704,
+    -0.394,
+    0.297,
+    1.204
+   ]
+  },
+  "v0-r10p-dist": {
+   "args": {
+    "fam": "r10p",
+    "k": "5",
+    "mix": "dist"
+   },
+   "buckets": 10400,
+   "snap": 18,
+   "bytes": 16999,
+   "val": {
+    "raw": 0.5425,
+    "withD0": 0.615,
+    "fittedInSample": 0.6062,
+    "fittedCV": 0.6112,
+    "macroRaw": 0.5425,
+    "perClassRaw": [
+     0.56,
+     0.66,
+     0.83,
+     0.42,
+     0.73,
+     0.45,
+     0.55,
+     0.14
+    ],
+    "perClassD0": [
+     0.47,
+     0.46,
+     0.87,
+     0.67,
+     0.81,
+     0.29,
+     0.79,
+     0.56
+    ]
+   },
+   "nat": {
+    "raw": 0.644,
+    "withD0": 0.5815,
+    "macroRaw": 0.5752,
+    "macroD0": 0.6555
+   },
+   "d0": [
+    -0.434,
+    -0.586,
+    0.174,
+    0.263,
+    0.735,
+    -0.42,
+    0.36,
+    1.048
+   ]
+  }
+ },
+ "devNotes": [
+  "Validation only (data/commit-val.json, 800 balanced decisions of 40 repositories; data/commit-val-natural.json, 2,000 natural-mix records of the same repositories). Round 12's sealed femtos and the two frozen tests of rounds 11 and 12 were read, before this seal, as TRANSFER CHECKS of the prior correction (it lifted every arm 6 to 12 points on three disjoint sets of repositories); the round-13 test was not read.",
+  "raw = the femto as it comes; withD0 = with the zero-parameter offsets of its targets' prior; fittedCV = offsets fitted on the validation decisions by balanced log-loss, read by 4-fold cross-validation over repositories.",
+  "The control family (round 10's leaf, FMT7) was used for the fast comparisons (a1 to a3, v0); the FULL topology that ships for the selection (b1 to b3)."
+ ]
+}

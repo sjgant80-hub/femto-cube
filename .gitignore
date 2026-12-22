@@ -20,3 +20,17 @@ out/arms12-test/
 out/alltests.*
 out/*.err
 out/dev12/*.err
+out/dev13/*.params.json
+out/dev13q/
+out/jobs*.json
+out/arms13/*.params.json
+out/arms13-test/
+out/SEAL-trial.json
+out/commit-streams-r12.backup.json
+out/run-r13-dry.log
+out/mine-r13-*.log
+out/forge-r13-*.log
+out/fetch-npm-r13.log
+out/gate-r13.log
+out/queue*.log
+ROUND13-STATE.md
