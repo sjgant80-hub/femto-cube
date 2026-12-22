@@ -25,14 +25,14 @@
       </div>
       <div class="glass" id="live">
         <h3>Classify your own commits</h3>
-        <p class="hint">Paste your repository's history or your own commit records. A 17 KB model answers each commit on this machine, or <b>refuses</b> and shows its doubt. The refusals go to vertex 7, a bigger model on the same machine. Nothing leaves this tab.</p>
+        <p class="hint">Paste your repository's history or your own commit records. A 17 KB model answers each commit, or <b>refuses</b> and shows its doubt. The refusals go to vertex 7, a bigger model on the same machine. Nothing leaves this tab.</p>
         <div class="row seg" role="group" aria-label="Input">
           <button id="modeOwn" class="btn primary" type="button" aria-pressed="true">Your own text</button>
           <button id="modeSealed" class="btn ghost" type="button" aria-pressed="false">Sealed builds</button>
         </div>
         <div id="panelOwn">
           <details class="honest" open><summary>Read my repository's history</summary><div class="in">
-            <p class="hint">Run this in your repository and paste everything it prints. For a period instead of a count, replace <code>-n 100</code> with <code>--since="2 months ago"</code>.</p>
+            <p class="hint">Run this in your repository and paste everything it prints. For a period instead of a count, replace <code>-n 100</code> with <code>--since="2 months ago"</code>, or with a tag range such as <code>v1.2.0..HEAD</code>. Git prints the newest commit first; the page puts them oldest first for you.</p>
             <pre class="mono" id="gitcmd"></pre>
             <textarea id="gitlog" rows="4" spellcheck="false" aria-label="git log output"></textarea>
             <div class="row"><button id="gitparse" class="btn ghost" type="button">Read it and classify</button></div>
@@ -130,7 +130,7 @@
     <h2 class="claim reveal">The state is a sedenion. <b>The reader is a zero-divisor.</b></h2>
     <div class="glass reveal">
       <h3>Trace one commit through the femto</h3>
-      <p class="hint">Eight vertices combine into 16 numbers, the state X, an exact integer sedenion. The head reads only <code>a · X</code>, <code>a = e1 + e10</code>; what <code>a</code> cannot see is the shadow.</p>
+      <p class="hint">In plain words: the commit becomes 16 numbers, the state X. The answer is read from some directions of X only. When X lies almost wholly in the directions the reader cannot see, the femto has nothing to read and refuses.</p>
       <p class="hint">When the lit share of X is at most the tolerance, the femto refuses: an integer comparison, no probability.</p>
       <label for="cuberec">A commit record</label>
       <textarea id="cuberec" spellcheck="false"></textarea>
@@ -169,11 +169,11 @@
       <ol>
         <li><b>Press “Classify my commits”.</b> A sample is loaded. Each decision shows its answer or its refusal, the doubt (a score for how likely the answer is wrong), and who settled it.</li>
         <li><b>Load vertex 7.</b> It downloads once, is kept for offline use, and answers the commits the femto refused.</li>
-        <li><b>Choose the class mix.</b> Balanced counts every commit type the same, as the sealed sheet does; as trained keeps the model's own prior, which suits a history with its own natural mix better overall. The page scores itself against your prefixes in both ways, overall and class-balanced.</li>
+        <li><b>Choose the class mix.</b> Balanced counts every commit type the same, as the sealed sheet does: it finds the rare types (perf, refactor, chore) and is right on fewer commits overall. As trained keeps the model's own prior, the mix of a typical repository, mostly fix and feat: it is right on more commits overall (63.7% against 54.0% for the femto alone on 400 commits in a natural mix). If your history carries Conventional-Commit prefixes the page scores both settings against them: flip the switch and compare.</li>
         <li><b>Use your own history.</b> Open “Read my repository's history”, run the command shown, paste its output and press “Read it and classify”.</li>
         <li><b>Take it away.</b> “Download everything” is one JSON file: the build, the receipt and the changelog. “The receipt” alone re-runs: press “Re-run a receipt” and the page recomputes every femto answer and every refusal from the records inside it.</li>
         <li><b>Check the seal.</b> Under “Sealed builds”, “Score all 80” re-scores the sealed sheet in this tab and checks it reproduces the sealed numbers.</li>
-        <li><b>Run it in CI.</b> <code>node scripts/cli.mjs --log git.log [--brief "…"] [--config package.json] [--v7 &lt;folder&gt;]</code> writes build.json, receipt.json and CHANGELOG.md with the same kernels (the brief and the package file are optional; <code>--v7</code> adds vertex 7); <code>--verify receipt.json</code> re-runs a receipt.</li>
+        <li><b>Run it in CI.</b> <code>node scripts/cli.mjs --log git.log [--brief "…"] [--config package.json] [--v7 &lt;folder&gt;]</code> writes build.json, receipt.json and CHANGELOG.md with the same kernels (the brief and the package file are optional; <code>--v7</code> adds vertex 7); <code>--verify receipt.json</code> re-runs a receipt. The script reads and writes local files only and makes no network call.</li>
       </ol>
     </div></details>
 
@@ -184,7 +184,7 @@
       <h3>The claims</h3><div class="tw" id="openclaims"></div>
       <h3>What each piece was worth</h3><div class="tw" id="openpairs"></div>
       <h3>The doubt and the seam against the softmax</h3><div class="tw" id="seamtable"></div>
-      <h3>The frozen round-11 and round-10 checks</h3><div class="tw" id="frozen"></div>
+      <h3>The frozen round-12, round-11 and round-10 checks</h3><div class="tw" id="frozen"></div>
       <h3>Per test repository</h3><div class="tw" id="repotable"></div>
       <h3>The notes</h3><div id="opennote"></div>
     </div></details>
@@ -199,7 +199,7 @@
       <p>The number system is the estate's own <b>fifth-number</b>: <code>cd.mjs</code> the Cayley–Dickson tower, <code>zerodiv.mjs</code>, <code>seam.mjs</code> and <code>rat.mjs</code> the annihilator and its exact projector, <code>value.mjs</code> the lit and shadow channels, <code>quasi.mjs</code> the golden cut-and-project, vendored byte for byte and pinned by SHA-256 (<code id="pinline"></code>). <b>LIGHT</b>, Thomas Frumkin's lossless codec (<code>vendor/light/codec.mjs</code>, integer-only, the same bits in Node and in a browser), stores the femto. Vertex 7 is built on roberta-large (open weights) and runs on onnxruntime-web (MIT).</p>
       <div class="tw" id="bp"></div>
       <h3>The gate</h3>
-      <p>Every kernel is mutation-tested: <span id="gatecount"></span> mutants killed across the kernels, nothing excused that is not upstream's own reviewed-equivalent with its written reason. The vertex-is-a-cube fold, the seam, the coded body, the doubt head and the independent reference are in <code>src/sedenion.mjs</code>, <code>tools/ref8.mjs</code> and <code>test/sedenion.test.mjs</code>.</p>
+      <p>Every kernel is mutation-tested: <span id="gatecount"></span> mutants killed across the swarm's kernels. Beside that total, <!--GATEEXCUSED--> reviewed-equivalent mutants of the vendored fifth-number kernels are excused, each with its written reason in <code>vendor/fifth-number/src/witness.baseline.json</code>. The vertex-is-a-cube fold, the seam, the coded body, the doubt head and the independent reference are in <code>src/sedenion.mjs</code>, <code>tools/ref8.mjs</code> and <code>test/sedenion.test.mjs</code>.</p>
     </div></details>
 
     <details class="honest wide reveal" id="brochure"><summary>For your business: the brochure</summary><div class="in">

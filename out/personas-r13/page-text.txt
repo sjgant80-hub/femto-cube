@@ -1,0 +1,704 @@
+AI NATIVE SOLUTIONS · FEMTO-CUBE
+
+It proves when it can't answer.
+
+A 17 KB model labels your commits, or refuses, exactly, when it cannot answer. Refusals go to vertex 7, a larger local model; both are calibrated to a balanced class mix. Together: 297 of 400 sealed decisions right; a frontier model, 326.
+
+The numbers ↓
+Watch the seam decide
+Classify your own commits
+
+Paste your repository's history or your own commit records. A 17 KB model answers each commit on this machine, or refuses and shows its doubt. The refusals go to vertex 7, a bigger model on the same machine. Nothing leaves this tab.
+
+Your own text
+Sealed builds
+Read my repository's history
+
+Run this in your repository and paste everything it prints. For a period instead of a count, replace -n 100 with --since="2 months ago".
+
+git log -n 100 --no-merges -p --format="@@@ %an <%ae>%n%s%n%b%n@@@"
+Read it and classify
+COMMIT RECORDS, ONE PER LINE, OLDEST FIRST
+
+A plain subject works; more detail reads better: “subject ␟ files: M path ␟ body: … ␟ diff: [path] + line ␟ dshape: a=14 d=9 …”. Reading your history fills all of it, oldest first.
+
+The starter rows carry forge labels and issue titles; a pasted git log carries the subject, files, body, author and diff only.
+
+Also build the project around it (brief and package file)
+PROJECT BRIEF
+
+Scaffolds it knows: python-cli, python-lib, python-api, node-cli, node-lib, node-api, react-spa, static-site.
+
+ PACKAGE FILE (JSON)
+LOAD A PACKAGE FILE
+CLASS MIX
+Balanced
+As trained
+
+Balanced counts every type the same, as the sealed sheet does. On a natural mix: 58.4% class-balanced, 54.0% overall.
+
+Classify my commits
+Load vertex 7 (
+358 MB
+, once, runs on your machine)
+
+One download, then offline. Checked against sha-256 042e3549b27d7bf32c8b11305de43624f87fb73e5a5bad5da389fc1b99ccd5d5. On one CPU thread each decision it takes needs a few seconds.
+
+Vertex 7 is not loaded. The femto runs now; the commits it refuses wait for vertex 7.
+
+classified your text: 4 decisions settled by the femto, 2 commits refused, 2 for vertex 7 (press “Load vertex 7” to let it answer them)
+
+EACH DECISION: ANSWERED OR REFUSED
+
+2 of 4 commits refused (50%): the lit share of the state fell within the tolerance, so the femto emitted no class. (The refusal is arithmetic on the state; the doubt is a separate estimate that the answer is wrong, so a refused commit can show less doubt than an answered one.) 2 decisions in all went across the face to vertex 7 (vertex 7 is not loaded: a refused decision stays deferred).
+
+commit#0
+commit
+add a --dry-run flag that prints the new names without renaming ␟ files: M bin/cli.js, M README.md ␟ body: (none) ␟ by: human ␟ labels: enhancement ␟ issue: …
+REFUSED doubt 
+ 77% · for vertex 7 (not loaded) → held: the femto emitted no class, so there is nothing for the gate to check CORRECT IT:
+—
+feat
+fix
+docs
+refactor
+test
+chore
+ci-build
+perf
+commit#1
+commit
+cache the parsed EXIF date per file so a second pass does not read the file again ␟ files: M src/exif.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: …
+FEMTO says perf · doubt 
+ 40% → gate ACCEPT CORRECT IT:
+—
+feat
+fix
+docs
+refactor
+test
+chore
+ci-build
+perf
+commit#2
+commit
+move the name template out of cli.js into its own module ␟ files: M bin/cli.js, A src/template.js ␟ body: (none) ␟ by: human ␟ labels: (none) ␟ issue: (none) ␟ …
+REFUSED doubt 
+ 20% · for vertex 7 (not loaded) → held: the femto emitted no class, so there is nothing for the gate to check CORRECT IT:
+—
+feat
+fix
+docs
+refactor
+test
+chore
+ci-build
+perf
+commit#3
+commit
+keep going when a photo has no EXIF date instead of crashing ␟ files: M src/exif.js, M test/exif.test.js ␟ body: (none) ␟ by: human ␟ labels: bug ␟ issue: …
+FEMTO says fix · doubt 
+ 23% → gate ACCEPT CORRECT IT:
+—
+feat
+fix
+docs
+refactor
+test
+chore
+ci-build
+perf
+scaffold
+scaffold
+A Node.js command line tool that renames photos by the date in their EXIF data, with a dry-run flag.
+FEMTO says node-cli → gate ACCEPT CORRECT IT:
+—
+python-cli
+python-lib
+python-api
+node-cli
+node-lib
+node-api
+react-spa
+static-site
+config
+config
+{ "name": "photo-rename", "version": "1.2.0", "description": "Rename photos by EXIF date", "license": "MIT", "bin": { "photo-rename": "bin/cli.js" }, …
+FEMTO says ok → gate ACCEPT CORRECT IT:
+—
+ok
+bad-json
+no-name
+bad-name
+no-version
+bad-version
+bad-scripts
+bad-deps
+bad-type
+WHAT IT BUILT
+
+INCOMPLETE a refused decision is held and nothing replaced it. Load vertex 7 and the refused decisions go to it.
+
+Held: change 1change 3
+
+Connections between the build's parts that carried a value: 12 of 12. A held decision leaves its connections empty.
+
+Download everything (one file)
+The build (.zip)
+The receipt
+Copy the changelog
+Copy the manifest
+RE-RUN A RECEIPT
+Re-run the one above
+
+Hover a face: each is one sealed claim.
+
+ROUND 13 · 16 FRESH REPOSITORIES · THE CLASS PRIOR
+
+The open cube holds 91.1%. The femto, calibrated, gets 130 of 240 fresh commits right (round 12: 122).
+91.1% / 85%
+C1 with vertex 7 loaded, passed. 297 of 400 right against the frontier's 326; vertex 7 answered the 128 refused commits
+RESULT.md
++7 / +15
+C-PRIOR, red. Round 12's femto plus eight class offsets, nothing retrained: 129 against 122 of 240 commits
+out/R13.json
+12 / 9
+C-READ, passed. The femto alone: perf 14 and refactor 12 of 30 right (0 and 0 before)
+out/R13.json
+−6 / −4
+C-DISTILL, red. Distilled from vertex 7 against hard labels, prior matched, equal bytes: 130 against 136 of 240
+out/R13.json
++12 / +2
+C-TEACHER, passed. Vertex 7 with its eight offsets against as it came: 150 against 138 of 240
+out/R13.json
+0 / 0
+C-ABS, sound. Disagreements with an independent exact reference in 46,262 records; 128 of 128 refusals handed on
+out/R13.json
+
+Big number: measured; small: the bar sealed first. Red: a bar missed. Open cube: the 17 KB model plus vertex 7.
+
+THE CLAIMS, WRITTEN DOWN FIRST
+
+Passes in cyan. Fails in red.
+C1
+Open cube vs frontier, decisions right
+91.1% · bar 85%
+PASS
+C1
+The femto alone vs frontier
+63.2% · bar 85%
+FAIL
+C2
+Whole builds exactly right (open cube)
+60.7% · bar 70%
+FAIL
+C3
+The gate accepts only what is as accurate or better
++25.7 pts
+PASS
+C4
+Femto size
+44,562 B · limit 48,000
+PASS
+C5
+No network in the page code (vertex 7's loader, run by you, aside), same answer twice
+yes
+PASS
+C6
+Distilled at least as good as hard labels
+−1.63 pt
+FAIL
+C7
+The cube law retains the cube
+retained
+PASS
+C-PRIOR
+Matching the class prior (nothing retrained)
++7 of 240 · bar +15
+FAIL
+C-DISTILL
+Distilling costs at most 4 against hard labels
+−6 · bar −4
+FAIL
+C-GRID
+The grid costs at most 3, at half the bytes
+−4 of 240
+FAIL
+C-READ
+Perf and refactor: at least 9 of 30 each
+perf 14 · refactor 12
+PASS
+C-TEACHER
+Vertex 7 with its offsets earns at least 2
++12 · bar +2
+PASS
+C-MIX
+The class mix does what the page says
++3.9 pts class-balanced
+FAIL
+C-ABS
+The seam is sound
+0 disagreements with the exact reference · 46,262 inputs
+PASS
+C-SHADOW
+The doubt ranks errors above the softmax
+AUC 0.741 · softmax 0.743 · bar 0.70
+FAIL
+
+C1–C7: unchanged since round 1. The eight new claims are round 13's, sealed in SEAL.json before the scored femtos were fitted.
+
+PERF AND REFACTOR, ROUND 10'S NAMED CAUSE
+
+Perf and refactor: 14 and 12 of 30 right alone (round 12: 0 and 6). The femto could read them; its prior was the problem.
+CLASS (30 FRESH COMMITS EACH)	ROUND 12 FEMTO RIGHT	ROUND 13 FEMTO RIGHT	REFUSED	WRONG ANSWERS	HARD-LABEL TWIN RIGHT	OPEN CUBE RIGHT
+feat	18	16	14	4	15	17
+fix	19	9	19	6	10	14
+docs	25	26	3	3	26	27
+refactor	6	12	23	5	10	16
+test	20	24	9	1	26	25
+chore	13	6	19	8	11	10
+ci-build	21	23	16	2	27	23
+perf	0	14	25	3	11	15
+
+Right = the femto's forced answer. It answered 112 commits (80 right) and refused 128.
+
+THE CAUSE ROUND 12 NAMED
+
+130 of 240 right against 122 in round 12, in 17,135 bytes: only eight numbers in the head changed. The grid costs more than the bar.
+Every arm: buckets, bytes, and what the packing alone is worth
+FEMTO (THE COMMIT LANE)	BUCKETS	FILE BYTES	RIGHT OF 240, EVERY DECISION ANSWERED
+R10 round 10 as shipped	2,080	16,867	113
+R12 round 12 as shipped	6,210	17,132	122
+PRIOR +PRIOR: round 12 with the eight offsets	6,210	17,056	129
+DIST DIST: round 13, what ships (with the seam and the doubt head)	6,210	17,135	130
+HARD HARD: the same femto on hard labels	6,210	16,790	136
+UNPACKED UNPACKED: DIST's weights at the finest grid	6,210	67,398	134
+R10P R10P: round 10's own leaf, same recipe, offsets, grid and bytes	10,400	17,001	138
+
+The grid is set by the bytes alone, round 12's rule: the grid whose LIGHT-coded file is closest to round 10's 16,867 bytes within 95 to 105%. The dense pack (a step for every leaf, importance-weighted rate-distortion quantisation, centroid levels) was built and measured before the seal and is not better than that grid (the numbers are in the development rows below), so it does not ship.
+
+The development rows (validation only, before the seal)
+RUN	BUCKETS	GRID	BYTES	VALIDATION AS IT COMES	WITH THE EIGHT OFFSETS	NATURAL-MIX, CLASS-BALANCED, AS IT COMES → WITH
+r10p k=5 hard	10,400	16	16,915	55.5%	61.5%	59.2% → 65.0%
+r10p k=5 dist + teacher prior-corrected	10,400	19	16,444	56.6%	60.9%	59.9% → 64.4%
+r10p k=5 dist + logit-adjusted loss	10,400	19	16,370	61.9%	61.9%	64.6% → 64.6%
+r10p k=5 dist, no pool	10,400	13	16,799	52.3%	61.3%	55.0% → 64.7%
+r10p k=5 dist, alpha 0.25	10,400	19	16,729	55.0%	62.7%	58.0% → 66.3%
+r10p k=5 dist, alpha 0.75	10,400	13	16,754	51.0%	61.8%	54.7% → 64.3%
+full k=6 dist	6,210	24	17,056	50.0%	60.0%	53.5% → 64.1%
+full k=6 hard	6,210	26	16,790	53.8%	60.6%	56.2% → 63.3%
+full k=6 dist + logit-adjusted loss	6,210	21	16,566	58.6%	58.6%	61.6% → 61.6%
+r10p k=3 hard	6,240	7	16,648	53.8%	62.7%	57.1% → 64.8%
+r10p k=8 hard	16,640	27	16,691	54.0%	59.6%	56.4% → 63.3%
+r10p k=5 dist	10,400	18	16,999	54.3%	61.5%	57.5% → 65.5%
+
+Hard labels or round 12's distillation, 8 epochs, the 500 training repositories; 800 balanced validation decisions and 2,000 natural-mix records of the same 40 repositories (one standard error about 1.7 points). With the eight offsets in, the recipes are equal within noise and 3 to 8 times more buckets do not help at equal bytes.
+
+WHAT EACH PIECE WAS WORTH
+
+Matching the class prior moved it most: +7 of 240 commits, nothing retrained. Distilling, prior matched: −6 against hard labels. The grid: −4 against unpacked weights. The sedenion topology against round 10's leaf: −8.
++7
+The class prior, nothing retrained (of 240)
+p = 0.3817
+−6
+Distilling, prior matched (of 240)
+p = 0.3771
+−4
+The grid vs unpacked (of 240)
+p = 0.3877
+−8
+The sedenion topology vs round 10's leaf (of 240)
+p = 0.2559
++8
+Round 13's femto vs round 12's (of 240)
+p = 0.3123
++9
+The calibrated teacher, open cube
+p = 0.0352
++7
+The calibrated femto, open cube
+p = 0.1435
++16
+Round 13 vs round 12, open cube
+p = 0.007
++1
+The seam vs entropy, same calls
+p = 1
++0
+The seam vs round 10's coordinator
+p = 1
++7
+Vertex 7 on everything vs the open cube
+p = 0.21
+
+THE SEAM, LIVE
+
+The state is a sedenion. The reader is a zero-divisor.
+Trace one commit through the femto
+
+Eight vertices combine into 16 numbers, the state X, an exact integer sedenion. The head reads only a · X, a = e1 + e10; what a cannot see is the shadow.
+
+When the lit share of X is at most the tolerance, the femto refuses: an integer comparison, no probability.
+
+A COMMIT RECORD 
+Trace it
+Another fresh commit
+TOLERANCE: REFUSE WHEN THE LIT SHARE IS AT MOST
+0.730 (47872 OF 65536)
+ 
+State X (exact integers; the real state is each number ÷ 32)	−38e0 −25e1 +11e2 +29e3 −45e4 +50e5 +15e6 −18e7 −18e8 +27e9 −55e10 −13e11 −14e12 −9e13 +11e14 −64e15
+Reader a	+1e1 +1e10
+a · X	+80e0 −25e1 −11e2 +38e3 −39e4 −109e5 −4e6 −6e7 −16e8 −47e9 −51e10 +30e11 +6e12 −4e13 +109e14 −39e15
+|lit|² / |shadow|² (state units)	13.677 / 2.774
+Lit share (the seam reads this)	83.1%
+Doubt (a score for how likely the answer is wrong; it ranks, it does not refuse)	
+ 16%
+The answer it would give	ci-build (p 0.91, entropy 0.23)
+
+ANSWERS the lit share is above the tolerance: the femto says ci-build. This is the sealed tolerance.
+
+Don't trust the page.
+Open the proof.
+RESULT.md
+CLAIMS.md
+SEAL.json
+out/R12.json
+the vendored number kernels
+the repository
+How it works, step by step
+ONE COMMIT THROUGH THE SEDENION FEMTO
+One record per commit. The subject line, the files it touched, the body, who wrote it, the pull request's labels, the titles of the issues it closes, the lines it added and removed, and the shape of the change: how much code moved, which identifiers were renamed, which numbers were retuned, whether it touched a benchmark or a hot path.
+Eight vertices. Each reads one observation and squeezes it into 16 numbers. Two vertices are themselves cubes of eight readings (the files, the diff shape), and the leaves of a cube are packed by golden roles: each leaf is multiplied by a different basis unit of the sedenions, a signed permutation, so no two leaves share a slot.
+The state. The vertices combine by the entropy surface (flat: the plain mean; steep: the sure vertices count for more). The result is quantized to the exact integer sedenion X.
+The reader. The head reads a · X, with a = e1 + e10, one of the zero-divisors of the sixteen-dimensional number system. Four of the sixteen dimensions, the annihilator of a, are invisible to it. That part of X is the shadow; the rest is the lit part. The two shares of X's energy sum to one.
+The seam. If the lit share is at most the tolerance, a · X = 0 within tolerance and the femto refuses: no class is emitted. The test is an exact comparison of integers, checked against an independent reference on every record of the 56 fresh and validation repositories.
+Vertex 7. Only the refusals go across the face to vertex 7: one roberta-large with two heads, int8 ONNX, 358 MB, on your machine, in this tab. Its answer goes through the same gate.
+The file. After training, every leaf weight is snapped to a grid of a few levels and the whole model is written as one LIGHT stream, a lossless coder that returns the exact bytes. The grid is set by the bytes alone: the one whose file is closest to round 10's 16,867 bytes. The page decodes the stream when it loads and refuses any file that is not exactly what LIGHT writes for its body: nothing appended, no other encoding of it. The shipped files, by sha-256: commit 796bacdaf353f6e4347190a3de90141f4f26a9e2a95d54717ced5648e0fe1a7d (17,135 bytes); scaffold 722167bd72d06481ca81b1cb2eb1a05b393d512fa4be213ecca83966acf2935e (11,891 bytes); config 6e7f4c3126a5b2c3c306bd277b167f330077e4710b56f90f697aca7494ba5006 (15,536 bytes).
+The class prior. The training rows hold fix 22% of the commits and perf 4%; the sealed sheet holds every type equally. A model trained on the rows answers the common types too often on the sheet, so eight numbers, minus the log of the share each type had in training, are added to its head: the femto is calibrated to a balanced class mix, with no validation commit read to set them. Vertex 7 trained on the same rows and takes the same kind of eight. A natural mix of commits is better served by taking the femto's eight back out (the class-mix setting).
+The doubt. A small head reads nine statistics of the pass: the answer's own confidence, and seven the softmax does not read (how much of the state is in the shadow, how far the eight views disagree, how spread out they are), plus how often an answer of that class is wrong. It was fitted on repositories the femto never trained on. It ranks the femto's errors; only the seam refuses. On the 240 fresh commits the doubt ranks the femto's errors at AUC 0.741 against 0.743 for the answer's own top probability and 0.734 for its entropy (C-SHADOW red; a tie is not a win). It was fitted after the offsets were in: in round 12 most of its margin was the per-class error prior, which the offsets now supply to the femto itself, so the margin is expected to shrink. In 5-fold cross-validation by repository on the 800 validation decisions it scores 0.693 (0.700 without the class biases, 0.670 on the seven statistics the softmax does not read alone).
+
+No GPU was rented for round 13. Vertex 7 and the targets the femto learned from are round 10's; every femto was fitted on a laptop CPU. At run time there is no GPU, no server and no per-use cost.
+
+Start here
+Press “Classify my commits”. A sample is loaded. Each decision shows its answer or its refusal, the doubt (a score for how likely the answer is wrong), and who settled it.
+Load vertex 7. It downloads once, is kept for offline use, and answers the commits the femto refused.
+Choose the class mix. Balanced counts every commit type the same, as the sealed sheet does; as trained keeps the model's own prior, which suits a history with its own natural mix better overall. The page scores itself against your prefixes in both ways, overall and class-balanced.
+Use your own history. Open “Read my repository's history”, run the command shown, paste its output and press “Read it and classify”.
+Take it away. “Download everything” is one JSON file: the build, the receipt and the changelog. “The receipt” alone re-runs: press “Re-run a receipt” and the page recomputes every femto answer and every refusal from the records inside it.
+Check the seal. Under “Sealed builds”, “Score all 80” re-scores the sealed sheet in this tab and checks it reproduces the sealed numbers.
+Run it in CI. node scripts/cli.mjs --log git.log [--brief "…"] [--config package.json] [--v7 <folder>] writes build.json, receipt.json and CHANGELOG.md with the same kernels (the brief and the package file are optional; --v7 adds vertex 7); --verify receipt.json re-runs a receipt.
+The twelve rounds, side by side
+ROUND	SWARM / FRONTIER (400 DECISIONS)	C1 (BAR 85%)	C2 (BAR 70%)	WHAT CHANGED
+Round 1 (kept)	221 / 310	71.3% FAIL	10.0% FAIL	roberta-base teachers; template-written scaffold briefs
+Round 2 (kept)	250 / 336	74.4% FAIL	14.7% FAIL	roberta-large teachers; model-written scaffold briefs; frontier re-run blind
+Round 3 (kept)	242 / 318	76.1% FAIL	4.5% FAIL	a natural description pool for the scaffold femto
+Round 4 (kept)	243 / 318	76.4% FAIL	31.8% FAIL	the femto changes: a hidden layer and character grams
+Round 5 (kept)	256 / 328	78.0% FAIL	17.9% FAIL	composition: femtos folded by product, against a vote
+Round 6 (kept)	241 / 316	76.3% FAIL	28.6% FAIL	members read different views; an entropy-gated router (GEP)
+Round 7 (kept)	245 / 316	77.5% FAIL	23.8% FAIL	a shared latent by rotation (Balestriero & LeCun); test re-used
+Round 8 (kept)	247 / 323	76.5% FAIL	7.7% FAIL	the full closed cube on independent observations; every piece ablated
+Round 9, femtos alone (kept)	227 / 320	70.9% FAIL	5.0% FAIL	diff + forge views, a files sub-cube; 38 training repositories
+Round 9, the open cube (kept)	274 / 320	85.6% PASS	50.0% FAIL	vertex 7 loaded; the coordinator hands it the uncertain decisions
+Round 10, femtos alone (kept)	253 / 317	79.8% FAIL	50.0% FAIL	trained on 500 repositories, class-balanced per repository
+Round 10, the open cube (kept)	294 / 317	92.7% PASS	65.0% FAIL	vertex 7 retrained on the same 500 repositories
+Round 11, the femto alone (kept)	199 / 333	59.8% FAIL	3.2% FAIL	the 16-D sedenion state; a refusal is an unanswered decision
+Round 11, the open cube (kept)	290 / 333	87.1% PASS	54.8% FAIL	the seam refuses; vertex 7 takes the refused commits
+Round 12, the femto alone (kept)	211 / 344	61.3% FAIL	2.5% FAIL	the same bytes hold three times the buckets: weights on a grid in one LIGHT stream
+Round 12, the open cube (kept)	311 / 344	90.4% PASS	67.5% FAIL	the seam refuses; vertex 7 takes the refused commits, as it came
+Round 13, the femto alone	206 / 326	63.2% FAIL	7.1% FAIL	the class prior matched: eight offsets in the head; a refusal is an unanswered decision
+Round 13, the open cube	297 / 326	91.1% PASS	60.7% FAIL	vertex 7 calibrated the same way takes the 128 refused commits
+Round 13: every arm, the claims, and what each piece was worth
+ARM	RIGHT / 400	COMMIT / SCAFFOLD / CONFIG	VERTEX 7 CALLED	FEMTO SETTLED	BYTES	WHAT IT IS
+R10-closed	239	113 / 46 / 80	0	400	16867	round 10's shipped commit femto, femtos alone
+R10-open	297	147 / 70 / 80	178	222	16867	round 10's cube: its online entropy coordinator hands the uncertain decisions to vertex 7 (calibrated)
+R12-closed	203	77 / 46 / 80	0	400	17132	round 12's commit femto as it shipped, femtos alone; a refusal is an unanswered decision
+R12-open-raw	281	131 / 70 / 80	170	230	17132	round 12's femto and vertex 7 as they came: round 12's product
+R12-open	290	140 / 70 / 80	170	230	17132	round 12's femto with vertex 7 calibrated (the teacher's offsets alone)
+DIST-closed	206	80 / 46 / 80	0	400	17135	DIST: what ships, femto alone
+DIST-open-raw	288	138 / 70 / 80	170	230	17135	DIST open with vertex 7 as it came (the femto's offsets alone)
+DIST-open	297	147 / 70 / 80	170	230	17135	DIST open, vertex 7 calibrated: what ships
+PRIOR-closed	255	129 / 46 / 80	0	400	17056	+PRIOR: round 12's femto with the eight offsets, nothing retrained, every decision answered
+HARD-closed	262	136 / 46 / 80	0	400	16790	HARD: the same femto on hard labels, every decision answered
+UNPACKED-closed	260	134 / 46 / 80	0	400	67398	UNPACKED: DIST's trained weights at the finest grid, every decision answered
+R10P-closed	264	138 / 46 / 80	0	400	17001	R10P: round 10's own leaf, the same recipe, offsets, grid and bytes, every decision answered
+ENT	296	146 / 70 / 80	170	230	17135	DIST with the seam off and the same number of hand-offs chosen by entropy
+BES	297	147 / 70 / 80	160	240	17135	DIST with the seam off under round 10's online coordinator
+V7ALL	304	150 / 74 / 80	320	80	17135	vertex 7, calibrated, on every commit and scaffold decision
+V7ALL-raw	292	138 / 74 / 80	320	80	17135	vertex 7 as it came on every commit and scaffold decision
+Frontier	326	69.2% / 100.0% / 100.0% of each lane	–	–	–	three blind lane agents (Claude Sonnet 5.5), one per lane, each reading only its own lane's sheet, after the seal. The bar is 85% of it: 278.
+THE CLAIMS
+#	SEALED CLAIM	MEASURED	BAR	RESULT
+C1 · open cube	the swarm gets at least 85% as many of the 400 build decisions right as the frontier model	91.1%	85.0%	PASS
+C2 · open cube	the swarm finishes at least 70% as many whole builds exactly right as the frontier model	60.7%	70.0%	FAIL
+C1 · femtos alone	the swarm gets at least 85% as many of the 400 build decisions right as the frontier model	63.2%	85.0%	FAIL
+C2 · femtos alone	the swarm finishes at least 70% as many whole builds exactly right as the frontier model	7.1%	70.0%	FAIL
+C-PRIOR	matching the class prior earns decisions: round 12's commit femto with the eight class offsets of the prior its targets carried added to its head, no retraining and the same bytes, gets at least 15 more of the 240 fresh commit decisions right, every decision answered, than the femto as it shipped.	+7	≥ +15	FAIL
+C-DISTILL	the named cause: with the class prior matched, distilling from vertex 7 costs the packed femto at most 4 of the 240 fresh commit decisions (1.7 points; round 10's cost was one point) against the same recipe on hard labels, at equal bytes.	−6	≥ −4	FAIL
+C-GRID	the pack is not where accuracy is lost: the femto stored on a grid as one LIGHT stream gets within 3 of the 240 fresh commit decisions of the same trained weights unpacked, at no more than half the bytes.	−4 of 240 against unpacked	≥ −3, at most half the bytes	FAIL
+C-READ	the named cause of round 10: the femto alone reads perf and refactor (0 and 0 right in rounds 10 to 12): at least 9 of the 30 fresh items of each right, every decision answered.	perf 14 · refactor 12 of 30	≥ 9 each	PASS
+C-TEACHER	the calibrated teacher: vertex 7 with its eight class offsets applied to its logits gets at least 2 more of the 240 fresh commit decisions right than vertex 7 as it came, with its weights untouched.	+12	≥ +2	PASS
+C-MIX	the class mix is a stated setting that does what the page says: on a natural-mix set of fresh commits the balanced preset has a class-balanced accuracy at least 5 points above the as-trained preset's, and the as-trained preset an overall accuracy at least 1 point above the balanced preset's.	+3.9 pts class-balanced	≥ +5 pts (and as trained ≥ +1 pt overall)	FAIL
+C-ABS	the seam is sound: over at least 20,000 fresh inputs the femto refuses exactly where the algebra says a . X = 0 within tolerance, every refusal is handed to vertex 7 and none is scored as the femto's wrong guess, and at least one refusal happened.	0 violations in 46,262 inputs	0	PASS
+C-SHADOW	the doubt channel beats the softmax, re-tested with the prior matched (a tie is not a win): the doubt ranks the commit femto's own errors on the 240 fresh commit decisions with AUC at least 0.70 and above both the answer's own top probability and its entropy.	AUC 0.741 · softmax 0.743	≥ 0.70 and above the softmax	FAIL
+WHAT EACH PIECE WAS WORTH
+PIECE	TWO ARMS THAT DIFFER IN IT ONLY	DECISIONS	RIGHT ONLY IN THE FIRST / ONLY IN THE SECOND	SIGN TEST P
+matching the class prior: round 12's femto with its offsets, nothing retrained, every decision answered	PRIOR vs R12	+7	27 / 20	0.3817
+distilling from vertex 7 once the prior is matched, same femto, same bytes	DIST vs HARD	−6	13 / 19	0.3771
+the grid: the same weights stored on the grid against the finest grid	DIST vs UNPACKED	−4	4 / 8	0.3877
+the sedenion topology against round 10's leaf at the same recipe, offsets, grid and bytes	DIST vs R10P	−8	15 / 23	0.2559
+round 13's femto against round 12's as shipped	DIST vs R12	+8	28 / 20	0.3123
+round 13's femto against round 10's as shipped	DIST vs R10	+17	40 / 23	0.043
+round 10's own leaf, packed and calibrated, against round 10 as shipped	R10P vs R10	+25	48 / 23	0.0041
+the product, round 13 against round 12 as shipped: the open cube (femto and vertex 7 both calibrated against both as they came)	DIST-open vs R12-open-raw	+16	24 / 8	0.007
+the calibrated teacher alone: the same femto, vertex 7 with its offsets against as it came, open cube	DIST-open vs DIST-open-raw	+9	12 / 3	0.0352
+the calibrated teacher alone, round 12's femto, open cube	R12-open vs R12-open-raw	+9	12 / 3	0.0352
+the calibrated femto alone, vertex 7 as it came, open cube	DIST-open-raw vs R12-open-raw	+7	12 / 5	0.1435
+the seam's refusals against the same number of hand-offs chosen by entropy, same femto	DIST-open vs ENT	+1	7 / 6	1
+the seam against round 10's online coordinator on the same femto	DIST-open vs BES	+0	5 / 5	1
+vertex 7 on everything against the open cube (what the femtos cost)	V7ALL vs DIST-open	+7	15 / 8	0.21
+the open cube against round 10's	DIST-open vs R10-open	+0	13 / 13	1
+
+The sign test counts the decisions one arm got right and the other wrong (the 240 fresh commits for the femtos answering every decision, the commit and scaffold decisions for whole swarms), and asks how likely a split that lopsided is if the two were equally good.
+
+THE DOUBT AND THE SEAM AGAINST THE SOFTMAX
+RANKING THE FEMTO'S OWN ERRORS ON THE 240 FRESH COMMITS	AUC
+The doubt: the head over the answer's confidence, seven statistics the softmax does not read and a bias for each answered class (C-SHADOW: at least 0.70 and above both softmax rows)	0.741
+The answer's top probability (the softmax)	0.743
+The plain entropy of the answer (the softmax)	0.734
+The lit share the seam reads	0.708
+Raw |shadow|²	0.588
+
+At the sealed tolerance (47872 of 65536) the femto refuses 53.3% of the 240 fresh commit decisions (128 to vertex 7). The same number handed over by different rules (what each keeps of the 112 it still answers):
+
+HAND 128 OVER BY	RIGHT OF THOSE IT ANSWERS	ACCURACY OF THE ANSWERED
+the seam (the exact refusal: what ships)	80 of 112	71.4%
+the doubt, highest first	85 of 112	75.9%
+the entropy of the answer, highest first	81 of 112	72.3%
+the top probability, lowest first	81 of 112	72.3%
+
+The same femto with the seam off and the same number of hand-offs chosen by entropy (arm ENT) scored 296 of 400 against the seam's 297; round 10's online coordinator on the same femto (BES) scored 297. The seam's refusal is exact, shown with its doubt, and catches perf and refactor; the doubt ranks the errors; they are two different jobs and the page keeps them apart.
+
+THE FROZEN ROUND-11 AND ROUND-10 CHECKS
+AN EARLIER ROUND'S DECISIONS, BYTE FOR BYTE	SWARM	RIGHT	THAT ROUND'S FRONTIER	RATIO	VERTEX 7 CALLED
+Round 12	R10-closed	253	344	73.6%	0
+Round 12	R10-open (commit lane only)	300	344	87.2%	121
+Round 12	R12-closed	211	344	61.3%	0
+Round 12	R12-open (commit lane only)	295	344	85.8%	125
+Round 12	DIST-closed	214	344	62.2%	0
+Round 12	DIST-open (commit lane only)	307	344	89.2%	132
+Round 11	R10-closed	250	333	75.1%	0
+Round 11	R10-open (commit lane only)	287	333	86.2%	130
+Round 11	R12-closed	208	333	62.5%	0
+Round 11	R12-open (commit lane only)	285	333	85.6%	125
+Round 11	DIST-closed	218	333	65.5%	0
+Round 11	DIST-open (commit lane only)	293	333	88.0%	124
+Round 10	R10-closed	253	317	79.8%	0
+Round 10	R10-open (commit lane only)	289	317	91.2%	134
+Round 10	R12-closed	219	317	69.1%	0
+Round 10	R12-open (commit lane only)	291	317	91.8%	122
+Round 10	DIST-closed	221	317	69.7%	0
+Round 10	DIST-open (commit lane only)	296	317	93.4%	120
+
+Secondary checks, never the design: these decisions have been seen by earlier rounds (each round's result named the cause the next one fixes).
+
+PER TEST REPOSITORY
+REPOSITORY (COMMIT LANE)	N	ROUND 12 FEMTO	FEMTO ALONE	REFUSED	OPEN CUBE	FRONTIER
+davila7/claude-code-templates	20	7	8	11	16	13
+iOfficeAI/OfficeCLI	21	4	5	13	14	16
+arthelokyo/astrowind	14	3	3	10	10	10
+1204244136/index-X	18	6	8	5	8	14
+renkun-ken/formattable	10	2	0	9	2	4
+gre/react-native-view-shot	17	8	7	8	14	15
+openai-php/client	14	6	8	5	10	8
+snakem982/Pandora-Box	18	4	4	14	8	10
+qemus/qemu	9	3	2	6	6	8
+langchain-ai/docs	10	2	2	4	4	7
+yansongda/pay	13	5	7	3	8	10
+keel-hq/keel	16	7	6	9	11	11
+YunaiV/ruoyi-vue-pro	24	8	8	12	12	13
+pwntester/octo.nvim	13	5	5	6	8	11
+szTheory/exifcleaner	13	3	3	7	7	8
+hedyhli/outline.nvim	10	4	4	6	9	8
+THE NOTES
+
+The sealed rules. Every claim and bar was written in SEAL.json, committed and pushed to GitHub (commit 183aceb) before the femtos scored here were fitted and before any answer to the fresh test was scored; the development runs that found the prior shift used validation data, and two earlier rounds' frozen tests as transfer checks only, and came before the seal. A miss stays red. The fresh test is 240 commits from 16 repositories in no earlier round, a natural-mix set of 400 more from the same repositories, 96 new scaffold briefs and 126 new package files; the frontier baseline (326 of 400) was read blind, after the seal.
+
+The class prior. The offsets are d = −log(K · prior), the prior being the mean target the femto trained toward (-0.43, -0.59, 0.17, 0.26, 0.73, -0.42, 0.36, 1.05 for feat, fix, docs, refactor, test, chore, ci-build, perf); vertex 7's, from the class share of its training rows, are -0.45, -0.58, 0.09, 0.34, 0.70, -0.39, 0.30, 1.20. No validation item sets them. Before the seal they lifted every round-12 arm 6 to 12 points on validation and on two earlier frozen tests (FULL on round 12's test: 0.5125 → 0.6083).
+
+The cost, plainly. The 240 fresh commits, every decision answered: round 12's femto 122, the same femto with the offsets 129, round 13's 130, its hard-label twin 136, round 10's own leaf given the same recipe 138. The femto alone with refusals unanswered: 206 of 400; the open cube 297.
+
+The seam. The femto refuses when the lit share of its state is at most tol = the largest multiple of 1/256 (times 65536) whose refused share of the 800 commit validation decisions is at most 0.515: the share round 10's online coordinator handed over on the same decisions (unchanged from round 11)the tolerance fixed before round 11: the largest on a grid of 1/256 at which it refuses at most 51.5% of the 800 validation commits, the share round 10's coordinator handed over. The offsets do not touch the state, so the refusals are the same; they touch what the femto answers.
+
+The seam against entropy. The same femto given the same number of hand-offs chosen by entropy (ENT) scored 296; under round 10's online coordinator (BES) 297; with the seam 297.
+
+The frozen checks. Round 12's, 11's and 10's decisions, byte for byte: the femto alone 214 of 344, 218 of 333 and 221 of 317; secondary, never the design.
+
+Credit. Powered by the Konomi architecture, created by Thomas Frumkin. DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.
+
+Claims C1 to C7 and the lanes
+#	SEALED CLAIM	MEASURED	BAR	RESULT
+C1	the swarm gets at least 85% as many of the 400 build decisions right as the frontier model	63.2%	85.0%	FAIL
+C2	the swarm finishes at least 70% as many whole builds exactly right as the frontier model	7.1%	70.0%	FAIL
+C3	what the gate accepts is at least as accurate as the raw femtos, and the config lane accepts zero wrong answers	+25.7 pts	≥ 0	PASS
+C4	each femto is at most 20 KB packed and all three together at most 48 KB	44562 B	≤ 48000 B	PASS
+C5	the page makes no network call and the same sheet gives byte-identical output twice: zero marginal cost after training	yes	yes	PASS
+C6	femtos distilled from the GPU teachers are at least as accurate (mean over the three lanes, held-out test) as femtos trained on hard labels alone	-1.6 pts	≥ 0	FAIL
+C7	the cube-law verifier retains the cube; 8 vertices, 12 cube edges; its address folds and unfolds exactly	yes	yes	PASS
+LANE BY LANE (HELD-OUT TEST SETS)
+LANE	TEST ITEMS	FEMTO (RAW)	GATE ACCEPTS	RIGHT WHEN ACCEPTED	FRONTIER	TEACHER	FEMTO SIZE
+commit	240	33.3%	46.7%	71.4%	69.2%	57.5%	17135 B
+scaffold	96	58.3%	83.3%	70.0%	100.0%	91.7%	11891 B
+config	126	100.0%	100.0%	100.0%	100.0%	–	15536 B
+
+Commit lane: real maintainer-chosen types from 16 public repositories no model ever saw; many are genuinely ambiguous, so even a frontier model is far from 100%. The commit femto's gate accepts a decision unless it refuses: a refused decision is held and goes to vertex 7. Three numbers for it: raw (a refusal counts as a miss), the share it settles (gate accepts), and how often it is right on those.
+
+Blueprint — organ by organ
+
+Powered by the Konomi architecture, created by Thomas Frumkin.
+
+DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.
+
+The number system is the estate's own fifth-number: cd.mjs the Cayley–Dickson tower, zerodiv.mjs, seam.mjs and rat.mjs the annihilator and its exact projector, value.mjs the lit and shadow channels, quasi.mjs the golden cut-and-project, vendored byte for byte and pinned by SHA-256 (fifth-number@9d82223 · cd 09e55382e0 · seam 7d7578d12f · quasi 469315a7c6). LIGHT, Thomas Frumkin's lossless codec (vendor/light/codec.mjs, integer-only, the same bits in Node and in a browser), stores the femto. Vertex 7 is built on roberta-large (open weights) and runs on onnxruntime-web (MIT).
+
+VERTEX	PART	WHAT IT IS	BYTES
+0	featurize + dshape	hashed views of a record: subject words / characters / order, files and its eight sub-views, body, author, forge, diff, and the eight diff-shape readings	src/featurize.mjs, src/dshape.mjs
+1	femto-commit (FMT8, LIGHT-coded)	the sedenion femto: 16-D state, reader a = e1 + e10, the seam, two vertices that are cubes of eight readings packed by golden roles, weights on a grid and one LIGHT stream, a doubt head, and eight class offsets in its head's bias that match its prior to a balanced sheet; trained on 500 repositories, distilled from vertex 7	17135
+2	femto-scaffold	project-scaffold femto (round 8's)	11891
+3	template	scaffold + types → file list + changelog (rules)	src/emit.mjs
+4	femto-config	package-file defect femto, one hidden layer	15536
+5	semver	commit types + config verdict → release bump (rules)	src/emit.mjs
+6	manifest	scaffold + config verdict → manifest record (rules)	src/emit.mjs
+7	VERTEX 7	across the face: one roberta-large, two heads, trained on 500 repositories, int8 ONNX, on your machine; takes what the seam refuses and what the scaffold coordinator hands it; its commit logits take eight class offsets	358 MB
+★	the class prior (calib)	a pure kernel: shift the class logits of an answer, take a shift back out of a head (the class-mix setting); the page, the command line and the scorer share it	src/calib.mjs
+★	the number kernels	cd (the Cayley–Dickson tower), zerodiv + seam + rat (the annihilator and its exact projector), value (lit and shadow), quasi (the golden cut-and-project): fifth-number, vendored byte for byte	vendor/fifth-number
+★	LIGHT (the codec)	a lossless, integer-only context-mixing coder: stores the femto in a fraction of its int8 bytes and returns it byte for byte; Thomas Frumkin's, vendored byte for byte	vendor/light
+★	coordinator (scaffold)	entropy against the stream's own rolling baseline + 0.25 × spread (W = 64); no training, no labels	src/coordinator.mjs
+★	gate (centre)	closed labels, confidence floor, exact validator, language-contradiction scan; checks vertex 7 too	src/gate.mjs
+—	tokenizer	vertex 7's byte-level BPE, id for id the same as the one it was trained with	src/bpe.mjs
+—	12 edges	deterministic typed router: a payload travels only an edge of its kind	src/router.mjs
+THE GATE
+
+Every kernel is mutation-tested: 1706 of 1706 mutants killed across the kernels, nothing excused that is not upstream's own reviewed-equivalent with its written reason. The vertex-is-a-cube fold, the seam, the coded body, the doubt head and the independent reference are in src/sedenion.mjs, tools/ref8.mjs and test/sedenion.test.mjs.
+
+For your business: the brochure
+WHAT IT DOES
+
+It writes the routine paperwork of a software change: the commit type, the project scaffold, the package-file check, the release bump and the changelog. A 17 KB femto settles the commits it can answer and refuses the rest; vertex 7, a 358 MB model, takes the refusals. Both run on your own hardware, in a browser tab or in CI.
+
+THE NUMBERS, PLAINLY
+
+Of the 400 sealed decisions, 297 match the answer of record (74.3%): for a commit, the type its maintainers wrote, removed before the femto read it. The frontier model matched 326 (81.5%). The ratio is 91.1%. With vertex 7 on every commit and scaffold decision the swarm scores 304. The 400 decisions are 80 sealed builds of five decisions each (three commit types, a scaffold, a package-file verdict); the lane tables read the full held-out sets (240, 96 and 126 items).
+
+WHAT IS NEW THIS ROUND
+
+The class mix, stated and calibrated. Rounds 10 to 12 trained on rows that hold fix 22% and perf 3.8%, and scored on sheets that hold every type equally; the femto answered the common types too often and almost never read perf or refactor. Eight offsets added to its head (minus the log of the prior it trained on, no validation item read) put +7 of the 240 fresh commits right, nothing retrained; the same rule gives vertex 7 +12. The page offers both settings: balanced, which the sealed sheet is scored on, and as trained, which suits a history with its own natural mix better overall.
+
+FOR THE CEO
+
+Routine engineering decisions stop being a per-call bill and a data-egress question. A model that says "I cannot answer this" and shows why is a model you can put in a pipeline. Every bar on this page was sealed before the run, every number is what the run produced, misses included, and the sealed numbers re-run in your own browser.
+
+FOR THE CFO
+
+Decisions sent to a paid service: 0 of 400. The femto settles 230 of 400 (57.5%) in milliseconds; vertex 7 takes the other 170 on the same machine. No GPU was rented in round 13 (spend $0.00).
+
+FOR THE COO
+
+Every build is checked by a gate before anything downstream uses it; an accepted answer is not necessarily right, so a refused decision is held, never guessed. The femto is right on 192 of the 230 decisions it settles (83.5%); vertex 7 on 105 of its 170.
+
+FOR THE CTO AND CISO
+
+The femto cube's page code contains no network call (C5, measured); vertex 7's loader, when you press its button, fetches only from this site. Your records never leave the tab. Vertex 7 is one 358 MB download, checked against its sha-256 in your tab and then offline; releases are not signed. The refusal rule is an exact comparison of integers, checked against an independent reference on 46,262 records; the number kernels and the LIGHT codec are vendored byte for byte and pinned by SHA-256, and the femto's file is refused unless its LIGHT stream is the canonical one. The class offsets are eight numbers in the femto's head and eight in the page's data: nothing else changed.
+
+AIR-GAPPED AND INTRANET
+
+Host the page and its vertex-7 repository (github.com/sjgant80-hub/femto-cube-vertex7) side by side on any static server: the page loads vertex 7 from ../femto-cube-vertex7/ next to itself, so nothing reaches the internet.
+
+FOR THE ENGINEERING TEAM
+
+Paste a brief, a package file and your own git log; download the build as one file or a zip, and re-run its receipt. On the 80 sealed builds, right decisions against the frontier's: commit 147 of 240, scaffold 70 of 80, config 80 of 80.
+
+AGAINST WHAT YOU USE NOW
+
+A hosted frontier model sends every record off your network and charges per call. This keeps every record on the machine. The femto's own guess is right on 54.2% of fresh commits, and it answers 112 of them outright with 80 right; vertex 7 completes the rest. Where your history already writes Conventional-Commit prefixes, a commit-message linter or a regex reads the type straight from the subject for nothing; the femto is for the commits that carry no prefix, where it reads the change itself: the subject, the files and the shape of the diff.
+
+SECURITY, COMPLIANCE, DATA PROTECTION
+
+Nothing to send means nothing to leak: no processor, no transfer, no retention outside your device. The femto is 17135 bytes and readable once unpacked; every kernel is mutation-tested (1706 of 1706 mutants killed). The page carries its own receipts: every decision can be re-run from the file you download.
+
+DEPLOYMENT AND ROLL-OUT
+
+Week 1: open the page and read your own history; if it uses Conventional-Commit prefixes the page scores itself against them, overall and class-balanced, in either class mix. Weeks 2–4: run scripts/cli.mjs in CI beside the person who does this today, and keep its receipts. Then let it write the changelog for the commits it answers; the ones it refuses stay with a person or with vertex 7.
+
+FOR CI
+
+The femto needs no install: scripts/cli.mjs runs on a current Node (tested on Node 25) with no dependencies. Vertex 7 is optional: it needs onnxruntime-node and its folder (--v7 ). --mix balanced (the default) or as-trained sets the class mix. The run writes build.json (every decision, who settled it, each commit's doubt), CHANGELOG.md and receipt.json. It exits 0 when it wrote the files, and 1 on a usage error or when --verify finds a receipt that does not re-run. Without vertex 7 a commit the femto refuses is recorded as deferred, and the release bump waits for every commit's type.
+
+SUPPORT AND OWNERSHIP
+
+Supplied by AI Native Solutions. Start a pilot through ai-nativesolutions.com (Talk to Lia). Support, service levels and warranty are agreed per deployment, in each deployment's agreement. The software keeps running without us: it is one HTML page and one Node script, and you hold the files.
+
+RISKS, ANSWERED STRAIGHT
+
+The commit lane is the weak one. The open cube gets 147 of 240 commits right against the frontier's 166 (88.6%), over 85% on that lane alone; the pooled 91.1% carries the scaffold and config lanes. Vertex 7 on every commit gets 150, so the femto in front of it costs 3 decisions and buys speed (milliseconds a decision against seconds) and a model that runs anywhere. The balanced setting costs overall accuracy on a natural mix (54.0% against 63.7% as trained) and gains the rare types; choose by what you need. Whole builds exactly right: 17 of 80 (60.7% of the frontier's 28), under the 70% bar.
+
+WHERE IT COMES FROM
+
+The commit lane learned from the public commit history of 500 open repositories (subjects, file lists and diffs, read through GitHub). Vertex 7 is built on roberta-large (MIT licence). The number system is the estate's fifth-number; the file format is LIGHT, Thomas Frumkin's. A femto for your own decisions needs your own examples.
+
+THE CASE FOR THE BOARD
+
+Routine release paperwork, on your own hardware, at 91.1% of a frontier model, with a model that refuses what it cannot answer, sealed and re-runnable, with zero data egress. Start on one repository; the measurements on this page are the ones you will reproduce.
+
+Adoption — what this means for a shop
+
+What it removes. Per-call cost and data egress for routine, decidable questions: triage, templating, config checks. The femto runs anywhere a browser or Node runs, a phone included; vertex 7 (358 MB) wants a laptop, desktop or CI runner.
+
+What it keeps honest. A decision the femto cannot make is refused at the level of the maths, counted, shown with its doubt and handed on. The claim was sealed before the run.
+
+How to roll it out. Pick one narrow lane you already decide by hand. Collect examples and mint a femto from them. Put the seam and an independent check at the gate. Run beside the human for a month and count refusals. Then let it act on the lanes where an independent check accepts only exact answers (the package-file lane here), and keep commit types as suggestions until your own prefix score says otherwise. To mint your own, see fallforgemint, the estate's tool that mints a femto from your examples.
+
+Glossary
+
+Femto: a model of a few kilobytes that answers one kind of question. Vertex: one part of the cube; in the femto, one reader of one observation. Vertex 7: the bigger model (358 MB) that takes the decisions the femto hands over. Face: the hand-off between the femto and vertex 7.
+
+Sedenion: a number with 16 coordinates, the fifth rung of the Cayley–Dickson tower (real, complex, quaternion, octonion, sedenion); the first rung where two non-zero numbers can multiply to zero. Zero-divisor: such a number; a = e1 + e10 is one. Annihilator: everything a multiplies to zero (four dimensions here). Lit: the part of the state the reader sees. Shadow: the part it cannot see; how much of the state sits there is one of the statistics the doubt reads.Lit share: the fraction of the state's squared length that lies where the reader looks, 0 to 1; below the tolerance the femto says no. State scale: the state's integers are 32 times the real numbers, so the arithmetic is exact. Seam: the rule that refuses when the lit share is within tolerance. Grid: the few levels a weight may take; LIGHT: the lossless coder that stores the grid-bound weights in a fraction of the bytes. Doubt: a score from 0 to 1 that ranks answers by how likely they are to be wrong, fitted as a logistic regression; only the ranking is claimed, and it is not what refuses. AUC: the chance that a wrong answer carries a higher doubt than a right one; 0.5 is chance, 1 is perfect. Bucket: one slot of a hashed table a view writes into; the byte-cheap leaf holds more of them. Golden role: the basis unit that packs one leaf of a cube, chosen from the golden sequence so that no two leaves collide.
+
+Open cube: the femto plus vertex 7 as one system; the claims score it. Decision: one answer the system must give; the sheet has 400, from 80 builds of five (three commit types, a scaffold, a package-file verdict). Lane: one of the three kinds of decision (commit type, project scaffold, package-file defect). Arm: one variant of the experiment (R10, +SED, +ABS, +FOLD, FULL), each differing from its neighbour in one piece. Swarm: the whole system answering the sheet. Teacher: vertex 7's answers, which the femto is trained to imitate. Refusal: the femto emits no class; a rejection is the gate turning an answer down. Violation: a record where the femto's refuse-or-answer decision differs from the exact reference.
+
+Class prior: how common each commit type was in the rows a model trained on. Offsets: eight numbers added to a model's class scores, minus the log of that prior, so that it answers for a balanced mix. Class mix: the page's setting, balanced (the sealed sheet) or as trained. Class-balanced accuracy: the mean of how often each commit type is right. Calibrated teacher: vertex 7 with its own eight offsets, its weights untouched. KL divergence: how far one model's probabilities are from another's. Entropy: how unsure an answer is, 0 certain to 1 no idea. Gate: the checks every answer must pass before anything uses it; an accepted answer is not necessarily right. Frontier model: a large hosted model, the yardstick. C1, C2…: claims written down and sealed before the run. GEP: Gary W. Floyd's principle that entropy is both the measurement and the control signal. Release bump: minor when any change is a feat, patch for a fix or perf, none otherwise, hold when the package file has a defect.
+
+Limits — what this is not
+Three lanes (commit type, project scaffold, package-file defect) and one small defined build: the split between a kilobyte model and a bigger local model, measured. The seam is on the commit lane; the scaffold lane keeps round 10's gate and coordinator and the config lane is decided by an exact validator.
+The commit lane is trained on 500 public repositories that write Conventional-Commit subjects; the commit labels are the types real maintainers chose, and many changes honestly carry more than one type, so even the frontier model is far from 100% on it.
+The class mix is a setting, not a free gain. The offsets match the femto to a balanced sheet; on a natural mix (fix 39%, perf 3%) the balanced setting is 54.0% overall and 58.4% class-balanced, the as-trained setting 63.7% and 54.5%. The sealed numbers are balanced. A history whose own mix you know is better served by the setting that matches it.
+Round 12's distillation cost was the class prior, and once the prior is matched the recipes are equal within noise: distilled 60.0% against hard labels 60.6% on validation (the topology that ships, one standard error about 1.7 points), 130 against 136 of the 240 fresh commits. Distilling from vertex 7 earns nothing measurable at this size; the page does not claim it does. The logit-adjusted loss was no better than the post-hoc offsets.
+The pack is nearly lossless and more buckets do not help at equal bytes (hard labels, offsets in, validation: 6,240 buckets 62.7%, 10,400 61.5%, 16,640 59.6%). The dense pack of this round's brief was built and measured and did not beat round 12's grid; the open question is what the femto reads, not how it is stored.
+The doubt. On the 240 fresh commits the doubt ranks the femto's errors at AUC 0.741 against 0.743 for the answer's own top probability and 0.734 for its entropy (C-SHADOW red; a tie is not a win). It was fitted after the offsets were in: in round 12 most of its margin was the per-class error prior, which the offsets now supply to the femto itself, so the margin is expected to shrink. In 5-fold cross-validation by repository on the 800 validation decisions it scores 0.693 (0.700 without the class biases, 0.670 on the seven statistics the softmax does not read alone). One sealed run, 240 decisions from 16 repositories.
+What "proves" means here: the refusal is an exact condition on the state, a · X within the tolerance of zero, checked against an independent exact implementation with 0 disagreements in 46,262 records (C-ABS). It does not mean the refusals are the best chosen: handing over the same number of commits by the doubt would have kept 85 of the 112 answered decisions right against the seam's 80.
+The pooled 91.1% carries the scaffold and config lanes. On the commit lane alone the open cube gets 147 of 240 against the frontier model's 166 (88.6%), and vertex 7 on every commit gets 150.
+One sealed run and one frontier answer set, with no confidence interval: C1 clears its bar by 19 decisions. Whole builds exactly right (C2): 17 of 80, 60.7% of the frontier's 28.
+The release bump is the sealed rule: minor when any change is a feat, patch for a fix or perf, none otherwise, held when the package file has a defect. It has no major (breaking changes), scopes, reverts or style, and reads package.json only.
+Threat model, in one line: the page makes no network call except vertex 7's download from this site (sha-256 checked), so a record leaves the tab only if you export it. The receipt and the build files contain your records. GitHub Pages sets no content-security policy, and no SOC 2 or ISO 27001 evidence exists.
+Releases are not signed and the page ships no software bill of materials. The vertex 7 download is checked in your tab against the sha-256 published beside it.
+Vertex 7 is 358 MB. It downloads once from this site, is kept by the browser for offline use, and runs on one CPU thread here (GitHub Pages cannot enable threads), so a handful of decisions take seconds each. The femto answers in milliseconds; its LIGHT stream is decoded once, when the page loads.
+The forge observations (pull-request labels, issue titles) exist only where the repository lands changes through pull requests; elsewhere the record says "(none)". Pasted git history carries no forge observations.
+The frontier baseline is three blind lane agents reading the same records once. The ratio is the claim.
+C5 (no network) is measured, as sealed, on the femto cube's page code. Vertex 7's loader is the page's one network script: it downloads vertex 7 from this site when you press the button. Your records stay in this tab.
+The mutation gate covers the kernels (1706 of 1706 mutants killed). The page layout and the training scripts are tested by use.
+Verify it yourself
+git clone https://github.com/sjgant80-hub/femto-cube
+cd femto-cube
+node --test test/*.test.mjs        # every kernel and page test
+node scripts/run.mjs               # re-computes the sealed numbers of the shipped femtos
+node scripts/run-r13.mjs           # every arm, C1, C-PRIOR, C-DISTILL, C-GRID, C-READ, C-TEACHER, C-MIX, C-ABS, C-SHADOW, the soundness sweep
+cat SEAL.json                      # the hashes frozen before any round-12 model was fitted
+
+The mutation gate re-runs with node scripts/gate-r13.mjs (witness-v0.6, in a throwaway copy of the kernels).
+
+femto-cube
+Powered by the Konomi architecture, created by Thomas Frumkin.
+DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.
+The number kernels are the estate's fifth-number, vendored byte for byte. Vertex 7: roberta-large (open weights), onnxruntime-web (MIT).
+Built by Kar · MIT licence (holder Simon Gant)
+› AI you own. Proof you can re-run.
+› Verify or dissolve, shown.

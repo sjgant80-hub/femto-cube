@@ -1,0 +1,27 @@
+{
+ "check": {
+  "open": 147,
+  "frontier": 166,
+  "r12OpenRaw": 131
+ },
+ "repos": 16,
+ "draws": 5000,
+ "commitRatio": {
+  "point": 0.885542,
+  "lo": 0.78481,
+  "hi": 0.982036
+ },
+ "c1Pooled": {
+  "point": 0.911043,
+  "lo": 0.860182,
+  "hi": 0.960245,
+  "shareAbove85": 0.9924
+ },
+ "openOverR12Product": {
+  "point": 16,
+  "lo": 3,
+  "hi": 30,
+  "shareAbove0": 0.9908
+ },
+ "note": "post-run diagnostic: resamples the 16 test repositories; scaffold and config lanes held as measured; the sealed claims are in out/R13.json"
+}
