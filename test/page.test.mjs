@@ -62,14 +62,14 @@ test('headless: the page code reproduces the sealed numbers', () => {
     const r = M.build.runBuild(b.task, models, D.taus, hand);
     oc += M.build.score(r.answers, b.truth).correct; calls += r.steps.filter((x) => x.by === 'vertex7').length;
   }
-  assert.equal(oc, D.r12.arms['FULL-open'].correct);
-  assert.equal(calls, D.r12.arms['FULL-open'].calls);
-  assert.equal(refusals, D.r12.arms['FULL-open'].refusals);
+  assert.equal(oc, D.r13.arms['DIST-open'].correct);
+  assert.equal(calls, D.r13.arms['DIST-open'].calls);
+  assert.equal(refusals, D.r13.arms['DIST-open'].refusals);
   // the page's femto answers null exactly when its seam fires, and the receipt's statistic is the kernel's
   const S8 = M.sedenion; let seen = 0;
   for (const b of D.sheet) for (const c of b.task.changes) { const o = S8.inspect8(models.commit, c), p = M.femto.predict(models.commit, [], c); assert.equal(p === null, o.abstain); if (o.abstain) seen++; }
   assert.equal(seen, refusals);
-  assert.equal(D.r12.verdicts.length, 6);
+  assert.equal(D.r13.verdicts.length, 8); assert.equal(D.offsets.dist.length, 8); assert.equal(D.offsets.v7.length, 8);
   // the page's unpack decodes the commit femto's LIGHT stream (the coded flag) and the doubt head: the kernel in the page equals the sealed femto file
   assert.equal(models.commit.coded, 1); assert.ok(models.commit.doubt && models.commit.doubt.w.length === 9);
   for (const c of D.sheet[0].task.changes) { const o = S8.inspect8(models.commit, c); assert.ok(Number.isFinite(o.doubt) && o.feats.length === 9); }

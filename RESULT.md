@@ -1,151 +1,145 @@
 # femto-cube — the sealed results (real, with the misses in red)
 
-Rounds 1 to 11 are kept in [`rounds/r1/`](rounds/r1/RESULT.md) … [`rounds/r11/`](rounds/r11/RESULT.md). **Round 12** (sealed `99b0e67`, before any round-12 femto was fitted for the run, vertex 7 answered a fresh item, or any frontier answer was read) **makes the sedenion leaf cost what a round-10 leaf costs: the commit femto's weights sit on a grid of a few levels and the file is one LIGHT stream, so the same bytes hold 6,210 buckets where round 10's held 2,080; and its doubt is a head fitted on repositories it never trained on.**
+Rounds 1 to 12 are kept in [`rounds/r1/`](rounds/r1/RESULT.md) … [`rounds/r12/`](rounds/r12/RESULT.md). **Round 13** (sealed `183aceb`, before any round-13 femto was fitted for the run, vertex 7 answered a fresh item, or any frontier answer was read) **measured the class-prior correction on a fresh sheet: the product gained and four of the eight new bars stayed red.** The open cube holds C1 at 91.1 % of the frontier's decisions (297 against 326), 16 decisions above round 12's product on the same sheet (p 0.007); the femto reads perf and refactor (14 and 12 of 30 right alone, 0 and 0 in rounds 10 to 12); vertex 7 with its eight offsets gets 12 more of the 240 commits right. The red: the offsets earned +7 of the 240 where the bar was +15 (+23 to +26 on the three earlier sets), distilling cost 6 against a floor of 4, the grid cost 4 against 3, the class mix missed its class-balanced bar by 1.1 points, and the doubt tied the softmax (0.741 against 0.743).
 
-Round 11 named two causes: **bytes, not algebra** (a sedenion leaf cost two round-10 leaves a bucket, so at equal bytes the fusion held half the buckets: C-SED −8, C-FOLD −2) and **a doubt trained on the femto's own correctness** (C-SHADOW 0.681 against the softmax's 0.725). Round 12 changes the substrate once more, the **topology** (the byte-geometry of the leaf), and measures at equal bytes on a fresh test: **16 new repositories** (240 commit decisions, 30 per class), 96 new briefs, 126 new package files.
+Round 12 named two things: **the sedenion leaf bought no accuracy of its own** (round 10's leaf, packed alike, 268 against 264) and **distilling the packed femto cost it 5.7 validation points** (round 10's cost about one; perf and refactor collapsed). Round 13 changes the substrate once more, **training**, and found, on validation and before the seal, that the cost was a **class-prior shift**: the training rows and vertex 7's targets carry fix 22 %, perf 3.8 %; the sheets are 12.5 % a class. Eight class offsets, minus the log of the prior, no validation item read, lift every arm 6 to 12 points. The fresh sheet: 16 repositories no earlier round used, 240 balanced commits, 400 natural-mix commits, 96 new briefs, 126 new manifests; the frontier baseline is 326 of 400, read blind after the seal.
 
-| claim | round 11 | **round 12** |
+| claim | round 12 | **round 13** |
 |---|---|---|
-| **C1** swarm ≥ 85 % of the frontier's 400 decisions — **open cube** | PASS 87.1 % | PASS **90.4 %** (311 vs 344; bar 293) |
-| **C1** — the femto alone (vertex 7 unloaded; a refusal is an unanswered decision) | **FAIL** 59.8 % | **FAIL** 61.3 % (211 vs 344) |
-| **C2** whole builds exact ≥ 70 % of the frontier's — open / femto alone | FAIL / FAIL | **FAIL** 67.5 % / **FAIL** 2.5 % |
-| C3 / C4 / C5 / C7 | PASS | C3 PASS · C4 PASS · C5 PASS · C7 PASS (C4: 44559 B) |
-| **C6** distilled ≥ hard-label femtos | PASS | PASS +0.54 pt |
-| **C-SED** the byte-cheap sedenion leaf (+SED, femtos alone) ≥ 12 over round 10's femto at equal bytes | **FAIL** −8 | **FAIL** +11 (264 vs 253; 16695 vs 16867 B) |
-| **C-FOLD** the golden fold (+FOLD) ≥ 12 over the flat cube of the same femto (+ABS) at equal bytes | **FAIL** −2 | **FAIL** −16 (211 vs 227) |
-| **C-SHADOW** the doubt ranks the femto's own errors, AUC ≥ 0.70 **and above the softmax** | **FAIL** AUC 0.681 (softmax 0.725) | PASS AUC 0.801 (top probability 0.757; entropy 0.739) |
-| **C-ABS** the seam is sound: 0 violations over ≥ 20,000 fresh inputs, every refusal handed to vertex 7 | PASS 0 in 52,622 | PASS 0 violations in 54,974 records; 125 of 125 refusals handed over, 0 scored as a wrong guess |
-| **C-CAUSE** perf and refactor right-or-refused ≥ 20 of 30 each, neither frozen nor blown up | PASS 25, 22 | PASS perf 22, refactor 23 of 30; refused 52.1 % of the 240 commits |
-| **C-LEAF** a sedenion leaf costs no more bytes a bucket than round 10's (8.11) | 16.7 (not a bar then) | PASS 2.76 (17132 B over 6,210 buckets) |
+| **C1** swarm ≥ 85 % of the frontier's 400 decisions — **open cube** | PASS 90.4 % | PASS **91.1 %** (297 vs 326; bar 278) |
+| **C1** — the femto alone (vertex 7 unloaded; a refusal is an unanswered decision) | **FAIL** 61.3 % | **FAIL** 63.2 % (206 vs 326) |
+| **C2** whole builds exact ≥ 70 % of the frontier's — open cube / femto alone | **FAIL** 67.5 % / FAIL | **FAIL** 60.7 % / **FAIL** 7.1 % |
+| C3 / C4 / C5 / C7 | PASS | C3 PASS · C4 PASS · C5 PASS · C7 PASS (C4: 44562 B) |
+| **C6** distilled ≥ hard-label femtos | PASS | **FAIL** −1.63 pt |
+| **C-PRIOR** matching the class prior earns ≥ 15 of the 240 (+PRIOR over R12, equal bytes) | – | **FAIL** +7 (129 vs 122) |
+| **C-DISTILL** distilling costs at most 4 of the 240 against hard labels (DIST over HARD) | – | **FAIL** −6 (130 vs 136) |
+| **C-GRID** the grid costs at most 3 of the 240, at most half the bytes (DIST against the same weights unpacked) | – | **FAIL** −4 (130 vs 134; 17,135 vs 67,398 B) |
+| **C-READ** perf and refactor right on ≥ 9 of 30 each, the femto alone | FAIL (0 and 0 in rounds 10–12) | PASS perf 14, refactor 12 |
+| **C-TEACHER** vertex 7 with its offsets ≥ +2 of the 240 | – | PASS +12 (150 vs 138) |
+| **C-MIX** balanced preset ≥ +5 pts class-balanced, as trained ≥ +1 pt overall, natural-mix set | – | **FAIL** +3.9 pts class-balanced (58.4 % vs 54.5 %); overall 63.7 % as trained vs 54.0 % balanced |
+| **C-ABS** the seam is sound | PASS | PASS 0 disagreements in 46,262 records; 128 of 128 refusals handed to vertex 7 |
+| **C-SHADOW** the doubt beats the softmax (AUC ≥ 0.70 and above both) | PASS 0.801 | **FAIL** 0.741 (top probability 0.743, entropy 0.734) |
 
-The **frontier baseline** reads the same eight-part records: 344 of 400. Lanes: commit 76.7 %, scaffold 100.0 %, config 100.0 %.
+The open cube is scored 2 × 2 so the gain is attributed (decisions right of 400): round 12's femto with vertex 7 as it came **281**, round 12's femto with vertex 7 calibrated **290**, round 13's femto with vertex 7 as it came **288**, round 13's femto with vertex 7 calibrated (what ships) **297**; vertex 7 on everything: 304 calibrated, 292 as it came. The femto alone (a refusal unanswered): 203 for round 12's, 206 for round 13's.
 
-**Who settled what in the open cube.** The femto settled 239 decisions and 197 of them were right (82.4 %). Vertex 7 took 161 and 114 were right (70.8 %); 125 of the 240 commit decisions were the femto's own refusals. Lanes, open / femto alone: commit 161 / 77 of 240, scaffold 72 / 56 of 80, config 78 / 78 of 80. With vertex 7 on every commit and scaffold decision the swarm scores 323.
+## The femtos at equal bytes (the 240 fresh commits, every decision answered)
 
-**The bytes** (the commit lane; every arm's file is one LIGHT stream except round 10's, which is counted as it shipped; R10P is counted at the size LIGHT stores it in):
-
-| arm | what | buckets | file bytes | bytes a bucket | right of 400, femtos alone |
+| arm | what | buckets | bytes | right | |
 |---|---|---|---|---|---|
-| R10 | round 10 as shipped (8 numbers a bucket) | 2,080 | 16,867 | 8.11 | 253 |
-| R10P | the CONTROL: round 10's own leaf, the same grid and coding, as many buckets as the bytes hold | 10,400 | 16,999 | 1.63 | 268 |
-| SED | +SED: the byte-cheap sedenion leaf (16 numbers a bucket), every decision answered | 6,240 | 16,695 | 2.68 | 264 |
-| ABS | +ABS: + the seam and the doubt head (a refusal is an unanswered decision) | 6,240 | 16,831 | 2.70 | 227 |
-| FOLD | +FOLD: + the vertex-is-a-cube fold | 6,144 | 16,628 | 2.71 | 211 |
-| FULL | FULL: + the diff-shape cube (ships) | 6,210 | 17,132 | 2.76 | 211 |
+| R12 | round 12's commit femto as shipped | 6,210 | 17,132 | 122 of 240 | 50.8 % |
+| PRIOR | R12 with the eight class offsets, nothing retrained | 6,210 | 17,056 | 129 of 240 | 53.8 % |
+| DIST | round 13's: the recipe, its offsets in the head (ships, with the seam and the doubt) | 6,210 | 17,135 | 130 of 240 | 54.2 % |
+| HARD | the same femto on hard labels | 6,210 | 16,790 | 136 of 240 | 56.7 % |
+| UNPACKED | DIST's trained weights at the finest grid | 6,210 | 67,398 | 134 of 240 | 55.8 % |
+| R10P | round 10's own leaf, the same recipe, offsets, grid and bytes | 10,400 | 17,001 | 138 of 240 | 57.5 % |
+| R10 | round 10's shipped commit femto | 2,080 | 16,867 | 113 of 240 | 47.1 % |
 
-**The named cause, class by class** (30 fresh commits each; a refusal is not a guess):
+Per class, right of 30 (the femto's forced answer):
 
-| class | round 10 femto right | this femto right | refused | wrong answers | right or refused | open cube right |
-|---|---|---|---|---|---|---|
-| feat | 21 | 11 | 13 | 6 | **24** | 20 |
-| fix | 21 | 10 | 16 | 4 | **26** | 23 |
-| docs | 24 | 24 | 5 | 1 | **29** | 27 |
-| refactor | 3 | 0 | 23 | 7 | **23** | 13 |
-| test | 23 | 19 | 10 | 1 | **29** | 25 |
-| chore | 9 | 7 | 15 | 8 | **22** | 15 |
-| ci-build | 18 | 6 | 21 | 3 | **27** | 24 |
-| perf | 0 | 0 | 22 | 8 | **22** | 14 |
+| arm | feat | fix | docs | refactor | test | chore | ci-build | perf | all |
+|---|---|---|---|---|---|---|---|---|---|
+| R12 | 18 | 19 | 25 | 6 | 20 | 13 | 21 | 0 | 122 |
+| PRIOR | 16 | 9 | 26 | 11 | 24 | 6 | 23 | 14 | 129 |
+| DIST | 16 | 9 | 26 | 12 | 24 | 6 | 23 | 14 | 130 |
+| HARD | 15 | 10 | 26 | 10 | 26 | 11 | 27 | 11 | 136 |
+| R10P | 13 | 13 | 27 | 13 | 23 | 9 | 24 | 16 | 138 |
 
-**Every arm** (the same 400 fresh decisions, the same build path and scorer; each arm differs from its neighbour in one piece; `out/R12.json`):
+## What each comparison was worth (exact two-sided sign tests)
 
-| arm | right | commit / scaffold / config | vertex 7 called | refusals | commit femto bytes |
-|---|---|---|---|---|---|
-| R10-closed | 253 | 119 / 56 / 78 | 0 | 0 | 16867 |
-| R10-open | 310 | 160 / 72 / 78 | 157 | 0 | 16867 |
-| R10P-closed | 268 | 134 / 56 / 78 | 0 | 0 | 16999 |
-| R10P-open | 310 | 160 / 72 / 78 | 144 | 0 | 16999 |
-| SED-closed | 264 | 130 / 56 / 78 | 0 | 0 | 16695 |
-| SED-open | 315 | 165 / 72 / 78 | 152 | 0 | 16695 |
-| ABS-closed | 227 | 93 / 56 / 78 | 0 | 114 | 16831 |
-| ABS-open | 314 | 164 / 72 / 78 | 150 | 114 | 16831 |
-| FOLD-closed | 211 | 77 / 56 / 78 | 0 | 130 | 16628 |
-| FOLD-open | 313 | 163 / 72 / 78 | 166 | 130 | 16628 |
-| FULL-closed | 211 | 77 / 56 / 78 | 0 | 125 | 17132 |
-| FULL-open | 311 | 161 / 72 / 78 | 161 | 125 | 17132 |
-| ENT | 310 | 160 / 72 / 78 | 161 | 0 | 17132 |
-| BES | 311 | 161 / 72 / 78 | 162 | 0 | 17132 |
-| V7ALL | 323 | 172 / 73 / 78 | 320 | 125 | 17132 |
-| R10-seamless-ent | 313 | 163 / 72 / 78 | 161 | 0 | 16867 |
-| frontier (blind) | 344 | | | | |
-
-**What each piece was worth** (two arms that differ in that piece only; the sign test runs over the commit and scaffold decisions):
-
-| piece | arms | decisions | right only in the first / only in the second | sign test p |
+| piece | arms | decisions | right only in the first / the second | p |
 |---|---|---|---|---|
-| what the packing alone is worth to round 10's femto: the same leaf, a grid and LIGHT, as many buckets as the same bytes hold, femtos alone | R10P-closed vs R10-closed | +15 | 23 / 8 | 0.0107 |
-| the sedenion leaf against round 10's leaf at the same packing and the same bytes, femtos alone (what the algebra's 16 dimensions add once the packing is the same) | SED-closed vs R10P-closed | −4 | 12 / 16 | 0.5716 |
-| the byte-cheap sedenion leaf (+SED) against round 10's femto as shipped, femtos alone (C-SED) | SED-closed vs R10-closed | +11 | 18 / 7 | 0.0433 |
-| the seam trained and refusing (+ABS) against the state alone, femtos alone (a refusal is an unanswered decision) | ABS-closed vs SED-closed | −37 | 3 / 40 | < 0.0001 |
-| the golden fold (+FOLD) against the flat cube (+ABS), femtos alone (C-FOLD) | FOLD-closed vs ABS-closed | −16 | 8 / 24 | 0.007 |
-| the diff-shape views (FULL) against +FOLD, femtos alone | FULL-closed vs FOLD-closed | +0 | 10 / 10 | 1 |
-| the whole fusion against round 10, femtos alone | FULL-closed vs R10-closed | −42 | 2 / 44 | < 0.0001 |
-| the seam against the coordinator, same femto family, open cube | ABS-open vs SED-open | −1 | 9 / 10 | 1 |
-| the golden fold, open cube | FOLD-open vs ABS-open | −1 | 10 / 11 | 1 |
-| the diff-shape views, open cube | FULL-open vs FOLD-open | −2 | 6 / 8 | 0.7905 |
-| the whole fusion against round 10, open cube | FULL-open vs R10-open | +1 | 12 / 11 | 1 |
-| the byte-cheap sedenion leaf, open cube (both under the coordinator) | SED-open vs R10-open | +5 | 12 / 7 | 0.3593 |
-| the sedenion leaf against round 10's leaf at the same packing, open cube | SED-open vs R10P-open | +5 | 14 / 9 | 0.4049 |
-| the seam's refusals against the same number of hand-offs chosen by entropy, same femto (what the algebra's refusal is worth) | FULL-open vs ENT | +1 | 3 / 2 | 1 |
-| the seam against round 10's online coordinator on the same femto | FULL-open vs BES | +0 | 5 / 5 | 1 |
-| vertex 7 on everything against the open cube (what the femtos cost) | V7ALL vs FULL-open | +12 | 14 / 2 | 0.0042 |
-| the fusion open cube against round 10's femto given the same number of hand-offs by entropy | FULL-open vs R10-seamless-ent | −2 | 8 / 10 | 0.8145 |
+| matching the class prior: round 12's femto with its offsets, nothing retrained, every decision answered | PRIOR vs R12 | +7 | 27 / 20 | 0.3817 |
+| distilling from vertex 7 once the prior is matched, same femto, same bytes | DIST vs HARD | −6 | 13 / 19 | 0.3771 |
+| the grid: the same weights stored on the grid against the finest grid | DIST vs UNPACKED | −4 | 4 / 8 | 0.3877 |
+| the sedenion topology against round 10's leaf at the same recipe, offsets, grid and bytes | DIST vs R10P | −8 | 15 / 23 | 0.2559 |
+| round 13's femto against round 12's as shipped | DIST vs R12 | +8 | 28 / 20 | 0.3123 |
+| round 13's femto against round 10's as shipped | DIST vs R10 | +17 | 40 / 23 | 0.043 |
+| round 10's own leaf, packed and calibrated, against round 10 as shipped | R10P vs R10 | +25 | 48 / 23 | 0.0041 |
+| the product, round 13 against round 12 as shipped: the open cube (femto and vertex 7 both calibrated against both as they came) | DIST-open vs R12-open-raw | +16 | 24 / 8 | 0.007 |
+| the calibrated teacher alone: the same femto, vertex 7 with its offsets against as it came, open cube | DIST-open vs DIST-open-raw | +9 | 12 / 3 | 0.0352 |
+| the calibrated teacher alone, round 12's femto, open cube | R12-open vs R12-open-raw | +9 | 12 / 3 | 0.0352 |
+| the calibrated femto alone, vertex 7 as it came, open cube | DIST-open-raw vs R12-open-raw | +7 | 12 / 5 | 0.1435 |
+| the seam's refusals against the same number of hand-offs chosen by entropy, same femto | DIST-open vs ENT | +1 | 7 / 6 | 1 |
+| the seam against round 10's online coordinator on the same femto | DIST-open vs BES | +0 | 5 / 5 | 1 |
+| vertex 7 on everything against the open cube (what the femtos cost) | V7ALL vs DIST-open | +7 | 15 / 8 | 0.21 |
+| the open cube against round 10's | DIST-open vs R10-open | +0 | 13 / 13 | 1 |
 
-**The doubt against the softmax.** On the 240 fresh commits the doubt ranks the shipped femto's own errors with AUC **0.801**; the answer's top probability 0.757; its entropy 0.739; the lit share the seam reads 0.729; the raw `|shadow|²` 0.641. Handing over the same 125 decisions that the seam refused, chosen by: the seam (what ships) leaves 77 of 115 answered decisions right (67.0 %); the doubt 88 (76.5 %); the entropy of the answer 78 (67.8 %); the top probability 81 (70.4 %). At the sealed tolerance (48128 of 65536) the femto refused 52.1 % of the 240 fresh commits. The same femto with the seam off and the same number of hand-offs chosen by entropy (ENT) scored 310; under round 10's online coordinator (BES) 311; with the seam 311. Round 10's femto given the same number of hand-offs by entropy: 313. On validation the head scored AUC 0.7808 in five-fold cross-validation by repository (the seven statistics the softmax does not read, alone: 0.7177; without the class biases: 0.74).
+## The calibrated teacher (vertex 7, weights untouched)
 
-**Per test repository** (commit lane; round 10's femto / the femto alone / refused / open cube / frontier, of n):
+On the 240 fresh commit decisions vertex 7 gets **150** right with its eight offsets against **138** as it came. Per class, right of 30: feat 18 (was 19), fix 16 (was 18), docs 29 (was 27), refactor 17 (was 12), test 23 (was 21), chore 11 (was 13), ci-build 21 (was 16), perf 15 (was 12). On the validation and the frozen tests of rounds 8 to 10 (before the seal): val 0.7025 → 0.725, r10test 0.675 → 0.6875, r9test 0.6583 → 0.6875, r8test 0.6542 → 0.6917.
 
-| repository | n | round 10 | femto | refused | open | frontier |
+## The class mix (the natural-mix set: 400 fresh commits of the same repositories at their own class mix)
+
+| preset | overall | class-balanced (mean of each type's recall) |
+|---|---|---|
+| balanced (what the sealed sheet is scored on; the default) | 54.0 % | 58.4 % |
+| as trained (the femto's offsets taken back out) | 63.7 % | 54.5 % |
+
+## The seam and the doubt
+
+The seam refuses 53.3 % of the 240 fresh commit decisions, exactly (C-ABS: 0 disagreements with the independent reference). Ranking the femto's own errors, AUC: the doubt 0.741, the answer's top probability 0.743, its entropy 0.734, the lit share the seam reads 0.708. The same number of hand-offs (128) by different rules, right answers kept of the 112 still answered: the seam 80, the doubt 85, the entropy 81, the top probability 81.
+
+## Frozen checks (secondary, never the design: earlier rounds' decisions byte for byte, against their own frontier answers)
+
+| round | swarm | right | that round's frontier | ratio | vertex 7 called |
+|---|---|---|---|---|---|
+| Round 12 | R10-closed | 253 | 344 | 73.6 % | 0 |
+| Round 12 | R10-open (commit lane only) | 300 | 344 | 87.2 % | 121 |
+| Round 12 | R12-closed | 211 | 344 | 61.3 % | 0 |
+| Round 12 | R12-open (commit lane only) | 295 | 344 | 85.8 % | 125 |
+| Round 12 | DIST-closed | 214 | 344 | 62.2 % | 0 |
+| Round 12 | DIST-open (commit lane only) | 307 | 344 | 89.2 % | 132 |
+| Round 11 | R10-closed | 250 | 333 | 75.1 % | 0 |
+| Round 11 | R10-open (commit lane only) | 287 | 333 | 86.2 % | 130 |
+| Round 11 | R12-closed | 208 | 333 | 62.5 % | 0 |
+| Round 11 | R12-open (commit lane only) | 285 | 333 | 85.6 % | 125 |
+| Round 11 | DIST-closed | 218 | 333 | 65.5 % | 0 |
+| Round 11 | DIST-open (commit lane only) | 293 | 333 | 88.0 % | 124 |
+| Round 10 | R10-closed | 253 | 317 | 79.8 % | 0 |
+| Round 10 | R10-open (commit lane only) | 289 | 317 | 91.2 % | 134 |
+| Round 10 | R12-closed | 219 | 317 | 69.1 % | 0 |
+| Round 10 | R12-open (commit lane only) | 291 | 317 | 91.8 % | 122 |
+| Round 10 | DIST-closed | 221 | 317 | 69.7 % | 0 |
+| Round 10 | DIST-open (commit lane only) | 296 | 317 | 93.4 % | 120 |
+
+The femtos' forced answers on those three tests (right of 240): r12: R12 123, PRIOR 146, DIST 148, HARD 150, R10P 162; r11: R12 115, PRIOR 138, DIST 138, HARD 138, R10P 144; r10: R12 117, PRIOR 143, DIST 143, HARD 137, R10P 147.
+
+## Development on validation (before the seal; `tools/dev-r13.mjs`, `out/dev13/`)
+
+| run | buckets | grid | bytes | validation raw | with offsets | natural macro raw → with |
 |---|---|---|---|---|---|---|
-| marktext/marktext | 19 | 12 | 7 | 10 | 16 | 15 |
-| Greedysky/TTKMusicPlayer | 10 | 3 | 3 | 6 | 5 | 6 |
-| jpudysz/react-native-unistyles | 19 | 9 | 8 | 7 | 13 | 16 |
-| leandrocp/mdex | 20 | 8 | 6 | 9 | 13 | 17 |
-| supabase/supabase-flutter | 18 | 8 | 7 | 9 | 12 | 15 |
-| arkntools/arknights-toolbox | 10 | 4 | 2 | 4 | 4 | 6 |
-| the-momentum/open-wearables | 13 | 7 | 3 | 7 | 9 | 11 |
-| usememos/memos | 12 | 7 | 5 | 4 | 8 | 10 |
-| acsandmann/rift | 18 | 8 | 3 | 14 | 12 | 17 |
-| rukamori/ArchiveTune | 17 | 7 | 4 | 12 | 9 | 9 |
-| 1Panel-dev/CordysCRM | 18 | 6 | 6 | 10 | 12 | 8 |
-| enzonotario/dolarapi.com | 13 | 10 | 7 | 4 | 10 | 12 |
-| obra/superpowers | 13 | 8 | 7 | 2 | 7 | 9 |
-| rubycdp/ferrum | 16 | 10 | 4 | 11 | 15 | 15 |
-| ATQQ/sugar-blog | 14 | 8 | 4 | 8 | 10 | 12 |
-| kawre/leetcode.nvim | 10 | 4 | 1 | 8 | 6 | 6 |
+| r10p k5 hard | 10,400 | 16 | 16,915 | 55.5 % | 61.5 % | 59.2 % → 65.0 % |
+| r10p k5 dist tprior | 10,400 | 19 | 16,444 | 56.6 % | 60.9 % | 59.9 % → 64.4 % |
+| r10p k5 dist LA | 10,400 | 19 | 16,370 | 61.9 % | 61.9 % | 64.6 % → 64.6 % |
+| r10p k5 dist nopool | 10,400 | 13 | 16,799 | 52.3 % | 61.3 % | 55.0 % → 64.7 % |
+| r10p k5 dist a0.25 | 10,400 | 19 | 16,729 | 55.0 % | 62.7 % | 58.0 % → 66.3 % |
+| r10p k5 dist a0.75 | 10,400 | 13 | 16,754 | 51.0 % | 61.8 % | 54.7 % → 64.3 % |
+| full k6 dist | 6,210 | 24 | 17,056 | 50.0 % | 60.0 % | 53.5 % → 64.1 % |
+| full k6 hard | 6,210 | 26 | 16,790 | 53.8 % | 60.6 % | 56.2 % → 63.3 % |
+| full k6 dist LA | 6,210 | 21 | 16,566 | 58.6 % | 58.6 % | 61.6 % → 61.6 % |
+| r10p k3 hard | 6,240 | 7 | 16,648 | 53.8 % | 62.7 % | 57.1 % → 64.8 % |
+| r10p k8 hard | 16,640 | 27 | 16,691 | 54.0 % | 59.6 % | 56.4 % → 63.3 % |
+| r10p k5 dist | 10,400 | 18 | 16,999 | 54.3 % | 61.5 % | 57.5 % → 65.5 % |
 
-**The tolerance, fixed by a rule.** `tol` = 48128 of 65536 (a lit share of 0.734): the largest multiple of 1/256 whose refused share of the 800 commit validation decisions is at most 51.5 %, the share round 10's online coordinator handed over on the same decisions (unchanged from round 11). Round 10's coordinator (k = 0.25, W = 64) remains the hand-off of the arms without a seam (R10, R10P, +SED, BES) and of the scaffold lane.
-
-**The grid and the scales, fixed by rules.** The grid is the one whose LIGHT-coded file is closest to round 10's 16,867 bytes within 95–105 % (a snap of 24 int8 units for the shipped femto; 15 for +SED, 18 for the control). The bucket scale of the sedenion arms (round 10's 2,080 buckets times 3) and of the control (times 5) are the output of the selection rule written before the fits (`tools/seal-constants-r12.mjs`, validation only).
-
-**Vertex 7 itself** is round 10's, unchanged: one roberta-large with two heads, int8 ONNX, 358 MB, trained on the same 500 repositories (commit 66.7 % on round 10's fresh test in int8, 71.7 % on this round's). Its answers on the fresh test were computed after the seal, on the laptop CPU, with onnxruntime-node, one record at a time, as it ships.
-
-**The frozen checks (secondary, never the design).** Round 11's 400 decisions byte for byte, against round 11's frontier (333): this round's femto alone 208 (62.5 %), open on the commit lane 285 (85.6 %); round 10's femto 250 alone and 285 open. Round 10's 400 (frontier 317): 219 alone, 291 open. Both have been seen by earlier rounds, so a clean pass on them would need fresh-item replication before it counts.
-
-**C6, plainly.** Commit (FULL) hard 35.4 % against distilled 32.1 %. Scaffold S0 hard 67.7 % against distilled 71.9 %. Config hard 97.6 % against distilled 98.4 %.
-
-**C5, plainly.** C5 passes as sealed on the femto cube's page code (`page/template.html`, `page/app.js`). Vertex 7's loader (`page/vertex7.js`) is the page's one network script: when the user presses the button it downloads vertex 7 once from this site (sha-256 checked, kept for offline use) and runs it on the user's machine. The user's records never leave the tab.
-
-**The development the design rests on** (validation only; `tools/sealed-r12.json` lists every run): the sedenion leaf's best scale was k = 3 (6,240 buckets: 56.5 % of the 800 balanced decisions, 58.3 % by class on 1,482 natural-mix records), the control's k = 5 (10,400 buckets of round 10's own leaf: 55.5 % / 60.2 %), round 10's femto 48.9 % / 52.9 % as shipped (50.0 % / 51.4 % refitted on hard labels); the hard-label pilots of the five arms at the chosen scales read R10P 55.5 %, +SED 56.5 %, +ABS 56.3 %, +FOLD 55.1 %, FULL 53.8 %; the sealed distilled fits read 54.3 %, 50.8 %, 50.4 %, 52.5 %, 50.0 % on the same decisions. The doubt head's five-fold cross-validated AUC by repository on validation: 0.773 (+SED), 0.773 (+ABS), 0.787 (+FOLD), 0.781 (FULL), against the answer's entropy 0.715, 0.721, 0.742, 0.739.
-
-**What was shrunk, and why, exactly:**
-1. The leaf stays 16 numbers wide. The octonion lift (8-number leaves lifted into the sedenion by the vertices' golden roles, round 11's proposed fix) is built into the kernel, gated and measured, and is not what ships: at 6,240 buckets it scored 52.3 % / 58.2 % on validation against the 16-number leaf's 56.5 % / 58.3 % and round 10's own leaf's 55.5 % / 60.2 % at equal bytes.
-2. The fold is at two vertices, as in round 11 (the files cube and the diff-shape cube); a cube of cubes of cubes is not built.
-3. No quantisation-aware training: the grid is set after training, by the bytes. Training on a grid (7, 15 or 31 levels from epoch 4) was built and measured on three models; the files were 24 to 25 KB for 3,100 to 4,200 buckets, no smaller and no more accurate.
-4. The doubt's inputs include the answer's own top probability and entropy and a bias for each answered class. They were added before the seal, after the seven statistics the softmax does not read lost to the softmax on validation (cross-validated AUC 0.67 to 0.72 against 0.75 to 0.77). On the fresh test the seven alone rank the errors at 0.740 against the softmax's 0.757 (top probability) and 0.739 (entropy); the nine without the class biases at 0.769; with the class biases, as shipped, at 0.801. The part of the doubt that the softmax lacks is mostly the class bias, how often an answer of that class is wrong, not the cross-view disagreement.
-5. The recipe is round 10's and round 11's (distilled from vertex 7's soft targets, T = 2, alpha 0.5, 19,621 unlabeled pool records). It cost this packed femto 5.7 points on validation (56.5 % on hard labels, 50.8 % distilled, +SED) where it cost round 10's femto about one (50.0 % to 48.9 %). The pre-registered expectation said 'about a point': it was wrong, and it is why C-SED is one decision short.
-6. No GPU, no retrained vertex 7; scaffold and config femtos are round 10's, byte for byte, in every arm.
-
-**Changed after the seal, and disclosed:**
-1. scripts/gate-sum-r12.mjs and out/gate.json: the 15 upstream reviewed-equivalent mutants of the vendored fifth-number kernels stay excused beside the total, as in round 11; the gate run itself (out/gate-r12.json: 243 of 243, nothing excused) and every source file are unchanged since the seal. scripts/seal.mjs's file hashes all match SEAL.json today.
-2. The page (page/template.html, page/app.js, scripts/make-page.mjs), its tests (test/page.test.mjs), the result and readme writers (tools/result-r12.mjs, tools/readme-r12.mjs, tools/next-cause-r12.mjs), the headless Chrome walker (scripts/walk-r12.mjs) and the command-line runner's display of the doubt (scripts/cli.mjs) were written or revised after the seal. None of them feeds a score.
-3. tools/doubt-ablate-r12.mjs is a post-run diagnostic: it refits the doubt head three ways on the same 800 validation decisions and scores each on the 240 fresh commits (out/doubt-ablation.json). It changes nothing that shipped and no bar.
-4. tools/doubt-margin-r12.mjs is a post-run diagnostic: it scores the shipped doubt head and the softmax's two readings on the 240 fresh commits and on the 800 validation decisions, and redraws the 16 fresh repositories 4,000 times (seeded) for the margin's interval (out/doubt-margin.json): the doubt's margin over the softmax's best reading is +0.044 AUC (95% interval by repository 0.015 to 0.071) and it is above both softmax readings in 99.9% of the redraws. It changes nothing that shipped and no verdict.
-5. The blind frontier baseline (three Claude Sonnet 5.5 lane agents), vertex 7's answers on the fresh test and the five distilled fits ran after the seal, as sealed.
-
-**Gates.** Round 12. Changed: src/sedenion.mjs 210/210 (the leaf dimension, the lift, the LIGHT-coded body, the doubt head). New: src/claims-r12.mjs 33/33. The vendored LIGHT codec (vendor/light/codec.mjs, Thomas Frumkin's) is byte-identical to its upstream pin and is exercised by the sedenion tests on every coded shape. Every other kernel (validate, gate, router, emit, build, claims, claims-fold, claims-stitch, claims-cube, coordinator, claims-open, bpe, claims-r10, claims-r11, dshape, featurize, femto, and the vendored fifth-number kernels) is byte-identical to its gated round-11 copy, checked by scripts/seal.mjs. 1638 of 1638 mutants killed across the kernels; 15 more mutants of the vendored fifth-number kernels are equivalent to the original (no test can tell them apart) and are excused, each with its written reason in vendor/fifth-number/src/witness.baseline.json. The gate run itself (out/gate-r12.json) is clean: 243 of 243, nothing excused, no survivor.
-
-**GPU.** None. Vertex 7 and the targets the femto learned from are round 10's (the same 500 repositories, the same recipe, the same int8 ONNX file), and nothing in round 12 changes what vertex 7 reads or learns, so no GPU was rented: every femto was fitted on the laptop CPU, and vertex 7 answered the fresh test on the laptop CPU with onnxruntime-node. Spend $0.00; no pod was created.
+Hard-label and distilled recipes, the logit-adjusted loss and the pool settings are equal within noise once the prior is matched (one standard error about 1.7 points on 800 decisions); the buckets are saturated; round 12's grid is nearly lossless; the dense pack was built and measured and is not better than the grid (KL 0.0095, 0.01061, 0.01147, 0.01265, 0.01349, 0.01665, 0.01712, 0.02175, 0.02267 against 0.00806 and 0.0078).
 
 ## The named next cause
 
-**The exact refusal is the weakest link of the open cube, and the sedenion leaf bought no accuracy of its own.** (1) C-SED misses by one decision (+11 against a bar of +12), and the control says what bought the rest: round 10's own leaf, given the same grid and the same bytes (10,400 buckets of 8 numbers), scores +15 over round 10 as shipped, and the 16-number sedenion leaf scores −4 against it (sign test p = 0.57). The byte gain is the packing: the same bytes hold three times the buckets. At equal bytes the sedenion leaf shows no accuracy edge and the control wins, so the leaf leaves the accuracy path. What the next round chases is the packing (more buckets for the same bytes: the grid, the quantisation, the coder's contexts) and the question the numbers raise: does denser packing lose the capacity to absorb vertex 7's soft labels? Distilling cost this packed femto 5.7 points on validation (56.5 % on hard labels, 50.8 % distilled) where it cost round 10's femto about one. (2) The seam refuses exactly (C-ABS: 0 disagreements with an independent reference in 54,974 records, every refusal handed to vertex 7) but ranks the femto's errors at AUC 0.729, while the doubt, a head fitted on repositories the femto never trained on, ranks them at 0.801 (the answer's top probability 0.757, its entropy 0.739). Handing over the same 125 decisions by the doubt would have kept 88 of the 115 answered decisions right against the seam's 77: eleven decisions the open cube leaves on the table (311 of 400 against the frontier's 344). The cause for the next round is that the provable refusal does not read the evidence that ranks the errors: the class the femto answered (the class biases carry 3.2 of the doubt's 4.4 points of AUC over the softmax) and the eight views' disagreement (integer arithmetic, so it can be exact). The next substrate: a refusal that stays an exact comparison of integers and reads those two things. (3) The fold (C-FOLD −16), which goes with the sedenion leaf, moved nothing the seam did not: it changed how many commits the seam refuses (130 against 114), not how often the answered ones are right (the open cubes score 313 and 314). Whole builds exactly right (C2) reach 67.5 % of the frontier's, 2.5 points under the bar.
+**The femto's gap is discrimination, not calibration, storage or distillation.** (1) Calibrated, every femto of the round lands inside 130 to 138 of the 240 fresh commits (packed 130, unpacked 134, hard labels 136, round 10's own leaf 138) while vertex 7 with its offsets gets 150 and the frontier 166; the femto's fix, chore and feat are right on 9, 6 and 16 of 30 against vertex 7's 16, 11 and 18. The offsets move errors between classes: on this sheet they bought perf (0 → 14) and refactor (6 → 11) and cost fix (19 → 9) and chore (13 → 6), a net +7; pooled over four sets of 240 commits they earn +79 of 960 (p < 0.00001), so the correction stays and the bar was too high for this draw of repositories. (2) Distilling from vertex 7 earns nothing once the prior is matched (DIST against HARD: −6 here, −2 pooled over 960, p 0.92), and C6, the claim since round 1 that distilled is at least as good as hard labels, is red by 1.6 points: the next fit uses hard labels. (3) The sedenion topology trails round 10's own leaf at the same recipe, offsets, grid and bytes on all four sets, −32 of 960 pooled (p 0.02): the exact refusal costs about three points of forced accuracy and does not hand over better than entropy does (the open cube is +1 over ENT and 0 over BES). (4) The doubt ranks no better than the answer's own probability once the prior is matched (0.741 against 0.743): it is not a keeper beyond the softmax. The cause for the next round: what the femto reads and how its state separates fix, chore and feat. The next substrate: the views and the readout (a hidden layer or a head per class inside the same 17 KB), judged against R10P pooled over four sets, with hard labels.
+
+## What was shrunk, and what changed after the seal
+
+1. The dense pack of the brief was built (tools/pack2-lib.mjs: a step for every leaf, importance-weighted rate-distortion quantisation, centroid levels) and measured before the seal on the same trained weights (out/dev13/*.pack.json). Every variant was worse than round 12's grid on KL divergence from the unpacked model at equal bytes (0.0095 to 0.0217 against 0.0081) and no better on validation, so round 12's grid ships. A head fine-tune after the grid was not built: the grid costs about half a point against the unpacked weights, so there was nothing left for it to recover.
+2. The recipe that ships is round 12's with the eight offsets baked into the head's float bias before it is quantised, so DIST reproduces round 12's weights and what is new in the file is its head. The logit-adjusted loss, the teacher's targets prior-corrected, alpha, T and the pool were measured and are equal within noise on the control family (validation, 800 decisions, one standard error about 1.7 points) or worse (the logit-adjusted loss in the topology that ships: 0.586 against 0.600).
+3. The sedenion leaf is neither retired nor credited. Round 12's call that it bought no accuracy was confounded by the prior; DIST is judged against R10P, round 10's own leaf at the same recipe, offsets, grid and bytes, by a paired sign test that is reported and is not a bar.
+4. The class mix is two presets of the same eight numbers. Estimating a history's own mix from the history (an expectation-maximisation step on the femto's probabilities) is not built.
+5. Vertex 7 is not retrained or re-tuned: its eight offsets come from the class share of the rows it trained on, applied to its logits afterwards; its weights are untouched and no GPU was used.
+
+After the seal:
+
+1. The page (page/template.html, page/app.js, page/vertex7.js, scripts/make-page.mjs), its test (test/page.test.mjs), the result and readme writers (tools/result-r13.mjs, tools/readme-r13.mjs, tools/next-cause-r13.mjs), the command-line runner's class-mix flag and class-balanced score (scripts/cli.mjs), the gate summary (scripts/gate-sum-r13.mjs) and the headless Chrome walker were written or revised after the seal. None of them feeds a score; scripts/seal.mjs's file hashes all match SEAL.json today.
+2. page/vertex7.js, a sealed file (the page's one network script, the loader of vertex 7), was edited after the seal by one statement: the commit answer takes vertex 7's eight offsets through src/calib.mjs shiftLogits in the balanced class-mix setting. The download, its size and sha-256 checks and the inference are untouched; C5 (no network in the page code) was measured by scripts/run.mjs on the edited file and passes. The only sealed file that differs from SEAL.json today is this one.
+3. tools/pooled-r13.mjs is a post-run diagnostic: it scores the femtos' forced answers on the fresh test and on the three frozen tests of rounds 10 to 12 (the offsets were tuned on none of them) and pools the three pairs the round is about over the 960 decisions (out/pooled-r13.json): PRIOR over R12 +79 (p < 0.00001), DIST over HARD −2 (p 0.92), DIST over R10P −32 (p 0.02). It changes nothing that shipped and no verdict.
+4. The blind frontier baseline (three Claude Sonnet 5.5 lane agents, one per lane, each reading only its own lane's sheet), vertex 7's answers on the fresh test and the three fits ran after the seal, as sealed. The fits ran at below-normal priority, a few at a time, because a local model was running on the same machine.
+
+Gate: 68 of 68 mutants killed on the two new kernels (calib 30/30, claims-r13 38/38); the seal checks that every other kernel is byte-identical to round 12's. No GPU was rented (spend $0.00); vertex 7's answers ran on the laptop CPU after the seal.

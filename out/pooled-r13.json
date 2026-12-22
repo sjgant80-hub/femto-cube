@@ -1,0 +1,122 @@
+{
+ "sets": {
+  "fresh": "data/commit-test.json",
+  "r12": "data/r12-commit-test.json",
+  "r11": "data/r11-commit-test.json",
+  "r10": "data/r10-commit-test.json"
+ },
+ "pairs": [
+  {
+   "x": "PRIOR",
+   "y": "R12",
+   "perSet": {
+    "fresh": {
+     "delta": 7,
+     "xOnly": 27,
+     "yOnly": 20,
+     "p": 0.3817
+    },
+    "r12": {
+     "delta": 23,
+     "xOnly": 37,
+     "yOnly": 14,
+     "p": 0.0018
+    },
+    "r11": {
+     "delta": 23,
+     "xOnly": 41,
+     "yOnly": 18,
+     "p": 0.0038
+    },
+    "r10": {
+     "delta": 26,
+     "xOnly": 43,
+     "yOnly": 17,
+     "p": 0.0011
+    }
+   },
+   "pooled": {
+    "delta": 79,
+    "of": 960,
+    "xOnly": 148,
+    "yOnly": 69,
+    "p": 0
+   }
+  },
+  {
+   "x": "DIST",
+   "y": "HARD",
+   "perSet": {
+    "fresh": {
+     "delta": -6,
+     "xOnly": 13,
+     "yOnly": 19,
+     "p": 0.3771
+    },
+    "r12": {
+     "delta": -2,
+     "xOnly": 14,
+     "yOnly": 16,
+     "p": 0.8555
+    },
+    "r11": {
+     "delta": 0,
+     "xOnly": 13,
+     "yOnly": 13,
+     "p": 1
+    },
+    "r10": {
+     "delta": 6,
+     "xOnly": 15,
+     "yOnly": 9,
+     "p": 0.3075
+    }
+   },
+   "pooled": {
+    "delta": -2,
+    "of": 960,
+    "xOnly": 55,
+    "yOnly": 57,
+    "p": 0.92478
+   }
+  },
+  {
+   "x": "DIST",
+   "y": "R10P",
+   "perSet": {
+    "fresh": {
+     "delta": -8,
+     "xOnly": 15,
+     "yOnly": 23,
+     "p": 0.2559
+    },
+    "r12": {
+     "delta": -14,
+     "xOnly": 14,
+     "yOnly": 28,
+     "p": 0.0436
+    },
+    "r11": {
+     "delta": -6,
+     "xOnly": 18,
+     "yOnly": 24,
+     "p": 0.4408
+    },
+    "r10": {
+     "delta": -4,
+     "xOnly": 26,
+     "yOnly": 30,
+     "p": 0.6889
+    }
+   },
+   "pooled": {
+    "delta": -32,
+    "of": 960,
+    "xOnly": 73,
+    "yOnly": 105,
+    "p": 0.01989
+   }
+  }
+ ],
+ "note": "post-run diagnostic: the sealed claims are in out/R13.json"
+}

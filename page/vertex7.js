@@ -49,9 +49,9 @@
     const L = window.FC_M.gate.LANE_LABELS[lane], ids = st.tok.encode(String(text), st.man.maxlen[lane]);
     const t = (a) => new st.ort.Tensor('int64', BigInt64Array.from(a, (v) => BigInt(v)), [1, a.length]);
     const out = await st.session.run({ input_ids: t(ids), attention_mask: t(ids.map(() => 1)) }); // both heads; the lane's by name
-    const z = Array.from(out[lane].data), mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), s = e.reduce((a, b) => a + b, 0), p = e.map((v) => v / s);
-    const top = p.indexOf(Math.max(...p)), second = Math.max(...p.filter((_, k) => k !== top));
-    return { label: L[top], p: p[top], margin: p[top] - second, probs: p };
+    // vertex 7 trained on class-skewed rows: in the balanced class-mix setting its commit logits take its eight class offsets (src/calib.mjs, tools/sealed-r13.json offsets.v7); its weights are untouched
+    const z = Array.from(out[lane].data), balanced = !window.FC_MIX || window.FC_MIX.get() === 'balanced', sh = window.FC_M.calib.shiftLogits(z, lane === 'commit' && balanced ? window.FC_DATA.offsets.v7 : null);
+    return { label: L[sh.top], p: sh.p, margin: sh.margin, probs: sh.probs };
   }
   window.FC_V7 = { load, answer, state: () => ({ status: st.status, progress: st.progress, error: st.error, bytes: st.man ? st.man.bytes : null }), base: BASE };
 })();

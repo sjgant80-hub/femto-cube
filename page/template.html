@@ -46,6 +46,8 @@
             <label for="config">Package file (JSON)</label><textarea id="config" rows="3" spellcheck="false"></textarea>
             <div class="row"><label for="cfgfile" class="filebtn">Load a package file<input id="cfgfile" type="file" accept=".json,application/json"></label></div>
           </div></details>
+          <div class="row"><label for="mix">Class mix<select id="mix"><option value="balanced" selected>Balanced</option><option value="as-trained">As trained</option></select></label></div>
+          <p class="hint" id="mixhint" style="margin:0 0 6px"></p>
           <div class="row"><button id="runc" class="btn primary" type="button">Classify my commits</button></div>
         </div>
         <div id="panelSealed" hidden>
@@ -82,10 +84,10 @@
 
 <section class="pad" id="result">
   <div class="wrap">
-    <p class="kline reveal">Round 12 · 16 fresh repositories · the bytes</p>
+    <p class="kline reveal">Round 13 · 16 fresh repositories · the class prior</p>
     <h2 class="claim reveal"><!--HEADLINE--></h2>
     <div class="stats" id="receipts"><!--RECEIPTS--></div>
-    <p class="hint reveal">Big number: measured; small: the bar sealed first. Red: a bar missed, not a worse result. Open cube: the 17 KB model plus vertex 7 (358 MB), one machine.</p>
+    <p class="hint reveal">Big number: measured; small: the bar sealed first. Red: a bar missed. Open cube: the 17 KB model plus vertex 7.</p>
   </div>
 </section>
 
@@ -94,13 +96,13 @@
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">Passes in cyan. <b>Fails in red.</b></h2>
     <div class="stack reveal" id="claimStack"><!--STACK--></div>
-    <p class="hint reveal">C1–C7: unchanged since round 1. The six C- claims are round 12's, sealed in <a href="https://github.com/sjgant80-hub/femto-cube/blob/main/SEAL.json">SEAL.json</a> before the scored femtos were fitted. +N is decisions of 400.</p>
+    <p class="hint reveal">C1–C7: unchanged since round 1. The eight new claims are round 13's, sealed in <a href="https://github.com/sjgant80-hub/femto-cube/blob/main/SEAL.json">SEAL.json</a> before the scored femtos were fitted.</p>
   </div>
 </section>
 
 <section class="pad" id="cause">
   <div class="wrap">
-    <p class="kline reveal">Round 10's cause, kept</p>
+    <p class="kline reveal">Perf and refactor, round 10's named cause</p>
     <h2 class="claim reveal"><!--CAUSELINE--></h2>
     <div class="tw reveal" id="causetable"><!--CAUSE--></div>
   </div>
@@ -108,7 +110,7 @@
 
 <section class="pad" id="bytes">
   <div class="wrap">
-    <p class="kline reveal">The cause round 11 named</p>
+    <p class="kline reveal">The cause round 12 named</p>
     <h2 class="claim reveal"><!--BYTESLINE--></h2>
     <details class="honest wide reveal"><summary>Every arm: buckets, bytes, and what the packing alone is worth</summary><div class="in tw" id="bytetable"><!--BYTES--></div></details>
   </div>
@@ -157,15 +159,17 @@
       </ol>
       <ol start="7">
         <li><b>The file.</b> After training, every leaf weight is snapped to a grid of a few levels and the whole model is written as one LIGHT stream, a lossless coder that returns the exact bytes. The grid is set by the bytes alone: the one whose file is closest to round 10's 16,867 bytes. The page decodes the stream when it loads and refuses any file that is not exactly what LIGHT writes for its body: nothing appended, no other encoding of it. The shipped files, by sha-256: <!--FILESHA-->.</li>
+        <li><b>The class prior.</b> The training rows hold fix 22% of the commits and perf 4%; the sealed sheet holds every type equally. A model trained on the rows answers the common types too often on the sheet, so eight numbers, minus the log of the share each type had in training, are added to its head: the femto is calibrated to a balanced class mix, with no validation commit read to set them. Vertex 7 trained on the same rows and takes the same kind of eight. A natural mix of commits is better served by taking the femto's eight back out (the class-mix setting).</li>
         <li><b>The doubt.</b> A small head reads nine statistics of the pass: the answer's own confidence, and seven the softmax does not read (how much of the state is in the shadow, how far the eight views disagree, how spread out they are), plus how often an answer of that class is wrong. It was fitted on repositories the femto never trained on. It ranks the femto's errors; only the seam refuses. <!--DOUBTMARGIN--></li>
       </ol>
-      <p>No GPU was rented for round 12. Vertex 7 and the targets the femto learned from are round 10's; every femto was fitted on a laptop CPU. At run time there is no GPU, no server and no per-use cost.</p>
+      <p>No GPU was rented for round 13. Vertex 7 and the targets the femto learned from are round 10's; every femto was fitted on a laptop CPU. At run time there is no GPU, no server and no per-use cost.</p>
     </div></details>
 
     <details class="honest wide reveal"><summary>Start here</summary><div class="in">
       <ol>
         <li><b>Press “Classify my commits”.</b> A sample is loaded. Each decision shows its answer or its refusal, the doubt (a score for how likely the answer is wrong), and who settled it.</li>
         <li><b>Load vertex 7.</b> It downloads once, is kept for offline use, and answers the commits the femto refused.</li>
+        <li><b>Choose the class mix.</b> Balanced counts every commit type the same, as the sealed sheet does; as trained keeps the model's own prior, which suits a history with its own natural mix better overall. The page scores itself against your prefixes in both ways, overall and class-balanced.</li>
         <li><b>Use your own history.</b> Open “Read my repository's history”, run the command shown, paste its output and press “Read it and classify”.</li>
         <li><b>Take it away.</b> “Download everything” is one JSON file: the build, the receipt and the changelog. “The receipt” alone re-runs: press “Re-run a receipt” and the page recomputes every femto answer and every refusal from the records inside it.</li>
         <li><b>Check the seal.</b> Under “Sealed builds”, “Score all 80” re-scores the sealed sheet in this tab and checks it reproduces the sealed numbers.</li>
@@ -175,7 +179,7 @@
 
     <details class="honest wide reveal"><summary>The twelve rounds, side by side</summary><div class="in"><div class="tw" id="rounds"></div></div></details>
 
-    <details class="honest wide reveal"><summary>Round 12: every arm, the claims, and what each piece was worth</summary><div class="in">
+    <details class="honest wide reveal"><summary>Round 13: every arm, the claims, and what each piece was worth</summary><div class="in">
       <div class="tw" id="armtable"></div>
       <h3>The claims</h3><div class="tw" id="openclaims"></div>
       <h3>What each piece was worth</h3><div class="tw" id="openpairs"></div>
@@ -212,7 +216,7 @@
       <p><b>Femto</b>: a model of a few kilobytes that answers one kind of question. <b>Vertex</b>: one part of the cube; in the femto, one reader of one observation. <b>Vertex 7</b>: the bigger model (358 MB) that takes the decisions the femto hands over. <b>Face</b>: the hand-off between the femto and vertex 7.</p>
       <p><b>Sedenion</b>: a number with 16 coordinates, the fifth rung of the Cayley–Dickson tower (real, complex, quaternion, octonion, sedenion); the first rung where two non-zero numbers can multiply to zero. <b>Zero-divisor</b>: such a number; <code>a = e1 + e10</code> is one. <b>Annihilator</b>: everything <code>a</code> multiplies to zero (four dimensions here). <b>Lit</b>: the part of the state the reader sees. <b>Shadow</b>: the part it cannot see; how much of the state sits there is one of the statistics the doubt reads.<b>Lit share</b>: the fraction of the state's squared length that lies where the reader looks, 0 to 1; below the tolerance the femto says no. <b>State scale</b>: the state's integers are 32 times the real numbers, so the arithmetic is exact. <b>Seam</b>: the rule that refuses when the lit share is within tolerance. <b>Grid</b>: the few levels a weight may take; <b>LIGHT</b>: the lossless coder that stores the grid-bound weights in a fraction of the bytes. <b>Doubt</b>: a score from 0 to 1 that ranks answers by how likely they are to be wrong, fitted as a logistic regression; only the ranking is claimed, and it is not what refuses. <b>AUC</b>: the chance that a wrong answer carries a higher doubt than a right one; 0.5 is chance, 1 is perfect. <b>Bucket</b>: one slot of a hashed table a view writes into; the byte-cheap leaf holds more of them. <b>Golden role</b>: the basis unit that packs one leaf of a cube, chosen from the golden sequence so that no two leaves collide.</p>
       <p><b>Open cube</b>: the femto plus vertex 7 as one system; the claims score it. <b>Decision</b>: one answer the system must give; the sheet has 400, from 80 builds of five (three commit types, a scaffold, a package-file verdict). <b>Lane</b>: one of the three kinds of decision (commit type, project scaffold, package-file defect). <b>Arm</b>: one variant of the experiment (R10, +SED, +ABS, +FOLD, FULL), each differing from its neighbour in one piece. <b>Swarm</b>: the whole system answering the sheet. <b>Teacher</b>: vertex 7's answers, which the femto is trained to imitate. <b>Refusal</b>: the femto emits no class; a <b>rejection</b> is the gate turning an answer down. <b>Violation</b>: a record where the femto's refuse-or-answer decision differs from the exact reference.</p>
-      <p><b>Entropy</b>: how unsure an answer is, 0 certain to 1 no idea. <b>Gate</b>: the checks every answer must pass before anything uses it; an accepted answer is not necessarily right. <b>Frontier model</b>: a large hosted model, the yardstick. <b>C1, C2…</b>: claims written down and sealed before the run. <b>GEP</b>: Gary W. Floyd's principle that entropy is both the measurement and the control signal. <b>Release bump</b>: minor when any change is a feat, patch for a fix or perf, none otherwise, hold when the package file has a defect.</p>
+      <p><b>Class prior</b>: how common each commit type was in the rows a model trained on. <b>Offsets</b>: eight numbers added to a model's class scores, minus the log of that prior, so that it answers for a balanced mix. <b>Class mix</b>: the page's setting, balanced (the sealed sheet) or as trained. <b>Class-balanced accuracy</b>: the mean of how often each commit type is right. <b>Calibrated teacher</b>: vertex 7 with its own eight offsets, its weights untouched. <b>KL divergence</b>: how far one model's probabilities are from another's. <b>Entropy</b>: how unsure an answer is, 0 certain to 1 no idea. <b>Gate</b>: the checks every answer must pass before anything uses it; an accepted answer is not necessarily right. <b>Frontier model</b>: a large hosted model, the yardstick. <b>C1, C2…</b>: claims written down and sealed before the run. <b>GEP</b>: Gary W. Floyd's principle that entropy is both the measurement and the control signal. <b>Release bump</b>: minor when any change is a feat, patch for a fix or perf, none otherwise, hold when the package file has a defect.</p>
     </div></details>
 
     <details class="honest wide reveal"><summary>Limits — what this is not</summary><div class="in" id="limitbox"></div></details>
@@ -222,9 +226,9 @@
 cd femto-cube
 node --test test/*.test.mjs        # every kernel and page test
 node scripts/run.mjs               # re-computes the sealed numbers of the shipped femtos
-node scripts/run-r12.mjs           # every arm, C1, C-SED, C-FOLD, C-SHADOW, C-ABS, C-CAUSE, C-LEAF, the soundness sweep
+node scripts/run-r13.mjs           # every arm, C1, C-PRIOR, C-DISTILL, C-GRID, C-READ, C-TEACHER, C-MIX, C-ABS, C-SHADOW, the soundness sweep
 cat SEAL.json                      # the hashes frozen before any round-12 model was fitted</pre>
-      <p>The mutation gate re-runs with <code>node scripts/gate-r12.mjs</code> (witness-v0.6, in a throwaway copy of the kernels).</p>
+      <p>The mutation gate re-runs with <code>node scripts/gate-r13.mjs</code> (witness-v0.6, in a throwaway copy of the kernels).</p>
     </div></details>
   </div>
 </section>
