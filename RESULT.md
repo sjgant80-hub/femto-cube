@@ -1,138 +1,139 @@
 # femto-cube — the sealed results (real, with the misses in red)
 
-Rounds 1 to 9 are kept in [`rounds/r1/`](rounds/r1/RESULT.md) … [`rounds/r9/`](rounds/r9/RESULT.md). **Round 10** (sealed `32405be`, before vertex 7 was retrained, any round-10 femto was distilled for the run, or any frontier answer was read) **changes the training substrate: hundreds of repositories.**
+Rounds 1 to 10 are kept in [`rounds/r1/`](rounds/r1/RESULT.md) … [`rounds/r10/`](rounds/r10/RESULT.md). **Round 11** (sealed `4039f3f`, before any round-11 femto was fitted for the run, vertex 7 answered a fresh item, or any frontier answer was read) **fuses the sedenion maths into the femto: the commit femto's 16-dimensional state is a sedenion, its head reads it through a zero-divisor, and the femto refuses when the algebra says it has nothing to say.**
 
-Round 9 named its cause: the commit models do not generalise across repositories (its femto scored 67 % on validation and 37 % on its fresh test). Round 10 trains on **500 repositories** (170,216 class-balanced records, at most 400 per repository), found by a GitHub search over 26 languages and split **by repository** before any was mined. Round 9 trained on 38. Validation is 40 other repositories, scored the way the test is scored. The fresh test is **16 repositories** in no earlier round, 30 records per class; two were chosen by rule to shift the coordinator's entropy streams: Aethersailor/Custom_OpenClash_Rules (every one of its newest commits written by a bot) and openclaw/openclaw (144,927 commits). The commit femto's design (**R8**, round 8's cube) was chosen on validation before the seal. Vertex 7 (one roberta-large with two heads, int8 ONNX, 358 MB, run on the user's machine) was retrained on the same 500 repositories.
+Round 10 named its cause: the commit femto cannot represent perf (0 of 30 on its fresh test) or refactor (2 of 30), 58 of its 128 commit misses. Round 11 changes the substrate one level deeper than the diff-shape inputs round 10 registered (the **topology** of the state): the femto's hidden state is a point of the fifth number of the Cayley–Dickson tower, `fifth-number`'s gated kernels vendored byte for byte; the head reads `a · X` with `a = e1 + e10`; when the lit share of the state is within the file's tolerance the femto emits no class and the commit goes to vertex 7; every pass yields `|lit|²` and `|shadow|²`; a vertex may be a cube whose leaves are packed by golden roles; the diff-shape views feed it. Trained on the same 500 repositories as round 10, tested on **16 fresh repositories** in no earlier round (240 commit decisions, 30 per class).
 
-| claim | round 9 | **round 10** |
+| claim | round 10 | **round 11** |
 |---|---|---|
-| **C1** swarm ≥ 85 % of the frontier's 400 decisions — **open cube (vertex 7 loaded)** | PASS 85.6 % | PASS **92.7 %** (294 vs 317; bar 270) |
-| **C1** — the femtos alone (vertex 7 unloaded) | FAIL 70.9 % | **FAIL** 79.8 % (253 vs 317) |
-| **C2** whole builds exact ≥ 70 % of the frontier's — open / femtos alone | FAIL / FAIL | **FAIL** 65.0 % / **FAIL** 50.0 % |
-| C3 / C4 / C5 / C7 | PASS | C3 PASS · C4 PASS · C5 PASS · C7 PASS (C4: 44294 B) |
-| **C6** distilled ≥ hard-label femtos | | PASS +0.83 pt |
-| **C19** the femtos alone settle ≥ 50 %, vertex 7 called on ≤ 50 % | PASS | PASS the femtos settled 232 of 400 (58.0 %), vertex 7 was called on 168 |
-| **C20** the online BES threshold beats a validation-fixed one by ≥ 12, **on deliberately shifted streams** | FAIL +3 | **FAIL** +0 (294 vs 294; calls 168 vs 172) |
-| **C23** the fix: 500 repositories over round 9's 38, the same recipe and teacher, femtos alone | – | PASS +28 (253 vs 225) |
-| **C24** validation predicts the fresh test within 8 points (the shipped commit femto) | – | PASS 2.2 points (validation 48.9 %, test 46.7 %) |
-| **C25** many repositories over 38 at the same number of records, femtos alone | – | **FAIL** +2 (250 vs 248) |
-| **C26** class-balanced over the natural class mix, the same repositories, femtos alone | – | PASS +13 (253 vs 240) |
+| **C1** swarm ≥ 85 % of the frontier's 400 decisions — **open cube (the femto and its seam + vertex 7)** | PASS 92.7 % | PASS **87.1 %** (290 vs 333; bar 284) |
+| **C1** — the femto alone (vertex 7 unloaded; a refusal is an unanswered decision) | FAIL 79.8 % | **FAIL** 59.8 % (199 vs 333) |
+| **C2** whole builds exact ≥ 70 % of the frontier's — open / femto alone | FAIL / FAIL | **FAIL** 54.8 % / **FAIL** 3.2 % |
+| C3 / C4 / C5 / C7 | PASS | C3 PASS · C4 PASS · C5 PASS · C7 PASS (C4: 44686 B) |
+| **C6** distilled ≥ hard-label femtos | PASS | PASS +0.49 pt |
+| **C-SED** the sedenion state (+SED, femtos alone) ≥ 12 over round 10's femto at equal bytes | – | **FAIL** −8 (242 vs 250; 44444 vs 44294 B) |
+| **C-ABS** the seam is sound: 0 violations over ≥ 20,000 fresh inputs, every refusal handed to vertex 7 | – | PASS 0 violations in 52,622 records; 125 of 125 refusals handed over, 0 scored as a wrong guess |
+| **C-CAUSE** perf and refactor right-or-refused ≥ 20 of 30 each, neither frozen nor blown up | – | PASS perf 25, refactor 22 of 30 (round 10: 0 and 2); refused 52.1 % of the 240 commits |
+| **C-SHADOW** the doubt (the shadow's share of the state) ranks the femto's own errors, AUC ≥ 0.70 | – | **FAIL** AUC 0.681 (raw |shadow|² 0.616; plain entropy of the answer 0.712) |
+| **C-FOLD** the golden fold (+FOLD) ≥ 12 over the flat cube of the same femto (+ABS) at equal bytes | – | **FAIL** −2 (204 vs 206) |
 
-C21 and C22 measured round 9's topology and views, which round 10 does not change: they are retired this round, and the other designs are still scored below.
+The **frontier baseline** reads the same eight-part records (round 10's seven parts and the shape of the change): 333 of 400. Lanes: commit 72.5 %, scaffold 99.0 %, config 100.0 %.
 
-The **frontier baseline** reads the same seven-part records: 317 of 400. It comes from three blind lane agents on Claude Sonnet 5.5, the same model family as rounds 8 and 9, each reading only its own lane's labels-stripped sheet. Lanes: commit 67.5 %, scaffold 90.6 %, config 100.0 %.
+**Who settled what in the open cube.** The femto settled 238 decisions and 178 of them were right (74.8 %). Vertex 7 took 162 and 112 were right (69.1 %); 125 of the 240 commit decisions were the femto's own refusals. Lanes, open / femto alone: commit 139 / 61 of 240, scaffold 72 / 59 of 80, config 79 / 79 of 80. With vertex 7 on every commit and scaffold decision the swarm scores 315.
 
-**Who settled what in the open cube.** The femtos settled 232 decisions and 192 of them were right (82.8 %). Vertex 7 took 168 and 102 were right (60.7 %). Lanes, open / femtos alone: commit 147 / 112 of 240, scaffold 67 / 61 of 80, config 80 / 80 of 80. With vertex 7 on every commit and scaffold decision the swarm scores 306 (96.5 %). With **round 9's** vertex 7 in the same open cube: 278.
+**The named cause, class by class** (30 fresh commits each; a refusal is not a guess):
 
-**Every arm** (the same 400 sealed decisions, the same build path and scorer; each arm differs from the shipped one in one piece; `out/R10.json`):
+| class | round 10 femto right | this femto right | refused | wrong answers | right or refused | open cube right |
+|---|---|---|---|---|---|---|
+| feat | 18 | 3 | 21 | 6 | **24** | 15 |
+| fix | 19 | 10 | 16 | 4 | **26** | 22 |
+| docs | 22 | 20 | 7 | 3 | **27** | 22 |
+| refactor | 8 | 0 | 22 | 8 | **22** | 15 |
+| test | 15 | 14 | 6 | 10 | **20** | 19 |
+| chore | 14 | 9 | 9 | 12 | **18** | 16 |
+| ci-build | 16 | 5 | 19 | 6 | **24** | 15 |
+| perf | 0 | 0 | 25 | 5 | **25** | 15 |
 
-| arm | right | commit / scaffold / config | vertex 7 called |
-|---|---|---|---|
-| OPEN | 294 | 147 / 67 / 80 | 168 |
-| CLOSED | 253 | 112 / 61 / 80 | 0 |
-| FIXED | 294 | 147 / 67 / 80 | 172 |
-| RANDOM | 281 | 137 / 64 / 80 | 168 |
-| V7ALL | 306 | 160 / 66 / 80 | 320 |
-| V7R9 | 278 | 129 / 69 / 80 | 168 |
-| R9DATA-closed | 225 | 84 / 61 / 80 | 0 |
-| R9DATA-open | 290 | 143 / 67 / 80 | 170 |
-| NAT-closed | 240 | 99 / 61 / 80 | 0 |
-| NAT-open | 289 | 142 / 67 / 80 | 172 |
-| FEW38-closed | 248 | 107 / 61 / 80 | 0 |
-| FEW38-open | 298 | 151 / 67 / 80 | 171 |
-| MANYEQ-closed | 250 | 109 / 61 / 80 | 0 |
-| MANYEQ-open | 294 | 147 / 67 / 80 | 175 |
-| REP50-closed | 246 | 105 / 61 / 80 | 0 |
-| REP50-open | 298 | 151 / 67 / 80 | 178 |
-| REP150-closed | 252 | 111 / 61 / 80 | 0 |
-| REP150-open | 298 | 151 / 67 / 80 | 173 |
-| REP300-closed | 246 | 105 / 61 / 80 | 0 |
-| REP300-open | 292 | 145 / 67 / 80 | 173 |
-| R9SHIPPED-closed | 225 | 84 / 61 / 80 | 0 |
-| R9SHIPPED-open | 286 | 139 / 67 / 80 | 168 |
-| FULL-closed | 244 | 103 / 61 / 80 | 0 |
-| FULL-open | 290 | 143 / 67 / 80 | 157 |
-| FLAT-closed | 247 | 106 / 61 / 80 | 0 |
-| FLAT-open | 296 | 149 / 67 / 80 | 171 |
-| S1-closed | 249 | 108 / 61 / 80 | 0 |
-| S1-open | 294 | 147 / 67 / 80 | 155 |
-| frontier (blind) | 317 | | |
+**Every arm** (the same 400 fresh decisions, the same build path and scorer; each arm differs from its neighbour in one piece; `out/R11.json`):
 
-**The scaling curve** (femtos alone, the shipped design, class-balanced, no pool): 50 repositories 246, 150 252, 300 246, 500 with the pool and distillation 253.
+| arm | right | commit / scaffold / config | vertex 7 called | refusals | commit femto bytes |
+|---|---|---|---|---|---|
+| R10-closed | 250 | 112 / 59 / 79 | 0 | 0 | 16867 |
+| R10-open | 298 | 147 / 72 / 79 | 167 | 0 | 16867 |
+| SED-closed | 242 | 104 / 59 / 79 | 0 | 0 | 17017 |
+| SED-open | 297 | 146 / 72 / 79 | 175 | 0 | 17017 |
+| ABS-closed | 206 | 68 / 59 / 79 | 0 | 124 | 17017 |
+| ABS-open | 296 | 145 / 72 / 79 | 161 | 124 | 17017 |
+| FOLD-closed | 204 | 66 / 59 / 79 | 0 | 125 | 16922 |
+| FOLD-open | 293 | 142 / 72 / 79 | 162 | 125 | 16922 |
+| FULL-closed | 199 | 61 / 59 / 79 | 0 | 125 | 17259 |
+| FULL-open | 290 | 139 / 72 / 79 | 162 | 125 | 17259 |
+| ENT | 294 | 143 / 72 / 79 | 162 | 0 | 17259 |
+| BES | 293 | 142 / 72 / 79 | 165 | 0 | 17259 |
+| V7ALL | 315 | 162 / 74 / 79 | 320 | 125 | 17259 |
+| R10-seamless-ent | 298 | 147 / 72 / 79 | 162 | 0 | 16867 |
+| frontier (blind) | 333 | | | | |
 
 **What each piece was worth** (two arms that differ in that piece only; the sign test runs over the commit and scaffold decisions):
 
 | piece | arms | decisions | right only in the first / only in the second | sign test p |
 |---|---|---|---|---|
-| vertex 7 loaded (the open cube vs the femtos alone) | OPEN vs CLOSED | +41 | 56 / 15 | < 0.0001 |
-| the regulated +1: online BES threshold vs a threshold fixed on validation (C20) | OPEN vs FIXED | +0 | 4 / 4 | 1 |
-| entropy hand-off vs the same number of hand-offs at random | OPEN vs RANDOM | +13 | 26 / 13 | 0.0533 |
-| vertex 7 on everything vs the open cube (what the femtos cost) | V7ALL vs OPEN | +12 | 20 / 8 | 0.0357 |
-| vertex 7 trained on hundreds of repositories vs round 9's vertex 7 (38 repositories), in the open cube | OPEN vs V7R9 | +16 | 28 / 12 | 0.0166 |
-| the fix: hundreds of repositories vs round 9's 38, the same recipe and teacher, femtos alone (C23) | CLOSED vs R9DATA-closed | +28 | 36 / 8 | < 0.0001 |
-| the same, open cube | OPEN vs R9DATA-open | +4 | 19 / 15 | 0.6076 |
-| many repositories vs 38 at the same number of records, femtos alone (C25) | MANYEQ-closed vs FEW38-closed | +2 | 15 / 13 | 0.8506 |
-| the same, open cube | MANYEQ-open vs FEW38-open | −4 | 6 / 10 | 0.4545 |
-| class-balanced vs the natural class mix, the same repositories, femtos alone (C26) | CLOSED vs NAT-closed | +13 | 17 / 4 | 0.0072 |
-| the same, open cube | OPEN vs NAT-open | +5 | 15 / 10 | 0.4244 |
-| this round's femto vs round 9's shipped file | CLOSED vs R9SHIPPED-closed | +28 | 42 / 14 | 0.0002 |
-| the same, open cube | OPEN vs R9SHIPPED-open | +8 | 23 / 15 | 0.2559 |
-| the shipped cube (R8) vs FULL, both on the round-10 substrate, femtos alone | CLOSED vs FULL-closed | +9 | 21 / 12 | 0.1628 |
-| the shipped cube (R8) vs FLAT, both on the round-10 substrate, femtos alone | CLOSED vs FLAT-closed | +6 | 15 / 9 | 0.3075 |
-| the shipped cube (R8) vs S1, both on the round-10 substrate, femtos alone | CLOSED vs S1-closed | +4 | 18 / 14 | 0.5966 |
+| the sedenion state (+SED) against round 10's femto, femtos alone (C-SED) | SED-closed vs R10-closed | −8 | 9 / 17 | 0.1686 |
+| the seam trained and refusing (+ABS) against the state alone, femtos alone (a refusal is an unanswered decision) | ABS-closed vs SED-closed | −36 | 0 / 36 | < 0.0001 |
+| the golden fold (+FOLD) against the flat cube (+ABS), femtos alone (C-FOLD) | FOLD-closed vs ABS-closed | −2 | 13 / 15 | 0.8506 |
+| the diff-shape views (FULL) against +FOLD, femtos alone | FULL-closed vs FOLD-closed | −5 | 10 / 15 | 0.4244 |
+| the whole fusion against round 10, femtos alone | FULL-closed vs R10-closed | −51 | 1 / 52 | < 0.0001 |
+| the seam against the coordinator, same femto family, open cube | ABS-open vs SED-open | −1 | 9 / 10 | 1 |
+| the golden fold, open cube | FOLD-open vs ABS-open | −3 | 11 / 14 | 0.69 |
+| the diff-shape views, open cube | FULL-open vs FOLD-open | −3 | 9 / 12 | 0.6636 |
+| the whole fusion against round 10, open cube | FULL-open vs R10-open | −8 | 15 / 23 | 0.2559 |
+| the sedenion state, open cube (both under the coordinator) | SED-open vs R10-open | −1 | 8 / 9 | 1 |
+| the seam's refusals against the same number of hand-offs chosen by entropy, same femto (what the algebra's refusal is worth) | FULL-open vs ENT | −4 | 7 / 11 | 0.4807 |
+| the seam against round 10's online coordinator on the same femto | FULL-open vs BES | −3 | 10 / 13 | 0.6776 |
+| vertex 7 on everything against the open cube (what the femtos cost) | V7ALL vs FULL-open | +25 | 31 / 6 | < 0.0001 |
+| the fusion open cube against round 10's femto given the same number of hand-offs by entropy | FULL-open vs R10-seamless-ent | −8 | 12 / 20 | 0.2153 |
 
-**Per test repository** (commit lane; femtos alone / open cube / frontier, of n):
+**The seam against plain entropy.** The doubt channel ranks the femto's own errors with AUC 0.681; the raw `|shadow|²` 0.616; the entropy of the answer 0.712; its top probability 0.725. At the sealed tolerance (43776 of 65536) the femto refused 52.1 % of the 240 fresh commits (125 hand-offs). The same femto with the seam off and the same number of hand-offs chosen by entropy (ENT) scored 294; under round 10's online coordinator (BES) 293; with the seam 290. Round 10's femto given the same number of hand-offs by entropy: 298.
 
-| repository | n | femtos | open | frontier |
-|---|---|---|---|---|
-| pybind/pybind11 | 17 | 7 | 8 | 14 |
-| Aethersailor/Custom_OpenClash_Rules (shifted by rule) | 15 | 10 | 10 | 13 |
-| abhigyanpatwari/GitNexus | 22 | 12 | 18 | 19 |
-| linshenkx/prompt-optimizer | 15 | 8 | 9 | 9 |
-| openclaw/openclaw (shifted by rule) | 21 | 8 | 10 | 14 |
-| FinMind/FinMind | 14 | 8 | 8 | 7 |
-| gql-dart/ferry | 16 | 7 | 9 | 10 |
-| quickemu-project/quickemu | 15 | 9 | 10 | 13 |
-| aws-ia/terraform-aws-eks-blueprints | 15 | 6 | 8 | 9 |
-| goreleaser/nfpm | 15 | 6 | 10 | 8 |
-| Tresjs/tres | 17 | 8 | 12 | 12 |
-| projen/projen | 8 | 6 | 8 | 8 |
-| papis/papis | 14 | 3 | 10 | 10 |
-| zhanghai/MaterialFiles | 7 | 4 | 4 | 6 |
-| FantasticFiasco/mvvm-dialogs | 13 | 6 | 7 | 4 |
-| una-ui/una-ui | 16 | 4 | 6 | 6 |
+**Per test repository** (commit lane; round 10's femto / the femto alone / refused / open cube / frontier, of n):
 
-**Vertex 7 itself.** In fp16 on the GPU, trained on 170,216 records: commit 70.3 % on validation scored like the test (73.8 % on the natural-mix validation) and 67.5 % on the full fresh test; scaffold 72.3 % on validation and 81.3 % on test. On the frozen round-9 test 65.8 %, round 8's 65.4 %. The int8 file that ships: commit 66.7 % on the fresh test, and it agrees with the fp16 model on the top answer for 96.0 % of the commit validation records and 97.0 % of the scaffold validation briefs. **Round 9's vertex 7** (38 repositories), int8, on the same fresh test: commit 50.8 %, validation 58.1 %, scaffold 85.4 %.
+| repository | n | round 10 | femto | refused | open | frontier |
+|---|---|---|---|---|---|---|
+| ulsklyc/yuvomi | 17 | 8 | 3 | 10 | 10 | 13 |
+| zly2006/zhihu-plus-plus | 12 | 2 | 0 | 11 | 6 | 7 |
+| apache/dubbo | 18 | 10 | 8 | 6 | 11 | 11 |
+| firecracker-microvm/firecracker | 17 | 7 | 6 | 8 | 11 | 10 |
+| Jamailar/Beav | 17 | 5 | 3 | 9 | 9 | 13 |
+| beikeshop/beikeshop | 13 | 11 | 6 | 7 | 10 | 11 |
+| mingrammer/diagrams | 13 | 5 | 2 | 6 | 4 | 7 |
+| gridaco/grida | 17 | 10 | 4 | 11 | 11 | 14 |
+| Arthur-Ficial/apfel | 19 | 8 | 7 | 6 | 11 | 15 |
+| usebruno/bruno | 16 | 5 | 3 | 8 | 7 | 10 |
+| ruvnet/RuView | 17 | 11 | 5 | 10 | 13 | 14 |
+| anuraghazra/github-readme-stats | 17 | 8 | 6 | 7 | 12 | 12 |
+| AbsaOSS/spline | 5 | 1 | 0 | 2 | 0 | 3 |
+| chantastic/sites | 10 | 6 | 3 | 5 | 4 | 7 |
+| Kong/insomnia | 18 | 5 | 1 | 11 | 9 | 15 |
+| microclaw/microclaw | 14 | 10 | 4 | 8 | 11 | 12 |
 
-**The commit femto's design, chosen before the seal on validation** (hard labels, the round-10 substrate): FULL 48.9 %, R8 50.0 %, FLAT 48.3 %, S1 50.9 %. The rule (the first of FULL, R8, FLAT, S1 within 1 point of the best) chose R8.
+**The tolerance, fixed by a rule.** `tol` = 43776 of 65536 (a lit share of 0.668): the largest multiple of 1/256 whose refused share of the 800 commit validation decisions is at most 51.5 %, the share round 10's online coordinator handed over on the same decisions. Round 10's coordinator (k = 0.25, W = 64) remains the hand-off of the arms without a seam (R10, +SED, BES) and of the scaffold lane.
 
-**The coordinator, measured on validation and never on test.** k = 0.25, W = 64. The prior: the femto's entropy over 5,000 unlabeled pool texts, commit mean 0.724 and sd 0.153, scaffold mean 0.436 and sd 0.254. On validation it handed over 51.5 % of commit decisions and 40.0 % of scaffold decisions (38.9 % of the sheet). The validation-fixed comparator: commit τ = 0.7633, scaffold τ = 0.4634.
+**Vertex 7 itself** is round 10's, unchanged: one roberta-large with two heads, int8 ONNX, 358 MB, trained on the same 500 repositories (commit 66.7 % on round 10's fresh test in int8, 67.5 % on this round's). Its answers on the fresh test were computed after the seal, on the laptop CPU, with onnxruntime-node, one record at a time, as it ships.
 
-**The frozen checks (secondary, never the design).** Round 9's 400 decisions and records byte for byte, against round 9's frontier (320): the round-10 femtos alone 259 (80.9 %; round 9's own femtos 70.9 %), open on the commit lane 290 (90.6 %). Round 8's: femtos alone 263 of 323 (81.4 %), open 290 (89.8 %).
+**The frozen checks (secondary, never the design).** Round 10's 400 decisions byte for byte, against round 10's frontier (317): the fusion alone 206 (65.0 %), open on the commit lane 278 (87.7 %); round 10's own femto 253 alone and 288 open. Round 9's (frontier 320): 217 alone, 284 open. Round 8's (frontier 323): 217 alone, 293 open. Round 10's femto has seen those decisions (its result named the cause this round fixes), so a clean pass on them would need fresh-item replication before it counts.
 
-**C6, plainly.** Commit S1 hard 46.7 % against distilled 45.0 %. Scaffold S0 hard 69.8 % against distilled 74.0 %. Config hard 98.4 % against distilled 98.4 %.
+**C6, plainly.** Commit (FULL) hard 27.1 % against distilled 25.4 %. Scaffold S0 hard 71.9 % against distilled 75.0 %. Config hard 99.2 % against distilled 99.2 %.
 
 **C5, plainly.** C5 passes as sealed on the femto cube's page code (`page/template.html`, `page/app.js`). Vertex 7's loader (`page/vertex7.js`) is the page's one network script: when the user presses the button it downloads vertex 7 once from this site (sha-256 checked, kept for offline use) and runs it on the user's machine. The user's records never leave the tab.
 
+**The development the design rests on** (validation only, 800 commit decisions of 40 held-out repositories; `tools/sealed-r11.json` lists every run): SED 47.0 % (doubt AUC 0.6022), ABS 46.6 % (doubt AUC 0.7462), FOLD 47.5 % (doubt AUC 0.6851), FULL 48.0 % (doubt AUC 0.7167); round 10's R8, hard labels, on the same decisions: 50.0 %.
+
 **What was shrunk, and why, exactly:**
-1. Each repository is read from its newest 3,000 commits (a shallow clone), and gives at most 400 training records. That keeps any one repository from dominating and kept mining 556 repositories to hours.
-2. Pull-request lookups: GitHub's secondary rate limit throttled them; 264 of 125,185 commits (0.2 %) had no answer after retries and carry no pull-request fields. Only the first pull request associated with a commit is read.
-3. The GPU: no RTX 4090 was free, so vertex 7 trained on an RTX 3090. The recipe is round 9's, unchanged (2 commit epochs); nothing about the model was cut.
+1. The fold is at two vertices, not eight. The vertex-is-a-cube recursion is built in full (any vertex may hold a sub-cube of leaves, packed by golden roles from the vendored quasi kernel); the two vertices that ship as cubes are the files vertex (round 9's eight readings) and the diff-shape vertex (eight shape readings), because only those two have eight genuine readings of one source to compose. The other six vertices stay single readings. A cube of cubes of cubes is not built.
+2. Half the buckets. A sedenion leaf costs twice a round-10 leaf per bucket (a 16-dimensional hidden state against 8), so at equal bytes (17,259 against round 10's 16,867: 102.3 %, inside the sealed 95 to 105 %) the commit femto holds 1,035 hashed buckets across its eight vertices against 2,080 in round 10. The femtos were not given more bytes to hide this.
+3. The diff-shape cube takes the place of the subject-surface vertex (view 3: capital letter, digit, bracket, length). A cube has eight corners; no ninth vertex was added. Which of two placements shipped was fixed on validation development before the seal (tools/sealed-r11.json), and by the doubt AUC (.717 against .663), not by the guess accuracy (48.0 % against 49.25 %).
+4. No GPU and no retrained vertex 7. Vertex 7 is round 10's int8 ONNX, unchanged; its round-10 teacher logits distil the commit femtos; it answers the hand-offs on the laptop CPU, bit for bit as round 10 did (2,856 shared decisions, largest difference 0). Vertex 7 does not read the diff-shape segment (it is stripped before vertex 7 reads a record), so the shape views feed the femto alone. Spend: $0, no pod was created.
+5. Scaffold and config femtos are round 10's, byte for byte: no new observation of a brief or a manifest exists, so there is nothing for them to read that round 10's did not.
 
 **Changed after the seal, and disclosed:**
-1. tools/coordinate-r10.mjs first ran before round 10's vertex 7 answers existed and read round 9's answer file for its informational count of right hand-offs on validation. It was run again on the right file. k, the prior and the fixed thresholds do not read vertex 7 and did not change.
-2. The page (scripts/make-page.mjs, page/app.js, page/template.html) and tools/result-r10.mjs were adapted to round 10. They present numbers and change none.
-3. Two of the three blind frontier agents (commit, config) had their sheet cut off by the file viewer and read the rest of the same sheet; neither opened any other file.
-4. The vertex-7 asset repository's note first quoted the pod's sample agreement (95.5 % / 100 %); it was corrected to the full validation agreement (96.0 % / 97.0 %).
-5. Two tests changed after the seal, neither touching a kernel: test/bpe.test.mjs now checks the tokenizer against both rounds' Hugging Face fixtures (round 10: 400 of 400 texts id for id; round 9: 404 of 404), because round 10's pod checked 400 texts; and the page's secret scan now looks for a key VALUE (a key name followed by a quoted key-shaped literal), because the sealed sheet carries a public commit diff that names the variable OPENAI_API_KEY.
-6. The page's trace section no longer says the files vertex is a cube of eight: that was round 9's design; round 10 ships R8, whose eight vertices read eight observations.
-7. After a simulated buyer walkthrough (four personas) the product surface was extended, with no kernel and no sealed number changed: a buyer brochure on the page, every figure computed from the run (no prices); per-decision corrections that re-run the build; scoring against a pasted history's own Conventional-Commit prefixes; the exact validator's verdict offered when the gate refuses the package-file femto; a headless runner for CI (scripts/cli.mjs, tested in test/cli.test.mjs); a 95 % interval for C1 over the 80 builds (2,000 seeded resamples: 87.7 %–97.7 %); a glossary; and the how-it-works text corrected to the R8 design.
-8. The headless runner on a fresh public repository used in no round (0no-co/gql.tada, its newest 100 commits): 45 of 60 commit types match the prefixes its maintainers wrote with the femtos alone, 48 of 60 with vertex 7.
+1. scripts/run.mjs, one line: the lane-level raw accuracy counted a refusal (a null observation) by reading its label and crashed. A refusal is now not a right answer and the gate rejects it (judge: no output is a REJECT). The swarm path (runBuild) already handled refusals, and no number of the sealed run changed.
+2. scripts/gate-sum-r11.mjs and out/gate.json: the 15 mutants of the vendored fifth-number kernels that no test can tell from the original (each has its written reason in vendor/fifth-number/src/witness.baseline.json) are counted as excused beside the total instead of inside it, so the cube-law verifier, which asks for every mutant killed, reads the gate as it is: clean. The gate run itself (out/gate-r11.json: 1,258 of 1,273, 15 excused, no survivor) did not change, and no source file changed after the seal.
+3. The page, its generator (scripts/make-page.mjs), the page tests, the command-line receipts and the headless walk (scripts/walk-r11.mjs) were written and revised after the seal. None of them feeds a score.
+4. The frontier baseline (three blind lane agents, each reading only its own labels-stripped sheet), the vertex 7 answers on the fresh test and the two sealed fits that distil the arms ran after the seal. ABS and FULL were fitted in their own processes beside SED and FOLD to use the laptop's cores: same recipe, same seed, same data per arm.
+5. Post-run diagnostics on validation only (tools/diag-r11.mjs, out/diag11/) name the next cause. They change nothing that shipped.
 
-**Gates.** Round 10. claims-r10.mjs (new) 22/22, clean, nothing baselined (the first run was 23/25: a float-boundary comparison and a redundant type check were restructured before the seal; the gap is compared in millionths and Number.isFinite alone decides what a count is). Every other kernel (validate, featurize, femto, gate, router, emit, build, claims, claims-fold, claims-stitch, claims-cube, coordinator, claims-open, bpe) is byte-identical to its gated round-9 copy, checked by scripts/seal.mjs against commit 52ad781. 878 of 878 mutants killed across the kernels.
+**Gates.** Round 11. New kernels: src/sedenion.mjs 157/157, src/claims-r11.mjs 27/27, src/dshape.mjs 73/73. Changed: src/featurize.mjs (views 21-29) 115/115, src/femto.mjs (the FMT8 door) 501/501. The vendored fifth-number kernels, byte for byte, re-run here against their own tests and their upstream reviewed-equivalent baseline: cd 60/60, quasi 154/154 (+11 reviewed-equivalent), rat 49/49 (+3 reviewed-equivalent), rng 0/0, seam 27/27, value 63/63, zerodiv 32/32 (+1 reviewed-equivalent). Every other kernel (validate, gate, router, emit, build, claims, claims-fold, claims-stitch, claims-cube, coordinator, claims-open, bpe, claims-r10) is byte-identical to its gated round-10 copy, checked by scripts/seal.mjs. 1552 of 1552 mutants killed across the kernels; 15 more mutants of the vendored fifth-number kernels are equivalent to the original (no test can tell them apart) and are excused, each with its written reason in vendor/fifth-number/src/witness.baseline.json. The gate run itself (out/gate-r11.json) is clean: 1258 of 1273, 15 excused, no survivor.
 
-**GPU.** One community RTX 3090 at $0.22/hr (no RTX 4090 was free) for about 2 hours: vertex 7 retrained on 170,216 records (88.9 min of training), its logits for 308,536 records, and the int8 ONNX export: about 44 cents. The account went from $93.04 to $92.25 over that window; the difference includes another session's pod ($0.178/hr), which this run did not touch. The pod was terminated and the account shows no pod.
+**GPU.** None. Vertex 7 and the targets the femto learned from are round 10's (the same 500 repositories, the same recipe, the same int8 ONNX file), and nothing in round 11 changes what vertex 7 reads or learns, so no GPU was rented: every femto was fitted on the laptop CPU, and vertex 7 answered the fresh test on the laptop CPU with onnxruntime-node. Spend $0.00; no pod was created.
 
 ## The named next cause
 
-**The named next cause: the commit femto cannot represent perf and refactor.** On the fresh test it gets perf 0 of 30 and refactor 2 of 30, while vertex 7 gets 15 and 15; those two classes are 58 of the femto's 128 commit misses. It is not the data any more: validation now predicts the test within 2.2 points (C24), the femtos alone are flat from 50 to 500 repositories (246, 252, 246, 253), and at equal records many repositories beat 38 by only 2 (C25 red). Perf is 0 % in every arm of every design, balanced or not. Round 11 changes the femto's inputs: views that separate a behaviour-preserving change and a speed change from feat and fix (the shape of the diff: lines moved against lines added, identifiers renamed, benchmark and hot-path files touched), inside C4's 48,000 bytes. C20 stays red for a separate reason: even on the two streams chosen to shift, the online baseline and the validation-fixed threshold hand over almost the same decisions (168 against 172) and score the same (294 each).
+**Bytes, not algebra: a sedenion leaf costs two round-10 leaves a bucket, so at equal bytes the 16-dimensional femto holds half the buckets (1,035 against 2,080), and that is what C-SED and C-FOLD paid for.**
+
+The evidence (validation only, hard labels, the same recipe; tools/diag-r11.mjs, out/diag11/). The flat sedenion cube reads 47.0 % of the 800 validation commits at 17.0 KB, and 52.0 % when every leaf holds twice the buckets (33.7 KB, 2,080 buckets, round 10's bucket count, whose R8 femto reads 50.0 %): at equal buckets the sedenion state is 2.0 points ahead, at equal bytes it is 3.0 points behind. The shipped FULL design reads 48.4 % at 17.3 KB and 50.4 % at 33.8 KB. On the fresh test the same shortfall is the femto forced to answer all 240 commits getting 97 right against round 10's 112, and the seam refusing 52.1 % of them to protect it.
+
+The next round changes the substrate again and fixes this named cause: a sedenion leaf that costs what a round-10 leaf costs (eight stored numbers a bucket: the leaf holds an octonion and its vertex's golden role lifts it into the sedenion by Cayley–Dickson multiplication), so equal bytes buys back the 2,080 buckets. C-SED and C-FOLD are judged again at equal bytes, on a fresh test, against round 11's femto and round 10's.
+
+C-SHADOW has its own cause. The doubt (the shadow's share of the state) is real, AUC 0.681 where chance is 0.5, but the femto's own top-answer probability ranks its errors better (0.725) and so does its entropy (0.712), and at the same 162 hand-offs entropy chose 294 right against the seam's 290. The doubt is trained on the femto's own correctness, so as a hand-off signal it adds nothing the softmax does not give; the seam's worth is that its refusal is exact and provable (C-ABS: 0 violations in 52,622 records), not that it is the better ranking. It has to be trained on something the softmax cannot see, or the claim is dropped.
+
+C-CAUSE passes by refusal, not by representation. The femto alone gets perf 0 of 30 and refactor 0 of 30 right (forced to guess: 0 and 3); it refuses 25 and 22, and the open cube resolves 15 of 30 in each class through vertex 7. The commit femto still cannot read perf or refactor; it now knows that it cannot.

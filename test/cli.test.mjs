@@ -24,7 +24,9 @@ test('a git log is read like the page reads it, and scored against its own prefi
   assert.equal(b.changes.length, 2); assert.ok(!/^feat:/.test(b.changes[0])); assert.equal(b.againstYourPrefixes.of, 2);
 });
 test('without --config the package file reads as bad-json, the release is on hold, and it says so', () => {
-  const said = run(['--records', path.join(dir, 'records.txt'), '--out', path.join(dir, 'c')]);
+  // one commit the shipped femto answers (round 11: the release waits for every commit's type, and a refused commit waits for vertex 7, which the headless run does not load)
+  fs.writeFileSync(path.join(dir, 'records-held.txt'), 'docs: update the install section of the README');
+  const said = run(['--records', path.join(dir, 'records-held.txt'), '--out', path.join(dir, 'c')]);
   assert.ok(/no --config given/.test(said)); const b = JSON.parse(fs.readFileSync(path.join(dir, 'c', 'build.json'), 'utf8')); assert.equal(b.release.bump, 'hold'); assert.equal(b.manifest.defect, 'bad-json');
 });
 test('round 11: the run writes a receipt, --verify re-runs it, and a tampered one is refused', () => {

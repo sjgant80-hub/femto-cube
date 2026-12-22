@@ -65,7 +65,7 @@ for (const lane of lanes) {
   let raw = 0, accepted = 0, acceptedRight = 0, fr = 0;
   for (const it of items) {
     const o = classify(lane, models[lane], it.text);
-    const hit = o.label === it.label;
+    const hit = o !== null && o.label === it.label; // round 11: a sedenion femto may REFUSE (null); a refusal is not a right answer, and the gate rejects it (judge: !out)
     if (hit) raw++;
     // re-use the build path's own gate decision, one decision at a time
     const j = judgeOne(lane, it.text, o);

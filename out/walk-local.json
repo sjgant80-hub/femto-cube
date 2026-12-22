@@ -1,0 +1,169 @@
+{
+ "url": "http://127.0.0.1:59197/",
+ "at": "2026-12-22T04:00:41.108Z",
+ "results": [
+  {
+   "name": "the page opens",
+   "ok": true,
+   "detail": "femto-cube — a kilobyte model that proves when it cannot answer, and hands only those decisions to a bigger model on your machine"
+  },
+  {
+   "name": "the first screen has already classified the starter commits",
+   "ok": true,
+   "detail": "classified your text: 3 decisions settled by the femto, 3 commits refused, 3 for vertex 7 (press “Load vertex 7” to let it answer them)"
+  },
+  {
+   "name": "every decision is a step and refusals show their doubt",
+   "ok": true,
+   "detail": {
+    "steps": 6,
+    "refused": 3,
+    "doubts": 4
+   }
+  },
+  {
+   "name": "the headline numbers and the receipts are there",
+   "ok": true,
+   "detail": [
+    "87.1% / 85% | C1 with vertex 7 loaded, passed. 290 of the frontier's 333 decisions; ",
+    "0 / 0 | C-ABS, sound. Violations of the seam in 52,622 records of 56 repositor",
+    "22/30 / 20 | C-CAUSE, passed. Perf 25 of 30 and refactor 22 of 30 right or refused ",
+    "0.681 / 0.70 | C-SHADOW, red. AUC of the doubt (the shadow's share of the state) agai",
+    "−8 / +12 | C-SED, red. The sedenion state against round 10's femto at equal bytes",
+    "−2 / +12 | C-FOLD, red. The golden fold against the flat cube of the same femto: "
+   ]
+  },
+  {
+   "name": "the claims stack lists every claim",
+   "ok": true,
+   "detail": "C1 PASS, C1 FAIL, C2 FAIL, C3 PASS, C4 PASS, C5 PASS, C6 PASS, C7 PASS, C-SED FAIL, C-ABS PASS, C-CAUSE PASS, C-SHADOW FAIL, C-FOLD FAIL"
+  },
+  {
+   "name": "the named-cause table has all eight classes",
+   "ok": true
+  },
+  {
+   "name": "Classify my commits runs on text you typed",
+   "ok": true,
+   "detail": "classified your text: 3 decisions settled by the femto, 1 commit refused, 1 for vertex 7 (press “Load vertex 7” to let it answer them)"
+  },
+  {
+   "name": "Read it and classify turns a pasted git log into records, diff shape included",
+   "ok": true,
+   "detail": {
+    "status": "classified your text: 2 decisions settled by the femto, 2 commits refused, 2 for vertex 7 (press “Load vertex 7” to let it answer them)",
+    "recs": 2,
+    "dshape": true
+   }
+  },
+  {
+   "name": "the downloads are enabled once there is a build",
+   "ok": true
+  },
+  {
+   "name": "The receipt downloads as json with the femto files' hashes and every commit's state",
+   "ok": true,
+   "detail": {
+    "models": {
+     "commit": {
+      "bytes": 17259,
+      "sha256": "cfefb7dc36ce3df04a315679dd2dc0b222ae076442821fd3e3e6467ed2e0be3f"
+     },
+     "scaffold": {
+      "bytes": 11891,
+      "sha256": "722167bd72d06481ca81b1cb2eb1a05b393d512fa4be213ecca83966acf2935e"
+     },
+     "config": {
+      "bytes": 15536,
+      "sha256": "6e7f4c3126a5b2c3c306bd277b167f330077e4710b56f90f697aca7494ba5006"
+     }
+    },
+    "commits": [
+     {
+      "refused": true,
+      "femto": null,
+      "litShare": 0.527586,
+      "doubt": 0.472414
+     },
+     {
+      "refused": true,
+      "femto": null,
+      "litShare": 0.287652,
+      "doubt": 0.712348
+     }
+    ]
+   }
+  },
+  {
+   "name": "the receipt re-runs in the page",
+   "ok": true,
+   "detail": "✓ the receipt re-runs: 2 of 2 commit states, refusals and answers reproduce exactly (2 refused), the same femto file."
+  },
+  {
+   "name": "one file carries the build, the receipt, the changelog and the manifest",
+   "ok": true,
+   "detail": [
+    "receipt",
+    "build",
+    "changelog",
+    "manifest"
+   ]
+  },
+  {
+   "name": "a tampered receipt is refused",
+   "ok": true,
+   "detail": "✗ the receipt does not re-run: 1 of 2 commit states, refusals and answers reproduce exactly (2 refused), the same femto file."
+  },
+  {
+   "name": "a sealed build runs and is compared with its truth",
+   "ok": true,
+   "detail": "ran build-04 through the open cube"
+  },
+  {
+   "name": "Score all 80 reproduces the sealed numbers in this tab",
+   "ok": true,
+   "detail": "LIVE SCORE, COMPUTED JUST NOW IN THIS TAB DECISIONS RIGHT (OF 400) WHOLE BUILDS EXACT (OF 80) VS FRONTIER Open cube (the femto and its seam + vertex 7's recorded answers, 162 calls, 125 refusals) 290 17 87.1% The femto alone (a refusal is an unanswered decision) 199 1 59.8% Frontier model (recorded answers) 333 31 – Matches the sealed numbers: YES — REPRODUCED"
+  },
+  {
+   "name": "the seam trace shows the state, a · X, lit and shadow, and the verdict; the tolerance slider moves the verdict",
+   "ok": true,
+   "detail": {
+    "top": "State X (the exact integer sedenion, scale 32) +23e0 +14e2 +8e3 −9e4 +6e5 +1e6 +37e7 −3e8 +18e9 +2e10 −6e11 +42e12 −1e13 +18e14 −7e15 Reader a +1e1 +1e10 a · X −2e0 +29e1 −5e2 +32e3 +12e4 −16e5 −5e6 −",
+    "atMax": true,
+    "atZero": "ANSWERS"
+   }
+  },
+  {
+   "name": "every expander opens and no table is empty",
+   "ok": true,
+   "detail": {
+    "n": 13,
+    "tables": 13,
+    "empty": []
+   }
+  },
+  {
+   "name": "both credits, verbatim, in the footer and in the blueprint",
+   "ok": true,
+   "detail": {
+    "k": 3,
+    "g": 3,
+    "footer": true
+   }
+  },
+  {
+   "name": "at 375 px wide nothing spills sideways",
+   "ok": true,
+   "detail": {
+    "sw": 375,
+    "cw": 375
+   }
+  },
+  {
+   "name": "the console has no errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "logs": []
+}

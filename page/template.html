@@ -38,7 +38,7 @@
             <div class="row"><button id="gitparse" class="btn ghost" type="button">Read it and classify</button></div>
           </div></details>
           <label for="changes">Commit records, one per line, oldest first</label>
-          <p class="hint" style="margin:0 0 6px">A plain subject works. The model reads more when you give it more: “subject ␟ files: M path ␟ body: … ␟ by: human ␟ labels: … ␟ issue: … ␟ diff: [path] + line ␟ dshape: a=14 d=9 mv=3 …”. Reading your history fills all of it.</p>
+          <p class="hint" style="margin:0 0 6px">A plain subject works. It reads more when you give it more: “subject ␟ files: M path ␟ body: … ␟ diff: [path] + line ␟ dshape: a=14 d=9 …”. Reading your history fills all of it.</p>
           <textarea id="changes" rows="5" spellcheck="false"></textarea>
           <details class="honest"><summary>Also build the project around it (brief and package file)</summary><div class="in">
             <label for="brief">Project brief</label><p class="hint" style="margin:0 0 6px">Scaffolds it knows: python-cli, python-lib, python-api, node-cli, node-lib, node-api, react-spa, static-site.</p><textarea id="brief" rows="2" spellcheck="false"></textarea>
@@ -118,7 +118,8 @@
     <h2 class="claim reveal">The state is a sedenion. <b>The reader is a zero-divisor.</b></h2>
     <div class="glass reveal">
       <h3>Trace one commit through the femto</h3>
-      <p class="hint">Eight vertices read the commit; their latents combine into 16 numbers, the state. The state is quantized to an exact integer sedenion X. The head reads <code>a · X</code>, the sedenion product with <code>a = e1 + e10</code>. The part of X that <code>a</code> cannot see is the shadow. When the lit share of X is at most the tolerance, the femto refuses: an integer comparison, no probability.</p>
+      <p class="hint">Eight vertices read the commit and combine into 16 numbers, the state X, an exact integer sedenion. The head reads <code>a · X</code> with <code>a = e1 + e10</code>; the part of X that <code>a</code> cannot see is the shadow.</p>
+      <p class="hint">When the lit share of X is at most the tolerance, the femto refuses: an integer comparison, no probability.</p>
       <label for="cuberec">A commit record</label>
       <textarea id="cuberec" spellcheck="false"></textarea>
       <div class="row"><button id="cuberun" class="btn primary" type="button">Trace it</button><button id="cubepick" class="btn ghost" type="button">Another fresh commit</button></div>

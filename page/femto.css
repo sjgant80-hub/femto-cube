@@ -1,7 +1,8 @@
 /* femto.css — what the house kit does not carry: the build runner, the arm tables and the cube drawing, in house tokens */
 .hero{min-height:0}
 .hero .wrap{padding-block:clamp(40px,8vh,84px) clamp(48px,8vh,84px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero-grid>div:first-child{position:sticky;top:clamp(28px,9vh,96px)}
 .hero h1{max-width:12ch;font-size:clamp(40px,6.4vw,84px)}
 .hero .glass{margin-top:0;background:linear-gradient(180deg,rgba(7,18,29,.92),rgba(4,11,19,.94));backdrop-filter:blur(6px)}
 .live-out{max-height:min(54vh,520px);overflow:auto;margin-top:14px;padding-right:4px}
@@ -37,7 +38,7 @@ details.honest .in pre{background:rgba(2,7,12,.6);border:1px solid var(--line2);
 .cube-g{fill:#2b2410;stroke:var(--gold);stroke-width:2}.cube-g.on{fill:#5a4818}
 svg text{font-family:var(--sans);fill:var(--soft)}
 .facet{left:var(--gut)}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero h1{max-width:14ch}.wins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-grid>div:first-child{position:static}.hero h1{max-width:14ch}.wins{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.eyebrow{letter-spacing:.16em}.step{grid-template-columns:1fr}.hero .wrap{padding-block:28px 56px}.live-out{max-height:46vh}}
 
 .seg .btn[aria-pressed="false"]{background:transparent;color:var(--ink);border-color:var(--line)}

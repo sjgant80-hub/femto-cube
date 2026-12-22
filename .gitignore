@@ -8,3 +8,7 @@ out/teacher-r1/
 out/teacher-r2/
 index-dry.html
 out/dev11/*.y2.json
+out/shots/
+out/diag11/*.recs.json
+out/diag11/*.fmt
+*.err
