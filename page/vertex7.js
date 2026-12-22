@@ -11,6 +11,12 @@
     try { const c = await caches.open(CACHE); const hit = await c.match(url); if (hit) return hit; const r = await fetch(url); if (!r.ok) throw new Error(path + ': HTTP ' + r.status); await c.put(url, r.clone()); return r; }
     catch (e) { if (String(e.message).includes('HTTP')) throw e; const r = await fetch(url); if (!r.ok) throw new Error(path + ': HTTP ' + r.status); return r; }
   }
+  async function fetchPart(path) { // a model part: read it as it arrives, so the page can show the progress, while a copy goes into the browser cache beside it
+    const url = BASE + path; let c = null;
+    try { c = await caches.open(CACHE); const hit = await c.match(url); if (hit) return { response: hit, stored: Promise.resolve() }; } catch { c = null; }
+    const r = await fetch(url); if (!r.ok) throw new Error(path + ': HTTP ' + r.status);
+    return { response: r, stored: c ? c.put(url, r.clone()).catch(() => {}) : Promise.resolve() };
+  }
   const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
   async function load(onProgress) {
     if (st.status === 'ready') return st;
@@ -24,8 +30,9 @@
         st.tok = window.FC_M.bpe.makeTokenizer(await (await get(man.vocab)).json(), await (await get(man.merges)).text());
         const buf = new Uint8Array(man.bytes); let off = 0;
         for (const p of man.parts) {
-          const reader = (await get(p)).body.getReader();
+          const { response, stored } = await fetchPart(p), reader = response.body.getReader();
           for (;;) { const { done, value } = await reader.read(); if (done) break; buf.set(value, off); off += value.length; st.progress = off / man.bytes; if (onProgress) onProgress(st.progress); }
+          await stored;
         }
         if (off !== man.bytes || hex(await crypto.subtle.digest('SHA-256', buf)) !== man.sha256) throw new Error('the model did not arrive whole (size or sha-256 differs): reload to fetch it again');
         st.session = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });

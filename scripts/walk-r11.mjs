@@ -99,11 +99,13 @@ try {
   // vertex 7 (live page only)
   if (flag('--v7')) {
     await ev(`document.getElementById('v7load').click()`);
-    const ready = await until(`document.getElementById('v7stat').innerText.startsWith('Vertex 7 is loaded')`, 360000);
+    const started = await until(`document.getElementById('v7stat').innerText.startsWith('loading vertex 7')`, 5000);
+    check('pressing “Load vertex 7” says at once that it is loading', !!started, await ev(`document.getElementById('v7stat').innerText`));
+    const ready = await until(`document.getElementById('v7stat').innerText.startsWith('Vertex 7 is loaded')`, 1500000); // 358 MB: minutes on a slow line, and a headless browser on a busy laptop is slow
     check('vertex 7 loads in the browser and says so', !!ready, await ev(`document.getElementById('v7stat').innerText`));
     if (ready) {
       await ev(`document.getElementById('runc').click()`);
-      const ans = await until(`document.querySelectorAll('#out .tag.def').length && [...document.querySelectorAll('#out .tag.def')].some(x => x.innerText.includes('vertex 7')) && document.getElementById('runstat').innerText.startsWith('classified your text')`, 300000);
+      const ans = await until(`document.querySelectorAll('#out .tag.def').length && [...document.querySelectorAll('#out .tag.def')].some(x => x.innerText.includes('vertex 7')) && document.getElementById('runstat').innerText.startsWith('classified your text')`, 900000);
       check('vertex 7 answers the commits the femto refused', !!ans, await ev(`document.getElementById('runstat').innerText`));
     }
   }

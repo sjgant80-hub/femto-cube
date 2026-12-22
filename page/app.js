@@ -77,6 +77,7 @@
   $('v7load').onclick = async () => {
     if (!window.FC_V7) return;
     $('v7load').disabled = true;
+    $('v7stat').textContent = 'loading vertex 7 into this tab: starting (' + $('v7size').textContent + ' in four parts, once; the browser keeps it for next time)…';
     const st = await window.FC_V7.load((f) => { $('v7stat').textContent = 'loading vertex 7 into this tab: ' + (100 * f).toFixed(0) + '%'; });
     $('v7stat').textContent = st.status === 'ready' ? 'Vertex 7 is loaded and runs on this machine. The commits the femto refuses now go to it.' : 'Vertex 7 did not load: ' + st.error;
     $('v7load').disabled = st.status === 'ready';
