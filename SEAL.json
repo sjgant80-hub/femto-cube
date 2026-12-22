@@ -1,7 +1,7 @@
 {
- "at": "2026-12-22T16:09:32.209Z",
- "round": 12,
- "what": "ROUND 12: the BYTE-CHEAP SEDENION LEAF (substrate: topology). Round 11 named its cause: bytes, not algebra (a sedenion leaf costs two round-10 leaves a bucket, so at equal bytes the fusion held half the buckets and C-SED and C-FOLD paid for it; the doubt, trained on the femto's own correctness, added nothing the softmax lacks). The leaf's weights now sit on a grid of a few levels and the file is one LIGHT stream (Thomas Frumkin's lossless codec, vendored byte for byte): the same bytes hold more buckets; the leaf may be an octonion lifted into the sedenion by its vertex's golden role; the doubt is a stored head over statistics of the forward pass the softmax does not read, fitted on repositories the femto never trained on. The seam (src/sedenion.mjs, exact) is unchanged: it alone refuses. Arms R10 / R10P (round 10's leaf, same grid, same bytes: the control) / +SED / +ABS / +FOLD / +FULL; scaffold and config femtos are round 10's, byte for byte. The same claim and C1-C7 bars (src/claims.mjs byte-identical to round 1), scoring (run.mjs, sheet.mjs), verifiers and every kernel except sedenion.mjs (byte-identical to round 11); sealed bars C-SED, C-ABS, C-CAUSE, C-SHADOW, C-FOLD, C-LEAF (src/claims-r12.mjs); FRESH test sets everywhere (commit: 16 repositories in no earlier round; scaffold: 96 new briefs; config: 126 new npm manifests); frozen BEFORE any round-12 femto was fitted for the run (only hard-label development on validation), vertex 7 answered a fresh item, or any frontier answer on the fresh test was read",
+ "at": "2026-12-22T20:09:47.912Z",
+ "round": 13,
+ "what": "ROUND 13: the CALIBRATED, DENSE FEMTO (substrate: training). Round 12 named its cause: distilling the packed femto from vertex 7 cost it 5.7 validation points (56.5 hard, 50.8 distilled) where it cost round 10's about one, and at equal bytes the sedenion leaf bought no accuracy of its own (the packing did). Development on validation found the cost to be a CLASS-PRIOR shift: the training rows and vertex 7's targets carry a skewed class prior (fix 22 %, perf 3.8 %), the sheets and the validation are balanced (12.5 % a class), and eight class logits shifted by minus the log of the prior (a zero-parameter rule, no validation item read) lifted every one of round 12's arms 6 to 12 points on three disjoint sets of repositories. This round fits the commit femto with its prior matched (the offsets baked into the head's bias before it is quantised; the seam's tolerance and the doubt head fitted after), applies the same correction to vertex 7's logits (src/calib.mjs), states the class mix as a setting (balanced, as trained), and measures the pack: nearly lossless at 17 KB, buckets saturated, the dense pack (per-leaf steps, importance-weighted rate-distortion quantisation, centroid levels) built and measured and not better than round 12's grid. Arms R12 / +PRIOR / DIST (ships) / HARD / UNPACKED / R10P; scaffold and config femtos are round 10's, byte for byte. The same claim and C1-C7 bars (src/claims.mjs byte-identical to round 1), scoring (run.mjs, sheet.mjs), verifiers and every kernel (byte-identical to round 12's); sealed bars C-PRIOR, C-DISTILL, C-GRID, C-READ, C-TEACHER, C-MIX, C-ABS, C-SHADOW (src/claims-r13.mjs); FRESH test sets everywhere (commit: 16 repositories in no earlier round, 240 balanced decisions and 400 natural-mix ones; scaffold: 96 new briefs; config: 126 new npm manifests); frozen BEFORE any round-13 femto was fitted for the run (only development on validation), vertex 7 answered a fresh item, or any frontier answer on the fresh test was read",
  "unchangedFromEarlierRounds": {
   "src/claims.mjs (vs round 1)": true,
   "src/gate.mjs (vs round 1)": true,
@@ -10,78 +10,397 @@
   "src/validate.mjs (vs round 1)": true,
   "scripts/sheet.mjs (vs round 1)": true,
   "scripts/frontier-items.mjs (vs round 1)": true,
-  "scripts/run.mjs (vs round 11 as shipped, commit 781cd72)": true,
-  "src/build.mjs (vs round 11)": true,
-  "src/coordinator.mjs (vs round 11)": true,
-  "src/claims-open.mjs (vs round 11)": true,
-  "src/claims-r10.mjs (vs round 11)": true,
-  "src/claims-r11.mjs (vs round 11)": true,
-  "src/claims-fold.mjs (vs round 11)": true,
-  "src/claims-stitch.mjs (vs round 11)": true,
-  "src/claims-cube.mjs (vs round 11)": true,
-  "src/bpe.mjs (vs round 11)": true,
-  "src/featurize.mjs (vs round 11)": true,
-  "src/femto.mjs (vs round 11)": true,
-  "src/dshape.mjs (vs round 11)": true,
-  "src/gate.mjs (vs round 11)": true,
-  "scripts/sheet.mjs (vs round 11)": true,
-  "tools/open-lib.mjs (vs round 11)": true,
-  "tools/cube-lib.mjs (vs round 11)": true,
-  "tools/fit-lib.mjs (vs round 11)": true,
-  "tools/coord-lib.mjs (vs round 11)": true,
-  "tools/mine-r9.mjs (vs round 11)": true,
-  "tools/mine-r10.mjs (vs round 11)": true,
-  "tools/mine-r11.mjs (vs round 11)": true,
-  "tools/forge-r10.mjs (vs round 11)": true,
-  "tools/sed-lib.mjs (vs round 11)": true,
-  "data/commit-train.json (vs round 11)": true,
-  "data/commit-val.json (vs round 11)": true,
-  "data/commit-pool.json (vs round 11)": true,
-  "data/commit-val-natural.json (vs round 11)": true,
-  "data/r10-commit-test.json (vs round 11)": true,
-  "vendor/fifth-number/PIN.json (vs round 11)": true,
-  "vendor/fifth-number/src/cd.mjs (vs round 11)": true,
-  "vendor/fifth-number/src/rat.mjs (vs round 11)": true,
-  "vendor/fifth-number/src/rng.mjs (vs round 11)": true,
-  "vendor/fifth-number/src/zerodiv.mjs (vs round 11)": true,
-  "vendor/fifth-number/src/seam.mjs (vs round 11)": true,
-  "vendor/fifth-number/src/value.mjs (vs round 11)": true,
-  "vendor/fifth-number/src/quasi.mjs (vs round 11)": true
+  "scripts/run.mjs (vs round 12 as shipped, commit bf6bdfd)": true,
+  "src/sedenion.mjs (vs round 12)": true,
+  "src/claims-r12.mjs (vs round 12)": true,
+  "vendor/light/codec.mjs (vs round 12)": true,
+  "vendor/light/SOURCE.json (vs round 12)": true,
+  "tools/sed2-lib.mjs (vs round 12)": true,
+  "tools/pack-lib.mjs (vs round 12)": true,
+  "tools/doubt-lib.mjs (vs round 12)": true,
+  "tools/specs-r12.mjs (vs round 12)": true,
+  "tools/arms-r12.mjs (vs round 12)": true,
+  "tools/ref8.mjs (vs round 12)": true,
+  "tools/fit-r12.mjs (vs round 12)": true,
+  "tools/dev-r12.mjs (vs round 12)": true,
+  "src/build.mjs (vs round 12)": true,
+  "src/coordinator.mjs (vs round 12)": true,
+  "src/claims-open.mjs (vs round 12)": true,
+  "src/claims-r10.mjs (vs round 12)": true,
+  "src/claims-r11.mjs (vs round 12)": true,
+  "src/claims-fold.mjs (vs round 12)": true,
+  "src/claims-stitch.mjs (vs round 12)": true,
+  "src/claims-cube.mjs (vs round 12)": true,
+  "src/bpe.mjs (vs round 12)": true,
+  "src/featurize.mjs (vs round 12)": true,
+  "src/femto.mjs (vs round 12)": true,
+  "src/dshape.mjs (vs round 12)": true,
+  "tools/open-lib.mjs (vs round 12)": true,
+  "tools/cube-lib.mjs (vs round 12)": true,
+  "tools/fit-lib.mjs (vs round 12)": true,
+  "tools/coord-lib.mjs (vs round 12)": true,
+  "tools/mine-r9.mjs (vs round 12)": true,
+  "tools/mine-r10.mjs (vs round 12)": true,
+  "tools/mine-r11.mjs (vs round 12)": true,
+  "tools/forge-r10.mjs (vs round 12)": true,
+  "tools/sed-lib.mjs (vs round 12)": true,
+  "data/commit-train.json (vs round 12)": true,
+  "data/commit-val.json (vs round 12)": true,
+  "data/commit-pool.json (vs round 12)": true,
+  "data/commit-val-natural.json (vs round 12)": true,
+  "data/r10-commit-test.json (vs round 12)": true,
+  "data/r11-commit-test.json (vs round 12)": true,
+  "vendor/fifth-number/PIN.json (vs round 12)": true,
+  "vendor/fifth-number/src/cd.mjs (vs round 12)": true,
+  "vendor/fifth-number/src/rat.mjs (vs round 12)": true,
+  "vendor/fifth-number/src/rng.mjs (vs round 12)": true,
+  "vendor/fifth-number/src/zerodiv.mjs (vs round 12)": true,
+  "vendor/fifth-number/src/seam.mjs (vs round 12)": true,
+  "vendor/fifth-number/src/value.mjs (vs round 12)": true,
+  "vendor/fifth-number/src/quasi.mjs (vs round 12)": true
  },
- "changedKernels": [
-  "src/sedenion.mjs"
- ],
+ "changedKernels": [],
  "newKernels": [
-  "src/claims-r12.mjs",
-  "vendor/light/codec.mjs"
+  "src/claims-r13.mjs",
+  "src/calib.mjs"
  ],
  "gate": {
-  "killed": 243,
-  "total": 243,
+  "killed": 68,
+  "total": 68,
   "clean": true,
   "files": {
-   "claims-r12": {
-    "killed": 33,
-    "total": 33,
+   "calib": {
+    "killed": 30,
+    "total": 30,
     "ignored": 0,
     "survived": 0
    },
-   "sedenion": {
-    "killed": 210,
-    "total": 210,
+   "claims-r13": {
+    "killed": 38,
+    "total": 38,
     "ignored": 0,
     "survived": 0
    }
   }
  },
  "sealedConstants": {
-  "round": 12,
-  "substrate": "topology",
+  "round": 13,
+  "substrate": "training",
+  "draft": false,
   "bytes": 16867,
   "equalBytes": [
    0.95,
    1.05
   ],
+  "offsets": {
+   "rule": "d_k = -log(K * prior_k / sum prior): the prior a recipe trains toward (its mean target) for the femto, the class share of the class-balanced training rows for vertex 7; no validation item is read",
+   "classes": [
+    "feat",
+    "fix",
+    "docs",
+    "refactor",
+    "test",
+    "chore",
+    "ci-build",
+    "perf"
+   ],
+   "r12": [
+    -0.434,
+    -0.586,
+    0.174,
+    0.263,
+    0.735,
+    -0.42,
+    0.36,
+    1.048
+   ],
+   "dist": [
+    -0.434,
+    -0.586,
+    0.174,
+    0.263,
+    0.735,
+    -0.42,
+    0.36,
+    1.048
+   ],
+   "hard": [
+    -0.452,
+    -0.581,
+    0.091,
+    0.344,
+    0.704,
+    -0.394,
+    0.297,
+    1.204
+   ],
+   "v7": [
+    -0.452,
+    -0.581,
+    0.091,
+    0.344,
+    0.704,
+    -0.394,
+    0.297,
+    1.204
+   ],
+   "priors": {
+    "dist": [
+     0.193,
+     0.2247,
+     0.1051,
+     0.0961,
+     0.0599,
+     0.1902,
+     0.0872,
+     0.0438
+    ],
+    "hard": [
+     0.1963,
+     0.2234,
+     0.1141,
+     0.0886,
+     0.0618,
+     0.1853,
+     0.0929,
+     0.0375
+    ],
+    "rowShare": [
+     0.1963,
+     0.2234,
+     0.1141,
+     0.0886,
+     0.0618,
+     0.1853,
+     0.0929,
+     0.0375
+    ]
+   }
+  },
+  "recipe": {
+   "chosen": {
+    "mix": "dist",
+    "alpha": 0.5,
+    "T": 2,
+    "pool": 1,
+    "tprior": 0,
+    "la": 0,
+    "name": "round 12's recipe (dist) with the offsets baked in"
+   },
+   "candidates": {
+    "round 12's recipe + offsets (FULL, validation)": 0.6207,
+    "logit-adjusted loss (FULL, validation)": 0.6013
+   },
+   "rule": "the logit-adjusted recipe ships only if its score beats round 12's by 0.01; a tie goes to round 12's",
+   "score": "mean of validation accuracy (800 balanced) and class-macro accuracy on the 2,000 natural-mix records, each as the recipe's own femto answers",
+   "epochs": 8,
+   "seed": 41,
+   "lamV": 0.5,
+   "lamA": 0.03,
+   "lr": 0.04,
+   "clip1": 3,
+   "clip2": 4,
+   "repositories": 500
+  },
+  "armsDefined": {
+   "DIST": {
+    "fam": "full",
+    "spec": "F3",
+    "k": 6,
+    "h": 16,
+    "packed": 1,
+    "sel": {
+     "alpha": 0.5,
+     "lamC": 32,
+     "lamB": 1,
+     "lamBV": 1,
+     "soft": 0,
+     "cLo": 0.4,
+     "cHi": 0.9,
+     "from": 1
+    },
+    "seam": 1,
+    "recipe": {
+     "mix": "dist",
+     "alpha": 0.5,
+     "T": 2,
+     "pool": 1,
+     "tprior": 0,
+     "la": 0
+    },
+    "unpacked": 1
+   },
+   "HARD": {
+    "fam": "full",
+    "spec": "F3",
+    "k": 6,
+    "h": 16,
+    "packed": 1,
+    "sel": {
+     "alpha": 0.5,
+     "lamC": 32,
+     "lamB": 1,
+     "lamBV": 1,
+     "soft": 0,
+     "cLo": 0.4,
+     "cHi": 0.9,
+     "from": 1
+    },
+    "seam": 0,
+    "recipe": {
+     "mix": "hard",
+     "alpha": 0.5,
+     "T": 2,
+     "pool": 1,
+     "tprior": 0,
+     "la": 0
+    }
+   },
+   "R10P": {
+    "fam": "r10p",
+    "spec": "R8",
+    "k": 5,
+    "h": 8,
+    "packed": 0,
+    "sel": null,
+    "seam": 0,
+    "recipe": {
+     "mix": "dist",
+     "alpha": 0.5,
+     "T": 2,
+     "pool": 1,
+     "tprior": 0,
+     "la": 0
+    }
+   }
+  },
+  "packing": {
+   "rule": "the grid (a snap of 1, 2, 3, ... int8 units, symmetric rounding, the leaves' biases corrected over every 40th class-balanced training record) whose LIGHT-coded file is closest to 16,867 bytes within 95-105 % (none: the finest at most 105 %); a tie goes to the finer grid",
+   "codec": "vendor/light/codec.mjs (LIGHT, Thomas Frumkin), no dictionary, integer only",
+   "canonical": "unpack re-encodes the decoded body and refuses any stream that is not the canonical one",
+   "densePack": "built and measured on the same trained weights (tools/pack2-lib.mjs, tools/pack-dev-r13.mjs): per-leaf steps, importance-weighted rate-distortion quantisation, centroid levels; not shipped unless it beats the grid on fidelity at equal bytes",
+   "rows": {
+    "a2-dist-tprior": [
+     {
+      "pack": "unpacked (snap 1)",
+      "bytes": 58401,
+      "kl": 0,
+      "raw": 0.555,
+      "withD0": 0.6138,
+      "macroD0": 0.6137
+     },
+     {
+      "pack": "r12 grid snap 19",
+      "bytes": 16444,
+      "kl": 0.00806,
+      "raw": 0.5663,
+      "withD0": 0.6088,
+      "macroD0": 0.6088
+     },
+     {
+      "pack": "dense kappa 0 gamma null rho 1.34",
+      "bytes": 16859,
+      "kl": 0.0095,
+      "raw": 0.54,
+      "withD0": 0.6088,
+      "macroD0": 0.6088
+     },
+     {
+      "pack": "dense kappa 0.5 gamma null rho 0.65",
+      "bytes": 16999,
+      "kl": 0.01712,
+      "raw": 0.5487,
+      "withD0": 0.6212,
+      "macroD0": 0.6213
+     },
+     {
+      "pack": "dense kappa 0 gamma 0 rho 1.40",
+      "bytes": 16866,
+      "kl": 0.01265,
+      "raw": 0.5325,
+      "withD0": 0.6125,
+      "macroD0": 0.6125
+     },
+     {
+      "pack": "dense kappa 0.5 gamma 0 rho 0.68",
+      "bytes": 16784,
+      "kl": 0.02175,
+      "raw": 0.5337,
+      "withD0": 0.6088,
+      "macroD0": 0.6088
+     },
+     {
+      "pack": "dense kappa 0 gamma 0.5 rho 1.07",
+      "bytes": 16840,
+      "kl": 0.01061,
+      "raw": 0.5475,
+      "withD0": 0.61,
+      "macroD0": 0.61
+     },
+     {
+      "pack": "dense kappa 0.5 gamma 0.5 rho 0.51",
+      "bytes": 16961,
+      "kl": 0.01665,
+      "raw": 0.5413,
+      "withD0": 0.6138,
+      "macroD0": 0.6137
+     }
+    ],
+    "v0-r10p-dist": [
+     {
+      "pack": "unpacked (snap 1)",
+      "bytes": 57845,
+      "kl": 0,
+      "raw": 0.54,
+      "withD0": 0.6225,
+      "macroD0": 0.6225
+     },
+     {
+      "pack": "r12 grid snap 18",
+      "bytes": 17000,
+      "kl": 0.0078,
+      "raw": 0.5425,
+      "withD0": 0.615,
+      "macroD0": 0.615
+     },
+     {
+      "pack": "dense kappa 0 rho 1.36",
+      "bytes": 16820,
+      "kl": 0.01147,
+      "raw": 0.51,
+      "withD0": 0.6262,
+      "macroD0": 0.6262
+     },
+     {
+      "pack": "dense kappa 0.5 rho 0.87",
+      "bytes": 16822,
+      "kl": 0.01349,
+      "raw": 0.5138,
+      "withD0": 0.62,
+      "macroD0": 0.62
+     },
+     {
+      "pack": "dense kappa 1.5 rho 0.54",
+      "bytes": 16483,
+      "kl": 0.02267,
+      "raw": 0.4913,
+      "withD0": 0.6025,
+      "macroD0": 0.6025
+     }
+    ]
+   }
+  },
+  "scales": {
+   "full": {
+    "k": 6,
+    "buckets": 6210
+   },
+   "control": {
+    "k": 5,
+    "buckets": 10400
+   },
+   "rule": "round 12's scales, kept: changing them would break the attribution to round 12"
+  },
   "reader": {
    "a": [
     0,
@@ -105,104 +424,12 @@
    "stateScale": 32,
    "H": 16
   },
-  "leaf": {
-   "sedenion": "16 numbers a bucket (h = 16), no lift",
-   "lift": "built, tested and measured (octonion leaf, h = 8, lifted by the vertices' golden roles): not chosen, see dev rows",
-   "control": "round 10's own leaf: 8 numbers a bucket, 8-dimensional state, no reader"
-  },
-  "packing": {
-   "rule": "the grid (a snap of 1, 2, 3, ... int8 units, symmetric rounding, the leaves' biases corrected over every 40th class-balanced training record) whose LIGHT-coded file is closest to 16,867 bytes within 95-105 % (none: the finest at most 105 %); a tie goes to the finer grid",
-   "codec": "vendor/light/codec.mjs (LIGHT, Thomas Frumkin), no dictionary, integer only",
-   "canonical": "unpack re-encodes the decoded body and refuses any stream that is not the canonical one"
-  },
-  "scales": {
-   "rule": "the highest mean of validation accuracy (800 balanced decisions) and class-macro accuracy on 1,482 natural-mix records of the same 40 repositories, each at the grid the packing rule gives it",
-   "sedenion": {
-    "k": 3,
-    "specScale": 6,
-    "buckets": 6240,
-    "mean": 0.5741
-   },
-   "control": {
-    "k": 5,
-    "buckets": 10400,
-    "mean": 0.5784
-   }
-  },
-  "armsDefined": {
-   "R10P": {
-    "control": 1,
-    "spec": "R8",
-    "k": 5,
-    "h": 8,
-    "lift": 0,
-    "sel": null,
-    "packed": 0,
-    "seam": 0
-   },
-   "SED": {
-    "spec": "SED",
-    "k": 6,
-    "h": 16,
-    "lift": 0,
-    "sel": null,
-    "packed": 0,
-    "seam": 0
-   },
-   "ABS": {
-    "spec": "SED",
-    "k": 6,
-    "h": 16,
-    "lift": 0,
-    "sel": {
-     "alpha": 0.5,
-     "lamC": 32,
-     "lamB": 1,
-     "lamBV": 1,
-     "soft": 0,
-     "cLo": 0.4,
-     "cHi": 0.9,
-     "from": 1
-    },
-    "packed": 0,
-    "seam": 1
-   },
-   "FOLD": {
-    "spec": "F1",
-    "k": 6,
-    "h": 16,
-    "lift": 0,
-    "sel": {
-     "alpha": 0.5,
-     "lamC": 32,
-     "lamB": 1,
-     "lamBV": 1,
-     "soft": 0,
-     "cLo": 0.4,
-     "cHi": 0.9,
-     "from": 1
-    },
-    "packed": 1,
-    "seam": 1
-   },
-   "FULL": {
-    "spec": "F3",
-    "k": 6,
-    "h": 16,
-    "lift": 0,
-    "sel": {
-     "alpha": 0.5,
-     "lamC": 32,
-     "lamB": 1,
-     "lamBV": 1,
-     "soft": 0,
-     "cLo": 0.4,
-     "cHi": 0.9,
-     "from": 1
-    },
-    "packed": 1,
-    "seam": 1
-   }
+  "combine": {
+   "mode": "GEP",
+   "beta": 4,
+   "gamma": 2,
+   "coast": 0.05,
+   "topo": 1
   },
   "specs": {
    "R8": [
@@ -438,26 +665,6 @@
     }
    ]
   },
-  "combine": {
-   "mode": "GEP",
-   "beta": 4,
-   "gamma": 2,
-   "coast": 0.05,
-   "topo": 1
-  },
-  "recipe": {
-   "epochs": 8,
-   "seed": 41,
-   "lamV": 0.5,
-   "lamA": 0.03,
-   "lr": 0.04,
-   "clip1": 3,
-   "clip2": 4,
-   "alpha": 0.5,
-   "T": 2,
-   "classBalanced": true,
-   "repositories": 500
-  },
   "seam": {
    "rule": "refuses when 65536 * |lit|^2 <= tol * (|lit|^2 + |shadow|^2), exact integers (src/sedenion.mjs), unchanged from round 11",
    "training": "SelectiveNet risk (alpha 0.5) centred on the running risk, the lit share regressed on the femto's own correctness (lamB 1, on the mean state and on every vertex, lamBV 1), coverage regulated by the running accuracy clamped to [0.4, 0.9] with pressure lamC 32; off in epoch 0 (warm-up): unchanged from round 11"
@@ -491,202 +698,655 @@
   "W": 64,
   "n0": 16,
   "poolForPrior": 5000,
-  "vertex7": "form (a), round 10's int8 ONNX, unchanged; it reads the round-10 record, the diff-shape segment stripped",
-  "dev": [
-   {
-    "file": "out/diag11/x2_sed.fmt",
-    "family": "sed16",
-    "k": 1,
-    "buckets": 2080,
-    "snap": 4,
-    "lightBytes": 16413,
-    "val": 0.5175,
-    "natMacro": 0.5677,
-    "mean": 0.5426
-   },
-   {
-    "file": "out/dev12/s125.fmt",
-    "family": "sed16",
-    "k": 1.25,
-    "buckets": 2600,
-    "snap": 6,
-    "lightBytes": 16616,
-    "val": 0.515,
-    "natMacro": 0.5605,
-    "mean": 0.5378
-   },
-   {
-    "file": "out/diag11/a_s3.fmt",
-    "family": "sed16",
-    "k": 1.5,
-    "buckets": 3120,
-    "snap": 7,
-    "lightBytes": 16556,
-    "val": 0.5212,
-    "natMacro": 0.561,
-    "mean": 0.5411
-   },
-   {
-    "file": "out/dev12/s15b.fmt",
-    "family": "sed16-seed42",
-    "k": 1.5,
-    "buckets": 3120,
-    "snap": 8,
-    "lightBytes": 16994,
-    "val": 0.5337,
-    "natMacro": 0.5855,
-    "mean": 0.5596
-   },
-   {
-    "file": "out/dev12/s175.fmt",
-    "family": "sed16",
-    "k": 1.75,
-    "buckets": 3640,
-    "snap": 10,
-    "lightBytes": 16920,
-    "val": 0.5413,
-    "natMacro": 0.5617,
-    "mean": 0.5515
-   },
-   {
-    "file": "out/dev12/s2.fmt",
-    "family": "sed16",
-    "k": 2,
-    "buckets": 4160,
-    "snap": 13,
-    "lightBytes": 16459,
-    "val": 0.5138,
-    "natMacro": 0.5751,
-    "mean": 0.5444
-   },
-   {
-    "file": "out/diag11/a_s5.fmt",
-    "family": "sed16",
-    "k": 2.5,
-    "buckets": 5200,
-    "snap": 16,
-    "lightBytes": 17234,
-    "val": 0.5437,
-    "natMacro": 0.5793,
-    "mean": 0.5615
-   },
-   {
-    "file": "out/dev12/s3.fmt",
-    "family": "sed16",
-    "k": 3,
-    "buckets": 6240,
-    "snap": 19,
-    "lightBytes": 16652,
-    "val": 0.565,
-    "natMacro": 0.5833,
-    "mean": 0.5741
-   },
-   {
-    "file": "out/dev12/s4.fmt",
-    "family": "sed16",
-    "k": 4,
-    "buckets": 8320,
-    "snap": 29,
-    "lightBytes": 16362,
-    "val": 0.5288,
-    "natMacro": 0.5684,
-    "mean": 0.5486
-   },
-   {
-    "file": "out/dev12/c2.fmt",
-    "family": "r10p",
-    "k": 2,
-    "buckets": 4160,
-    "snap": 3,
-    "lightBytes": 15380,
-    "val": 0.5337,
-    "natMacro": 0.5857,
-    "mean": 0.5597
-   },
-   {
-    "file": "out/dev12/c3.fmt",
-    "family": "r10p",
-    "k": 3,
-    "buckets": 6240,
-    "snap": 7,
-    "lightBytes": 16648,
-    "val": 0.5375,
-    "natMacro": 0.5792,
-    "mean": 0.5584
-   },
-   {
-    "file": "out/dev12/c4.fmt",
-    "family": "r10p",
-    "k": 4,
-    "buckets": 8320,
-    "snap": 13,
-    "lightBytes": 16305,
-    "val": 0.5425,
-    "natMacro": 0.6056,
-    "mean": 0.574
-   },
-   {
-    "file": "out/dev12/c5.fmt",
-    "family": "r10p",
-    "k": 5,
+  "vertex7": "form (a), round 10's int8 ONNX, unchanged, run on the laptop CPU after the seal; its eight class offsets (offsets.v7) are applied to its commit logits by src/calib.mjs shiftLogits in the page, the command line and the scorer",
+  "dev": {
+   "a1-hard": {
+    "args": {
+     "fam": "r10p",
+     "k": "5",
+     "mix": "hard"
+    },
     "buckets": 10400,
     "snap": 16,
-    "lightBytes": 16915,
-    "val": 0.555,
-    "natMacro": 0.6019,
-    "mean": 0.5784
+    "bytes": 16915,
+    "val": {
+     "raw": 0.555,
+     "withD0": 0.615,
+     "fittedInSample": 0.62,
+     "fittedCV": 0.6238,
+     "macroRaw": 0.555,
+     "perClassRaw": [
+      0.53,
+      0.63,
+      0.84,
+      0.45,
+      0.77,
+      0.44,
+      0.66,
+      0.12
+     ],
+     "perClassD0": [
+      0.47,
+      0.45,
+      0.87,
+      0.64,
+      0.82,
+      0.33,
+      0.79,
+      0.55
+     ]
+    },
+    "nat": {
+     "raw": 0.648,
+     "withD0": 0.5755,
+     "macroRaw": 0.5917,
+     "macroD0": 0.6497
+    },
+    "d0": [
+     -0.452,
+     -0.581,
+     0.091,
+     0.344,
+     0.704,
+     -0.394,
+     0.297,
+     1.204
+    ]
    },
-   {
-    "file": "out/dev12/c6.fmt",
-    "family": "r10p",
-    "k": 6,
-    "buckets": 12480,
+   "a2-dist-tprior": {
+    "args": {
+     "fam": "r10p",
+     "k": "5",
+     "mix": "dist",
+     "tprior": "1"
+    },
+    "buckets": 10400,
+    "snap": 19,
+    "bytes": 16444,
+    "val": {
+     "raw": 0.5663,
+     "withD0": 0.6088,
+     "fittedInSample": 0.6088,
+     "fittedCV": 0.61,
+     "macroRaw": 0.5663,
+     "perClassRaw": [
+      0.54,
+      0.69,
+      0.85,
+      0.51,
+      0.77,
+      0.39,
+      0.65,
+      0.13
+     ],
+     "perClassD0": [
+      0.48,
+      0.54,
+      0.87,
+      0.58,
+      0.83,
+      0.34,
+      0.77,
+      0.46
+     ]
+    },
+    "nat": {
+     "raw": 0.658,
+     "withD0": 0.6055,
+     "macroRaw": 0.5989,
+     "macroD0": 0.6438
+    },
+    "d0": [
+     -0.306,
+     -0.418,
+     0.096,
+     0.156,
+     0.467,
+     -0.272,
+     0.204,
+     0.503
+    ]
+   },
+   "a3-dist-la": {
+    "args": {
+     "fam": "r10p",
+     "k": "5",
+     "mix": "dist",
+     "la": "1"
+    },
+    "buckets": 10400,
+    "snap": 19,
+    "bytes": 16370,
+    "val": {
+     "raw": 0.6188,
+     "withD0": 0.6188,
+     "fittedInSample": 0.61,
+     "fittedCV": 0.6062,
+     "macroRaw": 0.6188,
+     "perClassRaw": [
+      0.46,
+      0.48,
+      0.89,
+      0.57,
+      0.83,
+      0.31,
+      0.84,
+      0.57
+     ],
+     "perClassD0": [
+      0.46,
+      0.48,
+      0.89,
+      0.57,
+      0.83,
+      0.31,
+      0.84,
+      0.57
+     ]
+    },
+    "nat": {
+     "raw": 0.5735,
+     "withD0": 0.5735,
+     "macroRaw": 0.6462,
+     "macroD0": 0.6462
+    },
+    "d0": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "a6-dist-nopool": {
+    "args": {
+     "fam": "r10p",
+     "k": "5",
+     "mix": "dist",
+     "pool": "0"
+    },
+    "buckets": 10400,
     "snap": 13,
-    "lightBytes": 16730,
-    "val": 0.525,
-    "natMacro": 0.5714,
-    "mean": 0.5482
+    "bytes": 16799,
+    "val": {
+     "raw": 0.5225,
+     "withD0": 0.6125,
+     "fittedInSample": 0.6088,
+     "fittedCV": 0.61,
+     "macroRaw": 0.5225,
+     "perClassRaw": [
+      0.57,
+      0.65,
+      0.82,
+      0.34,
+      0.75,
+      0.42,
+      0.58,
+      0.05
+     ],
+     "perClassD0": [
+      0.5,
+      0.5,
+      0.87,
+      0.6,
+      0.81,
+      0.33,
+      0.81,
+      0.48
+     ]
+    },
+    "nat": {
+     "raw": 0.6405,
+     "withD0": 0.584,
+     "macroRaw": 0.5504,
+     "macroD0": 0.6472
+    },
+    "d0": [
+     -0.434,
+     -0.548,
+     0.137,
+     0.258,
+     0.698,
+     -0.417,
+     0.331,
+     1.053
+    ]
    },
-   {
-    "file": "out/dev12/o3.fmt",
-    "family": "oct-lift",
-    "k": 3,
+   "a7-dist-a25": {
+    "args": {
+     "fam": "r10p",
+     "k": "5",
+     "mix": "dist",
+     "alpha": "0.25"
+    },
+    "buckets": 10400,
+    "snap": 19,
+    "bytes": 16729,
+    "val": {
+     "raw": 0.55,
+     "withD0": 0.6275,
+     "fittedInSample": 0.6188,
+     "fittedCV": 0.62,
+     "macroRaw": 0.55,
+     "perClassRaw": [
+      0.56,
+      0.68,
+      0.83,
+      0.42,
+      0.74,
+      0.41,
+      0.61,
+      0.15
+     ],
+     "perClassD0": [
+      0.47,
+      0.49,
+      0.88,
+      0.64,
+      0.85,
+      0.32,
+      0.79,
+      0.58
+     ]
+    },
+    "nat": {
+     "raw": 0.6465,
+     "withD0": 0.5825,
+     "macroRaw": 0.5797,
+     "macroD0": 0.6627
+    },
+    "d0": [
+     -0.442,
+     -0.601,
+     0.152,
+     0.3,
+     0.738,
+     -0.41,
+     0.344,
+     1.113
+    ]
+   },
+   "a8-dist-a75": {
+    "args": {
+     "fam": "r10p",
+     "k": "5",
+     "mix": "dist",
+     "alpha": "0.75"
+    },
+    "buckets": 10400,
+    "snap": 13,
+    "bytes": 16754,
+    "val": {
+     "raw": 0.51,
+     "withD0": 0.6175,
+     "fittedInSample": 0.6125,
+     "fittedCV": 0.6125,
+     "macroRaw": 0.51,
+     "perClassRaw": [
+      0.59,
+      0.64,
+      0.81,
+      0.28,
+      0.71,
+      0.49,
+      0.52,
+      0.04
+     ],
+     "perClassD0": [
+      0.51,
+      0.48,
+      0.88,
+      0.58,
+      0.8,
+      0.38,
+      0.7,
+      0.61
+     ]
+    },
+    "nat": {
+     "raw": 0.646,
+     "withD0": 0.578,
+     "macroRaw": 0.5466,
+     "macroD0": 0.6435
+    },
+    "d0": [
+     -0.426,
+     -0.572,
+     0.196,
+     0.226,
+     0.732,
+     -0.43,
+     0.376,
+     0.988
+    ]
+   },
+   "b1-full-dist": {
+    "args": {
+     "fam": "full",
+     "k": "6",
+     "mix": "dist"
+    },
+    "buckets": 6210,
+    "snap": 24,
+    "bytes": 17056,
+    "val": {
+     "raw": 0.5,
+     "withD0": 0.6,
+     "fittedInSample": 0.5837,
+     "fittedCV": 0.5925,
+     "macroRaw": 0.5,
+     "perClassRaw": [
+      0.59,
+      0.64,
+      0.8,
+      0.29,
+      0.66,
+      0.4,
+      0.62,
+      0
+     ],
+     "perClassD0": [
+      0.54,
+      0.55,
+      0.85,
+      0.51,
+      0.79,
+      0.29,
+      0.79,
+      0.48
+     ]
+    },
+    "nat": {
+     "raw": 0.6255,
+     "withD0": 0.6025,
+     "macroRaw": 0.5348,
+     "macroD0": 0.6414
+    },
+    "d0": [
+     -0.434,
+     -0.586,
+     0.174,
+     0.263,
+     0.735,
+     -0.42,
+     0.36,
+     1.048
+    ]
+   },
+   "b2-full-hard": {
+    "args": {
+     "fam": "full",
+     "k": "6",
+     "mix": "hard"
+    },
+    "buckets": 6210,
+    "snap": 26,
+    "bytes": 16790,
+    "val": {
+     "raw": 0.5375,
+     "withD0": 0.6062,
+     "fittedInSample": 0.5962,
+     "fittedCV": 0.6,
+     "macroRaw": 0.5375,
+     "perClassRaw": [
+      0.54,
+      0.62,
+      0.81,
+      0.36,
+      0.75,
+      0.43,
+      0.66,
+      0.13
+     ],
+     "perClassD0": [
+      0.53,
+      0.45,
+      0.84,
+      0.54,
+      0.83,
+      0.35,
+      0.74,
+      0.57
+     ]
+    },
+    "nat": {
+     "raw": 0.6275,
+     "withD0": 0.5755,
+     "macroRaw": 0.5623,
+     "macroD0": 0.6327
+    },
+    "d0": [
+     -0.452,
+     -0.581,
+     0.091,
+     0.344,
+     0.704,
+     -0.394,
+     0.297,
+     1.204
+    ]
+   },
+   "b3-full-dist-la": {
+    "args": {
+     "fam": "full",
+     "k": "6",
+     "mix": "dist",
+     "la": "1"
+    },
+    "buckets": 6210,
+    "snap": 21,
+    "bytes": 16566,
+    "val": {
+     "raw": 0.5863,
+     "withD0": 0.5863,
+     "fittedInSample": 0.58,
+     "fittedCV": 0.5813,
+     "macroRaw": 0.5863,
+     "perClassRaw": [
+      0.57,
+      0.42,
+      0.88,
+      0.53,
+      0.84,
+      0.28,
+      0.82,
+      0.35
+     ],
+     "perClassD0": [
+      0.57,
+      0.42,
+      0.88,
+      0.53,
+      0.84,
+      0.28,
+      0.82,
+      0.35
+     ]
+    },
+    "nat": {
+     "raw": 0.541,
+     "withD0": 0.541,
+     "macroRaw": 0.6163,
+     "macroD0": 0.6163
+    },
+    "d0": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "k3-hard": {
+    "args": {
+     "fam": "r10p",
+     "k": "3",
+     "mix": "hard"
+    },
     "buckets": 6240,
-    "snap": 5,
-    "lightBytes": 16716,
-    "val": 0.5225,
-    "natMacro": 0.5821,
-    "mean": 0.5523
+    "snap": 7,
+    "bytes": 16648,
+    "val": {
+     "raw": 0.5375,
+     "withD0": 0.6275,
+     "fittedInSample": 0.6275,
+     "fittedCV": 0.6262,
+     "macroRaw": 0.5375,
+     "perClassRaw": [
+      0.54,
+      0.71,
+      0.84,
+      0.4,
+      0.75,
+      0.39,
+      0.63,
+      0.04
+     ],
+     "perClassD0": [
+      0.46,
+      0.49,
+      0.85,
+      0.66,
+      0.8,
+      0.32,
+      0.78,
+      0.66
+     ]
+    },
+    "nat": {
+     "raw": 0.6405,
+     "withD0": 0.531,
+     "macroRaw": 0.5708,
+     "macroD0": 0.6475
+    },
+    "d0": [
+     -0.452,
+     -0.581,
+     0.091,
+     0.344,
+     0.704,
+     -0.394,
+     0.297,
+     1.204
+    ]
    },
-   {
-    "file": "out/arms10-hard/R8_bal.fmt",
-    "family": "r10-shipped-recipe-hard",
-    "k": 1,
-    "buckets": 2080,
-    "snap": 1,
-    "lightBytes": 11247,
-    "val": 0.5,
-    "natMacro": 0.5137,
-    "mean": 0.5068
+   "k8-hard": {
+    "args": {
+     "fam": "r10p",
+     "k": "8",
+     "mix": "hard"
+    },
+    "buckets": 16640,
+    "snap": 27,
+    "bytes": 16691,
+    "val": {
+     "raw": 0.54,
+     "withD0": 0.5962,
+     "fittedInSample": 0.6038,
+     "fittedCV": 0.6025,
+     "macroRaw": 0.54,
+     "perClassRaw": [
+      0.52,
+      0.65,
+      0.8,
+      0.37,
+      0.74,
+      0.39,
+      0.76,
+      0.09
+     ],
+     "perClassD0": [
+      0.48,
+      0.47,
+      0.85,
+      0.59,
+      0.82,
+      0.32,
+      0.83,
+      0.41
+     ]
+    },
+    "nat": {
+     "raw": 0.636,
+     "withD0": 0.5815,
+     "macroRaw": 0.5637,
+     "macroD0": 0.6326
+    },
+    "d0": [
+     -0.452,
+     -0.581,
+     0.091,
+     0.344,
+     0.704,
+     -0.394,
+     0.297,
+     1.204
+    ]
    },
-   {
-    "file": "rounds/r10/out/femtos/commit.fmt",
-    "family": "r10-shipped",
-    "k": 1,
-    "buckets": 2080,
-    "snap": 1,
-    "lightBytes": 11177,
-    "val": 0.4888,
-    "natMacro": 0.5291,
-    "mean": 0.5089
+   "v0-r10p-dist": {
+    "args": {
+     "fam": "r10p",
+     "k": "5",
+     "mix": "dist"
+    },
+    "buckets": 10400,
+    "snap": 18,
+    "bytes": 16999,
+    "val": {
+     "raw": 0.5425,
+     "withD0": 0.615,
+     "fittedInSample": 0.6062,
+     "fittedCV": 0.6112,
+     "macroRaw": 0.5425,
+     "perClassRaw": [
+      0.56,
+      0.66,
+      0.83,
+      0.42,
+      0.73,
+      0.45,
+      0.55,
+      0.14
+     ],
+     "perClassD0": [
+      0.47,
+      0.46,
+      0.87,
+      0.67,
+      0.81,
+      0.29,
+      0.79,
+      0.56
+     ]
+    },
+    "nat": {
+     "raw": 0.644,
+     "withD0": 0.5815,
+     "macroRaw": 0.5752,
+     "macroD0": 0.6555
+    },
+    "d0": [
+     -0.434,
+     -0.586,
+     0.174,
+     0.263,
+     0.735,
+     -0.42,
+     0.36,
+     1.048
+    ]
    }
-  ],
+  },
   "devNotes": [
-   "Hard labels, 8 epochs, round 10's recipe, the 500 training repositories; every figure below is validation only. Each grid row is the grid the packing rule gives at 16,867 bytes.",
-   "A first version of the packing rounded with Math.round (half up), which moved every weight sitting on a half step upward when the grid step was even: round 10's femto lost two points at even steps and the sedenion femto gained one by luck. The rounding is symmetric now and the biases are corrected; the curves are smooth.",
-   "At equal bytes the packing is worth about the same to round 10's leaf as to the sedenion leaf: the number of stored weights decides, not the shape of the leaf.",
-   "Quantisation-aware training (a grid of 7, 15 or 31 levels from epoch 4) was built and measured on three models: the LIGHT-coded files were 24-25 KB for 3,100-4,200 buckets, not smaller than the post-training grid, and not more accurate. It is in tools/sed2-lib.mjs and was not used.",
-   "The octonion lift (8-number leaves, the vertices' golden roles lifting them into the sedenion) was built and tested in src/sedenion.mjs: at 6,240 buckets it is a point below round 10's own leaf at the same size (o3 against c3). It is not used."
+   "Validation only (data/commit-val.json, 800 balanced decisions of 40 repositories; data/commit-val-natural.json, 2,000 natural-mix records of the same repositories). Round 12's sealed femtos and the two frozen tests of rounds 11 and 12 were read, before this seal, as TRANSFER CHECKS of the prior correction (it lifted every arm 6 to 12 points on three disjoint sets of repositories); the round-13 test was not read.",
+   "raw = the femto as it comes; withD0 = with the zero-parameter offsets of its targets' prior; fittedCV = offsets fitted on the validation decisions by balanced log-loss, read by 4-fold cross-validation over repositories.",
+   "The control family (round 10's leaf, FMT7) was used for the fast comparisons (a1 to a3, v0); the FULL topology that ships for the selection (b1 to b3)."
   ]
  },
  "seals": {
@@ -700,10 +1360,11 @@
   "round8Seal": "59380f78c478fb7b463eb5dda7610cf5eb8e101b69a5230ec015576c2218c730",
   "round9Seal": "2322c101b971f7769942098c7e32a9d1376d2075a623df71dc7341b0270447ee",
   "round10Seal": "24f5a1f1437f5cc48df64232b8dc7145340e1cc0e7708b1054685e30facddea0",
-  "round11Seal": "ed961bb4381ebfe40d3d8f78f19d62b3ac91714dedd4c0e0028719cd643d3f85"
+  "round11Seal": "ed961bb4381ebfe40d3d8f78f19d62b3ac91714dedd4c0e0028719cd643d3f85",
+  "round12Seal": "20240c035499d4883a67e45fbf6cdb5b4c9ae93faf1ab98f79594dfee2d19137"
  },
  "files": {
-  "CLAIMS.md": "1cffd942618003eb49622c9f5bffcc2fe42f3f210491fe608a0094164fe1492e",
+  "CLAIMS.md": "cb5a6e79c6841771e9a108122fa8c4a9a59f92e98455477e806f1f40790f9700",
   "src/claims.mjs": "592493a2c6ed83eab3a158d702128ac497581eceff1473bf7492865900839320",
   "src/featurize.mjs": "dbd97a95c4be25eb7d88675c93c3a45a6cf0ba350ea889d807674a02e7777e27",
   "src/femto.mjs": "7868ff4e0a6f029c3d412b8481c40e67302d16bfa89c92088cd64020b5c2d617",
@@ -785,7 +1446,7 @@
   "data/raw/npm_manifests_r9.json": "5efe84934811502b8f6aeb40fd7e4c68e21a892ba1209db4df8a0b68876ad538",
   "data/raw/r9/train-raw.jsonl": "a436eb9008efda75bfd5ae3a6e71292d30b93f5fbe205ef059fe9f2f3eb6f5c2",
   "data/raw/r9/test-raw.jsonl": "04dd2af30b31850ae122dc3159aa81822988e635f930dc5bd357266016f91f2b",
-  "data/commit-streams.json": "25555aa39e30fd7cad6e482cdbe094e3c125c73c9472be043ef2cb79baa18a48",
+  "data/commit-streams.json": "2288f2e1a43a1c848ff7427efed8eacdac41100e1b857ad76f21de815edbb3e7",
   "data/r8-commit-test.json": "9d75ae4eac3bceeec9ce3594bb63a3292cf3e87b9acc01ab8f599725fef3103a",
   "rounds/r8/SEAL.json": "59380f78c478fb7b463eb5dda7610cf5eb8e101b69a5230ec015576c2218c730",
   "rounds/r8/out/femtos/commit.fmt": "047fe945e0249fe8a615fe7f2c661681a0d6bc80384d616630143c86744bfe94",
@@ -829,11 +1490,11 @@
   "data/r9-commit-test.json": "9810f237b68ae3140801e92b1d09dd61667479ddbcb98849a8895b966e7d3210",
   "data/DATA-R10.json": "1d734a768472ec50ce32e88b242be1f18dfe09fb887107745cf383f583103f29",
   "rounds/r9/SEAL.json": "2322c101b971f7769942098c7e32a9d1376d2075a623df71dc7341b0270447ee",
-  "data/TEST-HASHES.json": "ae871fdd560f52c6482b111f1027663842aa6c14340995a5ac556a5a6073323e",
-  "data/commit-test.json": "be343ef0701a7d5cf4bee4864000c0e3d1d684c43db2a4454868d5578d67c001",
-  "data/config-test.json": "1aa06ded4960062129cc0cf62630ad2522ae9eb0d608b5ae3d901b0493b59a3c",
-  "data/scaffold-test-flat.json": "8dce7aae9386006920c6b24166b06bdebe60dd2aceb9408d2a40f593c9b3afb1",
-  "data/scaffold-test.json": "4877eec8729b8171e95533c35c6dd9fda745abac5416df006dc7ad1ebabb747b",
+  "data/TEST-HASHES.json": "88e6fce1f086c92717a11a70e047e926688f5c7129b436effc48d91d83a04c51",
+  "data/commit-test.json": "613e4e2b957775b4fa781ce0814d908efe51cfaa25a352a3de21aa5df5062861",
+  "data/config-test.json": "d3fb99a834e95fbca8198ca163f749356037210c822f3bf00d095a2143b15c3f",
+  "data/scaffold-test-flat.json": "9d8174bfb673a405e5331520407bb0bc4b21bf43d074a8f07ef4996721223310",
+  "data/scaffold-test.json": "e81517f38d897b24cc5fd370bfebad3ca181c313438369bdab696f018b54c1e9",
   "data/commit-train.json": "ad1631e6f75c8f156f151576959c233f3c9ea41286a6246dd930029059eef31d",
   "data/commit-val.json": "57238197a4bfad7e296fc0d61012e7af34cccd7c3b0a5bbc4a3a0398124003da",
   "data/commit-pool.json": "0d7ec5eae9db46e9f13402759621dd3a3d61f710f9a990beebad2b5eda21fcb6",
@@ -939,56 +1600,110 @@
   "data/DATA-R12.json": "1c8566fe205bc06700576f12a01b796387ef22c7acc10eca15d482ea6fe63623",
   "data/r11-commit-test.json": "a10348b4497dd2927dc9ecba43e3cafb6a47ebce4a94c9da66f56753dcd2dc65",
   "rounds/r11/SEAL.json": "ed961bb4381ebfe40d3d8f78f19d62b3ac91714dedd4c0e0028719cd643d3f85",
-  "rounds/r11/RESULT.md": "f332020258b6adb4f1dd8ebf78c1856522b5aaac9cb1d8222df559b67f5838a4"
+  "rounds/r11/RESULT.md": "f332020258b6adb4f1dd8ebf78c1856522b5aaac9cb1d8222df559b67f5838a4",
+  "ROUND13-BRIEF.md": "680d28d4d1785528f8432763643f405cfd0e40a70ccfa333632ba68591678128",
+  "src/claims-r13.mjs": "b102403ca6b341cbb74d55ff34609e57cd65b0ea295e811893ed8608b6444359",
+  "src/calib.mjs": "b6a54db33dfdd86316fb77b41eeed54f674314228b0fbc839261509404c9654a",
+  "test/claims-r13.test.mjs": "9dc9f54e8a726e0a01e3ae1fedd0e4454aebcf996b182b9e620d18a3cdc89437",
+  "test/calib.test.mjs": "315024bda49e078edfe47638162d6bd19d422a21cfe4aece82a865a679b80c33",
+  "tools/calib-lib.mjs": "0158928298cdd1fa9c9040f5ce28ea4ebee437f147df180357eb40eebbebc65e",
+  "tools/sed3-lib.mjs": "d87f7b79e1fdb60d01c9ce5064d44c7d6a3feb00a9d6a4e2d1b8f0f5426c54a2",
+  "tools/recipe-r13.mjs": "d37775a256e8825f54dcf6165dbf3ce31dbf15243e7465c03b5471c507787bc4",
+  "tools/arms-r13.mjs": "5f4ca0f14a2e516e621553da79b762e522572da9d2b98573814d6432a8788a34",
+  "tools/fit-r13.mjs": "9b5c13ecbb383c15e0055233065beddcb414f76ada9e59c3efb5e9d210c77db1",
+  "tools/dev-r13.mjs": "77fccf4087b21afaa201da141a0290db276e8e8086ba21038d7f2b81a9771640",
+  "tools/pack2-lib.mjs": "5714fcdf17650d917e0c899c9f19ecf0fb511fde68006670406af4fe037b17ca",
+  "tools/pack-dev-r13.mjs": "d526744c8611fc90265838bac8b43ee070a0e0a05f73fd1143c12e4d7e49732b",
+  "tools/prior-arm-r13.mjs": "2d852aa4b8f8b070226fdf5a6d37bc414998f690d461641c593757c8e2a8410a",
+  "tools/teacher-compact-r13.mjs": "2815f6526cf64ea0adbc1eb59a48a2cdac92080fc97a345f89d1c08c57cb3399",
+  "tools/queue-r13.mjs": "55b58cc892f649a51b60e03adc112857a8a3b4b16115f14232b5720e340c44b6",
+  "tools/seal-constants-r13.mjs": "33e823fe476ad8b5275ca70d5f2bdb1b673464dccaebef97ecbf0d5b3776e3e7",
+  "tools/sealed-r13.json": "2c06000df6109d617530409b7ee1f62e657c48cfd192c2a1456831c845a8d8dc",
+  "tools/c6-r13.mjs": "b7259dbbd14110c9dbc862b1b27c3aac2478d3770869a8fa0ac613ffed2124a7",
+  "tools/v7-answers-r13.mjs": "16b517788cf03b21b6915ba3d63f424a4850c25fc8aebda0f757bd361d8d6afb",
+  "tools/split-r13.mjs": "4af3e74b0c852fcf65668d927129646e7ba9e94129c66661b8b8ece0398f7a7f",
+  "tools/mine-r13.mjs": "8881fdf0b235a674c830760cadcf853e51df67f706e6f3d7ef886e6e80a35fa1",
+  "tools/forge-r13.mjs": "430e8c6ca356997a030604d36e141ac75ff6ecced0ecd3505d690d5833ba6fd4",
+  "tools/fetch-npm-r13.mjs": "14f722a362a7289de93c7e1513dd11442ee790c2adc6bc61b5f1d71e9588691a",
+  "tools/build-data-r13.mjs": "db12f91d97e2386b1501a9bb372998f5518d5095172192e1f709b46fda45e594",
+  "scripts/run-r13.mjs": "1c5709d652c054828ec59d35158d61d42914aac79d4d148412feda76e6ff3fbb",
+  "scripts/frontier-items-r13.mjs": "020078acf36b693c9ccadfcea6fd9f7dff94c020ee979384d268c02b4efcd3d0",
+  "scripts/frontier-lanes-r13.mjs": "b40c353c0d8d66c866614cfea8a953035ddfc412cee170ddf346d720ad71b821",
+  "scripts/gate-r13.mjs": "9aa9ef89474f9215723d086159971e72430b25feed2496ed17b65068267d110d",
+  "out/gate-r13.json": "9207f94bc017226af85a2e5efa3d4bee8660a901b706cd334ec37d53fdaa0ae9",
+  "data/raw/scaffold-test-r13.json": "1fea750f6d2c4d56de96e1c47701251191c63c7795246d70b9490389c9843b88",
+  "data/raw/npm_manifests_r13.json": "78f2f2aa4d56c44357830249d3de2c88481dab0af927a05d0d5c5094c72c3ec8",
+  "data/raw/r13/split.json": "60d56be75c1e817c22917a5541fe0c0d4b82df538e64d514b9eaa4daee594080",
+  "data/DATA-R13.json": "fcbd4381bd0c1aab576be4a820b926d6d129247b7a8e36affdf58bb94ddbf6cb",
+  "data/commit-test-nat.json": "6d98122cab6d7e47eabc16cf8c8e2555706630ff0c2b767d0b0da2f0f22776b0",
+  "data/r12-commit-test.json": "be343ef0701a7d5cf4bee4864000c0e3d1d684c43db2a4454868d5578d67c001",
+  "rounds/r12/SEAL.json": "20240c035499d4883a67e45fbf6cdb5b4c9ae93faf1ab98f79594dfee2d19137",
+  "rounds/r12/RESULT.md": "497b517c4bb219f4fe846c057c2cce7428e2ef282cef66f68e57c4dfd1cad358",
+  "out/dev13/constants-rows.json": "c1322d117418fa4fa62beec94b34a80219f599d65fb7e60c547202fd28301059",
+  "out/dev13/a1-hard.json": "c3b390e883f9be216b87d5fb75843bb3f5b58a4a2dad663bc95466c0f46a4228",
+  "out/dev13/a2-dist-tprior.json": "3322c0b6f60f3e3e455012995b22919dbe2912d806f2100d71a2115e7b7a4488",
+  "out/dev13/a2-dist-tprior.pack.json": "a2ae7e611fb331e91cbcf40dd4575726a1b6a29947f4bb2953d7e13bb7a87f26",
+  "out/dev13/a3-dist-la.json": "0d19c29b2d0d410c5be85d4c6932c2370604318ef36ef1a516c17f70e6fdefbb",
+  "out/dev13/a6-dist-nopool.json": "0f70f1fcb839e8907d0b56c1868914e97c3a25ac1ad066649c452a04991b64d9",
+  "out/dev13/a7-dist-a25.json": "af05e01604913e1ad5c6d104d93b5d02674f4756f8ca0d6b3c3c8f0699d57276",
+  "out/dev13/a8-dist-a75.json": "d05867d2a76174bc6f29f3fc53bed2986fc5bb5ffe56a2ac3d5d81695f2b6928",
+  "out/dev13/b1-full-dist.json": "ce4bd2206117854d4bc6838d168fe4a830922aea646d4faa1eef0f651e5c2897",
+  "out/dev13/b2-full-hard.json": "24e909be03f5ec490dfbc3430821a294f3086b1ee208abb5f7d67afdf4eb0f9c",
+  "out/dev13/b3-full-dist-la.json": "c5ab93075630dc27d6ff71c1cdd81330e922f55e5ff6d7f7a95aea2edc856bf8",
+  "out/dev13/k3-hard.json": "e217bd4719c69f9e05a0163137059b3cf4da4d5040a1dd21c86c65f218455348",
+  "out/dev13/k8-hard.json": "34dc97420a41327fa848b64aac6695ea99de54c5011e4ffe28051251f1e0a7a1",
+  "out/dev13/prior-probe.json": "f23aed87a5a900a0f58328c0ebb7e20758778bc867541020349075f6f2df76bd",
+  "out/dev13/v0-r10p-dist.json": "5f921695f0c88c5ceacbb4c7bddf67fc710e6bd93daaa3de428e4cd7f4dcdfeb",
+  "out/dev13/v0-r10p-dist.pack.json": "306970792be78e913695a3908df7a64b35bca7498941646a9bf196a908d28784"
  },
- "raw12": {
-  "data/raw/r12/rows/1Panel-dev_CordysCRM.jsonl": "b51e8682a5d95d7cfa739ef25a20135ead54937a0b3450d11bbd4ab2c94823df",
-  "data/raw/r12/rows/ATQQ_sugar-blog.jsonl": "3b6396b512ed15a1370cbcef653028e988247b1f5b666bc7cb72c5dbc5c0335d",
-  "data/raw/r12/rows/Greedysky_TTKMusicPlayer.jsonl": "53bc12aad2b3bd2f16c16131d2b05f95fc9d45e2ac2f9209b32e169a60d664a4",
-  "data/raw/r12/rows/acsandmann_rift.jsonl": "cef8a768ed9c719c7db00818072ccff3dd1b1080a511dd071569ef581f17c9dc",
-  "data/raw/r12/rows/arkntools_arknights-toolbox.jsonl": "ab94faedb213d1d5f1b9190b0bcb468b07d5ac8c167472c8c259f570b87977be",
-  "data/raw/r12/rows/enzonotario_dolarapi.com.jsonl": "9a2190cc3f7ef544ad802648286472928511e285896e5ecc1affb63b4dcec0b8",
-  "data/raw/r12/rows/jpudysz_react-native-unistyles.jsonl": "8e4cd56102a67c000f0cb17b591f45280583a6ad703a050e99c6c3c4e4c63160",
-  "data/raw/r12/rows/kawre_leetcode.nvim.jsonl": "6ecd5dd8a14d25296c1e24daf292c41d2a341bf67afbd1b4d21041f747076c72",
-  "data/raw/r12/rows/leandrocp_mdex.jsonl": "ef78620857403b8c41c17bcbb77f70380d8f7bf35e2dbb89142557136b994c42",
-  "data/raw/r12/rows/marktext_marktext.jsonl": "d469855eb3f3416eecbe13a5d4c95fa6c5e6bbca36e448f11bbdbd1c34f9b18b",
-  "data/raw/r12/rows/obra_superpowers.jsonl": "82918bdc9f27c04456c7a00d7fe26a651fecd44c5533c0af5303faac0c7780a8",
-  "data/raw/r12/rows/rubycdp_ferrum.jsonl": "05b999ff0dc23998742f8309480694004c3b7294b01d06420ac5c1d9904abaec",
-  "data/raw/r12/rows/rukamori_ArchiveTune.jsonl": "6b02d54a8a8b048977bd76b7b45a68b9b50b81b374835b52a7a8d78fced4ffdb",
-  "data/raw/r12/rows/supabase_supabase-flutter.jsonl": "759cd581d132cd14d108efe95295dd8e0238b0a215170b586a0a8b64c9bb7368",
-  "data/raw/r12/rows/the-momentum_open-wearables.jsonl": "2ea3883c04f2733ef5f212fc997aac25bc72e8a1cc13f9999d0225d208330036",
-  "data/raw/r12/rows/usememos_memos.jsonl": "9ed905a8766595387a18d825d1562457af0f8852f01f07d2bff7424643f2aad8",
-  "data/raw/r12/forge/1Panel-dev_CordysCRM.json": "f6537832a96f2115a90c32d5d0ca1dd87767e2ad0eb1d6e0a1c3ffb41083f3ba",
-  "data/raw/r12/forge/ATQQ_sugar-blog.json": "be70643ab2f3781af8526af6996af2d222f2fcce7e1fdc83aa8d4a09b10fbd75",
-  "data/raw/r12/forge/Greedysky_TTKMusicPlayer.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-  "data/raw/r12/forge/acsandmann_rift.json": "e669d87dc28dba78cf98fd4a20d2ebada620bbe7807e2cd54bf24164265df146",
-  "data/raw/r12/forge/arkntools_arknights-toolbox.json": "d882bd09676a9f2c64852c2a94651704c1c05d89855910eb0bbba1eb3ca4cbc2",
-  "data/raw/r12/forge/enzonotario_dolarapi.com.json": "9d7fb297533c72e84b0377325b76316cc46ca52507ca97d41be68b3c2ae22bbd",
-  "data/raw/r12/forge/jpudysz_react-native-unistyles.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-  "data/raw/r12/forge/kawre_leetcode.nvim.json": "54d87af5511b35a295ffe9d5715002f1ece584d192d064350654145b787c934c",
-  "data/raw/r12/forge/leandrocp_mdex.json": "dd5bac5c9e8e58b1bd7f4012780364b28c195de2958abad5d82adc30e02bd15c",
-  "data/raw/r12/forge/marktext_marktext.json": "172f03e78a5502a73f1cd4d28ded4f549122bf7eff56d75ba82f26dba1129f98",
-  "data/raw/r12/forge/obra_superpowers.json": "b7f992bfdc05cb063a51e384c7ca8434bc5c426de3cb066c4def0c5c40ae90a5",
-  "data/raw/r12/forge/rubycdp_ferrum.json": "bae7a54eb584aa33c326960de59d093f2861bd5e360235662ca831b0960503eb",
-  "data/raw/r12/forge/rukamori_ArchiveTune.json": "d7a08907c182f0ff4cd4bf461e65161e5a74a9a63be19f86dafee3cda3bbc574",
-  "data/raw/r12/forge/supabase_supabase-flutter.json": "53d3fd39abaa65fd9f07ea955d507520c9f18c9cc8edfc3b1bca6465c95af6a6",
-  "data/raw/r12/forge/the-momentum_open-wearables.json": "ae2f33d85ead47f26e096a9090acc422bd46271ebdedb457da771a7b33a820b5",
-  "data/raw/r12/forge/usememos_memos.json": "b583b9e1010d473c3d0c0568217450a1ab1de57e5d365c15cf1fd6941c4d6474",
-  "data/raw/r12/ds/1Panel-dev_CordysCRM.json": "e62929f08d58bf35a3abec8ae6984609be87f2ed81bed8d602a880f790e7ff2d",
-  "data/raw/r12/ds/ATQQ_sugar-blog.json": "7a5d7b156dfd681818f21a78e89f58031b2595dce7d8c259c75e7275460a18d9",
-  "data/raw/r12/ds/Greedysky_TTKMusicPlayer.json": "39cde815d00d4e8341b88451e48eaeba4cec0b56a4405b84933f2eb3e5757986",
-  "data/raw/r12/ds/acsandmann_rift.json": "8e3d9fa6097fe6acb4cb93cce944db6d6d574f0911a9cee5b045d77e1b3d7352",
-  "data/raw/r12/ds/arkntools_arknights-toolbox.json": "5fef61bc861c71ac15f993ec0b9aadcf53b17dd80bad174c623da63f2d12726f",
-  "data/raw/r12/ds/enzonotario_dolarapi.com.json": "7a39562addbde1c427caf37854ba7d3ae9f713d22acdb66444089e3069980c16",
-  "data/raw/r12/ds/jpudysz_react-native-unistyles.json": "0d0a215f6c8e3920bab98efeea1a6652a309fd04b20b9f324302e3e49ff519f5",
-  "data/raw/r12/ds/kawre_leetcode.nvim.json": "44244125a17a3bbdf8f5a00e75a7b581a9ce645d9138237d420a853b4ae31c52",
-  "data/raw/r12/ds/leandrocp_mdex.json": "28c960eda13a509347aba37d1f37a2ed80bdb7a578bd395ef4896f83f79aa31f",
-  "data/raw/r12/ds/marktext_marktext.json": "b56662ce83f8489e53990f1ce289432e98efe8ca6b32e8f8922e7c701616176a",
-  "data/raw/r12/ds/obra_superpowers.json": "e18fb9ad0d7c7b11bd03d58e268bd77a29456430bc4cd0161becebff69097090",
-  "data/raw/r12/ds/rubycdp_ferrum.json": "cfee18ad6eab9f13a72172861cd5a2e11cfa0cb37378843fbedf187d99b9d67c",
-  "data/raw/r12/ds/rukamori_ArchiveTune.json": "2b6e0d3df31f3964eb80c423fb9b878ce940cfa9cec3cbc62ea6386eff01d44e",
-  "data/raw/r12/ds/supabase_supabase-flutter.json": "d229bc1232ed59695a797146599f1dc4290438078d758645639ea03572bb4359",
-  "data/raw/r12/ds/the-momentum_open-wearables.json": "676f7d4e3890889ea8928fccc91668f4ac17f038371b9c4a2419f29759de199a",
-  "data/raw/r12/ds/usememos_memos.json": "b3fd1e9a57b058cd337d397e3f4f732c77b9ca987b4e1f1d50ec0795b5b93864"
+ "raw13": {
+  "data/raw/r13/rows/1204244136_index-X.jsonl": "bfc8d069397c55c5964978cc465d5d337883a4fdf19d8db41582198a6766f8fa",
+  "data/raw/r13/rows/YunaiV_ruoyi-vue-pro.jsonl": "8c28b6e476653a96e664ce30ebaa475595d82662d6ba72b44bffa8f2720a1710",
+  "data/raw/r13/rows/arthelokyo_astrowind.jsonl": "0c6519502eb7abb9a99384c12f248dd268245f0afd0b7cdaa9ff0270ffad96d7",
+  "data/raw/r13/rows/davila7_claude-code-templates.jsonl": "8d09763ac51bf6b00e874e25166c56be6199935f807144115889da3178e1b1e4",
+  "data/raw/r13/rows/gre_react-native-view-shot.jsonl": "8378d6381aea359cc75766769e3d09fdcec54bce87a6bbb1a3a120dc043498e4",
+  "data/raw/r13/rows/hedyhli_outline.nvim.jsonl": "2455a5fc6ca18e68d5a949e131117ee9b43a9141cb6d77f784c6cc60b4369e03",
+  "data/raw/r13/rows/iOfficeAI_OfficeCLI.jsonl": "df287a7122d0d00f972140578c93508a5a66eff6d126ac324377f165df72ccb7",
+  "data/raw/r13/rows/keel-hq_keel.jsonl": "fc93a0736667cde6210bf134d35aeb5c8eb28cb030fcffa436f8232d42d7a3de",
+  "data/raw/r13/rows/langchain-ai_docs.jsonl": "bb224af3541b041832389675d28f5815181e970708b4ab1795f5fe821003fa5c",
+  "data/raw/r13/rows/openai-php_client.jsonl": "aa4cdc1794cf97d9a5dc630996f309dc6a10ead7f24b71aa4ae452a18d483667",
+  "data/raw/r13/rows/pwntester_octo.nvim.jsonl": "be9029492e0ca84cc0907f42731d388976b666e3d254349090b22f420ff4a117",
+  "data/raw/r13/rows/qemus_qemu.jsonl": "190f5b9e0b6a43dc8a2faedeba11b6e015d6de58f210652147de35b4b0c8cbdc",
+  "data/raw/r13/rows/renkun-ken_formattable.jsonl": "9cf10498ecd9f7526262a9730787d883d6a9df14da42970c33672acfbeb04191",
+  "data/raw/r13/rows/snakem982_Pandora-Box.jsonl": "a46b7501cd8813538934c3d83f3bfd5d8596ac85d0cb828b36328c690d3b2ecb",
+  "data/raw/r13/rows/szTheory_exifcleaner.jsonl": "cff0e94492bff5069ccf3e20ba109315a0a3dfb8002d0279419f084e22384887",
+  "data/raw/r13/rows/yansongda_pay.jsonl": "79f18b2a4ff4d430536ada00f53981a3ef9e103444edac7633947bb129cf4b36",
+  "data/raw/r13/forge/1204244136_index-X.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "data/raw/r13/forge/YunaiV_ruoyi-vue-pro.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "data/raw/r13/forge/arthelokyo_astrowind.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "data/raw/r13/forge/davila7_claude-code-templates.json": "21cb28081d9dab7778176889b30a02f7ed68dd3d7bd03e1167e8be4c9afcb309",
+  "data/raw/r13/forge/gre_react-native-view-shot.json": "9f922fc95263c6d34383a5948437a113f9390e36322d0554d7626c25b961c708",
+  "data/raw/r13/forge/hedyhli_outline.nvim.json": "ba99c60cc218c0a7a821c4d00d767229f7be7614ecead52fda5b40c8027f821e",
+  "data/raw/r13/forge/iOfficeAI_OfficeCLI.json": "4ee7d8fa78d59b1fa982272fc8e99439ef90a0ef7b2ae76a984c3b6d0b317767",
+  "data/raw/r13/forge/keel-hq_keel.json": "719028dc6bf7b0b0fdc3d0449a43a69c1a7c5c49bad1d47a82b4832d519c8947",
+  "data/raw/r13/forge/langchain-ai_docs.json": "4ecffb04ab354441ea1e82a41b572e073afee49d6376da23ef344c85773b6ea4",
+  "data/raw/r13/forge/openai-php_client.json": "dca37e8ba1f72a44572fba928f99022d828ea692270000a0add01f54a66748c9",
+  "data/raw/r13/forge/pwntester_octo.nvim.json": "1d62f2da7ad6288d7378e99795710b1808bfe86b64001522c347ada3ac2ba800",
+  "data/raw/r13/forge/qemus_qemu.json": "6cfc683998c93edab88f16abf0900fedd44938763c42adf42671fdfc12a4fd87",
+  "data/raw/r13/forge/renkun-ken_formattable.json": "8005b37a1c660cc6d4c9759cd6096f6a456c80493a2a7a7cc593acb651533e59",
+  "data/raw/r13/forge/snakem982_Pandora-Box.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "data/raw/r13/forge/szTheory_exifcleaner.json": "b6ce8483195bedc2ae55fefca4f8334a8e5075b3ab2e3a1025c03a5ee7c91d8d",
+  "data/raw/r13/forge/yansongda_pay.json": "75c1d1cacd9624c5d93e07614b099d438f1cffd37e8f3d541a0e74b38e6bf79d",
+  "data/raw/r13/ds/1204244136_index-X.json": "765f338998bc59abc10486892c747fe9c530c74e59ce7f0224ae3ffb70a52352",
+  "data/raw/r13/ds/YunaiV_ruoyi-vue-pro.json": "6c84c08a2e41c22f16eb5a2b47cec1e91093da9a716b785861031bf009da9088",
+  "data/raw/r13/ds/arthelokyo_astrowind.json": "0cffca854b189a96073944eda5e3574a87875b1e75b36295330143b5a2bf1fae",
+  "data/raw/r13/ds/davila7_claude-code-templates.json": "36e0fc66bac8500e9d5de3550455c85629fef14c5825a2218e05d1b89e5e65de",
+  "data/raw/r13/ds/gre_react-native-view-shot.json": "34d0b7b360e21caaec0af3bf622ef0a4f2c4cb31652f8500f164b6707a3394ce",
+  "data/raw/r13/ds/hedyhli_outline.nvim.json": "a30da97048d4b23cfc1ce054c05baa7b282cd15931ab46268a4a126ed14a15e5",
+  "data/raw/r13/ds/iOfficeAI_OfficeCLI.json": "b5a06e41f9ce74ab79e3740ab5728517a23d7e21f36afeecb1bcae529e807c33",
+  "data/raw/r13/ds/keel-hq_keel.json": "d7e47f3bbe63c9d289ad2e4072429395d3f07714d0569a733840558e83d1cdd6",
+  "data/raw/r13/ds/langchain-ai_docs.json": "295b02fc0a555cf5aa5208b5e4d3c888624bfd36f3b67b3032c12f40446b8356",
+  "data/raw/r13/ds/openai-php_client.json": "5065fb77b145f762158d9a9e5a71bfa1c9d70dc06113f09a4ed02a562610f079",
+  "data/raw/r13/ds/pwntester_octo.nvim.json": "fe14194f54e1ccf44089951ef9dcd12a200cbafdced7d662dedc59f318804431",
+  "data/raw/r13/ds/qemus_qemu.json": "0c3483c5faaa3bbf74a2ce32a4df014f93bf84a91e935e1cf1aa2a186ef60794",
+  "data/raw/r13/ds/renkun-ken_formattable.json": "3755b8abf7c54f53eed6cf8b95579041e0aed24d4b5d1ecb755dc72331bdf5f5",
+  "data/raw/r13/ds/snakem982_Pandora-Box.json": "1785ca6d83c7e4113b45440d5b1378a2872d347941703b1ea474934cb6cc260b",
+  "data/raw/r13/ds/szTheory_exifcleaner.json": "94452e4bffc4dcf171bb2eeb62744058165f8fc49cab4b7786037bcc126751fa",
+  "data/raw/r13/ds/yansongda_pay.json": "1a6cb94760a96711c15df6d54209fac230377811c5ce87f8599054cdcb4b73b0"
  }
 }
