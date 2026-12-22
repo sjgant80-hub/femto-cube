@@ -1,0 +1,41 @@
+{
+ "test": {
+  "decisions": 240,
+  "repositories": 16,
+  "wrong": 117,
+  "doubt": 0.8009,
+  "topProbability": 0.7571,
+  "entropy": 0.7393
+ },
+ "margin": {
+  "overTopProbability": {
+   "point": 0.0438,
+   "ci95": [
+    0.0154,
+    0.0706
+   ]
+  },
+  "overEntropy": {
+   "point": 0.0616,
+   "ci95": [
+    0.0255,
+    0.0947
+   ]
+  },
+  "overBestSoftmax": {
+   "point": 0.0438,
+   "ci95": [
+    0.0153,
+    0.0706
+   ]
+  },
+  "resamples": 4000,
+  "share_of_resamples_above_both_softmax_readings": 0.999
+ },
+ "validation": {
+  "decisions": 800,
+  "doubtOnItsOwnTrainingDecisions": 0.8012,
+  "topProbability": 0.7424,
+  "entropy": 0.7394
+ }
+}
