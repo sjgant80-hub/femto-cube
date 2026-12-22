@@ -42,7 +42,7 @@ try {
   await send('Runtime.enable'); await send('Page.enable'); await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   const shots = opt('--shots'); if (shots) mkdirSync(shots, { recursive: true });
   const shot = async (name) => { if (!shots) return; const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80 }); writeFileSync(join(shots, name), Buffer.from(r.result.data, 'base64')); };
-  await send('Page.navigate', { url }); await sleep(1500);
+  await send('Page.navigate', { url }); await until(`document.title.includes('femto-cube')`, 30000); // a loaded or idle-priority machine takes longer than a fixed pause
   check('the page opens', (await ev('document.title')).includes('femto-cube'), await ev('document.title'));
   const first = await until(`document.getElementById('out') && document.getElementById('out').innerHTML.length > 200`, 60000);
   check('the first screen has already classified the starter commits', !!first, await ev(`document.getElementById('runstat').innerText`));
