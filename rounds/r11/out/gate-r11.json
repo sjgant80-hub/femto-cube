@@ -1,0 +1,304 @@
+{
+ "at": "2026-12-22T02:46:49.609Z",
+ "clean": true,
+ "killed": 1258,
+ "total": 1273,
+ "files": {
+  "claims-r11": {
+   "killed": 27,
+   "total": 27,
+   "ignored": 0,
+   "survived": 0
+  },
+  "dshape": {
+   "killed": 73,
+   "total": 73,
+   "ignored": 0,
+   "survived": 0
+  },
+  "featurize": {
+   "killed": 115,
+   "total": 115,
+   "ignored": 0,
+   "survived": 0
+  },
+  "femto": {
+   "killed": 501,
+   "total": 501,
+   "ignored": 0,
+   "survived": 0
+  },
+  "fifth-cd": {
+   "killed": 60,
+   "total": 60,
+   "ignored": 0,
+   "survived": 0
+  },
+  "fifth-quasi": {
+   "killed": 154,
+   "total": 165,
+   "ignored": 11,
+   "survived": 0
+  },
+  "fifth-rat": {
+   "killed": 49,
+   "total": 52,
+   "ignored": 3,
+   "survived": 0
+  },
+  "fifth-rng": {
+   "killed": 0,
+   "total": 0,
+   "ignored": 0,
+   "survived": 0
+  },
+  "fifth-seam": {
+   "killed": 27,
+   "total": 27,
+   "ignored": 0,
+   "survived": 0
+  },
+  "fifth-value": {
+   "killed": 63,
+   "total": 63,
+   "ignored": 0,
+   "survived": 0
+  },
+  "fifth-zerodiv": {
+   "killed": 32,
+   "total": 33,
+   "ignored": 1,
+   "survived": 0
+  },
+  "sedenion": {
+   "killed": 157,
+   "total": 157,
+   "ignored": 0,
+   "survived": 0
+  }
+ },
+ "results": [
+  {
+   "name": "claims-r11",
+   "src": "src/claims-r11.mjs",
+   "killed": 27,
+   "total": 27,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 175
+  },
+  {
+   "name": "dshape",
+   "src": "src/dshape.mjs",
+   "killed": 73,
+   "total": 73,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 852
+  },
+  {
+   "name": "featurize",
+   "src": "src/featurize.mjs",
+   "killed": 115,
+   "total": 115,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 470
+  },
+  {
+   "name": "femto",
+   "src": "src/femto.mjs",
+   "killed": 501,
+   "total": 501,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 3242
+  },
+  {
+   "name": "fifth-cd",
+   "src": "src/cd.mjs",
+   "killed": 60,
+   "total": 60,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 264
+  },
+  {
+   "name": "fifth-quasi",
+   "src": "src/quasi.mjs",
+   "killed": 154,
+   "total": 165,
+   "survived": [],
+   "ignored": [
+    {
+     "line": 27,
+     "mutation": "<= → <",
+     "reason": "Math.sqrt is correctly rounded, so floor(sqrt(m)) already equals the root when m is a perfect square; (r+1)^2 == m is unreachable and < vs <= cannot differ."
+    },
+    {
+     "line": 73,
+     "mutation": "<= → <",
+     "reason": "The +3 is slack: a point needs m <= X + 1.62, so the last iteration only ever fails the strip test; trimming it changes no output."
+    },
+    {
+     "line": 75,
+     "mutation": "<= → <",
+     "reason": "Five candidate rows are scanned and at most three can lie in the strip; the last candidate never passes the strip test, so the bound change is unobservable."
+    },
+    {
+     "line": 78,
+     "mutation": "<= → <",
+     "reason": "par == X exactly is a float coincidence of irrational projections (m cos t + n sin t); for any X the tests use it cannot be hit, and the same for perp == w."
+    },
+    {
+     "line": 93,
+     "mutation": "> → >=",
+     "reason": "The gap list is validated two-valued, so no gap equals the midpoint of its extremes; > vs >= cannot differ on any accepted input."
+    },
+    {
+     "line": 148,
+     "mutation": "> → >=",
+     "reason": "dk == 0 makes (k1-k0)/dk infinite, which the step bound already rejects; the dk > 0 test is only needed for negative steps, so >= is equivalent."
+    },
+    {
+     "line": 78,
+     "mutation": "< → <=",
+     "reason": "perp == w (the open edge of the strip) is an irrational float coincidence; no lattice point lands on it, so < vs <= is unobservable."
+    },
+    {
+     "line": 92,
+     "mutation": "< → <=",
+     "reason": "A spread of exactly 1e-9 is not representable by any gap difference of real points; the boundary of a noise floor is unobservable."
+    },
+    {
+     "line": 95,
+     "mutation": "< → <=",
+     "reason": "A gap exactly tol (1e-6) from an extreme needs a float coincidence; the tolerance edge is unobservable."
+    },
+    {
+     "line": 95,
+     "mutation": "< → <=",
+     "reason": "A gap exactly tol (1e-6) from an extreme needs a float coincidence; the tolerance edge is unobservable."
+    },
+    {
+     "line": 171,
+     "mutation": "< → <=",
+     "reason": "A tie needs a wavevector exactly equidistant from two module points, a measure-zero float coincidence; which of the two is reported is not meaningful."
+    }
+   ],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 821
+  },
+  {
+   "name": "fifth-rat",
+   "src": "src/rat.mjs",
+   "killed": 49,
+   "total": 52,
+   "survived": [],
+   "ignored": [
+    {
+     "line": 96,
+     "mutation": "<= → <",
+     "reason": "The reduced Gram determinant would have to equal exactly 2^53-1; no natural input does. The tests pin the largest exact case (den 9007199136250226) and the first refusal (94906266), so the only unprobed value is that single integer."
+    },
+    {
+     "line": 4,
+     "mutation": "< → <=",
+     "reason": "abs(0n): negating zero is zero, so < and <= agree on every input; an equivalent mutant no test can separate."
+    },
+    {
+     "line": 17,
+     "mutation": "< → <=",
+     "reason": "r equals rows only after every row holds a pivot; the row search then finds no pivot (p === rows) and continues, so <= changes nothing observable."
+    }
+   ],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 140
+  },
+  {
+   "name": "fifth-rng",
+   "src": "src/rng.mjs",
+   "killed": 0,
+   "total": 0,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": true,
+   "seconds": 3
+  },
+  {
+   "name": "fifth-seam",
+   "src": "src/seam.mjs",
+   "killed": 27,
+   "total": 27,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 149
+  },
+  {
+   "name": "fifth-value",
+   "src": "src/value.mjs",
+   "killed": 63,
+   "total": 63,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 222
+  },
+  {
+   "name": "fifth-zerodiv",
+   "src": "src/zerodiv.mjs",
+   "killed": 32,
+   "total": 33,
+   "survived": [],
+   "ignored": [
+    {
+     "line": 37,
+     "mutation": "< → <=",
+     "reason": "i equal to n starts an inner loop with j = n + 1 that never runs, so <= emits nothing extra; equivalent."
+    }
+   ],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 779
+  },
+  {
+   "name": "sedenion",
+   "src": "src/sedenion.mjs",
+   "killed": 157,
+   "total": 157,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 1050
+  }
+ ]
+}

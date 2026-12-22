@@ -12,3 +12,11 @@ out/shots/
 out/diag11/*.recs.json
 out/diag11/*.fmt
 *.err
+out/dev12/*.params.json
+out/dev12/sample-train.json
+out/dev12/jobs*.json
+out/dev12q3/
+out/arms12-test/
+out/alltests.*
+out/*.err
+out/dev12/*.err

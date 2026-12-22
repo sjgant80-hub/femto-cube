@@ -1,0 +1,1 @@
+{"name":"s3","args":{"spec":"R8","scale":"3","hs":"16","h":"16","hard":"1","snaps":"1"},"buckets":6240,"seconds":435,"rows":[{"snap":1,"bytes":100217,"light":66372,"acc":0.5763}]}

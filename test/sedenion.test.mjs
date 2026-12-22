@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as cd from '../vendor/fifth-number/src/cd.mjs';
 import { leftMatrix } from '../vendor/fifth-number/src/seam.mjs';
-import { pack8, unpack8, inspect8, predict8, readerOf, goldenSlots, roleMap, MAGIC8, H8, HEADER8, DEFAULT_A, MAXTEXT } from '../src/sedenion.mjs';
+import { pack8, unpack8, inspect8, predict8, readerOf, goldenSlots, roleMap, MAGIC8, H8, HEADER8, DEFAULT_A, MAXTEXT, DOUBT_N, BODYMAX } from '../src/sedenion.mjs';
+import * as light from '../vendor/light/codec.mjs';
 import { N_VIEWS } from '../src/featurize.mjs';
 import { ref } from '../tools/ref8.mjs';
 
@@ -10,7 +11,7 @@ let seed = 20261221;
 const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
 const rv = (n) => Int8Array.from({ length: n }, () => Math.floor(rnd() * 256) - 128);
 const rz = (n) => new Int8Array(n);
-const leaf = (view, D, o = {}) => ({ view, D, s1: Math.fround(0.01 + rnd() * 0.04), b1: rv(H8), w1: rv(D * H8), ...o });
+const leaf = (view, D, o = {}) => { const h = o.h ?? H8; const { h: _h, ...rest } = o; return { view, D, s1: Math.fround(0.01 + rnd() * 0.04), b1: rv(h), w1: rv(D * h), ...rest }; };
 const headOf = (K, o = {}) => ({ K, D: H8, scale: Math.fround(0.01 + rnd() * 0.04), bias: rv(K), w: rv(K * H8), ...o });
 const base = (o = {}) => { const K = o.K ?? 4; return { sed: 1, mode: 1, K, H: 16, topo: 1, beta: 4, gamma: 2, coast: 0.05, S: 32, seam: 1, packed: 0, tol: 5, a: Int8Array.from(DEFAULT_A), nodes: [leaf(0, 6), leaf(1, 5), leaf(2, 4)], head: headOf(K), ...o }; };
 const eq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)));
@@ -177,8 +178,9 @@ test('unpack8 refuses each bad byte string on its own and never throws', () => {
   assert.equal(unpack8(at(11, 3)), null); // a vertex too many: the bytes no longer add up
   assert.equal(unpack8(at(12, 0)), null); // S
   assert.ok(unpack8(at(12, 1))); assert.ok(unpack8(at(12, 255)));
-  assert.equal(unpack8(at(13, 4)), null); assert.equal(unpack8(at(13, 5)), null); assert.equal(unpack8(at(13, 255)), null); // flags past the two bits
-  for (const f of [0, 1, 2, 3]) { const u = unpack8(at(13, f)); assert.equal(u.seam, f & 1); assert.equal(u.packed, f >> 1); }
+  assert.equal(unpack8(at(13, 32)), null); assert.equal(unpack8(at(13, 33)), null); assert.equal(unpack8(at(13, 255)), null); // flags past the five bits
+  assert.equal(unpack8(at(13, 16)), null); assert.equal(unpack8(at(13, 8)), null); // the doubt flag with no doubt head behind it; the coded flag on a body that is not a LIGHT stream
+  for (const f of [0, 1, 2, 3, 4, 5, 6, 7]) { const u = unpack8(at(13, f)); assert.equal(u.seam, f & 1); assert.equal(u.packed, (f >> 1) & 1); assert.equal(u.lift, f >> 2); assert.equal(u.coded, 0); assert.equal(u.doubt, null); } // lift (bit 2) on three vertices is a valid model
   const zeroA = b.slice(); zeroA.fill(0, 18, 34); assert.equal(unpack8(zeroA), null); // the reader is the zero vector
   const unit = b.slice(); unit.fill(0, 18, 34); unit[18] = 1; assert.equal(unpack8(unit), null); // the reader is the unit 1
   const ra = b.slice(); ra[19] = 2; ra[28] = 2; assert.equal(unpack8(ra).a[1], 2); // 2 (e1 + e10) is a zero-divisor too
@@ -195,8 +197,9 @@ test('unpack8 refuses each bad byte string on its own and never throws', () => {
   const q16 = b.slice(); q16[HEADER8 + 1 + 7 + 16 + 3 * 16] = 16; assert.equal(unpack8(q16), null); // a sub-cube that claims 16 leaves: the bytes no longer add up
   const q0 = b.slice(); q0[HEADER8 + 1 + 7 + 16 + 3 * 16] = 0; assert.equal(unpack8(q0), null); // ... or none: it reads as a leaf
   // garbage never throws
-  for (let t = 0; t < 300; t++) { const g = Uint8Array.from({ length: Math.floor(rnd() * 600) }, () => Math.floor(rnd() * 256)); if (t % 2 && g.length >= 4) g.set(MAGIC8, 0); assert.doesNotThrow(() => unpack8(g)); }
-  for (let t = 0; t < 200; t++) { const c = b.slice(); c[Math.floor(rnd() * c.length)] = Math.floor(rnd() * 256); assert.doesNotThrow(() => { const u = unpack8(c); if (u) inspect8(u, TEXTS[0]); }); }
+  // (the coded flag is masked out of the fuzz: a LIGHT stream of garbage that claims a long body is decoded for as long as it claims, so the coded cases have their own test with a short claim)
+  for (let t = 0; t < 300; t++) { const g = Uint8Array.from({ length: Math.floor(rnd() * 600) }, () => Math.floor(rnd() * 256)); if (t % 2 && g.length >= 14) { g.set(MAGIC8, 0); g[13] &= 0xf7; } assert.doesNotThrow(() => unpack8(g)); }
+  for (let t = 0; t < 200; t++) { const c = b.slice(); c[Math.floor(rnd() * c.length)] = Math.floor(rnd() * 256); c[13] &= 0xf7; assert.doesNotThrow(() => { const u = unpack8(c); if (u) inspect8(u, TEXTS[0]); }); }
 });
 
 test('inspect8 equals the independent reference on random models: MEAN and GEP, both topologies, packed or not, sub-cubes, the seam on and off', () => {
@@ -337,4 +340,187 @@ test('GEP at the exact edge of its coasting threshold, and entropies that are ex
   assert.notDeepEqual(g.X, mean.X);
   assert.deepEqual(inspect8(mk({ coast: 0.99 }), 'x').X, g.X); // just under: it intervenes too
   assert.deepEqual(inspect8(mk({ beta: 0, gamma: 0 }), 'x').X, mean.X); // equal weights whatever the surface does
+});
+
+// ======================================================= ROUND 12: the leaf dimension, the lift, the coded body, the doubt head =======================================================
+const lv = (n, h) => Array.from({ length: n }, (_, i) => leaf(i % N_VIEWS, 2 + ((i * 3) % 9), { h }));
+const mh = (h, o = {}) => base({ h, nodes: lv(3, h), ...o });
+const DOUBT = (K = 4, o = {}) => ({ b: Math.fround(-0.5), w: Float32Array.from([1.5, -2, 0.25, 3, -1, 4, 0.125, -3, 2].map(Math.fround)), c: Float32Array.from({ length: K }, (_, k) => Math.fround(0.25 * (k - 1.5))), ...o });
+
+test('a leaf of h numbers a bucket: the file shrinks with h, the header says h, the state is the first h coordinates, and the answer equals the reference', () => {
+  for (const h of [1, 2, 4, 7, 8, 15, 16]) {
+    const m = base({ h, nodes: [leaf(0, 6, { h }), { nodes: [leaf(1, 3, { h }), leaf(2, 2, { h })] }], seam: 1, tol: 100, packed: 0, mode: 0, topo: 0 }), b = pack8(m);
+    assert.ok(b);
+    assert.equal(b.length, HEADER8 + 2 + 3 * (7 + h) + (6 + 3 + 2) * h + 4 + 11 + m.K + m.K * 16);
+    assert.equal(b[6], h);
+    const u = unpack8(b);
+    assert.ok(u); assert.equal(u.h, h); assert.deepEqual([...pack8(u)], [...b]);
+    for (const t of TEXTS) {
+      const r = inspect8(u, t), e = ref(m, t);
+      assert.ok(r.X.slice(h).every((v) => v === 0), 'no role, no lift: the coordinates past h stay zero');
+      assert.deepEqual(r.X, e.X); close(r.probs, e.probs, 1e-9); assert.equal(r.abstain, e.abstain); assert.equal(r.y2, e.y2);
+    }
+  }
+  // a round-11 file (no h of its own) is a sixteen-number model: the same bytes, the same answers
+  const old = base(); assert.equal(old.h, undefined); const ub = pack8(old); assert.equal(ub[6], 16); assert.equal(unpack8(ub).h, 16);
+  for (const t of TEXTS) assert.deepEqual(inspect8(old, t), inspect8(unpack8(ub), t));
+});
+
+test('the leaf dimension is refused where it is not an integer from 1 to 16 or does not match the leaves', () => {
+  const no = (x) => { assert.equal(pack8(x), null); assert.equal(inspect8(x, 'fix: a'), null); };
+  no(mh(8, { h: 0 })); no(mh(8, { h: 17 })); no(mh(8, { h: 8.5 })); no(mh(8, { h: '8' })); no(mh(8, { h: NaN })); no(mh(8, { h: null }));
+  no(mh(8, { h: 4 })); // the leaves hold 8 numbers, the model says 4
+  no(base({ h: 8 })); // the model says 8, the leaves hold 16
+  no(base({ h: 0, nodes: [leaf(0, 3, { h: 0 })] })); no(base({ h: 17, nodes: [leaf(0, 3, { h: 17 })] })); no(base({ h: -1, nodes: [leaf(0, 3, { h: 0 })] })); // the bounds hold even when the leaves are built to match
+  no(mh(8, { nodes: [leaf(0, 3, { h: 8 }), leaf(1, 3, { h: 16 })] })); // a leaf of the wrong width among the right ones
+  no(mh(8, { nodes: [leaf(0, 3, { h: 8, b1: rv(7) })] })); no(mh(8, { nodes: [leaf(0, 3, { h: 8, w1: rv(3 * 8 - 1) })] })); no(mh(8, { nodes: [leaf(0, 3, { h: 8, w1: rv(3 * 8 + 1) })] }));
+  assert.ok(pack8(mh(1)) !== null); assert.ok(pack8(mh(16)) !== null);
+  const b = pack8(mh(8));
+  for (const bad of [0, 7, 9, 16, 17, 255]) { const c = b.slice(); c[6] = bad; assert.equal(unpack8(c), null, 'h byte ' + bad); }
+});
+
+test('the lift: every vertex of the top cube takes its golden role, the answer equals the reference, and one vertex is its leaf under e_k', () => {
+  for (const h of [4, 8, 16]) for (const [mode, topo] of [[1, 1], [0, 0], [1, 0]]) for (const nv of [1, 3, 8, 15]) {
+    const m = base({ h, lift: 1, mode, topo, nodes: lv(nv, h), packed: 0, seam: 1, tol: 20000, K: 5, head: headOf(5) }), u = unpack8(pack8(m));
+    assert.ok(u); assert.equal(u.lift, 1);
+    for (const t of TEXTS) { const r = inspect8(u, t), e = ref(m, t); assert.deepEqual(r.X, e.X); close(r.probs, e.probs, 1e-9); assert.equal(r.abstain, e.abstain); assert.equal(r.y2, e.y2); }
+  }
+  // sub-cubes under packed roles, then the vertex under its own
+  const sub = base({ h: 8, lift: 1, packed: 1, nodes: [leaf(0, 4, { h: 8 }), { nodes: [leaf(1, 3, { h: 8 }), leaf(2, 3, { h: 8 }), leaf(3, 2, { h: 8 })] }, leaf(4, 2, { h: 8 })], head: headOf(4) });
+  for (const t of TEXTS) { const r = inspect8(sub, t), e = ref(sub, t); assert.deepEqual(r.X, e.X); close(r.probs, e.probs, 1e-9); }
+  // one vertex: the lift moves its state by e_k alone. b1 = X (s1 = 1/S, no weights), so the state is exact
+  const S = 4, b1 = Int8Array.from([3, -2, 5, 1, 0, 0, 0, 0]), one = (lift) => base({ h: 8, lift, mode: 0, topo: 0, S, seam: 0, nodes: [{ view: 0, D: 1, s1: 1 / S, b1, w1: rz(8) }] }), rm = roleMap(goldenSlots(1)[0]);
+  const plain = inspect8(one(0), 'x').X, lifted = inspect8(one(1), 'x').X, expect = new Array(16).fill(0);
+  for (let j = 0; j < 16; j++) expect[rm.to[j]] = rm.sg[j] * plain[j];
+  assert.deepEqual(lifted, expect.map((v) => v + 0)); assert.notDeepEqual(lifted, plain);
+  assert.deepEqual(plain.slice(0, 8), [3, -2, 5, 1, 0, 0, 0, 0]); assert.ok(plain.slice(8).every((v) => v === 0));
+  // the lift is an isometry of each vertex: the norm of one vertex's state does not change
+  assert.equal(cd.norm2(lifted), cd.norm2(plain));
+  // with several vertices the lift changes the state; with the lift off nothing moves
+  let differ = 0; const nodes = lv(8, 8), a = base({ h: 8, lift: 0, nodes, head: headOf(4), seam: 0 }), c = base({ h: 8, lift: 1, nodes, head: a.head, seam: 0 });
+  for (const t of TEXTS) if (JSON.stringify(inspect8(a, t).X) !== JSON.stringify(inspect8(c, t).X)) differ++;
+  assert.ok(differ >= 3);
+  // at most fifteen vertices (fifteen slots); sixteen or more are refused under the lift and fine without it
+  assert.ok(pack8(base({ lift: 1, nodes: lv(15, 16) })) !== null); assert.equal(pack8(base({ lift: 1, nodes: lv(16, 16) })), null); assert.equal(inspect8(base({ lift: 1, nodes: lv(16, 16) }), 'x'), null);
+  assert.ok(pack8(base({ lift: 0, nodes: lv(16, 16) })) !== null);
+  for (const bad of [2, -1, true, '1', 0.5, null]) assert.equal(pack8(base({ lift: bad })), null, 'lift ' + String(bad));
+  assert.equal(pack8(base({ lift: undefined })) !== null, true); // absent = off
+  const b = pack8(base({ lift: 1, seam: 1, packed: 1 })); assert.equal(b[13], 7); assert.equal(pack8(base({ lift: 1, seam: 0, packed: 0 }))[13], 4); assert.equal(unpack8(b).lift, 1);
+});
+
+test('the coded body: LIGHT stores the model byte for byte, the header says so, the answers do not move, and a damaged stream is refused', () => {
+  const grid = (h, D) => Int8Array.from({ length: D * h }, () => 16 * (Math.floor(rnd() * 5) - 2)); // a coarse grid: five levels
+  const shapes = [
+    base({ coded: 1, nodes: [leaf(0, 40, { w1: grid(16, 40) }), leaf(1, 30, { w1: grid(16, 30) })] }),
+    mh(8, { coded: 1, lift: 1, nodes: [leaf(0, 40, { h: 8, w1: grid(8, 40) }), { nodes: [leaf(1, 20, { h: 8, w1: grid(8, 20) }), leaf(2, 20, { h: 8, w1: grid(8, 20) })] }, leaf(3, 10, { h: 8, w1: grid(8, 10) })], packed: 1, doubt: DOUBT() }),
+    base({ coded: 1, nodes: [leaf(0, 3)], doubt: DOUBT(), seam: 0, tol: 0 }),
+  ];
+  for (const m of shapes) {
+    const coded = pack8(m), raw = pack8({ ...m, coded: 0 });
+    assert.ok(coded && raw);
+    assert.deepEqual([...coded.subarray(0, 13)], [...raw.subarray(0, 13)]); assert.equal(coded[13], raw[13] | 8); assert.deepEqual([...coded.subarray(14, HEADER8)], [...raw.subarray(14, HEADER8)]);
+    const body = light.decode(coded.subarray(HEADER8), null);
+    assert.ok(body.ok); assert.deepEqual([...body.bytes], [...raw.subarray(HEADER8)]); // the stream IS the body
+    const u = unpack8(coded), v = unpack8(raw);
+    assert.ok(u && v); assert.equal(u.coded, 1); assert.equal(v.coded, 0);
+    assert.deepEqual([...pack8(u)], [...coded]); // and back, byte for byte
+    eq({ ...u, coded: 0 }, v);
+    for (const t of TEXTS) { assert.deepEqual(inspect8(u, t), inspect8(v, t)); }
+  }
+  assert.ok(pack8(shapes[0]).length < 0.55 * pack8({ ...shapes[0], coded: 0 }).length); // a five-level grid costs a fraction of its int8 bytes
+  const m = shapes[1], b = pack8(m);
+  // every byte of the stream matters, every cut and every extension is refused, and nothing throws
+  for (let i = HEADER8; i < b.length; i += Math.max(1, Math.floor(b.length / 40))) { const c = b.slice(); c[i] ^= 0x55; assert.equal(unpack8(c), null, 'flipped ' + i); }
+  for (const n of [HEADER8, HEADER8 + 1, HEADER8 + 4, HEADER8 + 12, b.length - 5, b.length - 1]) assert.equal(unpack8(b.subarray(0, n)), null, 'cut at ' + n);
+  assert.equal(unpack8(Uint8Array.from([...b, 0])), null); assert.equal(unpack8(Uint8Array.from([...b, 1, 2, 3])), null); // a stream is canonical: nothing may follow it
+  // a stream that claims a longer body than a model can have is refused before it is decoded
+  const big = (n) => { const v = []; for (let x = n; ; ) { const q = x % 128; x = Math.floor(x / 128); if (x === 0) { v.push(q); break; } v.push(q | 128); } return v; };
+  const claim = (n) => Uint8Array.from([...b.subarray(0, HEADER8), ...big(n), 0, 0, 0, 0, 0, 0, 0, 0]);
+  assert.equal(unpack8(claim(BODYMAX + 1)), null); assert.equal(unpack8(claim(2 ** 31)), null); assert.equal(unpack8(claim(5)), null); // 5 bytes of body is no model, and is quickly refused
+  assert.equal(BODYMAX, 1 << 20);
+  // the coded flag on an uncoded body, and the converse
+  const raw = pack8({ ...m, coded: 0 }), flip = raw.slice(); flip[13] |= 8; assert.equal(unpack8(flip), null);
+  const unflag = b.slice(); unflag[13] &= 0xf7; assert.equal(unpack8(unflag), null);
+  assert.equal(unpack8(Uint8Array.from([...MAGIC8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, ...new Array(16).fill(0)])), null);
+  for (const bad of [2, -1, true, '1', 0.5, null]) assert.equal(pack8(base({ coded: bad })), null, 'coded ' + String(bad));
+  assert.equal(pack8(base({ coded: undefined })) !== null, true);
+});
+
+test('the doubt head: stored as nine float32 and a bias, read from nine statistics of the forward pass, and the statistics equal the reference', () => {
+  const m0 = mh(8, { lift: 1, doubt: DOUBT(5), nodes: lv(8, 8), seam: 1, tol: 30000, K: 5, head: headOf(5) }), b = pack8(m0);
+  assert.ok(b); assert.equal(b[13] & 16, 16); assert.equal(DOUBT_N, 9);
+  assert.equal(b.length, pack8({ ...m0, doubt: null }).length + 1 + 4 + 4 * 9 + 4 * 5);
+  const u = unpack8(b);
+  assert.ok(u); assert.equal(u.doubt.b, m0.doubt.b); assert.deepEqual([...u.doubt.w], [...m0.doubt.w]); assert.deepEqual([...u.doubt.c], [...m0.doubt.c]); assert.deepEqual([...pack8(u)], [...b]);
+  assert.equal(unpack8(pack8({ ...m0, doubt: null })).doubt, null);
+  for (const t of TEXTS) {
+    const r = inspect8(u, t), e = ref(m0, t);
+    assert.equal(r.feats.length, 9); close(r.feats, e.feats, 1e-9);
+    assert.ok(Math.abs(r.doubt - e.doubt) < 1e-9 * (1 + Math.abs(e.doubt)));
+    assert.ok(Math.abs(r.doubt - (m0.doubt.b + m0.doubt.c[r.top] + r.feats.reduce((s, f, j) => s + m0.doubt.w[j] * f, 0))) < 1e-9);
+    assert.deepEqual(r.probs, inspect8({ ...u, doubt: null }, t).probs); // the head ranks; it changes no answer
+    assert.equal(predict8(u, t) === null, r.abstain);
+  }
+  // no head: no statistics, no doubt; asked for, the statistics come and the doubt stays null
+  const bare = { ...m0, doubt: null };
+  assert.equal(inspect8(bare, TEXTS[0]).feats, null); assert.equal(inspect8(bare, TEXTS[0]).doubt, null);
+  assert.equal(inspect8(bare, TEXTS[0], {}).feats, null); assert.equal(inspect8(bare, TEXTS[0], { feats: false }).feats, null); assert.equal(inspect8(bare, TEXTS[0], { feats: 1 }).feats, null);
+  const asked = inspect8(bare, TEXTS[0], { feats: true }); assert.equal(asked.feats.length, 9); assert.equal(asked.doubt, null);
+  close(asked.feats, ref(bare, TEXTS[0], { feats: true }).feats, 1e-9);
+  assert.equal(ref(bare, TEXTS[0]).feats, null); assert.equal(ref(bare, TEXTS[0]).doubt, null);
+  // the refusals
+  const no = (d) => { assert.equal(pack8({ ...m0, doubt: d }), null); assert.equal(inspect8({ ...m0, doubt: d }, 'x'), null); };
+  const W9 = DOUBT().w, C5 = DOUBT(5).c;
+  no({ b: 0, w: W9, c: C5.slice(1) }); no({ b: 0, w: W9, c: [...C5, 0] }); no({ b: 0, w: W9, c: [0.1, 0, 0, 0, 0] }); no({ b: 0, w: W9, c: [0, 0, NaN, 0, 0] }); no({ b: 0, w: W9, c: [0, Infinity, 0, 0, 0] }); no({ b: 0, w: W9, c: ['0', 0, 0, 0, 0] }); no({ b: 0, w: W9, c: null }); no({ b: 0, w: W9 }); // the class biases: one for each of the K classes, each a float32
+  no({ b: 0, w: [1, 2, 3, 4, 5, 6, 7, 8], c: C5 }); no({ b: 0, w: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], c: C5 }); no({ b: 0, w: [1, 2, 3, 4, 5, 6, 7], c: C5 }); no({ b: NaN, w: W9, c: C5 }); no({ b: Infinity, w: W9, c: C5 }); no({ b: 0.1, w: W9, c: C5 }); no({ b: '1', w: W9, c: C5 });
+  no({ b: 0, w: [1, 2, 3, NaN, 5, 6, 7, 8, 9], c: C5 }); no({ b: 0, w: [1, 2, 3, -Infinity, 5, 6, 7, 8, 9], c: C5 }); no({ b: 0, w: [1, 2, 3, 0.3, 5, 6, 7, 8, 9], c: C5 }); no({ b: 0, w: [1, 2, 3, '4', 5, 6, 7, 8, 9], c: C5 }); no({ b: 0, w: null, c: C5 }); no({ w: W9, c: C5 }); no({ b: 0, c: C5 }); no(5); no('d');
+  assert.ok(pack8({ ...m0, doubt: { b: 0, w: [0, 0, 0, 0, 0, 0, 0, 0, 0], c: [0, 0, 0, 0, 0] } }) !== null); assert.ok(pack8({ ...m0, doubt: { b: -3.5, w: [1e-3, 2, 0.5, 0.25, 8, 16, 0.0625, 1, 2].map(Math.fround), c: [1, -1, 0.5, 0, 2] } }) !== null);
+  assert.ok(pack8({ ...m0, doubt: undefined }) !== null); assert.ok(pack8({ ...m0, doubt: null }) !== null);
+  // the stored count: nine or nothing; a cut head is refused
+  const nAt = b.length - 1 - 4 - 36 - 4 * 5; assert.equal(b[nAt], 9);
+  for (const n of [0, 6, 7, 8, 10, 255]) { const c = b.slice(); c[nAt] = n; assert.equal(unpack8(c), null, 'n ' + n); }
+  assert.equal(unpack8(b.subarray(0, b.length - 1)), null); assert.equal(unpack8(b.subarray(0, nAt)), null); assert.equal(unpack8(Uint8Array.from([...b, 0])), null);
+  const nan = b.slice(); new DataView(nan.buffer).setFloat32(nAt + 1, NaN, true); assert.equal(unpack8(nan), null);
+  const nan2 = b.slice(); new DataView(nan2.buffer).setFloat32(nAt + 5 + 8, Infinity, true); assert.equal(unpack8(nan2), null);
+  const nan3 = b.slice(); new DataView(nan3.buffer).setFloat32(nAt + 5 + 36 + 4, NaN, true); assert.equal(unpack8(nan3), null); // a class bias that is not a number
+  assert.equal(unpack8(Uint8Array.from([...b.subarray(0, 13), 16, ...b.subarray(14, nAt)])) , null); // the flag with the head cut off
+  const noflag = b.slice(); noflag[13] &= 0xef; assert.equal(unpack8(noflag), null); // bytes the flag no longer accounts for
+});
+
+test('the nine statistics: what each one is, on models built so that it can be known', () => {
+  // a state that is wholly in the annihilator: nothing lit, the shadow share is 1; a state wholly lit: share 0
+  const inAnn = fixed(vec([[4, -3], [15, 3]]), { tol: 0 }), lit = fixed(vec([[0, 5]]), { tol: 0 });
+  assert.equal(inspect8(inAnn, 'x', { feats: true }).feats[0], 1); assert.equal(inspect8(lit, 'x', { feats: true }).feats[0], 0);
+  const half = fixed(vec([[0, 2], [4, -1], [15, 1]]), { tol: 0 }); // |lit|^2 = 4, |shadow|^2 = 2: the shadow's share is 1/3
+  assert.ok(Math.abs(inspect8(half, 'x', { feats: true }).feats[0] - 1 / 3) < 1e-12);
+  assert.equal(inspect8(fixed(vec([]), { tol: 0 }), 'x', { feats: true }).feats[0], 1); // the all-zero state: all of nothing is shadow
+  // one vertex: nothing to disagree about, no spread around itself
+  const f1 = inspect8(half, 'x', { feats: true }).feats;
+  assert.equal(f1[1], 0); assert.equal(f1[2], 0); assert.equal(f1[5], 0); assert.equal(f1[6], 0);
+  assert.ok(f1[3] > 0 && f1[3] <= 1 && f1[4] > 0.25 && f1[4] <= 1);
+  // eight identical vertices: the same, whatever the state
+  const same = (X) => { const S = 4, b1 = Int8Array.from(X); return base({ mode: 0, topo: 1, S, K: 4, nodes: Array.from({ length: 8 }, () => ({ view: 0, D: 1, s1: 1 / S, b1, w1: rz(16) })), head: headOf(4, { scale: 0.25, bias: Int8Array.from([1, 2, 3, 4]), w: Int8Array.from({ length: 64 }, (_, i) => (i % 5) - 2) }) }); };
+  const fs8 = inspect8(same(vec([[0, 4], [5, -2], [9, 3]])), 'x', { feats: true }).feats;
+  assert.ok(Math.abs(fs8[1]) < 1e-12); assert.equal(fs8[5], 0); assert.equal(fs8[6], 0);
+  assert.ok(fs8[2] === 0 || fs8[2] === 1); // all eight answer alike: all dissent from the combined answer, or none
+  // two vertices that answer differently: mutual information and spread appear, dissent is a share of the vertices
+  const S = 4, mk = (X) => ({ view: 0, D: 1, s1: 1 / S, b1: Int8Array.from(X), w1: rz(16) });
+  const hot = (c) => Int8Array.from({ length: 64 }, (_, i) => (Math.floor(i / 16) === c ? 100 : -100)); // class c reads coordinates of the hidden layer
+  const two = base({ mode: 0, topo: 0, S, K: 4, nodes: [mk(vec([[0, 60], [3, 20]])), mk(vec([[0, -60], [2, 40]]))], head: headOf(4, { scale: 0.01 }) }), r2 = inspect8(two, 'x', { feats: true }), e2 = ref(two, 'x', { feats: true });
+  close(r2.feats, e2.feats, 1e-12); assert.ok(r2.feats[5] > 0 || r2.feats[6] > 0);
+  for (const f of [0, 1, 2, 3, 4, 5, 6, 7, 8]) assert.ok(Number.isFinite(r2.feats[f]) && r2.feats[f] >= -1e-12, 'statistic ' + f);
+  assert.equal(r2.feats[7], r2.p); // the answer's own top probability, and its entropy
+  assert.ok(Math.abs(r2.feats[8] - -r2.probs.reduce((a, x) => a + (x > 0 ? x * Math.log(x) : 0), 0) / Math.log(r2.probs.length)) < 1e-12);
+  assert.ok(r2.feats[0] >= 0 && r2.feats[0] <= 1 && r2.feats[2] <= 1 && r2.feats[3] <= 1 + 1e-12 && r2.feats[4] <= 1 + 1e-12);
+  assert.ok([0, 0.5, 1].includes(r2.feats[2]));
+  void hot;
+  // bounds on random models
+  for (let t = 0; t < 40; t++) {
+    const K = 2 + Math.floor(rnd() * 7), nv = 1 + Math.floor(rnd() * 9), h = [4, 8, 16][t % 3], m = base({ h, K, lift: t % 2, mode: t % 4 < 2 ? 1 : 0, topo: t % 3 === 0 ? 0 : 1, nodes: lv(nv, h), head: headOf(K), S: 1 + Math.floor(rnd() * 60) });
+    const o = inspect8(m, TEXTS[t % TEXTS.length], { feats: true }), e = ref(m, TEXTS[t % TEXTS.length], { feats: true }), f = o.feats;
+    close(f, e.feats, 1e-9);
+    assert.equal(f[7], o.p); assert.ok(f[7] >= 1 / K - 1e-12 && f[7] <= 1); assert.ok(f[8] >= 0 && f[8] <= 1 + 1e-12);
+    assert.ok(f[0] >= 0 && f[0] <= 1 + 1e-12); assert.ok(f[1] >= -1e-12 && f[1] <= 1 + 1e-12); assert.ok(f[2] >= 0 && f[2] <= 1); assert.ok(f[3] >= 0 && f[3] <= 1 + 1e-12); assert.ok(f[4] >= 1 / K - 1e-12 && f[4] <= 1 + 1e-12); assert.ok(f[5] >= 0 && f[6] >= 0);
+    assert.ok(Math.abs(f[2] * nv - Math.round(f[2] * nv)) < 1e-9); // a share of nv vertices
+  }
 });

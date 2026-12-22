@@ -1,0 +1,46 @@
+{
+ "at": "2026-12-22T15:46:09.058Z",
+ "clean": true,
+ "killed": 243,
+ "total": 243,
+ "files": {
+  "claims-r12": {
+   "killed": 33,
+   "total": 33,
+   "ignored": 0,
+   "survived": 0
+  },
+  "sedenion": {
+   "killed": 210,
+   "total": 210,
+   "ignored": 0,
+   "survived": 0
+  }
+ },
+ "results": [
+  {
+   "name": "claims-r12",
+   "src": "src/claims-r12.mjs",
+   "killed": 33,
+   "total": 33,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 140
+  },
+  {
+   "name": "sedenion",
+   "src": "src/sedenion.mjs",
+   "killed": 210,
+   "total": 210,
+   "survived": [],
+   "ignored": [],
+   "capped": false,
+   "clean": true,
+   "none": false,
+   "seconds": 1722
+  }
+ ]
+}

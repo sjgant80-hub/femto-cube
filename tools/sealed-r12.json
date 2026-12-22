@@ -1,0 +1,615 @@
+{
+ "round": 12,
+ "substrate": "topology",
+ "bytes": 16867,
+ "equalBytes": [
+  0.95,
+  1.05
+ ],
+ "reader": {
+  "a": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "name": "e1 + e10",
+  "stateScale": 32,
+  "H": 16
+ },
+ "leaf": {
+  "sedenion": "16 numbers a bucket (h = 16), no lift",
+  "lift": "built, tested and measured (octonion leaf, h = 8, lifted by the vertices' golden roles): not chosen, see dev rows",
+  "control": "round 10's own leaf: 8 numbers a bucket, 8-dimensional state, no reader"
+ },
+ "packing": {
+  "rule": "the grid (a snap of 1, 2, 3, ... int8 units, symmetric rounding, the leaves' biases corrected over every 40th class-balanced training record) whose LIGHT-coded file is closest to 16,867 bytes within 95-105 % (none: the finest at most 105 %); a tie goes to the finer grid",
+  "codec": "vendor/light/codec.mjs (LIGHT, Thomas Frumkin), no dictionary, integer only",
+  "canonical": "unpack re-encodes the decoded body and refuses any stream that is not the canonical one"
+ },
+ "scales": {
+  "rule": "the highest mean of validation accuracy (800 balanced decisions) and class-macro accuracy on 1,482 natural-mix records of the same 40 repositories, each at the grid the packing rule gives it",
+  "sedenion": {
+   "k": 3,
+   "specScale": 6,
+   "buckets": 6240,
+   "mean": 0.5741
+  },
+  "control": {
+   "k": 5,
+   "buckets": 10400,
+   "mean": 0.5784
+  }
+ },
+ "armsDefined": {
+  "R10P": {
+   "control": 1,
+   "spec": "R8",
+   "k": 5,
+   "h": 8,
+   "lift": 0,
+   "sel": null,
+   "packed": 0,
+   "seam": 0
+  },
+  "SED": {
+   "spec": "SED",
+   "k": 6,
+   "h": 16,
+   "lift": 0,
+   "sel": null,
+   "packed": 0,
+   "seam": 0
+  },
+  "ABS": {
+   "spec": "SED",
+   "k": 6,
+   "h": 16,
+   "lift": 0,
+   "sel": {
+    "alpha": 0.5,
+    "lamC": 32,
+    "lamB": 1,
+    "lamBV": 1,
+    "soft": 0,
+    "cLo": 0.4,
+    "cHi": 0.9,
+    "from": 1
+   },
+   "packed": 0,
+   "seam": 1
+  },
+  "FOLD": {
+   "spec": "F1",
+   "k": 6,
+   "h": 16,
+   "lift": 0,
+   "sel": {
+    "alpha": 0.5,
+    "lamC": 32,
+    "lamB": 1,
+    "lamBV": 1,
+    "soft": 0,
+    "cLo": 0.4,
+    "cHi": 0.9,
+    "from": 1
+   },
+   "packed": 1,
+   "seam": 1
+  },
+  "FULL": {
+   "spec": "F3",
+   "k": 6,
+   "h": 16,
+   "lift": 0,
+   "sel": {
+    "alpha": 0.5,
+    "lamC": 32,
+    "lamB": 1,
+    "lamBV": 1,
+    "soft": 0,
+    "cLo": 0.4,
+    "cHi": 0.9,
+    "from": 1
+   },
+   "packed": 1,
+   "seam": 1
+  }
+ },
+ "specs": {
+  "R8": [
+   [
+    0,
+    480
+   ],
+   [
+    4,
+    480
+   ],
+   [
+    5,
+    192
+   ],
+   [
+    7,
+    16
+   ],
+   [
+    6,
+    288
+   ],
+   [
+    2,
+    288
+   ],
+   [
+    1,
+    240
+   ],
+   [
+    3,
+    96
+   ]
+  ],
+  "SED": [
+   [
+    0,
+    240
+   ],
+   [
+    4,
+    240
+   ],
+   [
+    5,
+    96
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6,
+    144
+   ],
+   [
+    2,
+    144
+   ],
+   [
+    1,
+    120
+   ],
+   [
+    3,
+    48
+   ]
+  ],
+  "F1": [
+   [
+    0,
+    220
+   ],
+   {
+    "cube": [
+     [
+      11,
+      88
+     ],
+     [
+      12,
+      26
+     ],
+     [
+      13,
+      53
+     ],
+     [
+      14,
+      13
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      16,
+      13
+     ],
+     [
+      17,
+      9
+     ],
+     [
+      18,
+      79
+     ]
+    ]
+   },
+   [
+    5,
+    88
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6,
+    132
+   ],
+   [
+    2,
+    132
+   ],
+   [
+    1,
+    110
+   ],
+   [
+    3,
+    44
+   ]
+  ],
+  "F3": [
+   [
+    0,
+    175
+   ],
+   {
+    "cube": [
+     [
+      11,
+      80
+     ],
+     [
+      12,
+      24
+     ],
+     [
+      13,
+      48
+     ],
+     [
+      14,
+      12
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      12
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      18,
+      72
+     ]
+    ]
+   },
+   [
+    5,
+    80
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6,
+    108
+   ],
+   [
+    2,
+    100
+   ],
+   [
+    1,
+    90
+   ],
+   {
+    "cube": [
+     [
+      21,
+      29
+     ],
+     [
+      22,
+      29
+     ],
+     [
+      23,
+      29
+     ],
+     [
+      24,
+      29
+     ],
+     [
+      25,
+      29
+     ],
+     [
+      26,
+      22
+     ],
+     [
+      27,
+      14
+     ],
+     [
+      28,
+      29
+     ]
+    ]
+   }
+  ]
+ },
+ "combine": {
+  "mode": "GEP",
+  "beta": 4,
+  "gamma": 2,
+  "coast": 0.05,
+  "topo": 1
+ },
+ "recipe": {
+  "epochs": 8,
+  "seed": 41,
+  "lamV": 0.5,
+  "lamA": 0.03,
+  "lr": 0.04,
+  "clip1": 3,
+  "clip2": 4,
+  "alpha": 0.5,
+  "T": 2,
+  "classBalanced": true,
+  "repositories": 500
+ },
+ "seam": {
+  "rule": "refuses when 65536 * |lit|^2 <= tol * (|lit|^2 + |shadow|^2), exact integers (src/sedenion.mjs), unchanged from round 11",
+  "training": "SelectiveNet risk (alpha 0.5) centred on the running risk, the lit share regressed on the femto's own correctness (lamB 1, on the mean state and on every vertex, lamBV 1), coverage regulated by the running accuracy clamped to [0.4, 0.9] with pressure lamC 32; off in epoch 0 (warm-up): unchanged from round 11"
+ },
+ "doubt": {
+  "statistics": [
+   "the shadow's share of the state",
+   "mutual information between the eight vertices' answers",
+   "the share of the vertices that dissent from the answer",
+   "the mean entropy of the vertices' own answers",
+   "the mean top probability of the vertices' own answers",
+   "the lit spread of the vertex states around the state, over |state|^2",
+   "the shadow spread, over |state|^2"
+  ],
+  "head": "ridge logistic regression (L2 = 1 on standardised statistics, Newton) of \"the answer is wrong\" on the 800 validation decisions, never on a training record or a test item; stored as float32 (tools/doubt-lib.mjs)",
+  "judged": "C-SHADOW: AUC >= 0.70 and above the answer's own top probability and entropy on the 240 fresh commit decisions"
+ },
+ "tolRule": "tol = the largest multiple of 1/256 (times 65536) whose refused share of the 800 commit validation decisions is at most 0.515: the share round 10's online coordinator handed over on the same decisions (unchanged from round 11)",
+ "budget": 0.515,
+ "handoff": {
+  "commit": "the femto's refusals only (the seam), for the arms that have one; round 10's online entropy coordinator for R10, R10P, +SED and the BES control",
+  "scaffold": "round 10's gate and coordinator, unchanged",
+  "config": "never goes to vertex 7 (an exact validator)"
+ },
+ "taus": {
+  "commit": 0,
+  "scaffold": 0,
+  "config": 0
+ },
+ "k": 0.25,
+ "W": 64,
+ "n0": 16,
+ "poolForPrior": 5000,
+ "vertex7": "form (a), round 10's int8 ONNX, unchanged; it reads the round-10 record, the diff-shape segment stripped",
+ "dev": [
+  {
+   "file": "out/diag11/x2_sed.fmt",
+   "family": "sed16",
+   "k": 1,
+   "buckets": 2080,
+   "snap": 4,
+   "lightBytes": 16413,
+   "val": 0.5175,
+   "natMacro": 0.5677,
+   "mean": 0.5426
+  },
+  {
+   "file": "out/dev12/s125.fmt",
+   "family": "sed16",
+   "k": 1.25,
+   "buckets": 2600,
+   "snap": 6,
+   "lightBytes": 16616,
+   "val": 0.515,
+   "natMacro": 0.5605,
+   "mean": 0.5378
+  },
+  {
+   "file": "out/diag11/a_s3.fmt",
+   "family": "sed16",
+   "k": 1.5,
+   "buckets": 3120,
+   "snap": 7,
+   "lightBytes": 16556,
+   "val": 0.5212,
+   "natMacro": 0.561,
+   "mean": 0.5411
+  },
+  {
+   "file": "out/dev12/s15b.fmt",
+   "family": "sed16-seed42",
+   "k": 1.5,
+   "buckets": 3120,
+   "snap": 8,
+   "lightBytes": 16994,
+   "val": 0.5337,
+   "natMacro": 0.5855,
+   "mean": 0.5596
+  },
+  {
+   "file": "out/dev12/s175.fmt",
+   "family": "sed16",
+   "k": 1.75,
+   "buckets": 3640,
+   "snap": 10,
+   "lightBytes": 16920,
+   "val": 0.5413,
+   "natMacro": 0.5617,
+   "mean": 0.5515
+  },
+  {
+   "file": "out/dev12/s2.fmt",
+   "family": "sed16",
+   "k": 2,
+   "buckets": 4160,
+   "snap": 13,
+   "lightBytes": 16459,
+   "val": 0.5138,
+   "natMacro": 0.5751,
+   "mean": 0.5444
+  },
+  {
+   "file": "out/diag11/a_s5.fmt",
+   "family": "sed16",
+   "k": 2.5,
+   "buckets": 5200,
+   "snap": 16,
+   "lightBytes": 17234,
+   "val": 0.5437,
+   "natMacro": 0.5793,
+   "mean": 0.5615
+  },
+  {
+   "file": "out/dev12/s3.fmt",
+   "family": "sed16",
+   "k": 3,
+   "buckets": 6240,
+   "snap": 19,
+   "lightBytes": 16652,
+   "val": 0.565,
+   "natMacro": 0.5833,
+   "mean": 0.5741
+  },
+  {
+   "file": "out/dev12/s4.fmt",
+   "family": "sed16",
+   "k": 4,
+   "buckets": 8320,
+   "snap": 29,
+   "lightBytes": 16362,
+   "val": 0.5288,
+   "natMacro": 0.5684,
+   "mean": 0.5486
+  },
+  {
+   "file": "out/dev12/c2.fmt",
+   "family": "r10p",
+   "k": 2,
+   "buckets": 4160,
+   "snap": 3,
+   "lightBytes": 15380,
+   "val": 0.5337,
+   "natMacro": 0.5857,
+   "mean": 0.5597
+  },
+  {
+   "file": "out/dev12/c3.fmt",
+   "family": "r10p",
+   "k": 3,
+   "buckets": 6240,
+   "snap": 7,
+   "lightBytes": 16648,
+   "val": 0.5375,
+   "natMacro": 0.5792,
+   "mean": 0.5584
+  },
+  {
+   "file": "out/dev12/c4.fmt",
+   "family": "r10p",
+   "k": 4,
+   "buckets": 8320,
+   "snap": 13,
+   "lightBytes": 16305,
+   "val": 0.5425,
+   "natMacro": 0.6056,
+   "mean": 0.574
+  },
+  {
+   "file": "out/dev12/c5.fmt",
+   "family": "r10p",
+   "k": 5,
+   "buckets": 10400,
+   "snap": 16,
+   "lightBytes": 16915,
+   "val": 0.555,
+   "natMacro": 0.6019,
+   "mean": 0.5784
+  },
+  {
+   "file": "out/dev12/c6.fmt",
+   "family": "r10p",
+   "k": 6,
+   "buckets": 12480,
+   "snap": 13,
+   "lightBytes": 16730,
+   "val": 0.525,
+   "natMacro": 0.5714,
+   "mean": 0.5482
+  },
+  {
+   "file": "out/dev12/o3.fmt",
+   "family": "oct-lift",
+   "k": 3,
+   "buckets": 6240,
+   "snap": 5,
+   "lightBytes": 16716,
+   "val": 0.5225,
+   "natMacro": 0.5821,
+   "mean": 0.5523
+  },
+  {
+   "file": "out/arms10-hard/R8_bal.fmt",
+   "family": "r10-shipped-recipe-hard",
+   "k": 1,
+   "buckets": 2080,
+   "snap": 1,
+   "lightBytes": 11247,
+   "val": 0.5,
+   "natMacro": 0.5137,
+   "mean": 0.5068
+  },
+  {
+   "file": "rounds/r10/out/femtos/commit.fmt",
+   "family": "r10-shipped",
+   "k": 1,
+   "buckets": 2080,
+   "snap": 1,
+   "lightBytes": 11177,
+   "val": 0.4888,
+   "natMacro": 0.5291,
+   "mean": 0.5089
+  }
+ ],
+ "devNotes": [
+  "Hard labels, 8 epochs, round 10's recipe, the 500 training repositories; every figure below is validation only. Each grid row is the grid the packing rule gives at 16,867 bytes.",
+  "A first version of the packing rounded with Math.round (half up), which moved every weight sitting on a half step upward when the grid step was even: round 10's femto lost two points at even steps and the sedenion femto gained one by luck. The rounding is symmetric now and the biases are corrected; the curves are smooth.",
+  "At equal bytes the packing is worth about the same to round 10's leaf as to the sedenion leaf: the number of stored weights decides, not the shape of the leaf.",
+  "Quantisation-aware training (a grid of 7, 15 or 31 levels from epoch 4) was built and measured on three models: the LIGHT-coded files were 24-25 KB for 3,100-4,200 buckets, not smaller than the post-training grid, and not more accurate. It is in tools/sed2-lib.mjs and was not used.",
+  "The octonion lift (8-number leaves, the vertices' golden roles lifting them into the sedenion) was built and tested in src/sedenion.mjs: at 6,240 buckets it is a point below round 10's own leaf at the same size (o3 against c3). It is not used."
+ ]
+}

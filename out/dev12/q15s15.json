@@ -1,0 +1,1 @@
+{"name":"q15s15","args":{"spec":"R8","scale":"1.5","hs":"16","h":"16","qat":"1","L":"15","qfrom":"4","hard":"1","snaps":"1"},"buckets":3120,"seconds":755,"rows":[{"snap":1,"bytes":50297,"light":25318,"acc":0.5288}]}

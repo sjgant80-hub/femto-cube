@@ -1,0 +1,69 @@
+{
+ "round": 12,
+ "split": "tools/split-r12.mjs, seed 20261222: 16 of the qualified repositories outside round 10's split and round 11's fresh test",
+ "test": {
+  "repos": 16,
+  "items": {
+   "n": 240,
+   "diff": 234,
+   "dshape": 235,
+   "labels": 21,
+   "issue": 15,
+   "classes": {
+    "feat": 30,
+    "fix": 30,
+    "docs": 30,
+    "refactor": 30,
+    "test": 30,
+    "chore": 30,
+    "ci-build": 30,
+    "perf": 30
+   }
+  },
+  "byRepo": {
+   "leandrocp/mdex": 20,
+   "supabase/supabase-flutter": 18,
+   "the-momentum/open-wearables": 13,
+   "enzonotario/dolarapi.com": 13,
+   "jpudysz/react-native-unistyles": 19,
+   "Greedysky/TTKMusicPlayer": 10,
+   "marktext/marktext": 19,
+   "arkntools/arknights-toolbox": 10,
+   "acsandmann/rift": 18,
+   "usememos/memos": 12,
+   "ATQQ/sugar-blog": 14,
+   "kawre/leetcode.nvim": 10,
+   "rukamori/ArchiveTune": 17,
+   "1Panel-dev/CordysCRM": 18,
+   "obra/superpowers": 13,
+   "rubycdp/ferrum": 16
+  }
+ },
+ "streams_test": {
+  "repos": 16,
+  "records": 20312,
+  "items": 240
+ },
+ "streams_val": {
+  "repos": 40,
+  "records": 34662,
+  "items": 800
+ },
+ "streams_r10test": {
+  "repos": 16,
+  "records": 18583,
+  "items": 240
+ },
+ "streams_r11test": {
+  "repos": 16,
+  "records": 17960,
+  "items": 240
+ },
+ "config": {
+  "bases": 700,
+  "test": 126
+ },
+ "scaffold": {
+  "test": 96
+ }
+}

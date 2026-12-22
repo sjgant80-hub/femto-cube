@@ -19,8 +19,8 @@ test('and, where the sibling repository is on this machine, byte for byte what i
   for (const k of NAMES) assert.equal(Buffer.compare(fs.readFileSync(R(`vendor/fifth-number/src/${k}.mjs`)), fs.readFileSync(`C:/Users/sjgan/fifth-number/src/${k}.mjs`)), 0, k);
 });
 
-test('the sedenion femto imports only the vendored kernels and the featurizer', () => {
+test('the sedenion femto imports only the vendored kernels (the algebra, and in round 12 the LIGHT codec) and the featurizer', () => {
   const src = fs.readFileSync(R('src/sedenion.mjs'), 'utf8');
   const imports = [...src.matchAll(/^import .* from '([^']+)';$/gm)].map((m) => m[1]).sort();
-  assert.deepEqual(imports, ['../vendor/fifth-number/src/cd.mjs', '../vendor/fifth-number/src/quasi.mjs', '../vendor/fifth-number/src/seam.mjs', '../vendor/fifth-number/src/zerodiv.mjs', './featurize.mjs']);
+  assert.deepEqual(imports, ['../vendor/fifth-number/src/cd.mjs', '../vendor/fifth-number/src/quasi.mjs', '../vendor/fifth-number/src/seam.mjs', '../vendor/fifth-number/src/zerodiv.mjs', '../vendor/light/codec.mjs', './featurize.mjs']);
 });
