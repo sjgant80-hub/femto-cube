@@ -1,0 +1,204 @@
+{
+ "url": "https://sjgant80-hub.github.io/femto-cube/",
+ "at": "2026-12-23T01:13:50.806Z",
+ "results": [
+  {
+   "name": "the page opens",
+   "ok": true,
+   "detail": "femto-cube — a kilobyte model that proves when it cannot answer, and hands only those decisions to a bigger model on your machine"
+  },
+  {
+   "name": "the first screen has already classified the starter commits",
+   "ok": true,
+   "detail": "classified your text: 4 decisions settled by the femto, 2 commits refused, 2 for vertex 7 (press “Load vertex 7” to let it answer them)"
+  },
+  {
+   "name": "every decision is a step and refusals show their doubt",
+   "ok": true,
+   "detail": {
+    "steps": 6,
+    "refused": 2,
+    "doubts": 4
+   }
+  },
+  {
+   "name": "the headline numbers and the receipts are there",
+   "ok": true,
+   "detail": [
+    "91.1% / 85% | C1 with vertex 7 loaded, passed. 297 of 400 right against the frontier",
+    "+7 / +15 | C-PRIOR, red. Round 12's femto plus eight class offsets, nothing retra",
+    "12 / 9 | C-READ, passed. The femto made to answer every commit: perf 14 and ref",
+    "−6 / −4 | C-DISTILL, red. Distilled from vertex 7 against hard labels, prior mat",
+    "+12 / +2 | C-TEACHER, passed. Vertex 7 with its eight offsets against as it came:",
+    "0 / 0 | C-ABS, sound. Disagreements with an independent exact reference in 46,"
+   ]
+  },
+  {
+   "name": "the claims stack lists every claim",
+   "ok": true,
+   "detail": "C1 PASS, C1 FAIL, C2 FAIL, C3 PASS, C4 PASS, C5 PASS, C6 FAIL, C7 PASS, C-PRIOR FAIL, C-DISTILL FAIL, C-GRID FAIL, C-READ PASS, C-TEACHER PASS, C-MIX FAIL, C-ABS PASS, C-SHADOW FAIL"
+  },
+  {
+   "name": "the named-cause table has all eight classes",
+   "ok": true
+  },
+  {
+   "name": "Classify my commits runs on text you typed",
+   "ok": true,
+   "detail": "classified your text: 3 decisions settled by the femto, 1 commit refused, 1 for vertex 7 (press “Load vertex 7” to let it answer them)"
+  },
+  {
+   "name": "the class-mix setting is on the page, balanced by default, with its explanation",
+   "ok": true,
+   "detail": {
+    "value": "balanced",
+    "hint": 152
+   }
+  },
+  {
+   "name": "as trained classifies the same text under its own class mix",
+   "ok": true,
+   "detail": {
+    "balanced": "held,docs,node-cli,ok",
+    "asTrained": "held,docs,node-cli,ok"
+   }
+  },
+  {
+   "name": "balanced restores the answers it gave before",
+   "ok": true
+  },
+  {
+   "name": "Read it and classify turns a pasted git log into records, diff shape included",
+   "ok": true,
+   "detail": {
+    "status": "classified your text: 2 decisions settled by the femto, 2 commits refused, 2 for vertex 7 (press “Load vertex 7” to let it answer them)",
+    "recs": 2,
+    "dshape": true
+   }
+  },
+  {
+   "name": "the downloads are enabled once there is a build",
+   "ok": true
+  },
+  {
+   "name": "The receipt downloads as json with the femto files' hashes and every commit's state",
+   "ok": true,
+   "detail": {
+    "models": {
+     "commit": {
+      "bytes": 17135,
+      "sha256": "796bacdaf353f6e4347190a3de90141f4f26a9e2a95d54717ced5648e0fe1a7d"
+     },
+     "scaffold": {
+      "bytes": 11891,
+      "sha256": "722167bd72d06481ca81b1cb2eb1a05b393d512fa4be213ecca83966acf2935e"
+     },
+     "config": {
+      "bytes": 15536,
+      "sha256": "6e7f4c3126a5b2c3c306bd277b167f330077e4710b56f90f697aca7494ba5006"
+     }
+    },
+    "commits": [
+     {
+      "refused": true,
+      "femto": null,
+      "litShare": 0.645167,
+      "doubt": 0.754976
+     },
+     {
+      "refused": true,
+      "femto": null,
+      "litShare": 0.426931,
+      "doubt": 0.444543
+     }
+    ]
+   }
+  },
+  {
+   "name": "the receipt re-runs in the page",
+   "ok": true,
+   "detail": "✓ the receipt re-runs: 2 of 2 commit states, refusals and answers reproduce exactly (2 refused), the same femto file."
+  },
+  {
+   "name": "one file carries the build, the receipt, the changelog and the manifest",
+   "ok": true,
+   "detail": [
+    "receipt",
+    "build",
+    "changelog",
+    "manifest"
+   ]
+  },
+  {
+   "name": "a tampered receipt is refused",
+   "ok": true,
+   "detail": "✗ the receipt does not re-run: 1 of 2 commit states, refusals and answers reproduce exactly (2 refused), the same femto file."
+  },
+  {
+   "name": "a sealed build runs and is compared with its truth",
+   "ok": true,
+   "detail": "ran build-04 through the open cube"
+  },
+  {
+   "name": "Score all 80 reproduces the sealed numbers in this tab",
+   "ok": true,
+   "detail": "LIVE SCORE, COMPUTED JUST NOW IN THIS TAB DECISIONS RIGHT (OF 400) WHOLE BUILDS EXACT (OF 80) VS FRONTIER Open cube (the femto and its seam + vertex 7's recorded answers: 170 calls, the 128 refused commits and 42 the scaffold coordinator handed over) 297 17 91.1% The femto alone (a refusal is an unanswered decision) 206 2 63.2% Frontier model (recorded answers) 326 28 – Matches the sealed numbers:"
+  },
+  {
+   "name": "the seam trace shows the state, a · X, lit and shadow, and the verdict; the tolerance slider moves the verdict",
+   "ok": true,
+   "detail": {
+    "top": "State X (exact integers; the real state is each number ÷ 32) −9e1 −21e2 −6e3 +21e4 +27e5 −30e6 +19e7 +16e8 −6e9 −6e10 +2e11 −17e12 −41e13 +14e14 +16e15 Reader a +1e1 +1e10 a · X +15e0 −2e1 −10e2 −27e3",
+    "atMax": true,
+    "atZero": "ANSWERS"
+   }
+  },
+  {
+   "name": "every expander opens and no table is empty",
+   "ok": true,
+   "detail": {
+    "n": 15,
+    "tables": 16,
+    "empty": []
+   }
+  },
+  {
+   "name": "both credits, verbatim, in the footer and in the blueprint",
+   "ok": true,
+   "detail": {
+    "k": 3,
+    "g": 3,
+    "footer": true
+   }
+  },
+  {
+   "name": "at 375 px wide nothing spills sideways",
+   "ok": true,
+   "detail": {
+    "sw": 375,
+    "cw": 375
+   }
+  },
+  {
+   "name": "pressing “Load vertex 7” says at once that it is loading",
+   "ok": true,
+   "detail": "loading vertex 7 into this tab: starting (358 MB in four parts, once; the browser keeps it for next time)…"
+  },
+  {
+   "name": "vertex 7 loads in the browser and says so",
+   "ok": true,
+   "detail": "Vertex 7 is loaded and runs on this machine. The commits the femto refuses now go to it."
+  },
+  {
+   "name": "vertex 7 answers the commits the femto refused",
+   "ok": true,
+   "detail": "classified your text: 4 decisions settled by the femto, 1 commit refused, 1 for vertex 7"
+  },
+  {
+   "name": "the console has no errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "logs": []
+}
